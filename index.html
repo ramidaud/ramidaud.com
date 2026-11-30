@@ -655,6 +655,7 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spa
   .sheets a { display: grid; grid-template-columns: none; grid-template-rows: auto auto; min-width: 74px; height: 96px; padding: 10px 8px; border-bottom: 0; border-right: 1px solid var(--rule); align-content: center; justify-items: start; }
   .sheets a b { font-size: 17px; }
   .sheets a i { display: none; }
+@media (max-width: 760px) { body[data-mode="cover"] .cue { display: none; } }
   .sheets a[aria-current="true"] { box-shadow: inset 0 -3px 0 var(--red); padding-left: 8px; }
   h1 { font-size: clamp(30px, 8.4vw, 40px); }
   .lede { font-size: 15px; }
@@ -941,6 +942,46 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 @media (min-width: 901px) and (max-width: 1100px) { #h-home { font-size: clamp(30px, min(3.4vw, 4.9vh), 66px); } .cover-cta .btn { padding-inline: 12px; } }
 .cover-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; pointer-events: auto; position: relative; z-index: 2; }
 .cover-cta .btn { min-height: 44px; white-space: nowrap; }
+/* Reviewer path (Nov 30): three pieces of evidence right under the headline, and no part codes to decode */
+.evidence { display: grid; border-top: 1px solid var(--ink); margin-top: 4px; pointer-events: auto; position: relative; z-index: 2; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.evidence a { display: grid; grid-template-columns: minmax(9.5em, auto) minmax(0, 1fr); gap: 2px 14px; align-items: baseline; min-height: 44px; padding: 9px 2px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.evidence b { font: 400 19px/1.2 var(--serif); }
+.evidence span { font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.evidence a:hover b, .evidence a:focus-visible b { color: var(--red); }
+.evidence a:hover { background: var(--card); }
+@media (max-width: 760px) {
+  .evidence { grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--rule); margin-top: 0; }
+  .evidence a { grid-template-columns: 1fr; align-content: center; padding: 6px 8px; border-right: 1px solid var(--rule); }
+  .evidence b { font-size: 15.5px; line-height: 1.15; }
+  .evidence span { display: none; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  #h-home { font-size: 28px; line-height: 1.08; }
+  .cover-copy { gap: 10px; }
+  .cover-copy .lede { font-size: 14px; line-height: 1.45; }
+  .cover-cta { margin-top: 4px; }
+  .cover-copy .who { display: none; }
+}
+.strip, .strip-cap { display: none !important; }
+.sheets a i { display: none; }
+.lead-shot { margin: var(--s4) 0 0; }
+.lead-frame { display: block; border: 1px solid var(--ink); background: #111; line-height: 0; }
+.lead-frame img { width: 100%; height: auto; display: block; }
+.lead-frame:hover { border-color: var(--red); }
+.lead-shot figcaption { display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin-top: 8px; font: 10.5px/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
+.lead-shot figcaption span:first-child { color: var(--red); text-transform: uppercase; letter-spacing: .12em; }
+.featured { margin-top: var(--s4); border: 1px solid var(--ink); border-top-width: 3px; background: var(--card); padding: var(--s4); display: grid; gap: var(--s3); }
+.featured .kicker { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.featured h3 { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--serif); }
+.featured .arc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.featured .arc li { padding: 12px 14px 4px 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); counter-increment: arc; }
+.featured .arc li + li { padding-left: 14px; border-left: 1px solid var(--rule); }
+.featured .arc li::before { content: "Part " counter(arc); display: block; font: 10.5px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.featured .arc b { color: var(--ink); font-weight: 600; }
+.featured .arc { counter-reset: arc; }
+.featured .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 760px) { .featured { padding: var(--s3); } .featured .arc { grid-template-columns: 1fr; } .featured .arc li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+@media (min-width: 901px) and (max-height: 820px) { .evidence a { padding: 6px 2px; min-height: 40px; } .evidence b { font-size: 17px; } .evidence span { font-size: 12.5px; } }
 /* ===== Red line indicators: the line floods its whole space red, holds, then draws back to the line =====
    Nav and sheet tabs: whenever a link becomes current (fills from the underline up, or from the side marker
    across). Side rules (pull quotes, notes, now/next): once as they scroll into view, filling from the rule
@@ -1026,7 +1067,12 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
       <div class="cover-copy">
         <h1 id="h-home" tabindex="-1">I help communications teams use AI <em>without losing</em> the human in the story.</h1>
         <p class="lede">I test AI tools on real communications work, set the checks that keep people in charge, and help colleagues adopt what holds up. Twenty years behind a camera taught me what a story owes the people in it.</p>
-        <div class="cover-cta"><a class="btn solid" href="#practice/quiz">Take the quote test</a><a class="btn" href="downloads/Rami-Daud-Resume.pdf" download>Résumé <span aria-hidden="true">(PDF)</span><span class="sr"> download</span></a></div>
+        <div class="cover-cta"><a class="btn solid" href="work/proof/">See how I test AI</a><a class="btn" href="downloads/Rami-Daud-Resume.pdf" download>Résumé <span aria-hidden="true">(PDF)</span><span class="sr"> download</span></a></div>
+        <nav class="evidence" aria-label="Start here">
+          <a href="work/proof/"><b>Proof</b><span>An AI captioning tool with a person at the gate. Case study and demo.</span></a>
+          <a href="#practice/changeTitle"><b>How I lead change</b><span>Four principles, and one decision I owned.</span></a>
+          <a href="guides/prompt-to-publish/"><b>Prompt to Publish</b><span>A field guide for university communicators.</span></a>
+        </nav>
         <p class="who"><a href="#about">Senior Photographer and informal AI lead, University Communications and Marketing, Kent State University · Four years at NASA Glenn Research Center</a></p>
         <nav class="cover-menu" aria-label="Sheets"><a href="#practice"><span>02</span>AI in Practice</a><a href="#projects"><span>03</span>Projects</a><a href="#writing"><span>04</span>Writing</a><a href="#photography"><span>05</span>Photography</a><a href="#about"><span>06</span>About</a><a href="#record"><span>07</span>Record</a></nav>
         <p class="fallback" id="fallback" hidden>The 3D drawing can't run in this browser. Every section is in the menu.</p>
@@ -1061,32 +1107,26 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
         
 <section class="sheet" id="s-practice" data-sec="practice" aria-labelledby="practiceTitle">
   <div class="sheet-head" data-no="02" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 02</b><span class="label">AI in Practice · P01, P02, P07</span></div>
+    <div class="sheet-no"><b>Sheet 02</b><span class="label">AI in Practice</span></div>
     <h2 id="practiceTitle" tabindex="-1">What I would bring to a <em>communications team.</em></h2>
-    <p>Case studies that show how I evaluate a tool before a team adopts it, then two guides any team can use. Each says what AI did and what a person checked.</p>
-    <p class="key"><span class="k-ai">Gold marks what a tool did.</span> <span class="k-hu">Red marks where a person decided.</span></p>
+    <p>How I test AI on real work before a team adopts it, and the guides that came out of that testing.</p>
   </div>
-  <figure class="opener" data-reveal aria-labelledby="openerCap">
-    <div class="opener-frame">
-      <div class="opener-move">
-        <img src="assets/img/ai-work/dsc0250-observatory.jpg" alt="TJ at a large telescope inside the red-lit Kent State University Observatory dome as Derek looks on." width="1600" height="1067">
-        <svg viewBox="0 0 1600 1067" preserveAspectRatio="none" aria-hidden="true">
-          <path class="co-line" pathLength="1" d="M720 540 L720 300 L640 300"/>
-          <path class="co-line" pathLength="1" d="M1110 800 L1110 420 L1180 420"/>
-          <path class="co-line" pathLength="1" d="M470 700 L470 470 L330 470"/>
-          <circle class="co-dot" cx="720" cy="540" r="14"/>
-          <circle class="co-dot" cx="1110" cy="800" r="14"/>
-          <circle class="co-dot" cx="470" cy="700" r="14"/>
-        </svg>
-        <span class="co-label l" style="left:40%;top:28.1%;--k:0"><b>Meade LX200</b><span class="sub">Model confirmed by me</span></span>
-        <span class="co-label r" style="left:73.75%;top:39.4%;--k:1"><b>Derek</b><span class="sub">Named by me</span></span>
-        <span class="co-label l" style="left:20.6%;top:44%;--k:2"><b>TJ</b><span class="sub">Named by me</span></span>
-      </div>
-    </div>
-    <figcaption id="openerCap"><span>The tool&rsquo;s draft called them &ldquo;visitors&rdquo;</span><span>Kent State University Observatory, Nov. 18, 2026 · Photograph by Rami Daud</span></figcaption>
+  <figure class="lead-shot" data-reveal aria-labelledby="leadCap">
+    <a class="lead-frame" href="work/proof/"><img src="assets/img/proof/draft.jpg" alt="Proof, a Mac app, showing an observatory photo beside an amber AI draft of its caption and alt text. The draft is marked Not written, with an Accept button waiting for a person." width="1600" height="1000" decoding="async"></a>
+    <figcaption id="leadCap"><span>The tool drafts. A person approves. Nothing is written before that.</span><span>Proof, a working test on a real shoot · Nov. 2026</span></figcaption>
   </figure>
-  <section class="change" data-fx="rise" aria-labelledby="changeTitle">
-    <h3 class="sub" id="changeTitle">How I lead change</h3>
+  <article class="featured" id="case-proof" tabindex="-1" data-fx="rise">
+    <div class="kicker"><span class="label">Featured case study</span><span class="status progress">Team test</span></div>
+    <h3>Proof: from a fragile bridge to a tool with a gate</h3>
+    <ol class="arc">
+      <li><b>How I was working.</b> Seven real shoots run through Claude inside Lightroom, and every mistake it made.</li>
+      <li><b>How I want to work.</b> Five rules a tool has to meet before it touches a university archive.</li>
+      <li><b>What I built to get there.</b> A Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</li>
+    </ol>
+    <div class="btns"><a class="btn solid" href="work/proof/">Read the case study</a><a class="btn" href="work/proof/demo/">Try the demo</a></div>
+  </article>
+  <section class="change" data-fx="rise" aria-labelledby="changeTitle" id="change" tabindex="-1">
+    <h3 class="sub" id="changeTitle" tabindex="-1">How I lead change</h3>
     <p class="change-lede">AI should make a communications team better at the work it already does. It shouldn't replace the people doing that work, and it shouldn't arrive as a mandate. Here's how I bring it in.</p>
     <ul class="principles">
       <li><b>Test on real work first.</b> I try a tool on my own assignments before asking anyone else to change how they work. If it doesn't hold up on deadline, I don't recommend it.</li>
@@ -1101,37 +1141,18 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
   </section>
   <section class="capstrip" data-fx="rise" aria-labelledby="capTitle">
     <h3 class="sub" id="capTitle">What I do with AI, and where to see it</h3>
-    <p>I test tools on real communications work before I ask anyone else to use them. Each part links to the work that shows it.</p>
+    <p>Each step links to the work that shows it.</p>
     <ol class="caps">
-      <li class="cap"><span class="partref"><i>01</i>Evaluate</span><h4>Test it on real work first</h4><p>I run a tool against an actual archive or assignment and record where it helped and where a person had to step in.</p><ul class="cap-tags"><li>Archive tests</li><li>Human review points</li></ul><a class="go" href="work/lightroom-archive/">Lightroom case file</a></li>
+      <li class="cap"><span class="partref"><i>01</i>Evaluate</span><h4>Test it on real work first</h4><p>I run a tool against an actual archive or assignment and record where it helped and where a person had to step in.</p><ul class="cap-tags"><li>Archive tests</li><li>Human review points</li></ul><a class="go" href="work/proof/">Proof case study</a></li>
       <li class="cap"><span class="partref"><i>02</i>Guide</span><h4>Write down what held up</h4><p>What survives testing goes into a field guide communicators can follow without me in the room.</p><ul class="cap-tags"><li>Field guide</li><li>Verification protocol</li></ul><a class="go" href="guides/prompt-to-publish/">Prompt to Publish</a></li>
       <li class="cap"><span class="partref"><i>03</i>Train</span><h4>Teach people to check the output</h4><p>Trust comes from checking, so the training is about verifying what a tool produces, not just producing it.</p><ul class="cap-tags"><li>90-minute workshop</li><li>UPAA panel</li></ul><a class="go" href="guides/checking-ai-quotes/">Quote workshop kit</a></li>
       <li class="cap"><span class="partref"><i>04</i>Support adoption</span><h4>Bring tools in at a pace people can absorb</h4><p>I share what works with colleagues one tool at a time, starting with the ones that save them real effort.</p><ul class="cap-tags"><li>Informal AI lead, UCM</li><li>Peer demos</li></ul><a class="go" href="#about">About my role</a></li>
     </ol>
   </section>
-  <h3 class="sub" data-fx="rise">Case studies</h3>
+  <h3 class="sub" data-fx="rise">More case studies</h3>
   <div class="cases">
-    <article class="case" id="case-proof" tabindex="-1" data-fx="deal" style="--i:0">
-      <div class="kicker"><span class="partref"><i>P01</i>Case study · Shape</span><span class="status progress">Private test</span></div>
-      <h3>Proof: four mistakes, four rules</h3>
-      <span class="credit">Photographer and tool lead · Kent State UCM · Nov 2026</span>
-      <p>I tested AI on my own photo workflow, turned every mistake it made into a rule, and shaped a Mac app around those rules. The tool drafts. A person approves every caption.</p>
-      <div class="btns"><a class="btn solid" href="work/proof/">Read the case file</a></div>
-      <ol class="flow" aria-label="How a shoot moves through Proof"><li><span>Folder</span></li><li><span>On-device draft</span></li><li class="gate"><span>Human gate</span></li><li><span>Lightroom</span></li></ol>
-      <dl class="prov"><dt>AI did</dt><dd>Drafts captions, alt text and keywords on the Mac. Built with Claude Code.</dd><dt>Checked</dt><dd>Nothing is written until a person edits or accepts. Names only when a person confirms them.</dd></dl>
-    </article>
-    <article class="case" id="case-lightroom" tabindex="-1" data-fx="deal" style="--i:1">
-      <div class="kicker"><span class="partref"><i>P01</i>Case study · Adopt</span><span class="status progress">In progress</span></div>
-      <h3>The Lightroom archive workflow</h3>
-      <span class="credit">Digital asset lead · Kent State UCM · fall 2026</span>
-      <p>Claude suggests. A photographer decides. Nothing reaches PhotoShelter without a human review.</p>
-      <div class="btns"><a class="btn solid" href="work/lightroom-archive/">Read the case file</a></div>
-      <a class="flight-link" href="#practice/flight">Watch one real photo go through it <span aria-hidden="true">&darr;</span></a>
-      <ol class="flow" aria-label="Flight plan"><li><span>Lightroom</span></li><li><span>Claude</span></li><li class="gate"><span>Human gate</span></li><li><span>PhotoShelter</span></li></ol>
-      <dl class="prov"><dt>AI did</dt><dd>Suggests keywords and descriptions across the catalog.</dd><dt>Checked</dt><dd>A photographer approves, edits or rejects every suggestion. Time saved: not measured yet.</dd></dl>
-    </article>
     <article class="case" id="case-splat" tabindex="-1" data-fx="deal" style="--i:2">
-      <div class="kicker"><span class="partref"><i>P07</i>Case study · Evaluate</span><span class="status progress">In progress</span></div>
+      <div class="kicker"><span class="label">Case study · Evaluate</span><span class="status progress">In progress</span></div>
       <figure class="orbit" data-frames="60" data-src="assets/img/ai-work/orbit/f{n}.jpg">
         <canvas width="720" height="466" role="img" aria-label="The trained 3D scene of TJ and Derek on a campus sidewalk. Scrolling turns the camera around them."></canvas>
         <span class="orbit-hint label" aria-hidden="true">Scroll to turn the camera</span>
@@ -1144,31 +1165,13 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
       <div class="btns"><a class="btn" href="https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/" target="_blank" rel="noopener">Read the devlog memo<span class="sr"> (opens in a new window)</span></a></div>
     </article>
   </div>
-  <section class="flight" id="flight" tabindex="-1" aria-labelledby="flightTitle">
-    <div class="flight-pin">
-      <div class="flight-top"><span class="label">Case file 01 · one real photo, step by step</span><h3 id="flightTitle">Where a person steps in</h3></div>
-      <div class="flight-body">
-        <ol class="flight-steps" aria-label="Workflow steps"><li><button type="button" data-step="0"><span class="fs-n">01</span><b>Lightroom</b><span class="fs-d">The photo lands in the catalog with no caption and no keywords.</span></button></li><li><button type="button" data-step="1"><span class="fs-n">02</span><b>Claude</b><span class="fs-d">Claude drafts a caption and ten keywords in seconds.</span></button></li><li class="gate"><button type="button" data-step="2"><span class="fs-n">03</span><b>Human gate</b><span class="fs-d">I check the draft against my notes. &ldquo;Visitors&rdquo; is wrong. Names and the telescope go in.</span></button></li><li><button type="button" data-step="3"><span class="fs-n">04</span><b>Back to the catalog</b><span class="fs-d">Only the approved version is written to Lightroom. For UCM work, PhotoShelter comes next.</span></button></li></ol>
-        <div class="gate-demo flight-demo" data-view="approved" data-step="3">
-          <img src="assets/img/ai-work/dsc0250-observatory-1200.jpg" alt="Two people under red light inside the Kent State observatory dome, beside a large telescope." width="1200" height="800" decoding="async">
-          <div>
-            <span class="fs-state label" aria-live="polite">Approved · written to Lightroom</span>
-            <p class="gate-cap" data-empty="No caption. No keywords." data-draft="&ldquo;Visitors take turns at the telescope under red light inside the Kent State University observatory dome.&rdquo;" data-approved="&ldquo;TJ at the Meade LX200 inside the Kent State University Observatory dome as Derek looks on.&rdquo;">&ldquo;TJ at the Meade LX200 inside the Kent State University Observatory dome as Derek looks on.&rdquo;</p>
-            <ul class="gate-kw" aria-label="Keywords"><li class="swap">Kent State University</li><li class="add" style="--d:1">Kent State University Observatory</li><li class="swap">observatory</li><li class="add" style="--d:2">Meade LX200</li><li>telescope</li><li>astronomy</li><li class="add" style="--d:3">astronomy club</li><li class="swap">stargazing</li><li class="add" style="--d:4">Moon</li><li>night</li><li>red light</li><li class="swap">dome</li><li class="add" style="--d:5">observatory dome</li><li class="no">visitors</li><li class="no">public viewing</li><li class="add" style="--d:6">Derek</li><li class="add" style="--d:7">TJ</li><li class="add" style="--d:8">Framing the Cosmos</li></ul>
-            <span class="fs-stamp" aria-hidden="true">Approved</span>
-          </div>
-        </div>
-      </div>
-      <div class="flight-bar" aria-hidden="true"><i></i></div>
-    </div>
-  </section>
   <p class="pullq" data-reveal><span>The tool suggests.</span> <span>A person decides.</span></p>
   <p class="small-src">Case file 03, <a href="work/eclipse-2017/">Eclipse Across America</a>, sits on the Photography sheet. It ends with what that day taught me about explaining complex work.</p>
   <h3 class="sub" data-fx="rise">Guides <a class="sub-more" href="guides/">All guides on one page</a></h3>
   <div class="guides2">
     <article class="program" id="guide-p2p" tabindex="-1" data-fx="unfold" style="--i:3">
       <div>
-        <span class="partref"><i>P02</i>Guide · Field guide · about 25 minutes</span>
+        <span class="label">Guide · Field guide · about 25 minutes</span>
         <h3>Prompt to Publish</h3>
         <p>What these tools are, how to direct them, how to verify them, and how to know when to put them down. Includes the Prompt Architecture Blueprint, a three-step verification protocol and eight principles.</p>
         <div class="btns"><a class="btn solid" href="guides/prompt-to-publish/">Read the guide</a><a class="btn" href="downloads/Rami-Daud_Prompt-to-Publish.pdf">PDF</a></div>
@@ -1176,7 +1179,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
     </article>
     <article class="program" id="guide-quotes" tabindex="-1" data-fx="unfold" style="--i:4">
       <div>
-        <span class="partref"><i>P02</i>Guide · Workshop kit · 90 minutes</span>
+        <span class="label">Guide · Workshop kit · 90 minutes</span>
         <h3>Checking AI-generated quotes</h3>
         <p>A facilitator-ready session where pairs test an AI-generated interview against a four-point editorial standard and leave with a verification plan for every claim.</p>
         <div class="btns"><a class="btn solid" href="guides/checking-ai-quotes/">Open the kit</a></div>
@@ -1218,7 +1221,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 </section>
 <section class="sheet" id="s-projects" data-sec="projects" aria-labelledby="projTitle">
   <div class="sheet-head" data-no="03" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 03</b><span class="label">Projects · P03, P06</span></div>
+    <div class="sheet-no"><b>Sheet 03</b><span class="label">Projects</span></div>
     <h2 id="projTitle" tabindex="-1">Two obsessions, <em>built in public.</em></h2>
     <p>Nobody assigned these. I make them on nights and weekends because I can’t leave them alone, and I write down everything, mistakes included.</p>
   </div>
@@ -1253,7 +1256,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 </section>
 <section class="sheet" id="s-cosmos" data-sec="cosmos" aria-labelledby="cosmosTitle">
   <div class="sheet-head" data-no="03A" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 03A</b><span class="label">Projects · Framing the Cosmos · P03, Lens</span></div>
+    <div class="sheet-no"><b>Sheet 03A</b><span class="label">Projects · Framing the Cosmos</span></div>
     <h2 id="cosmosTitle" tabindex="-1">Framing <em>the</em> Cosmos</h2>
     <p>How iconic space photographs shape what we believe, and, since October, what it takes to make one.</p>
     <div class="btns"><a class="btn solid" href="framing-the-cosmos/ftc-006-super-or-not-go-look/">Read Part 6, the newest essay</a></div>
@@ -1320,7 +1323,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 </section>
 <section class="sheet" id="s-writing" data-sec="writing" aria-labelledby="writingTitle">
   <div class="sheet-head" data-no="04" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 04</b><span class="label">Writing · P05</span></div>
+    <div class="sheet-no"><b>Sheet 04</b><span class="label">Writing</span></div>
     <h2 id="writingTitle" tabindex="-1">Every piece, <em>wherever it lives.</em></h2>
     <p>25 pieces across Substack, the devlog, this site and a journal. The newest essay first, then each series, then everything in one list.</p>
   </div>
@@ -1353,7 +1356,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 </section>
 <section class="sheet" id="s-photography" data-sec="photography" aria-labelledby="photoTitle">
   <div class="sheet-head" data-no="05" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 05</b><span class="label">Photography · P04</span></div>
+    <div class="sheet-no"><b>Sheet 05</b><span class="label">Photography</span></div>
     <h2 id="photoTitle" tabindex="-1">Twenty years of pictures, <em>in three rooms so far.</em></h2>
     <p>NASA, the night sky and a university, plus freelance work for the Associated Press, AFP, Cleveland Magazine and The Toledo Blade.</p>
   </div>
@@ -1364,7 +1367,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
       <h3>Eclipse Across America</h3>
       <span class="credit">Sole photographer · NASA Glenn · Aug. 21, 2017</span>
       <p>Six cameras, one photographer, about two and a half minutes of totality, and no second take. The next morning it was NASA Image of the Day.</p>
-      <div class="btns"><a class="btn solid" href="work/eclipse-2017/">Read the case file</a><a class="btn" href="work/lightroom-archive/">How I explain AI work now</a></div>
+      <div class="btns"><a class="btn solid" href="work/eclipse-2017/">Read the case file</a><a class="btn" href="work/proof/">How I explain AI work now</a></div>
       <dl class="prov"><dt>AI did</dt><dd>Nothing. That version had no generative tools.</dd><dt>Sources</dt><dd>NASA Group Achievement Award citation and NASA.gov Image of the Day.</dd></dl>
     </article>
   </div>
@@ -1386,7 +1389,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 </section>
 <section class="sheet" id="s-about" data-sec="about" aria-labelledby="aboutTitle">
   <div class="sheet-head" data-no="06" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 06</b><span class="label">About · P08, Body</span></div>
+    <div class="sheet-no"><b>Sheet 06</b><span class="label">About</span></div>
     <h2 id="aboutTitle" tabindex="-1">Much of my work is driven by <em>curiosity.</em></h2>
     <p>About how people learn, how discoveries happen, and how images shape the way we understand the world.</p>
   </div>
@@ -1395,7 +1398,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
     <div class="bio" data-fx="rise" style="--i:2">
       <p>I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it.</p>
       <p>At Kent State's University Communications and Marketing, I'm the senior photographer and, informally, the person colleagues come to about AI. Leadership gave me room to try tools on our real work, so that's where every recommendation starts. When something holds up, I write down how to use it, where a person has to check it, and when to leave it alone. Then I share it one colleague at a time, beginning with the tools that save the most effort. The meeting transcription tool I tested first is now part of a colleague's routine too.</p>
-      <p>Right now that work includes an <a href="work/lightroom-archive/">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="guides/prompt-to-publish/">field guide</a> and <a href="guides/checking-ai-quotes/">workshop kit</a> on checking AI-generated quotes, and a panel at the UPAA symposium in June 2026 on how AI is changing the role of photographers and communications teams.</p>
+      <p>Right now that work includes an <a href="work/proof/#how-i-was-working">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="guides/prompt-to-publish/">field guide</a> and <a href="guides/checking-ai-quotes/">workshop kit</a> on checking AI-generated quotes, and a panel at the UPAA symposium in June 2026 on how AI is changing the role of photographers and communications teams.</p>
       <p>The foundation is twenty years of photography and video: four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, freelance work for the Associated Press, AFP and Cleveland Magazine, and <a href="#cosmos">Framing the Cosmos</a>, my writing on how space images shape what the public believes. That background is why I approach AI the way I do. I know how long it takes to earn an audience's trust in an image, and how fast it can go.</p>
       <p>I'm working on an MS in Emerging Media and Technology at Kent State.</p>
       <dl class="glance"><div><dt>Now</dt><dd>Senior Photographer, Kent State UCM</dd></div><div><dt>Role</dt><dd>Informal AI lead for the team</dd></div><div><dt>Before</dt><dd>Digital Imaging Specialist, NASA Glenn</dd></div><div><dt>Camera</dt><dd>20+ years</dd></div><div><dt>NASA</dt><dd>7 Images of the Day</dd></div><div><dt>Studying</dt><dd>MS, Emerging Media and Technology</dd></div></dl>
@@ -1408,10 +1411,10 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 </section>
 <section class="sheet" id="s-record" data-sec="record" aria-labelledby="recordTitle">
   <div class="sheet-head" data-no="07" data-fx="slide">
-    <div class="sheet-no"><b>Sheet 07</b><span class="label">Record · P08, Body</span></div>
+    <div class="sheet-no"><b>Sheet 07</b><span class="label">Record</span></div>
     <h2 id="recordTitle" tabindex="-1">The full <em>record.</em></h2>
     <p>Now: Senior Photographer at Kent State University since 2019 and my team’s informal AI lead. Before that, four years at NASA Glenn. Below: recognition, seven NASA Images of the Day, a peer-reviewed paper and more than twenty years of work.</p>
-    <div class="btns"><a class="btn" href="work/lightroom-archive/">See the Kent State AI case</a></div>
+    <div class="btns"><a class="btn" href="work/proof/">See the Kent State AI case</a></div>
   </div>
   <nav class="subnav" aria-label="On this sheet"><a href="#ab-rec" data-jump>Recognition</a><a href="#ab-nasa" data-jump>NASA Image of the Day</a><a href="#ab-pub" data-jump>Publication</a><a href="#ab-record" data-jump>Experience</a><a href="#ab-edu" data-jump>Education</a><a href="downloads/Rami-Daud-Resume.pdf">Resume PDF</a></nav>
   <section class="block" id="ab-rec"><h3 class="sub">Recognition</h3><ul class="awards"><li><span class="mono">2026</span><b>CASE Circle of Excellence, Gold</b><span>Publications: Student Recruitment · Viewbook with Archetypes · UCM team award, photography</span></li><li><span class="mono">2026</span><b>CASE Circle of Excellence, Bronze</b><span>Photography: Portraits · Kent State Works series</span></li><li><span class="mono">2026</span><b>CASE District V, Best of District (4 awards)</b><span>Entering the Mind of the Master Chief: Photography · Kent State Works: Portrait Photography · Viewbook with Archetypes · Savannah Bananas, October 2025 Magazine: Storytelling · UCM team awards</span></li><li><span class="mono">2026</span><b>Cleveland Rocks Awards, Cleveland PRSA (2 Gold)</b><span>Gold for Publication, 2026 Recruitment Viewbook · Gold for Campaign, Marcus Lehto Campaign · UCM team awards</span></li><li><span class="mono">2020</span><b>Silver ADDY Award</b><span>Still Photography (Color) · Portrait of Kent State University President Todd Diacon for Kent State Magazine</span></li><li><span class="mono">2019</span><b>NASA Glenn Center Operations Directorate Peer Achievement Award</b><span>Operational excellence and teamwork</span></li><li><span class="mono">2019</span><b>2018 NASA Videographer of the Year Award (Team)</b><span>Production category, 2nd place · For the Benefit of All</span></li><li><span class="mono">2018</span><b>NASA Honor Award for Group Achievement</b><span>Planning and execution of NASA&#x27;s nationwide 2017 Solar Eclipse broadcast event</span></li><li><span class="mono">2018</span><b>NASA Significant Achievement Award</b><span>Social media project Reinventing the Wheel</span></li><li><span class="mono">2018</span><b>APEX Grand Award for Electronic Media</b><span>Reinventing the Wheel</span></li><li><span class="mono">2018</span><b>Communicator Award of Excellence</b><span>Digital Media · Reinventing the Wheel</span></li><li><span class="mono">2016 to 2017</span><b>APEX Awards of Excellence</b><span>Science communication and digital storytelling projects including Meet the Makers, #BeAnAstronaut, and Baseball in the Ballistic Impact Lab</span></li></ul>
@@ -1419,7 +1422,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
   <section class="block" id="ab-nasa"><h3 class="sub">NASA Image of the Day, seven times</h3><ol class="iotd2"><li><details><summary><span class="mono">01</span><span class="t">A Celestial Diamond Ring: Nature&#x27;s Gift to Humanity</span></summary><img src="assets/img/iotd/01-diamond-ring.jpg" alt="The diamond ring moment as the Moon covers the Sun, the corona glowing blue around it, Jefferson City, Missouri, 2017." loading="lazy"><p>The Moon completely obscures the Sun during the total solar eclipse of August 21, 2017. Captured from Jefferson City, Missouri, the image reveals the Sun&#x27;s faint outer corona, a phenomenon visible only during totality.</p><a class="more" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li><li><details><summary><span class="mono">02</span><span class="t">Electric Propulsion Testing at NASA Glenn</span></summary><img src="assets/img/iotd/02-electric-propulsion.jpg" alt="An ion thruster glowing blue inside a vacuum test chamber, its purple plume trailing across the frame." loading="lazy"><p>A beam of ionized particles glows within a vacuum test chamber during electric propulsion testing at NASA Glenn Research Center. Ion propulsion systems generate thrust by accelerating charged particles, offering highly efficient propulsion for deep-space missions.</p><a class="more" href="https://www.nasa.gov/image-article/thruster-next-generation-spacecraft-undergoes-testing-glenn/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li><li><details><summary><span class="mono">03</span><span class="t">Aircraft Propulsion Model in NASA Wind Tunnel</span></summary><img src="assets/img/iotd/03-propulsor-wind-tunnel.jpg" alt="A fan and inlet propulsor model in the 8 by 6 foot wind tunnel, lit orange inside against blue perforated walls." loading="lazy"><p>Inside the 8&#x27; x 6&#x27; wind tunnel at NASA Glenn, engineers recently tested a fan and inlet design, commonly called a propulsor.</p><a class="more" href="https://www.nasa.gov/aeronautics/reduce-fuel-burn-with-a-dose-of-bli/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li><li><details><summary><span class="mono">04</span><span class="t">Super Blood Moon Lunar Eclipse</span></summary><img src="assets/img/iotd/04-super-blood-moon.jpg" alt="Five stages of a total lunar eclipse in a row, from a full gray Moon to a deep red one." loading="lazy"><p>The Moon passes through Earth&#x27;s shadow during a total lunar eclipse, glowing red as sunlight filters through Earth&#x27;s atmosphere. Often called a &quot;blood moon,&quot; this phenomenon occurs when scattered red wavelengths of sunlight illuminate the lunar surface.</p><a class="more" href="https://www.nasa.gov/image-article/supermoon-lunar-eclipse/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li><li><details><summary><span class="mono">05</span><span class="t">NASA Blasts Orion Service Module with Giant Horns</span></summary><img src="assets/img/iotd/05-orion-horns.jpg" alt="A full-scale test article of Orion&#x27;s European Service Module in a white acoustic test chamber lined with giant horns." loading="lazy"><p>Technicians prepare a full-scale test article of Orion&#x27;s European Service Module for environmental testing at NASA Glenn Research Center. These tests help ensure that spacecraft systems can survive the harsh mechanical and acoustic conditions of spaceflight.</p><a class="more" href="https://www.nasa.gov/image-article/nasa-blasts-orion-service-module-with-giant-horns/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li><li><details><summary><span class="mono">06</span><span class="t">Evaluating the Noise of Future Aircraft</span></summary><img src="assets/img/iotd/06-aircraft-noise.jpg" alt="The geodesic dome of an acoustic test lab, its walls covered in sound-absorbing wedges." loading="lazy"><p>To address the expected noise levels of future aircraft, NASA&#x27;s Commercial Supersonic Technology project is already developing technologies focused on reducing the noise produced by an aircraft&#x27;s engine exhaust.</p><a class="more" href="https://www.nasa.gov/image-article/evaluating-noise-of-future-aircraft/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li><li><details><summary><span class="mono">07</span><span class="t">Probing the Plume</span></summary><img src="assets/img/iotd/07-probing-the-plume.jpg" alt="A gold-taped probe held in front of a Hall thruster in a test chamber." loading="lazy"><p>Hall thrusters create thrust by ionizing propellant with electrons trapped in a magnetic field at the open end of the thruster and accelerating the ionized propellant with an electric field.</p><a class="more" href="https://www.nasa.gov/image-article/probing-plume/" target="_blank" rel="noopener">View on NASA.gov<span class="sr"> (opens in a new window)</span></a></details></li></ol></section>
   <section class="block" id="ab-pub"><h3 class="sub">Publication · peer-reviewed</h3>
     <article class="pub"><span class="mono">Journal of Archaeological Science: Reports · Volume 37 · 2021</span><b>The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation</b><p>Credited as an author on this peer-reviewed article, I contributed to a project examining the Nelson stone tool cache discovered in Mount Vernon, Ohio. The study compares 164 bifaces with Clovis and post-Clovis caches and incorporates geochemical, ochre, and microwear analyses.</p><a class="more" href="https://www.sciencedirect.com/science/article/pii/S2352409X2100184X" target="_blank" rel="noopener">View on ScienceDirect<span class="sr"> (opens in a new window)</span></a></article></section>
-  <section class="block" id="ab-record"><h3 class="sub">Full record · experience</h3><ol class="record"><li><span class="mono">08/2019 to present</span><div><b>Senior Photographer</b><span class="credit">University Communications and Marketing, Kent State University · Kent, Ohio</span><p>Produces photography, video, audio and motion graphics that advance the university&#x27;s strategic priorities, working with designers, writers and marketing strategists. Runs the team&#x27;s digital asset workflow in PhotoShelter, Airtable and Lightroom Classic, supervises student photographers, and serves as the team&#x27;s informal AI lead.</p><p class="ai-role"><b>Informal AI lead</b> Evaluates AI tools on the team’s real work before anyone else adopts them. See <a href="work/lightroom-archive/">case file 01</a> and <a href="guides/prompt-to-publish/">Prompt to Publish</a>.</p></div></li><li><span class="mono">07/2015 to 08/2019</span><div><b>Photographer IV / Digital Imaging Specialist</b><span class="credit">NASA Glenn Research Center · Cleveland, Ohio</span><p>Photography and multimedia for Artemis, SpaceX and Commercial Crew hardware testing, and research and engineering initiatives. Planned and executed coverage for the 2017 Eclipse Across America initiative. One of NASA&#x27;s representatives producing content for Instagram&#x27;s IGTV during its beta. Seven photographs ran as NASA Image of the Day.</p></div></li><li><span class="mono">01/2003 to present</span><div><b>Owner and Photographer</b><span class="credit">Rami Daud Photography Inc.</span><p>Freelance assignments for clients including the Associated Press, AFP, Cleveland Magazine and The Toledo Blade.</p></div></li><li><span class="mono">08/2012 to 08/2015</span><div><b>Event Specialist and Photographer</b><span class="credit">The Standard, Wedding and Events Group · Pittsburgh</span><p>Documentary and location-lit portrait coverage of weddings and events.</p></div></li><li><span class="mono">11/2010 to 08/2011</span><div><b>Photography Intern</b><span class="credit">The Youngstown Vindicator</span><p>News, sports, features and portraits in stills and video. Ran the photo desk several nights a week.</p></div></li><li><span class="mono">05/2006 to 12/2008</span><div><b>Photography Intern</b><span class="credit">Medina County Gazette</span><p>Introduced multimedia production to a stills-only newsroom and built a multimedia site featured by the National Press Photographers Association. Extended from a three-month internship to a two-year position.</p></div></li><li><span class="mono">2007 to 2008</span><div><b>Assistant to the University Photographer</b><span class="credit">Kent State University</span><p>Digital asset management, film scanning, retouching and metadata for the university photo archive.</p></div></li></ol></section>
+  <section class="block" id="ab-record"><h3 class="sub">Full record · experience</h3><ol class="record"><li><span class="mono">08/2019 to present</span><div><b>Senior Photographer</b><span class="credit">University Communications and Marketing, Kent State University · Kent, Ohio</span><p>Produces photography, video, audio and motion graphics that advance the university&#x27;s strategic priorities, working with designers, writers and marketing strategists. Runs the team&#x27;s digital asset workflow in PhotoShelter, Airtable and Lightroom Classic, supervises student photographers, and serves as the team&#x27;s informal AI lead.</p><p class="ai-role"><b>Informal AI lead</b> Evaluates AI tools on the team’s real work before anyone else adopts them. See <a href="work/proof/">the Proof case study</a> and <a href="guides/prompt-to-publish/">Prompt to Publish</a>.</p></div></li><li><span class="mono">07/2015 to 08/2019</span><div><b>Photographer IV / Digital Imaging Specialist</b><span class="credit">NASA Glenn Research Center · Cleveland, Ohio</span><p>Photography and multimedia for Artemis, SpaceX and Commercial Crew hardware testing, and research and engineering initiatives. Planned and executed coverage for the 2017 Eclipse Across America initiative. One of NASA&#x27;s representatives producing content for Instagram&#x27;s IGTV during its beta. Seven photographs ran as NASA Image of the Day.</p></div></li><li><span class="mono">01/2003 to present</span><div><b>Owner and Photographer</b><span class="credit">Rami Daud Photography Inc.</span><p>Freelance assignments for clients including the Associated Press, AFP, Cleveland Magazine and The Toledo Blade.</p></div></li><li><span class="mono">08/2012 to 08/2015</span><div><b>Event Specialist and Photographer</b><span class="credit">The Standard, Wedding and Events Group · Pittsburgh</span><p>Documentary and location-lit portrait coverage of weddings and events.</p></div></li><li><span class="mono">11/2010 to 08/2011</span><div><b>Photography Intern</b><span class="credit">The Youngstown Vindicator</span><p>News, sports, features and portraits in stills and video. Ran the photo desk several nights a week.</p></div></li><li><span class="mono">05/2006 to 12/2008</span><div><b>Photography Intern</b><span class="credit">Medina County Gazette</span><p>Introduced multimedia production to a stills-only newsroom and built a multimedia site featured by the National Press Photographers Association. Extended from a three-month internship to a two-year position.</p></div></li><li><span class="mono">2007 to 2008</span><div><b>Assistant to the University Photographer</b><span class="credit">Kent State University</span><p>Digital asset management, film scanning, retouching and metadata for the university photo archive.</p></div></li></ol></section>
   <section class="block" id="ab-edu"><h3 class="sub">Education</h3><ol class="record"><li><span class="mono">In progress</span><div><b>MS, Emerging Media and Technology</b><span class="credit">Kent State University</span><p>Completing a research project on photography and the public understanding of science.</p></div></li><li><span class="mono">05/2026</span><div><b>Bachelor of Integrative Studies</b><span class="credit">Kent State University</span></div></li></ol></section>
 </section>
         <section class="sheet" id="s-threads" data-sec="threads" aria-labelledby="bomTitle">
@@ -1498,7 +1501,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
     });
   }
   var THREADS = [
-    { n: "01", id: "archive", part: "Film magazine", sec: "practice", href: "#practice/case-lightroom", title: "Lightroom archive", long: "Lightroom archive workflow", latest: "Case file published: more than 2,000 images worked through", date: "2026-11-17", status: "In progress" },
+    { n: "01", id: "archive", part: "Film magazine", sec: "practice", href: "work/proof/", title: "Proof", long: "Proof and the Lightroom archive", latest: "Case study: the Lightroom archive story is now Part 1 of Proof", date: "2026-11-30", status: "In progress" },
     { n: "02", id: "guide", part: "Finder hood", sec: "practice", href: "#practice/guide-p2p", title: "Prompt to Publish", long: "Prompt to Publish", latest: "Workshop kit: Checking AI-generated quotes", date: "2026-11-17", status: "Active" },
     { n: "03", id: "cosmos", part: "Lens", sec: "cosmos", title: "Framing the Cosmos", long: "Framing the Cosmos", latest: "Part 5: You Probably Won’t Get It Until You See It", date: "2026-11-20", status: "Active", href: "#cosmos" },
     { n: "04", id: "photo", part: "Shutter release grip", sec: "photography", title: "Photography", long: "Photography", latest: "My Favorite Photos from April", date: "2026-05-06", status: "In progress" },
