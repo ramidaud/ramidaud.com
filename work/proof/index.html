@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case file 02: Proof · Rami Daud</title>
-<meta name="description" content="How Rami Daud tested AI on his own photo workflow, turned every mistake it made into a rule, and shaped Proof, a Mac app that keeps a person in charge of every caption.">
+<meta name="description" content="How Rami Daud tested AI inside Lightroom Classic on seven real shoots, turned every mistake it made into a rule, and shaped Proof, a Mac app that keeps a person in charge of every caption.">
 <meta name="theme-color" content="#efebe2">
 <link rel="canonical" href="https://ramidaud.com/work/proof/">
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("rd-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -107,6 +107,56 @@
 .pf .lessons b { font-weight: 600; }
 .pf .status { margin-top: 26px; padding: 16px 18px; border-left: 3px solid var(--red); background: var(--card); font-size: 15.5px; line-height: 1.6; }
 
+/* the three parts */
+.pf .parts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+.pf .parts a { display: block; padding: 12px 0; border-top: 1px solid var(--ink); text-decoration: none; color: inherit; font-size: 15px; line-height: 1.4; }
+.pf .parts a span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.pf .parts a:hover b { color: var(--red); }
+.pf .parts b { font-family: var(--serif); font-weight: 400; font-size: 21px; }
+.pf .part-label { color: var(--red); }
+
+/* Part 1: one shoot, then one photo */
+.pf .funnel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 26px 0 0; }
+.pf .funnel div { padding: 14px 14px 14px 0; }
+.pf .funnel dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.pf .funnel dd { margin: 4px 0 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 52px); line-height: 1; }
+.pf .funnel .f-ai dt, .pf .funnel .f-ai dd { color: var(--machine); }
+.pf .funnel .f-hu dt, .pf .funnel .f-hu dd { color: var(--red); }
+.pf .funnel-note { margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; }
+.pf h3.sub { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.1; margin: 0; }
+.pf .run { margin-top: clamp(36px, 5vw, 56px); }
+.pf .run figure { margin: 14px 0 0; }
+.pf .run figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.pf .run-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); margin-top: 20px; }
+.pf .run-col { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 18px; }
+.pf .run-col.ok { background: var(--card); }
+.pf .run-col h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; color: var(--ink-2); }
+.pf .run-col.ai-col h4 { color: var(--machine); }
+.pf .run-col.ok h4 { color: var(--red); }
+.pf .run-col p { font-size: 15px; line-height: 1.55; margin: 0 0 10px; }
+.pf .run-col .empty { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.pf .kw { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pf .kw li { font-family: var(--mono); font-size: 11px; border: 1px solid var(--rule); padding: 2px 6px; }
+.pf .run-col.ai-col .kw li:not(.no) { border-color: color-mix(in srgb, var(--machine) 55%, transparent); }
+.pf .kw li.no { text-decoration: line-through; color: var(--red); border-color: var(--red); }
+.pf .kw li.add { border-color: var(--ink); }
+.pf .run-note { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
+.pf .run-lesson { margin-top: 20px; padding: 16px 18px; border-left: 3px solid var(--red); background: var(--card); }
+.pf .run-lesson p:not(.label) { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
+.pf .ledger { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15.5px; line-height: 1.5; }
+.pf .ledger th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; padding: 0 16px 8px 0; border-bottom: 1px solid var(--ink); }
+.pf .ledger th:first-child { color: var(--machine); }
+.pf .ledger th:last-child { color: var(--red); }
+.pf .ledger td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; width: 50%; }
+.pf .broke { margin-top: clamp(36px, 5vw, 56px); padding: 18px 0 0; border-top: 2px solid var(--ink); }
+.pf .broke p:not(.label) { margin: 8px 0 0; font-size: 16.5px; line-height: 1.65; }
+
+/* Part 2: requirements */
+.pf .reqs { list-style: none; margin: 24px 0 0; padding: 0; counter-reset: r; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.pf .reqs li { counter-increment: r; border-top: 2px solid var(--red); padding-top: 12px; font-size: 15px; line-height: 1.55; }
+.pf .reqs li::before { content: counter(r, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--red); margin-bottom: 6px; }
+.pf .reqs b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.1; margin-bottom: 6px; }
+
 @media (prefers-reduced-motion: reduce) { .pf video { animation: none; } }
 @media (max-width: 900px) {
   .pf .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -114,6 +164,7 @@
   .pf .flow2 li:nth-child(3) { border-right: 0; }
   .pf .flow2 li:nth-child(-n+3) { border-bottom: 1px solid var(--rule); }
   .pf .pf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf .reqs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
   .pf .cols, .pf .gallery, .pf .pixel, .pf .lessons { grid-template-columns: 1fr; }
@@ -123,6 +174,13 @@
   .pf .flow2 { grid-template-columns: 1fr; }
   .pf .flow2 li { border-right: 0; border-bottom: 1px solid var(--rule); }
   .pf .pf-steps { grid-template-columns: 1fr; }
+  .pf .parts, .pf .run-cols, .pf .reqs { grid-template-columns: 1fr; }
+  .pf .funnel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pf .ledger, .pf .ledger tbody, .pf .ledger tr, .pf .ledger td { display: block; width: auto; }
+  .pf .ledger thead { display: none; }
+  .pf .ledger tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .pf .ledger td { border: 0; padding: 2px 0; }
+  .pf .ledger td:first-child { color: var(--machine); }
 }
 </style>
 </head>
@@ -155,7 +213,7 @@
       </aside>
 
       <main class="panel" id="panel" tabindex="-1">
-        <div class="page-meta"><span>Case file 02 · Shape</span><span>Kent State UCM · Nov 2026 · status: team test</span></div>
+        <div class="page-meta"><span>Case file 02 · Evaluate, then shape</span><span>Kent State UCM · Oct. to Nov. 2026 · status: team test</span></div>
         <article class="pf legacy" id="main">
 
           <header>
@@ -163,12 +221,17 @@
             <h1>The caption was <i>ridiculous.</i></h1>
             <p class="dek">I tested AI on my own photo workflow, watched where it went wrong, and turned each mistake into a rule. Proof is the tool that came out of it, and the rules are the part I'd bring to any team.</p>
             <dl class="facts" aria-label="The case in numbers">
-              <div><dt>Test shoot</dt><dd>399</dd></div>
-              <div><dt>Bursts found</dt><dd>130</dd></div>
+              <div><dt>Real shoots</dt><dd>7</dd></div>
+              <div><dt>Images worked</dt><dd>2,000+</dd></div>
+              <div><dt>Proof test shoot</dt><dd>399</dd></div>
               <div><dt>Team keywords</dt><dd>1,971</dd></div>
-              <div><dt>Rounds of critique</dt><dd>8</dd></div>
               <div><dt>Originals touched</dt><dd>0</dd></div>
             </dl>
+            <ol class="parts" aria-label="The case in three parts">
+              <li><a href="#how-i-was-working"><span>Part 1</span><b>How I was working</b><br>Claude inside Lightroom, seven real shoots</a></li>
+              <li><a href="#how-i-want-to-work"><span>Part 2</span><b>How I want to work</b><br>The rules a tool has to meet first</a></li>
+              <li><a href="#the-tool"><span>Part 3</span><b>The tool in between</b><br>Proof, and how someone else could start</a></li>
+            </ol>
           </header>
 
           <div class="dark hero-shot">
@@ -180,19 +243,90 @@
             <p class="try"><a href="demo/">Try it yourself <span aria-hidden="true">&rarr;</span></a> <span>A clickable demo with ten bursts from the observatory night. Rate a frame, check the draft against the style guide, approve it.</span></p>
           </div>
 
-          <section aria-labelledby="why-h">
-            <p class="label kicker">Why it exists</p>
-            <h2 id="why-h">Every shoot started from an <i>empty field.</i></h2>
+          <section id="how-i-was-working" aria-labelledby="why-h">
+            <p class="label kicker part-label">Part 1 · How I was working</p>
+            <h2 id="why-h">Every shoot ended at an <i>empty field.</i></h2>
             <div class="cols">
               <div>
-                <p>On the night of Nov. 18, I photographed the sky over the Kent State University Observatory and came home with 399 frames, shot as raw and JPEG pairs. That part I love. What comes next is the part every university photographer knows: culling, captions, alt text, keywords and credits, frame after frame.</p>
+                <p>Shooting is the part I love. What comes after is the part every university photographer knows: culling, captions, alt text, keywords and credits, frame after frame.</p>
                 <p>Our systems already know most of the answers. The assignment base in Airtable knows the job, the date and the place. The style guide knows how a date should be written. None of that reached the field I was typing into.</p>
               </div>
               <div>
-                <p>Since mid-October I'd been using Claude with a third-party bridge into Lightroom Classic, and it was working: <a href="../lightroom-archive/">case file 01</a> tells that story. Then on Nov. 17 the bridge kept dropping its connection and wouldn't come back, with error messages in Japanese and no fix in sight.</p>
-                <p>That was where the evaluation turned. A tool that touches a university photo archive has to fail safely, keep a record of what it changed, and never write anything without a person approving it. So instead of recommending the bridge, I wrote down what a tool for us would have to do, and worked with Claude Code to get it built to those rules.</p>
+                <p>So on Oct. 15 I started testing Claude inside Lightroom Classic through an open-source bridge. Claude culled each shoot from a proof sheet, drafted ratings, captions and keywords in Kent State style, and wrote them to the catalog only after I approved. Names, final ratings and the edit stayed with me.</p>
+                <p>Seven shoots went through it, from a 46-frame recruitment event to a 624-frame artist residency, more than 2,000 images in all.</p>
               </div>
             </div>
+
+            <div class="run">
+              <h3 class="sub">One shoot: the Saya Woolfalk residency</h3>
+              <dl class="funnel" aria-label="From shoot to delivery">
+                <div><dt>Frames shot</dt><dd>624</dd></div>
+                <div class="f-ai"><dt>Proposed by Claude</dt><dd>149</dd></div>
+                <div class="f-hu"><dt>Delivered after my cull</dt><dd>108</dd></div>
+              </dl>
+              <p class="funnel-note">The gap between the proposal and the delivered set is the point. The tool narrows the shoot, and the photographer makes the edit.</p>
+            </div>
+
+            <div class="run" aria-labelledby="run-h">
+              <h3 class="sub" id="run-h">One photo: where it went wrong</h3>
+              <figure>
+                <img src="../../assets/img/ai-work/dsc0250-observatory.jpg" alt="Inside a domed observatory lit red. A hooded person stands at a large black telescope looking at a phone, while a smiling man in glasses stands at right." width="1600" height="1067" loading="lazy">
+                <figcaption>DSC_0250 · Nikon Z 9 · 14mm · ISO 20000 · 1/15 s · Nov. 18, 2026. Photograph by Rami Daud.</figcaption>
+              </figure>
+              <div class="run-cols">
+                <div class="run-col">
+                  <h4>01 · Before</h4>
+                  <p class="empty">Caption: none<br>Keywords: none</p>
+                  <p class="run-note">As it sat in the catalog, read directly from Lightroom.</p>
+                </div>
+                <div class="run-col ai-col">
+                  <h4>02 · Claude suggested</h4>
+                  <p>&ldquo;<s>Visitors take turns</s> at the telescope under red light inside the Kent State University observatory dome on Nov. 18, 2026.&rdquo;</p>
+                  <ul class="kw"><li>Kent State University</li><li>observatory</li><li>telescope</li><li>astronomy</li><li>stargazing</li><li>night</li><li>red light</li><li>dome</li><li class="no">visitors</li><li class="no">public viewing</li></ul>
+                  <p class="run-note">Left blank on purpose: who the people are, and the telescope model.</p>
+                </div>
+                <div class="run-col ok">
+                  <h4>03 · Checked and approved</h4>
+                  <p>&ldquo;TJ at the Meade LX200 inside the Kent State University Observatory dome as Derek looks on, Nov. 18, 2026.&rdquo;</p>
+                  <ul class="kw"><li class="add">Kent State University Observatory</li><li class="add">Meade LX200</li><li>telescope</li><li>astronomy</li><li class="add">astronomy club</li><li class="add">Moon</li><li>night</li><li>red light</li><li>observatory dome</li><li class="add">Derek</li><li class="add">TJ</li><li class="add">Framing the Cosmos</li></ul>
+                  <p class="run-note">Checked against <a href="../../framing-the-cosmos/ftc-005-you-probably-wont-get-it/">my essay about the night</a>. Names confirmed by me. Written back to Lightroom on Nov. 24.</p>
+                </div>
+              </div>
+              <div class="run-lesson">
+                <p class="label kicker">Where it fell short</p>
+                <p>Two people in a dome looked like a public night, so the tool wrote &ldquo;visitors.&rdquo; It was an astronomy club outing with friends who couldn't get the telescope to move south. The draft was fast and mostly right, and the one wrong word would have misdescribed the photo in every search.</p>
+              </div>
+            </div>
+
+            <div class="run">
+              <h3 class="sub">Every mistake became a rule</h3>
+              <table class="ledger">
+                <thead><tr><th scope="col">What went wrong</th><th scope="col">The rule it produced</th></tr></thead>
+                <tbody>
+                  <tr><td>A batch tool reported success and rated only one photo.</td><td>Rate one photo at a time, then read every rating back.</td></tr>
+                  <tr><td>Credits went out to PhotoShelter before they were fixed.</td><td>Credits get verified before upload, not after.</td></tr>
+                  <tr><td>A name guessed from someone's appearance would be wrong, and risky.</td><td>Names come only from a person or the assignment record, never from a face.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="broke">
+              <p class="label kicker">Nov. 17</p>
+              <p>Then the bridge stopped coming back. It dropped its connection, a Lightroom restart didn't help, and the errors arrived in Japanese with no next step. The workflow had worked because I'd built checks around the bridge's weak spots. That was where the evaluation turned: instead of recommending the bridge, I wrote down what a tool for a university archive would have to do.</p>
+            </div>
+          </section>
+
+          <section id="how-i-want-to-work" aria-labelledby="want-h">
+            <p class="label kicker part-label">Part 2 · How I want to work</p>
+            <h2 id="want-h">The rules come first. <i>The tool comes second.</i></h2>
+            <p style="margin-top:14px">A photo archive is an institution's memory. A wrong name or a missing credit is easy to make, hard to find later, and it spreads the moment photos go out to campus partners. Before any tool touches ours, it has to meet five requirements.</p>
+            <ol class="reqs">
+              <li><b>Fails safely</b>If something breaks, nothing is half-written, and the error says what to do next.</li>
+              <li><b>A person approves every write</b>Drafts stay amber until someone says yes.</li>
+              <li><b>Keeps a record</b>It saves the previous value, so any change can be checked.</li>
+              <li><b>Does only what the job needs</b>No delete, move or develop tools.</li>
+              <li><b>Says only what it can see</b>Names come from a person, never from a face, and never in alt text.</li>
+            </ol>
           </section>
 
           <section aria-labelledby="rules-h">
@@ -216,9 +350,10 @@
             <p class="principle">The tool suggests, a person decides, and the decision point can't be skipped.</p>
           </section>
 
-          <section aria-labelledby="flow-h">
-            <p class="label kicker">How a shoot moves through Proof</p>
+          <section id="the-tool" aria-labelledby="flow-h">
+            <p class="label kicker part-label">Part 3 · The tool in between</p>
             <h2 id="flow-h">Six steps, <i>one gate.</i></h2>
+            <p style="margin-top:14px">Proof is a Mac app I shaped with Claude Code to meet those rules. Its first real test was the 399 raw and JPEG pairs I shot at the Kent State University Observatory on Nov. 18.</p>
             <ol class="flow2">
               <li><b>Folder</b>Raw files open in a grid built from each file's own preview.</li>
               <li><b>Brief</b>Pixel asks about the job; Airtable fills in the rest.</li>
@@ -236,6 +371,7 @@
                 <figure><div class="win" data-shot><img src="../../assets/img/proof/faces.jpg" alt="A photo in full view with one face picked out and a name field open, offering the two names from the shoot brief." width="1600" height="1000" loading="lazy"><div class="todo" aria-hidden="true"><b>Screenshot to come</b><span>faces.jpg · naming a face group</span></div></div>
                   <figcaption>Names come from a person. Name a face once and Proof offers it for the rest of that shoot, nothing more.</figcaption></figure>
               </div>
+              <p class="try"><a href="demo/">Try the demo <span aria-hidden="true">&rarr;</span></a> <span>Ten bursts from the observatory night, running Proof's real style rules.</span></p>
             </div>
           </section>
 
@@ -276,12 +412,7 @@
             <div class="pixel">
               <div>
                 <p>A photo tool doesn't need a mascot. But new AI tools can feel intimidating, and a little warmth goes a long way toward making one feel safe to try.</p>
-                <p>Pixel is safelight red for the darkroom, with green and blue edges that trail a beat behind, like a print slightly off register. He took more rounds of critique than any feature.</p>
-                <ul>
-                  <li>Watches the cursor and changes mood with the work</li>
-                  <li>Click for a tip, right-click for encouragement</li>
-                  <li>Drop a folder on him and he eats it, then opens it</li>
-                </ul>
+                <p>Pixel is safelight red for the darkroom. He changes mood with the work, and he took more rounds of critique than any feature.</p>
               </div>
               <figure class="dark" style="margin:0;border-radius:12px;padding:18px"><img src="../../assets/img/proof/pixel-moods.jpg" alt="Six versions of Pixel, a red oval character with tall white eyes: idle, focused, happy with curved eyes, surprised, munching, and sleepy with flat eyes." width="1660" height="288" loading="lazy">
                 <figcaption>Idle, focused, happy, surprised, munching, sleepy.</figcaption></figure>
@@ -297,12 +428,21 @@
               <li><b>Make the boring part disappear first.</b> Nobody became a photographer to type keywords. Giving people that time back is how a tool gets adopted without a mandate.</li>
               <li><b>Decide where the AI runs.</b> The heavy work runs on the Mac. An optional cloud step sends only caption text, never a photo, and stays off for university work until our policy is settled.</li>
             </ul>
+          </section>
+
+          <section aria-labelledby="start-h">
+            <p class="label kicker">How someone else could start</p>
+            <h2 id="start-h">You don't need Proof <i>to begin.</i></h2>
+            <div class="cols">
+              <div><p>The original open-source bridge plus the five rules above is enough to start in Lightroom Classic, as long as a person approves every write and someone reads it back.</p></div>
+              <div><p>Proof's style rules live in a plain JSON file, so a team can swap in its own house style without a rebuild. The clickable demo runs that same file.</p></div>
+            </div>
             <p class="status"><b>Where it stands.</b> Proof is a v0.1 build, and three colleagues on the UCM photo team are testing it now. Next, I'm turning our shared ratings and vocabulary into Smart Galleries in PhotoShelter, so our best work reaches campus partners without anyone curating by hand. Time saved will be measured once the team test wraps; until then this page claims none.</p>
           </section>
 
         </article>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="../lightroom-archive/"><b>Case file 01: the Lightroom archive</b><span>Where this started: Claude suggesting metadata, a photographer deciding.</span></a></li><li><a href="../../guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="../../guides/checking-ai-quotes/"><b>Checking AI-generated quotes</b><span>The same human gate, taught to a team in 90 minutes.</span></a></li><li><a href="../../contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
-        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts and critique from Rami.</span> <span class="ai">Proof was built with Claude Code, and this page was drafted with Claude from Rami's build notes</span> <span class="hu">and edited by Rami.</span> Screens and recordings are from the real app; the two concept screens are marked as sample data.</p></aside>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="../eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>Explaining complex work to the public, from NASA Glenn.</span></a></li><li><a href="../../guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="../../guides/checking-ai-quotes/"><b>Checking AI-generated quotes</b><span>The same human gate, taught to a team in 90 minutes.</span></a></li><li><a href="../../contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts and critique from Rami.</span> <span class="ai">Proof was built with Claude Code, and this page was drafted with Claude from Rami's build notes</span> <span class="hu">and edited by Rami.</span> Screens and recordings are from the real app; the two concept screens are marked as sample data. The Lightroom example photo is real: its before state and approved metadata were read from and written to Lightroom on Nov. 24, 2026.</p></aside>
         <nav class="next" aria-label="Sheets">
           <a class="btn" href="../../#practice">Back to: AI in Practice</a>
         </nav>
