@@ -1060,6 +1060,11 @@ body[data-mode="set"] .nav a { display: none; }
   body:not([data-mode="set"]) .nav { flex-basis: 100%; justify-content: flex-start; margin-left: -10px; }
   body:not([data-mode="set"]) .tbtn { position: absolute; top: 5px; right: 0; margin: 0; }
 }
+
+/* Design review follow-up: try the sheet without the plus-mark grid behind it. The border, zone labels and the drawing panel stay. */
+.app::before { display: none; }
+/* The featured story's headline gets the same scale as the other feature headlines */
+.cases.one .case h3 { font-size: clamp(38px, 3.6vw, 56px); line-height: 1; letter-spacing: -.01em; margin-bottom: 4px; }
 </style>
 <script>document.documentElement.classList.add("js");window.RD_SHELL=true;</script>
 <link rel="stylesheet" href="assets/css/shell-pages.css">

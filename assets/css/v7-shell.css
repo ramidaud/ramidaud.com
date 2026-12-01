@@ -292,3 +292,6 @@ html.rv .rv-i:not(.rv-on) img, html.rv img.rv-i:not(.rv-on) { filter: brightness
 .wordmark { font-family: var(--sans); font-size: 21px; font-weight: 500; letter-spacing: -.005em; }
 @media (max-width: 760px) { .wordmark { font-size: 19px; } }
 .nav a { display: none; }
+
+/* Design review follow-up: try the sheet without the plus-mark grid behind it. The border, zone labels and the drawing panel stay. */
+.app::before { display: none; }
