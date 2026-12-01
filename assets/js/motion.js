@@ -52,6 +52,13 @@
     mo.observe(s, { attributes: true, attributeFilter: ["class"] });
     if (s.classList.contains("in")) { s._armed = true; arm(s); }
   });
+  /* The inner-page sheet (#s-page) gets new content while it is already open: going from one inner page
+     to another, or back to the cover and forward again. Its "in" class never changes then, so nothing above
+     re-arms it and the new content stayed hidden. Re-arm whenever its content is swapped. */
+  var pageSheet = document.getElementById("s-page");
+  if (pageSheet) new MutationObserver(function () {
+    if (pageSheet.classList.contains("in") && pageSheet.firstElementChild) { pageSheet._armed = true; arm(pageSheet); }
+  }).observe(pageSheet, { childList: true });
   /* Safety net: if a sheet is open but nothing in it has revealed after 2.5 s, show everything. */
   setTimeout(function () {
     var open = document.querySelector(".sheet.in");
