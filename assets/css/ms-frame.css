@@ -75,3 +75,6 @@ body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
 .msp .ms .live-line.is-live .dot, .msp .ms .tile.is-live .s .dot, .msp .ms .livechip .dot { background: currentColor; border-color: currentColor; }
 .msp .ms .board .tabs button[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--ink); }
 .msp .ms { --bar: var(--ink-2); --soft: color-mix(in srgb, var(--ink) 10%, var(--card)); }
+
+/* Phones: the panorama sits behind the whole text column, so darken it more */
+@media (max-width: 760px) { .msp .ms-hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,15,.45) 0%, rgba(22,20,15,.78) 30%, rgba(22,20,15,.9) 60%, #16140f 100%); } }
