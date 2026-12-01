@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #0b0c0e; --surface: #131518; --line: #24272c; --text: #f2f1ec; --muted: #a3a7ae; --soft: #c9ccd1; --accent: #ff5b3a; --gold: #e0b85a;
+:root { --col: calc(1320px - 2 * var(--pad)); --bg: #0b0c0e; --surface: #131518; --line: #24272c; --text: #f2f1ec; --muted: #a3a7ae; --soft: #c9ccd1; --accent: #ff5b3a; --gold: #e0b85a;
   --paper: #f5f5f7; --white: #ffffff; --ink: #1d1d1f; --ink-2: #5d5d63; --hair: #d6d6d9; --accent-ink: #c43a1c; --gold-ink: #7d5c12;
   --display: "Manrope", system-ui, sans-serif; --dw: 600; --dt: -.045em; --dlh: 1; --body: "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, "Times New Roman", serif; --read: "Source Serif 4", Charter, Georgia, serif;
   --edge: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; --pad: clamp(20px, 5vw, 72px); --ease: cubic-bezier(.19, 1, .22, 1); }
@@ -125,7 +125,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .light .btn.ghost { border-color: #b9b9be; color: var(--ink); } .light .btn.ghost:hover { border-color: var(--ink); }
 .shot { margin: clamp(36px, 5vw, 64px) auto 0; max-width: 1180px; border-radius: 22px; overflow: hidden; border: 1px solid var(--hair); background: #111; }
 .shot img { display: block; width: 100%; height: auto; }
-.pfd { --amber: #f5b544; --ok: #46c08a; --pk: #101113; --pl: #26292e; --pm: #8d939b; background: var(--pk); color: #eceae4; text-align: left; border-color: var(--pl); font-family: var(--body); }
+.pfd { --amber: #f5b544; --ok: #ff5b3a; --pk: #101113; --pl: #26292e; --pm: #8d939b; background: var(--pk); color: #eceae4; text-align: left; border-color: var(--pl); font-family: var(--body); }
 .pf-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 14px; font-size: 13.5px; }
 .pf-bar .l { display: flex; align-items: center; gap: 12px; color: var(--pm); } .pf-bar .dots { display: flex; gap: 7px; } .pf-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #34383e; display: block; }
 .pf-bar .pill { padding: 5px 12px; border-radius: 999px; background: #1a1c20; color: var(--pm); white-space: nowrap; } .pf-bar .pill b { color: #eceae4; font-weight: 600; margin-right: 6px; }
@@ -138,17 +138,17 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .pf-side { display: grid; align-content: start; gap: 6px; padding: 16px; border-left: 1px solid var(--pl); min-width: 0; }
 .pf-side .top { display: flex; justify-content: space-between; align-items: start; gap: 10px; } .pf-side .top > div { min-width: 0; } .pf-side .top b { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pf-side .sc { display: block; color: var(--pm); font: 400 11px var(--mono); margin-top: 2px; overflow-wrap: anywhere; }
 .pf-side .stt { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: rgba(245, 181, 68, .12); color: var(--amber); font-size: 11.5px; font-weight: 600; white-space: nowrap; } .pf-side .stt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.pf-side.accepted .stt { background: rgba(70, 192, 138, .14); color: var(--ok); }
+.pf-side.accepted .stt { background: rgba(255, 91, 58, .14); color: var(--ok); }
 .pf-side .job { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-top: 10px; border-radius: 14px; background: #1a1c20; } .pf-side .job b { display: block; font-size: 14px; font-weight: 600; } .pf-side .job span.s { display: block; font-size: 12px; color: var(--pm); }
 .pf-side .hint { display: grid; gap: 2px; margin-top: 12px; } .pf-side .hint b { font-size: 14px; font-weight: 600; } .pf-side .hint span { font-size: 12.5px; color: var(--pm); line-height: 1.4; min-height: 2.8em; }
 .pf-side .act { margin-top: 8px; } .pf-side .act button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: 1px solid #3a3f46; background: #1e2125; color: #eceae4; font: 600 14px/1 var(--body); cursor: pointer; transition: transform .15s, background .3s, color .3s, border-color .3s; }
 .pf-side .act button:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #0b0c0e; } .pf-side .act button:not(:disabled):hover { background: #ff7355; } .pf-side .act button.press { transform: scale(.94); background: #2a2e34; } .pf-side .act button:disabled { background: transparent; color: var(--ok); border-color: var(--ok); cursor: default; }
 .pf-side .lb { display: flex; align-items: center; gap: 8px; color: var(--pm); margin-top: 12px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.pf-side .chip { font: 700 9.5px var(--body); letter-spacing: .06em; font-style: normal; padding: 2px 6px; border-radius: 5px; background: var(--amber); color: #2a1c00; } .pf-side.accepted .chip { background: var(--ok); color: #04261a; }
-.pf-side p.fld { margin: 0; padding: 10px 11px; border-radius: 8px; border: 1px solid var(--amber); font-size: 14px; line-height: 1.4; min-height: 5.1em; transition: border-color .4s; } .pf-side p.fld.sm { min-height: 3.7em; } .pf-side.accepted p.fld { border-color: #2f6b52; }
+.pf-side .chip { font: 700 9.5px var(--body); letter-spacing: .06em; font-style: normal; padding: 2px 6px; border-radius: 5px; background: var(--amber); color: #2a1c00; } .pf-side.accepted .chip { background: var(--ok); color: #2a0a03; }
+.pf-side p.fld { margin: 0; padding: 10px 11px; border-radius: 8px; border: 1px solid var(--amber); font-size: 14px; line-height: 1.4; min-height: 5.1em; transition: border-color .4s; } .pf-side p.fld.sm { min-height: 3.7em; } .pf-side.accepted p.fld { border-color: #7a2c1c; }
 .pf-side .cnt { color: var(--pm); font-size: 11.5px; }
 .pf-side .keys { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; } .pf-side .keys span { font-size: 12.5px; padding: 4px 9px; border-radius: 7px; background: #1e2125; color: #d6d9de; }
-.pf-side .wx { margin-top: 14px; padding: 11px 14px; border-radius: 999px; background: #1a1c20; color: var(--pm); font-size: 13px; transition: color .4s, background .4s; } .pf-side.accepted .wx { color: var(--ok); background: rgba(70, 192, 138, .1); }
+.pf-side .wx { margin-top: 14px; padding: 11px 14px; border-radius: 999px; background: #1a1c20; color: var(--pm); font-size: 13px; transition: color .4s, background .4s; } .pf-side.accepted .wx { color: var(--ok); background: rgba(255, 91, 58, .1); }
 .pfd figcaption { padding: 10px 16px; border-top: 1px solid var(--pl); color: var(--pm); font-size: 11.5px; }
 .logo.rev { position: absolute; inset: 0; z-index: 3; margin: 0; width: auto; aspect-ratio: auto; border-radius: 0; background: #101113; display: grid; place-items: center; transition: opacity .7s var(--ease), visibility .7s; }
 .logo.rev svg { width: min(560px, 84%); height: auto; aspect-ratio: 640 / 300; }
@@ -1022,7 +1022,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story.fx .col p { margin: 0 0 1.25em; }
 #story .col h2 { font: 400 clamp(32px, 3.6vw, 48px)/1.08 var(--serif); letter-spacing: -.01em; margin: 1.5em 0 .5em; }
 #story.fx .fig-cap { font: 500 12px/1.55 var(--mono); letter-spacing: .08em; }
-#story.fx .night { margin: clamp(32px, 5vw, 64px) 0; padding: clamp(24px, 4vw, 56px) max(var(--pad), calc((100vw - 1120px) / 2)); }
+#story.fx .night { margin: clamp(32px, 5vw, 64px) 0; padding: clamp(24px, 4vw, 56px) max(var(--pad), calc((100vw - var(--col)) / 2)); }
 #story.fx .pull { border: 0; padding: 0; margin: clamp(32px, 4.5vw, 56px) 0; }
 #story.fx .pull p { font: italic 400 clamp(34px, 4.4vw, 58px)/1.04 var(--serif); letter-spacing: -.012em; color: var(--red); margin: 0 0 14px; }
 #story.fx .pull footer { border: 0; padding: 0; font: 500 12.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); display: block; }
@@ -1040,21 +1040,21 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story.fx .keep a { display: grid; gap: 4px; padding: 18px 20px; border-radius: 22px; background: var(--card); text-decoration: none; height: 100%; box-sizing: border-box; }
 #story.fx .keep a b { font: 400 24px/1.12 var(--serif); } #story.fx .keep a span { font-size: 15px; color: var(--ink-2); } #story.fx .keep a:hover b { color: var(--red); }
 #story.fx .next { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-#story[data-e="ftc-001"].fx .col { max-width: 1120px; } #story[data-e="ftc-001"].fx .col > :not(figure) { margin-left: auto; margin-right: auto; }
-#story[data-k="case"].fx .pf { max-width: 1120px; margin: 0 auto; padding: 12px var(--pad) 0; font-family: var(--body); }
+#story[data-e="ftc-001"].fx .col { max-width: var(--col); } #story[data-e="ftc-001"].fx .col > :not(figure) { margin-left: auto; margin-right: auto; }
+#story[data-k="case"].fx .pf { max-width: var(--col); margin: 0 auto; padding: 12px var(--pad) 0; font-family: var(--body); }
 #story[data-k="case"].fx .pf h1 { font-size: clamp(50px, 7.6vw, 108px); }
 #story[data-k="case"].fx .label { color: var(--ink-2); }
-#story[data-k="case"].fx .keep, #story[data-k="case"].fx .made, #story[data-k="case"].fx .next { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+#story[data-k="case"].fx .keep, #story[data-k="case"].fx .made, #story[data-k="case"].fx .next { max-width: var(--col); box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
 #story[data-k="case"].fx .made { margin-top: 28px; font-size: 15.5px; color: var(--ink-2); } #story[data-k="case"].fx .made p { margin: 6px 0 0; max-width: 72ch; }
 #story[data-k="guide"].fx .legacy { font-family: var(--body); }
-#story[data-k="guide"].fx .wrap { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
-#story[data-k="guide"].fx .page-hero { max-width: none; background: var(--bg); color: var(--text); --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #33373e; --red: var(--ink); --hu: #ff5b3a; --paper: #0b0c0e; --card: #131518; border: 0; margin-bottom: clamp(32px, 4vw, 56px); padding: 12px max(var(--pad), calc((100vw - 1120px) / 2)) clamp(40px, 5vw, 72px); }
+#story[data-k="guide"].fx .wrap { max-width: var(--col); box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+#story[data-k="guide"].fx .page-hero { max-width: none; background: var(--bg); color: var(--text); --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #33373e; --red: var(--ink); --hu: #ff5b3a; --paper: #0b0c0e; --card: #131518; border: 0; margin-bottom: clamp(32px, 4vw, 56px); padding: 12px max(var(--pad), calc((100vw - var(--col)) / 2)) clamp(40px, 5vw, 72px); }
 #story[data-k="guide"].fx .page-hero h1 { font-size: clamp(46px, 7vw, 100px); } #story[data-k="guide"].fx .page-hero .kicker { color: var(--muted); } #story[data-k="guide"].fx .page-hero .lede { max-width: 62ch; }
 #story[data-k="guide"].fx .toc { top: 96px; }
-#story[data-k="guide"].fx .keep, #story[data-k="guide"].fx .made, #story[data-k="guide"].fx .next { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+#story[data-k="guide"].fx .keep, #story[data-k="guide"].fx .made, #story[data-k="guide"].fx .next { max-width: var(--col); box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
 #story[data-k="guide"].fx .made { margin-top: 28px; font-size: 15.5px; color: var(--ink-2); border: 0; background: none; } #story[data-k="guide"].fx .made p { margin: 6px 0 0; max-width: 72ch; }
 #story[data-k="guide"].fx .legacy p a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-#story.fx .pfd-slot { max-width: 1120px; margin: clamp(32px, 4vw, 56px) auto 0; padding: 0 var(--pad); } #story.fx .pfd-slot .shot { margin: 0; max-width: none; width: 100%; } #story.fx .pfd-slot p { max-width: none; }
+#story.fx .pfd-slot { max-width: var(--col); margin: clamp(32px, 4vw, 56px) auto 0; padding: 0 var(--pad); } #story.fx .pfd-slot .shot { margin: 0; max-width: none; width: 100%; } #story.fx .pfd-slot p { max-width: none; }
 #story { padding-top: 0; }
 #story.fx .bar { max-width: none; background: var(--bg); padding: 84px max(0px, calc((100vw - 1320px) / 2)) 0; } #story.fx .back { color: var(--muted); } #story.fx .back:hover { color: var(--text); }
 #story.fx .sheet-head { max-width: none; background: var(--bg); color: var(--text); --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #24272c; --red: var(--ink); --hu: #ff5b3a; margin: 0 0 clamp(36px, 5vw, 64px); padding: 12px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) clamp(44px, 6vw, 84px); }
@@ -1118,12 +1118,12 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 
 /* full record page */
 #story[data-k="record"].fx .rec { font-family: var(--body); }
-#story[data-k="record"].fx .rec-head { background: var(--bg); color: var(--text); padding: 12px max(var(--pad), calc((100vw - 1120px) / 2)) clamp(40px, 5vw, 72px); }
+#story[data-k="record"].fx .rec-head { background: var(--bg); color: var(--text); padding: 12px max(var(--pad), calc((100vw - var(--col)) / 2)) clamp(40px, 5vw, 72px); }
 #story[data-k="record"].fx .rec-head .label { font: 500 12.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 #story[data-k="record"].fx .rec-head h1 { margin: 12px 0 0; font: 400 clamp(46px, 7vw, 100px)/.96 var(--serif); letter-spacing: -.02em; } #story[data-k="record"].fx .rec-head h1 em { font-style: italic; }
 #story[data-k="record"].fx .rec-head p { margin: 18px 0 0; max-width: 62ch; color: var(--soft); font-size: clamp(18px, 1.5vw, 21px); }
 #story[data-k="record"].fx .rec-head .btns { margin-top: 24px; } #story[data-k="record"].fx .rec-head .btn { border-color: #5d6168; color: var(--text); }
-#story[data-k="record"].fx .rec-body { max-width: 1120px; box-sizing: content-box; margin: 0 auto; padding: 0 var(--pad) clamp(60px, 8vw, 110px); }
+#story[data-k="record"].fx .rec-body { max-width: var(--col); box-sizing: content-box; margin: 0 auto; padding: 0 var(--pad) clamp(60px, 8vw, 110px); }
 #story[data-k="record"].fx .subnav { position: sticky; top: 64px; z-index: 5; display: flex; gap: 0 24px; overflow-x: auto; scrollbar-width: none; background: rgba(245, 245, 247, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair); margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); }
 #story[data-k="record"].fx .subnav a { flex: none; min-height: 48px; display: inline-flex; align-items: center; font: 500 14.5px/1 var(--body); color: var(--ink-2); text-decoration: none; white-space: nowrap; } #story[data-k="record"].fx .subnav a:hover { color: var(--ink); }
 #story[data-k="record"].fx .block { display: grid; gap: 14px; margin-top: clamp(40px, 5vw, 64px); scroll-margin-top: 130px; }
@@ -1305,10 +1305,10 @@ body.past .launch .l, body.reading .launch .l { display: none; }
 #story.fx .legacy .kicker, #story.fx .legacy .part-label, #story.fx .pf .part-label, #story.fx .made .label, #story.fx .legacy .tile .q, #story.fx .legacy .summary dt, #story.fx .legacy .agenda time { color: var(--ink-2); }
 #story.fx .page-hero .kicker, #story.fx .pf > header .kicker { color: #a3a7ae; }
 
-/* inner pages share one left edge (the 1120px column) and the home page's button style */
-#story.fx .bar { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); padding-right: max(var(--pad), calc((100vw - 1120px) / 2)); }
+/* inner pages share one left edge (the var(--col) column) and the home page's button style */
+#story.fx .bar { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)); padding-right: max(var(--pad), calc((100vw - var(--col)) / 2)); }
 #story[data-k="case"].fx .pf { box-sizing: content-box; }
-#story.fx .sheet-head { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); padding-right: max(var(--pad), calc((100vw - 1120px) / 2)); }
+#story.fx .sheet-head { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)); padding-right: max(var(--pad), calc((100vw - var(--col)) / 2)); }
 #story.fx #storyBody a.btn, #story.fx .pf .try a:not(.plain), #story.fx .legacy .btn, #story.fx .legacy .button-row a, #story.fx .next a { border-radius: 10px; font: 500 15px/1 var(--body); letter-spacing: -.005em; text-transform: none; min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; }
 #story.fx .bar .back { margin-left: 0; margin-right: 0; }
 #story[data-k="record"].fx .iotd2 summary { grid-template-columns: 40px minmax(0, 1fr) auto; } #story[data-k="record"].fx .iotd2 .dt { font: 500 12.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-2); white-space: nowrap; }
@@ -1335,7 +1335,7 @@ body.past .launch .l, body.reading .launch .l { display: none; }
 .nav.solid { background: #0b0c0e; } .nav.onlight { background: #f5f5f7; }
 .sechead.stuck .in { background: #0b0c0e; } .sechead.stuck.lt .in { background: #f5f5f7; }
 .nav { padding-left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); }
-body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); padding-right: max(var(--pad), calc((100vw - 1120px) / 2)); }
+body.reading .nav { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)); padding-right: max(var(--pad), calc((100vw - var(--col)) / 2)); }
 .portrait .ph { filter: grayscale(1) contrast(1.05) brightness(.92); }
 #approach { background: var(--bg); color: var(--text); }
 .pin { padding-left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); }
@@ -1349,7 +1349,7 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
 .pf-side .stt { background: rgba(255, 255, 255, .07); color: var(--soft); }
 .pf-side .act { margin-top: 4px; }
 #wp-photography .gbar { padding-bottom: 6px; box-shadow: 0 1px 0 var(--line), 0 -12px 0 var(--bg); }
-#story:not([data-k="essay"]) .darkband:not(.pixel .darkband):not(.bar) { margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; border-radius: 0 !important; padding-left: max(var(--pad), calc(50vw - 50%), calc((100vw - 1120px) / 2)) !important; padding-right: max(var(--pad), calc(50vw - 50%), calc((100vw - 1120px) / 2)) !important; }
+#story:not([data-k="essay"]) .darkband:not(.pixel .darkband):not(.bar) { margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; border-radius: 0 !important; padding-left: max(var(--pad), calc(50vw - 50%), calc((100vw - var(--col)) / 2)) !important; padding-right: max(var(--pad), calc(50vw - 50%), calc((100vw - var(--col)) / 2)) !important; }
 #story[data-k="record"].fx .subnav { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
 .intro.lensmode .photo { transition: none; }
 @media (max-width: 860px) { .intro.lensmode .photo.m31::after { background: linear-gradient(0deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,0) 30%); } }
@@ -1374,7 +1374,7 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
 #story[data-k="feature"] .bar { background: var(--bg); }
 #story[data-k="feature"] .back { color: var(--muted); } #story[data-k="feature"] .back:hover { color: var(--text); }
 .ftx { font: 400 17px/1.6 var(--body); }
-.ftx-col { width: min(calc(1120px + 2 * var(--pad)), 100%); margin: 0 auto; padding: 0 var(--pad); }
+.ftx-col { width: min(calc(var(--col) + 2 * var(--pad)), 100%); margin: 0 auto; padding: 0 var(--pad); }
 .ftx .ftx-kick { display: block; font: 500 11px/1.45 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 #story.fx.fx.fx .ftx h1 { font: 600 clamp(56px, 7.5vw, 108px)/1 var(--display); letter-spacing: -.045em; margin: 10px 0 0; color: var(--text); }
 #story.fx.fx.fx .ftx h1 i, #story.fx.fx.fx .ftx h2 i, .ftx-lead b i { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
@@ -1494,7 +1494,7 @@ html:not([data-mark]) .mk-a, html[data-mark="a"] .mk-a, html[data-mark="b"] .mk-
 .launch { display: none !important; }
 .chat { top: 72px; bottom: auto; right: auto; left: max(12px, calc((100vw - 1320px) / 2 + var(--pad) - 8px)); transform-origin: 20px 0; }
 .chat[hidden] { transform: translateY(-8px) scale(.97); }
-body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
+body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (max-width: 600px) { .chat { left: 8px; right: 8px; width: auto; top: 68px; max-height: calc(100svh - 84px); } }
 
 /* the portrait beside the name opens the panel */
@@ -1533,6 +1533,13 @@ body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
 .spx-tjlive .spx-live { margin-top: 0; }
 .ftx-dark .spx-live figcaption { color: var(--muted); } .ftx-dark .spx-live figcaption b { color: var(--text); }
 
+#story.fx .hero-shot .pfd-slot { margin: 0; padding: 0; max-width: none; }
+/* Work keeps one light tone: photography controls on paper */
+#work.light #wp-photography .gbar { background: #f5f5f7; box-shadow: 0 1px 0 var(--hair), 0 -12px 0 #f5f5f7; }
+#work.light .gview button { color: #8a8a90; } #work.light .gview button:hover, #work.light .gview button[aria-pressed="true"] { color: var(--ink); }
+#work.light .gnav button { background: var(--ink); color: #fff; }
+#work.light .gcount { color: var(--ink-2); }
+#story.fx .hero-shot.hasdemo > figcaption { display: none; }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1681,7 +1688,7 @@ body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
       <div class="gbar"><div class="gtabs"><span class="gl">Nights and weekends</span></div><div class="gctl"><span class="mono gcount">2 projects</span></div></div>
       <p class="gdesc">Nobody assigned these. I make them on nights and weekends because I can't leave them alone, and I write down everything, mistakes included.</p>
       <div class="duo">
-        <a class="tile" href="#story-cosmos"><div class="im"><img src="next/img/m31.jpg" alt="The Andromeda Galaxy among a field of stars." loading="lazy"></div><div class="tx"><span class="mono k">Essays · 6 parts</span><b>Framing the Cosmos</b><span class="d">How iconic space photographs shape what we believe, from someone who spent four years making them at NASA.</span></div></a>
+        <a class="tile" href="#story-cosmos"><div class="im"><img src="next/img/heart.jpg" alt="The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars." loading="lazy"></div><div class="tx"><span class="mono k">Essays · 6 parts</span><b>Framing the Cosmos</b><span class="d">How iconic space photographs shape what we believe, from someone who spent four years making them at NASA.</span></div></a>
         <a class="tile" href="https://ramidaud.com/midlife-survivors/"><div class="im"><img src="next/img/ms.jpg" alt="Pixel-art scene from Midlife Survivors: an office and a clinic crowded with small characters." loading="lazy"></div><div class="tx"><span class="mono k">Browser game · Devlog, 14 memos</span><b>Midlife Survivors</b><span class="d">A free browser game about getting from 40 to 65 in one piece, built with AI tools and credited version by version.</span></div></a>
       </div>
     </div>
@@ -2633,7 +2640,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>Explaining complex work to the public, from NASA Glenn.</span></a></li><li><a href="https://ramidaud.com/guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="https://ramidaud.com/guides/checking-ai-quotes/"><b>Checking AI-generated quotes</b><span>The same human gate, taught to a team in 90 minutes.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts and critique from Rami.</span> <span class="ai">Proof was built with Claude Code, and this page was drafted with Claude from Rami's build notes</span> <span class="hu">and edited by Rami.</span> Screens and recordings are from the real app; the two concept screens are marked as sample data. The Lightroom example photo is real: its before state and approved metadata were read from and written to Lightroom on Nov. 24, 2026.</p></aside>
         <nav class="next" aria-label="Keep going">
-          <a class="btn" href="#practice">Back to: AI in Practice</a>
+          <a class="btn" href="#practice">Back to: AI in practice</a>
         </nav>
       
 </template>
@@ -2689,7 +2696,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
               <li><b>Scope.</b> On our professor's advice, the proposal proves out two core integrations rather than promising all four.</li>
             </ul>
             <figure class="ace-fig">
-              <img src="assets/img/ace/architecture.jpg" alt="Architecture diagram. Students and advisors sign in through Microsoft Entra ID to a FlashLine tile. Inside a dashed Kent State Azure tenant, US only, an ACE service builds each morning brief, stores data encrypted with a 24-hour purge, and sends personal details stripped to Microsoft Copilot, which ranks three priorities with zero data retention. Security logging watches everything. Canvas, Banner and Schedule Builder, KSU Navigate and Handshake connect read-only." width="1800" height="1012" loading="lazy">
+              <img src="assets/img/ace/architecture-n.jpg" alt="Architecture diagram. Students and advisors sign in through Microsoft Entra ID to a FlashLine tile. Inside a dashed Kent State Azure tenant, US only, an ACE service builds each morning brief, stores data encrypted with a 24-hour purge, and sends personal details stripped to Microsoft Copilot, which ranks three priorities with zero data retention. Security logging watches everything. Canvas, Banner and Schedule Builder, KSU Navigate and Handshake connect read-only." width="1800" height="1012" loading="lazy">
               <figcaption>The proposed architecture, by Allan. Everything sits inside the university's own cloud, and every source system is read-only.</figcaption>
             </figure>
             <p class="pull">A security review isn't the exciting part of an AI pitch. It turned out to be the part that made ACE believable.</p>
@@ -2734,7 +2741,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file 02: Proof</b><span>The same rule on my own photo workflow: the tool drafts, a person approves.</span></a></li><li><a href="https://ramidaud.com/guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts, decisions and edits from Rami.</span> <span class="ai">Drafted with Claude from the team's notes and the project site.</span> Screens are from the working prototype, which uses made-up student data. The architecture diagram is Allan's.</p></aside>
         <nav class="next" aria-label="Keep going">
-          <a class="btn" href="#practice">Back to: AI in Practice</a>
+          <a class="btn" href="#practice">Back to: AI in practice</a>
         </nav>
       
 </template>
@@ -3178,7 +3185,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file 01: a real university archive, with a human gate on every suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#story-contact"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Written by Rami as Kent State graduate coursework.</span> <span class="ai">Portions drafted with AI,</span> <span class="hu">then verified, restructured and rewritten by Rami.</span> Kent State internal details generalized for a public audience. <span class="ai">Web layout built with Claude.</span></p></aside>
         <nav class="next" aria-label="Keep going">
-          <a class="btn" href="#practice">Back to: AI in Practice</a>
+          <a class="btn" href="#practice">Back to: AI in practice</a>
         </nav>
       
 </template>
@@ -3412,7 +3419,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file 01: how a photographer reviews every AI suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#story-contact"><b>Run this workshop with your team</b><span>Get in touch about the 90-minute session.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Designed by Rami in fall 2026 for ENGR 61095 and revised after three peer reviews.</span> Course-only material removed for the web. <span class="ai">Layout built with Claude.</span></p></aside>
         <nav class="next" aria-label="Keep going">
-          <a class="btn" href="#practice">Back to: AI in Practice</a>
+          <a class="btn" href="#practice">Back to: AI in practice</a>
         </nav>
       
 </template>
@@ -3753,12 +3760,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <span class="ftx-kick">Part 2 · Seestar S30 Pro at Starfront Observatories</span>
       <h2 id="ftxSkyH">The night sky, <i>from 1,100 miles away</i></h2>
       <div class="ftx-astro">
-        <figure><a href="assets/astro/m31-andromeda-lg.jpg"><img src="assets/astro/m31-andromeda.jpg" loading="lazy" width="1080" height="1350" alt="Andromeda Galaxy photographed with a small telescope, a tilted golden-white disk with dark dust lanes, two small companion galaxies nearby, and a bright blue star near the top, on a dense field of stars."></a><figcaption><b>Andromeda Galaxy</b><span class="ftx-id">M31 · about 2.54 million light-years</span><span class="ftx-exp">1,012 x 30 s · 8 h 26 min over three nights</span></figcaption></figure>
         <figure><a href="assets/astro/m42-orion-lg.jpg"><img src="assets/astro/m42-orion.jpg" loading="lazy" width="1080" height="1350" alt="The Orion Nebula photographed with a small telescope, a bright pink and white cloud of gas with a brilliant core of a few stars, a smaller nebula above it, and faint reddish-brown dust across a field of stars."></a><figcaption><b>Orion Nebula</b><span class="ftx-id">M42 · about 1,344 light-years</span><span class="ftx-exp">380 x 20 s · 2 h 7 min in one night</span></figcaption></figure>
         <figure><a href="assets/astro/ic1805-heart-lg.jpg"><img src="assets/astro/ic1805-heart.jpg" loading="lazy" width="1080" height="1350" alt="The Heart Nebula photographed with a small telescope, a large ring of glowing red hydrogen gas shaped roughly like a heart, with a small cluster of stars near its center and a brighter red knot at the upper right."></a><figcaption><b>Heart Nebula</b><span class="ftx-id">IC 1805 · about 7,500 light-years</span><span class="ftx-exp">443 x 20 s · 2 h 28 min in one night</span></figcaption></figure>
         <figure><a href="assets/astro/ngc1499-california-lg.jpg"><img src="assets/astro/ngc1499-california.jpg" loading="lazy" width="1080" height="1350" alt="The California Nebula photographed with a small telescope, a long band of red hydrogen gas running diagonally with fine wispy structure along its upper edge, on a dark field of faint stars."></a><figcaption><b>California Nebula</b><span class="ftx-id">NGC 1499 · about 1,000 light-years</span><span class="ftx-exp">202 x 30 s · 1 h 41 min, a two-night mosaic</span></figcaption></figure>
         <figure><a href="assets/astro/ic2118-witch-head-lg.jpg"><img src="assets/astro/ic2118-witch-head.jpg" loading="lazy" width="1080" height="1350" alt="The Witch Head Nebula photographed with a small telescope, a faint blue-gray cloud of dust shaped like a profile with a pointed nose and chin, on a field of many stars with one bright blue-white star at the right."></a><figcaption><b>Witch Head Nebula</b><span class="ftx-id">IC 2118 · about 900 light-years, lit by Rigel</span><span class="ftx-exp">310 x 30 s · 2 h 35 min over two nights</span></figcaption></figure>
         <figure><a href="assets/astro/m33-triangulum-lg.jpg"><img src="assets/astro/m33-triangulum.jpg" loading="lazy" width="1080" height="1350" alt="Triangulum Galaxy photographed with a small telescope, a face-on spiral with pale blue arms and a soft pink-white core near the center of a star field."></a><figcaption><b>Triangulum Galaxy</b><span class="ftx-id">M33 · about 2.9 million light-years</span><span class="ftx-exp">294 x 30 s · 2 h 27 min in one night</span></figcaption></figure>
+        <figure><a href="assets/astro/m31-andromeda-lg.jpg"><img src="assets/astro/m31-andromeda.jpg" loading="lazy" width="1080" height="1350" alt="Andromeda Galaxy photographed with a small telescope, a tilted golden-white disk with dark dust lanes, two small companion galaxies nearby, and a bright blue star near the top, on a dense field of stars."></a><figcaption><b>Andromeda Galaxy</b><span class="ftx-id">M31 · about 2.54 million light-years</span><span class="ftx-exp">1,012 x 30 s · 8 h 26 min over three nights</span></figcaption></figure>
       </div>
       <p class="ftx-src">Every deep-sky image: stacked in Siril, color calibrated against Gaia star data. Exposure is given as frames x seconds, then total time. Telescope time from <a href="https://starfront.space/" target="_blank" rel="noopener">Starfront Observatories<span class="sr"> (opens in a new window)</span></a>.</p>
     </div>
@@ -4020,7 +4027,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   /* work hub: Projects, Photography, Writing (opens on Projects) */
   var WT = ["projects", "photography", "writing"];
   function setTab(id, push) { if (WT.indexOf(id) < 0) return; WT.forEach(function (k) { $("wt-" + k).setAttribute("aria-selected", String(k === id)); $("wp-" + k).hidden = k !== id; });
-    var lt = id === "writing" || id === "projects"; $("work").classList.toggle("light", lt); $("work").classList.toggle("dark", !lt); onScroll();
+    var lt = true; /* Work keeps one light tone across tabs (Dec 1 review) */ $("work").classList.toggle("light", lt); $("work").classList.toggle("dark", !lt); onScroll();
     if (id === "photography" && typeof gSync === "function") gSync(); if (push) { try { history.replaceState(null, "", "#work-" + id); } catch (e) {} } }
   WT.forEach(function (k) { $("wt-" + k).addEventListener("click", function () { setTab(k, true); var w = $("work"); if (w.getBoundingClientRect().top < 0) w.scrollIntoView(); }); });
   (function () { var d = $("develop"); if (d) d.addEventListener("click", function () { var on = d.getAttribute("aria-pressed") !== "true"; d.setAttribute("aria-pressed", String(on)); d.setAttribute("aria-label", on ? "Show the photograph" : "Show the drawing"); }); })();
@@ -4032,7 +4039,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var mark = function (el) { var w = el.closest("[data-shot]"); if (w) w.classList.add("missing"); };
     Array.prototype.forEach.call(storyBody.querySelectorAll("[data-shot] img"), function (img) { if (img.complete && img.naturalWidth === 0) mark(img); img.addEventListener("error", function () { mark(img); }); });
     var el = storyBody.querySelector(".proof-intro"); if (el) { if (!("IntersectionObserver" in window) || reduce) el.classList.add("go"); else { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add("go"); io2.disconnect(); } }, { threshold: 0.5 }); io2.observe(el); } }
-    var hero = storyBody.querySelector(".hero-shot"), pfd = $("pfd"); if (pfd && hero) { var slot = document.createElement("div"); slot.className = "pfd-slot"; slot.id = "pfdSlot"; hero.parentNode.insertBefore(slot, hero.nextSibling); pfd.classList.add("in"); slot.appendChild(pfd); }
+    var hero = storyBody.querySelector(".hero-shot"), pfd = $("pfd"); if (pfd && hero) { var slot = document.createElement("div"); slot.className = "pfd-slot"; slot.id = "pfdSlot"; var hf = hero.querySelector("figure.win"); if (hf) hero.replaceChild(slot, hf); else hero.parentNode.insertBefore(slot, hero.nextSibling); hero.classList.add("hasdemo"); pfd.classList.add("in"); slot.appendChild(pfd); }
   };
   var guideIO = null;
   function guideFeat() {
@@ -4165,6 +4172,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   (function () { var seen = false; try { seen = localStorage.getItem("rd-ask-seen") === "1"; localStorage.setItem("rd-ask-seen", "1"); } catch (e) {}
     if (!seen) { setTimeout(function () { $("mark").classList.add("hello"); setTimeout(function () { $("mark").classList.remove("hello"); }, 4200); }, 1600); } })();
   document.addEventListener("click", function (e) { if (!chat.hidden && !e.target.closest("#chat, #mark")) closeChat(true); });
+  if (location.hash === "#ask") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} setTimeout(function () { openChat($("mark")); }, 400); }
   var PHOTOS = [
     ["m31", "Andromeda", "", "Andromeda Galaxy (M31) · Rami Daud"],
     ["observatory", "Observatory", "50% 45%", "Kent State University Observatory, Nov. 18, 2026 · Rami Daud"],
