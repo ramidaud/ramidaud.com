@@ -1,0 +1,47 @@
+/* Proof motion teaser · 9s loop · B · Deck logo
+   slivers flick like a burst, two stay, the keeper lands and turns cobalt,
+   the wordmark wipes in, three lines name the workflow, then it resets. */
+.proof-teaser{--ink:#111111;--paper:#F4F4F2;--cobalt:#204FC7;--dur:9s;
+  position:relative;aspect-ratio:16/9;width:100%;margin:0;background:var(--ink);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.proof-teaser svg{display:block;width:100%;height:100%}
+.proof-teaser .pt-t{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:20px;letter-spacing:.02em;fill:#B9B7B0;text-anchor:middle}
+.proof-teaser .pt-cap{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;fill:#6E6C66;text-anchor:middle;text-transform:uppercase}
+.proof-teaser .pt-a{animation:var(--dur) cubic-bezier(.2,.8,.2,1) infinite both}
+.proof-teaser .pt-burst{transform-box:fill-box;transform-origin:center}
+.proof-teaser .pt-k{fill:var(--cobalt)}
+
+/* burst: four ghost frames flick in a shutter rhythm */
+.proof-teaser .pt-b1{animation-name:pt-b1}.proof-teaser .pt-b2{animation-name:pt-b2}.proof-teaser .pt-b3{animation-name:pt-b3}.proof-teaser .pt-b4{animation-name:pt-b4}
+@keyframes pt-b1{0%,2%{opacity:0}3%,6%{opacity:.9}9%,100%{opacity:0}}
+@keyframes pt-b2{0%,4%{opacity:0}5%,8%{opacity:.75}11%,100%{opacity:0}}
+@keyframes pt-b3{0%,6%{opacity:0}7%,10%{opacity:.6}13%,100%{opacity:0}}
+@keyframes pt-b4{0%,8%{opacity:0}9%,12%{opacity:.45}15%,100%{opacity:0}}
+/* the two slivers that stay */
+.proof-teaser .pt-s1{animation-name:pt-s1}.proof-teaser .pt-s2{animation-name:pt-s2}
+@keyframes pt-s1{0%,11%{opacity:0;transform:translateY(4px)}16%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes pt-s2{0%,13%{opacity:0;transform:translateY(4px)}18%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+/* the keeper: lands in paper, then becomes the pick */
+.proof-teaser .pt-k{animation-name:pt-k}
+@keyframes pt-k{0%,17%{opacity:0;transform:translateY(5px) scale(.96);fill:var(--paper)}
+  24%{opacity:1;transform:none;fill:var(--paper)}29%,88%{opacity:1;transform:none;fill:var(--cobalt)}95%,100%{opacity:0;fill:var(--cobalt)}}
+/* lockup: the mark starts centered, slides left as the wordmark wipes in */
+.proof-teaser .pt-lock{animation-name:pt-lock}
+@keyframes pt-lock{0%,31%{transform:translateX(89.5px)}39%,100%{transform:none}}
+.proof-teaser .pt-word{animation-name:pt-word}
+@keyframes pt-word{0%,33%{opacity:0;clip-path:inset(0 100% 0 0)}41%,88%{opacity:1;clip-path:inset(0 0 0 0)}95%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+/* three lines, one at a time */
+.proof-teaser .pt-l1{animation-name:pt-l1}.proof-teaser .pt-l2{animation-name:pt-l2}.proof-teaser .pt-l3{animation-name:pt-l3}
+@keyframes pt-l1{0%,43%{opacity:0;transform:translateY(6px)}46%,55%{opacity:1;transform:none}58%,100%{opacity:0}}
+@keyframes pt-l2{0%,57%{opacity:0;transform:translateY(6px)}60%,69%{opacity:1;transform:none}72%,100%{opacity:0}}
+@keyframes pt-l3{0%,71%{opacity:0;transform:translateY(6px)}74%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+.proof-teaser .pt-cap{animation-name:pt-cap}
+@keyframes pt-cap{0%,41%{opacity:0}46%,88%{opacity:1}95%,100%{opacity:0}}
+
+/* paused on hover/focus for people who want to read it; still frame for reduced motion */
+.proof-teaser:hover .pt-a,.proof-teaser:focus-within .pt-a{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .proof-teaser .pt-a{animation:none}
+  .proof-teaser .pt-burst,.proof-teaser .pt-l1,.proof-teaser .pt-l2{opacity:0}
+  .proof-teaser .pt-k{fill:var(--cobalt)}
+}
