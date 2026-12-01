@@ -3346,7 +3346,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   }
   var order = []; for (var step = 16; step >= 1; step /= 2) for (var i = 0; i < N; i += step) if (order.indexOf(i) < 0) order.push(i);
   if (reduce) order.unshift(30);
-  order.forEach(function (i) { var im = new Image(); im.decoding = "async"; im.onload = function () { shown = -1; draw(want); }; im.src = "cam/" + (i < 10 ? "0" : "") + i + ".jpg"; imgs[i] = im; });
+  /* the wireframe camera only loads when it is the opening shown */
+  var camLoaded = false; function camLoad() { if (camLoaded) return; camLoaded = true;
+  order.forEach(function (i) { var im = new Image(); im.decoding = "async"; im.onload = function () { shown = -1; draw(want); }; im.src = "cam/" + (i < 10 ? "0" : "") + i + ".jpg"; imgs[i] = im; }); }
 
   /* opening: the photo closes into the viewfinder, then the camera turns and comes apart */
   var intro = $("top"), photo = $("photo"), cam = $("cam"), nav = $("nav"), cue = $("cue"), credit = $("credit"), parts = $("parts"), ticking = false;
@@ -3644,7 +3646,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function set(id) { items.forEach(function (it) { it.btn.setAttribute("aria-pressed", it[0] === id ? "true" : "false"); if (it[0] === id) apply(it); }); store(key, id); }
     set(cur);
   }
-  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); Array.prototype.forEach.call(copyFade, function (el) { el.style.opacity = ""; el.style.visibility = ""; }); photo.style.transform = ""; if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
+  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); Array.prototype.forEach.call(copyFade, function (el) { el.style.opacity = ""; el.style.visibility = ""; }); photo.style.transform = ""; if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { camLoad(); stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
   var pb = $("protoB"), pp = $("protoP");
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
