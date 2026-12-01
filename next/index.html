@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root { --bg: #0b0c0e; --surface: #131518; --line: #24272c; --text: #f2f1ec; --muted: #a3a7ae; --soft: #c9ccd1; --accent: #ff5b3a; --gold: #e0b85a;
   --paper: #f5f5f7; --white: #ffffff; --ink: #1d1d1f; --ink-2: #5d5d63; --hair: #d6d6d9; --accent-ink: #c43a1c; --gold-ink: #7d5c12;
-  --display: "Manrope", system-ui, sans-serif; --dw: 600; --dt: -.045em; --dlh: 1; --body: "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --display: "Manrope", system-ui, sans-serif; --dw: 600; --dt: -.045em; --dlh: 1; --body: "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, "Times New Roman", serif; --read: "Source Serif 4", Charter, Georgia, serif;
   --edge: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; --pad: clamp(20px, 5vw, 72px); --ease: cubic-bezier(.19, 1, .22, 1); }
 :root[data-type="bricolage"] { --display: "Bricolage Grotesque", system-ui, sans-serif; --dw: 600; --dt: -.04em; --dlh: .94; }
 :root[data-type="hanken"] { --display: "Hanken Grotesk", system-ui, sans-serif; --dw: 300; --dt: -.05em; --dlh: .98; --body: "Hanken Grotesk", system-ui, sans-serif; }
@@ -29,6 +29,8 @@ h1, h2, h3, .dsp { font-family: var(--display); font-weight: var(--dw); letter-s
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent; font: 500 16px/1 var(--body); text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .15s; }
 .btn:active { transform: scale(.98); }
 .btn.solid { background: var(--text); color: var(--bg); } .btn.solid:hover { background: #fff; }
+.btn.accent { background: var(--accent); color: #0b0c0e; } .btn.accent:hover { background: #ff7355; }
+.light .btn.accent { background: var(--accent-ink); color: #fff; } .light .btn.accent:hover { background: #a82f15; }
 .btn.ghost { background: transparent; border-color: #4a4f57; color: var(--text); } .btn.ghost:hover { border-color: var(--text); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 60; background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: 8px; }
 section, .light { scroll-margin-top: 64px; }
@@ -110,29 +112,37 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .light .btn.ghost { border-color: #b9b9be; color: var(--ink); } .light .btn.ghost:hover { border-color: var(--ink); }
 .shot { margin: clamp(36px, 5vw, 64px) auto 0; max-width: 1180px; border-radius: 22px; overflow: hidden; border: 1px solid var(--hair); background: #111; }
 .shot img { display: block; width: 100%; height: auto; }
-.pfd { --amber: #f2b24a; --ok: #46c08a; background: #0e0f11; color: #eceae4; text-align: left; border-color: #26292e; }
-.pf-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #23262b; font-size: 14px; }
-.pf-bar .dots { display: flex; gap: 6px; } .pf-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #34383e; display: block; }
-.pf-bar b { font-weight: 600; } .pf-bar .t { color: #9aa0a8; } .pf-bar .c { margin-left: auto; color: #9aa0a8; }
-.pf-main { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 360px); min-height: 0; }
-.pf-thumbs { display: grid; gap: 8px; padding: 12px; align-content: start; border-right: 1px solid #23262b; }
-.pf-thumbs button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #16181b; cursor: pointer; aspect-ratio: 3 / 2; min-height: 44px; }
-.pf-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .6; transition: opacity .3s; } .pf-thumbs button[aria-current="true"] { border-color: #eceae4; } .pf-thumbs button[aria-current="true"] img { opacity: 1; }
-.pf-thumbs button.done::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px #0e0f11; }
-.pf-stage { background: #060607; display: grid; place-items: center; min-height: 0; aspect-ratio: 3 / 2; overflow: hidden; }
-.pf-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .35s; }
-.pf-side { display: grid; align-content: start; gap: 6px; padding: 18px; border-left: 1px solid #23262b; border-top: 3px solid var(--amber); transition: border-color .4s, background .4s; background: rgba(242, 178, 74, .05); }
-.pf-side.accepted { border-top-color: var(--ok); background: rgba(70, 192, 138, .06); }
-.pf-side .st { color: var(--amber); transition: color .4s; } .pf-side.accepted .st { color: var(--ok); }
-.pf-side .lb { color: #8d939b; margin-top: 10px; font-size: 11.5px; }
-.pf-side p { margin: 0; font-size: 16px; line-height: 1.42; min-height: 4.3em; } .pf-side p.sm { font-size: 14.5px; color: #c9ccd1; min-height: 2.9em; }
-.pf-side .keys { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; } .pf-side .keys span { font-size: 13px; padding: 4px 9px; border-radius: 6px; background: #1b1e22; border: 1px solid #2c3036; color: #c9ccd1; }
-.pf-side .act { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-.pf-side .act button { min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #eceae4; color: #0e0f11; font: 600 15px/1 var(--body); cursor: pointer; transition: transform .15s, background .3s, color .3s; }
-.pf-side .act button.press { transform: scale(.94); } .pf-side .act button:disabled { background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); cursor: default; }
-.pf-side .who { color: #8d939b; font-size: 11.5px; }
-.pfd figcaption { padding: 10px 16px; border-top: 1px solid #23262b; color: #8d939b; font-size: 11.5px; }
-@media (max-width: 900px) { .pf-main { grid-template-columns: minmax(0, 1fr); } .pf-thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid #23262b; order: 2; } .pf-stage { order: 1; } .pf-side { order: 3; border-left: 0; } }
+.pfd { --amber: #f5b544; --ok: #46c08a; --pk: #101113; --pl: #26292e; --pm: #8d939b; background: var(--pk); color: #eceae4; text-align: left; border-color: var(--pl); font-family: var(--body); }
+.pf-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 14px; font-size: 13.5px; }
+.pf-bar .l { display: flex; align-items: center; gap: 12px; color: var(--pm); } .pf-bar .dots { display: flex; gap: 7px; } .pf-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #34383e; display: block; }
+.pf-bar .pill { padding: 5px 12px; border-radius: 999px; background: #1a1c20; color: var(--pm); white-space: nowrap; } .pf-bar .pill b { color: #eceae4; font-weight: 600; margin-right: 6px; }
+.pf-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 348px; border-top: 1px solid var(--pl); }
+.pf-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; background: #0b0c0d; min-width: 0; }
+.pf-stage .ph { display: grid; place-items: center; padding: 16px 16px 6px; min-height: 0; aspect-ratio: 3 / 2; }
+.pf-stage img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; }
+.pf-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 12px 8px 16px; color: #6d737b; font-size: 11px; letter-spacing: .04em; text-transform: none; }
+.pf-foot .nv { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex: none; } .pf-foot > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pf-foot button { width: 44px; height: 36px; border: 0; background: none; color: #b6bbc2; cursor: pointer; border-radius: 8px; font-size: 16px; } .pf-foot button:hover { background: #1a1c20; color: #fff; }
+.pf-side { display: grid; align-content: start; gap: 6px; padding: 16px; border-left: 1px solid var(--pl); min-width: 0; }
+.pf-side .top { display: flex; justify-content: space-between; align-items: start; gap: 10px; } .pf-side .top > div { min-width: 0; } .pf-side .top b { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pf-side .sc { display: block; color: var(--pm); font: 400 11px var(--mono); margin-top: 2px; overflow-wrap: anywhere; }
+.pf-side .stt { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: rgba(245, 181, 68, .12); color: var(--amber); font-size: 11.5px; font-weight: 600; white-space: nowrap; } .pf-side .stt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pf-side.accepted .stt { background: rgba(70, 192, 138, .14); color: var(--ok); }
+.pf-side .job { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-top: 10px; border-radius: 14px; background: #1a1c20; } .pf-side .job b { display: block; font-size: 14px; font-weight: 600; } .pf-side .job span.s { display: block; font-size: 12px; color: var(--pm); }
+.pf-side .hint { display: grid; gap: 2px; margin-top: 12px; } .pf-side .hint b { font-size: 14px; font-weight: 600; } .pf-side .hint span { font-size: 12.5px; color: var(--pm); line-height: 1.4; min-height: 2.8em; }
+.pf-side .act { margin-top: 8px; } .pf-side .act button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: 1px solid #3a3f46; background: #1e2125; color: #eceae4; font: 600 14px/1 var(--body); cursor: pointer; transition: transform .15s, background .3s, color .3s, border-color .3s; }
+.pf-side .act button:hover { background: #2a2e34; } .pf-side .act button.press { transform: scale(.94); background: #2a2e34; } .pf-side .act button:disabled { background: transparent; color: var(--ok); border-color: var(--ok); cursor: default; }
+.pf-side .lb { display: flex; align-items: center; gap: 8px; color: var(--pm); margin-top: 12px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.pf-side .chip { font: 700 9.5px var(--body); letter-spacing: .06em; font-style: normal; padding: 2px 6px; border-radius: 5px; background: var(--amber); color: #2a1c00; } .pf-side.accepted .chip { background: var(--ok); color: #04261a; }
+.pf-side p.fld { margin: 0; padding: 10px 11px; border-radius: 8px; border: 1px solid var(--amber); font-size: 14px; line-height: 1.4; min-height: 5.1em; transition: border-color .4s; } .pf-side p.fld.sm { min-height: 3.7em; } .pf-side.accepted p.fld { border-color: #2f6b52; }
+.pf-side .cnt { color: var(--pm); font-size: 11.5px; }
+.pf-side .keys { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; } .pf-side .keys span { font-size: 12.5px; padding: 4px 9px; border-radius: 7px; background: #1e2125; color: #d6d9de; }
+.pf-side .wx { margin-top: 14px; padding: 11px 14px; border-radius: 999px; background: #1a1c20; color: var(--pm); font-size: 13px; transition: color .4s, background .4s; } .pf-side.accepted .wx { color: var(--ok); background: rgba(70, 192, 138, .1); }
+.pfd figcaption { padding: 10px 16px; border-top: 1px solid var(--pl); color: var(--pm); font-size: 11.5px; }
+.logo.rev { position: absolute; inset: 0; z-index: 3; margin: 0; width: auto; aspect-ratio: auto; border-radius: 0; background: #fff; display: grid; place-items: center; transition: opacity .7s var(--ease), visibility .7s; }
+.logo.rev svg { width: min(560px, 84%); height: auto; aspect-ratio: 640 / 300; } .logo.rev rect, .logo.rev .word { fill: #111; } .logo.rev .t { fill: #5d5d63; }
+.logo.rev .k { animation-name: pl-k-rev; fill: #204FC7; } @keyframes pl-k-rev { 0%, 28% { opacity: 0; transform: translateY(5px) scale(.96); fill: #111; } 38% { opacity: 1; transform: none; fill: #111; } 46%, 100% { opacity: 1; transform: none; fill: #204FC7; } }
+.logo.rev.out { opacity: 0; visibility: hidden; }
+@media (max-width: 900px) { .pf-main { grid-template-columns: minmax(0, 1fr); } .pf-side { border-left: 0; border-top: 1px solid var(--pl); } .pf-bar { grid-template-columns: auto 1fr; } .pf-bar .r { display: none; } .pf-bar .pill { justify-self: end; } }
+@media (prefers-reduced-motion: reduce) { .logo.rev { display: none; } }
 .gate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1180px; margin: 16px auto 0; text-align: left; }
 .gate div { background: var(--white); border-radius: 22px; padding: clamp(20px, 2.6vw, 32px); display: grid; gap: 8px; }
 .gate .t { color: var(--gold-ink); } .gate .p { color: var(--accent-ink); }
@@ -150,7 +160,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .card { flex: 0 0 min(440px, 82vw); scroll-snap-align: start; background: var(--white); border-radius: 22px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); min-width: 0; }
 .card .im { aspect-ratio: 16 / 10; overflow: hidden; background: #111; } .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s var(--ease); } .card:hover img { transform: scale(1.04); }
 .card .tx { padding: 22px 24px 26px; display: grid; gap: 8px; align-content: start; }
-.card .k { color: var(--ink-2); } .card b { font: var(--dw) 27px/1.08 var(--display); letter-spacing: -.025em; } .card span.d { color: var(--ink-2); font-size: 16.5px; } .card .go { color: var(--accent-ink); font-weight: 500; font-size: 16.5px; margin-top: 4px; }
+.card .k { color: var(--ink-2); } .card b { font: var(--dw) 27px/1.08 var(--display); letter-spacing: -.025em; } .card span.d { color: var(--ink-2); font-size: 16.5px; } .card .go { color: var(--ink); font-weight: 500; font-size: 16.5px; margin-top: 4px; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 640px) { .gate { grid-template-columns: minmax(0, 1fr); } .arrows button { width: 48px; height: 48px; } }
 
 /* approach: rule, practice, proof */
@@ -894,6 +904,17 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="proof"].fx .keep, #story[data-e="proof"].fx .made, #story[data-e="proof"].fx .next { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
 #story[data-e="proof"].fx .made { margin-top: 28px; font-size: 15.5px; color: var(--ink-2); } #story[data-e="proof"].fx .made p { margin: 6px 0 0; max-width: 72ch; }
 #story.fx .pfd-slot { max-width: 1120px; margin: clamp(32px, 4vw, 56px) auto 0; padding: 0 var(--pad); } #story.fx .pfd-slot .shot { margin: 0; max-width: none; width: 100%; } #story.fx .pfd-slot p { max-width: none; }
+#story { padding-top: 0; }
+#story.fx .bar { max-width: none; background: var(--bg); padding: 84px max(0px, calc((100vw - 1320px) / 2)) 0; } #story.fx .back { color: var(--muted); } #story.fx .back:hover { color: var(--text); }
+#story.fx .sheet-head { max-width: none; background: var(--bg); color: var(--text); --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #24272c; --red: #ff5b3a; margin: 0 0 clamp(36px, 5vw, 64px); padding: 12px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) clamp(44px, 6vw, 84px); }
+#story.fx .sheet-no .label { color: var(--gold); }
+#story.fx .sheet-head + .night { margin-top: calc(clamp(36px, 5vw, 64px) * -1); }
+#story[data-e="proof"].fx .pf { padding-top: 0; }
+#story[data-e="proof"].fx .pf > header { background: var(--bg); color: var(--text); --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #33373e; --red: #ff5b3a; --card: #131518; margin: 0 calc(50% - 50vw); padding: 12px calc(50vw - 50%) clamp(40px, 5vw, 72px); }
+#story[data-e="proof"].fx .pf > header .label { color: var(--gold); } #story[data-e="proof"].fx .pf > header a { color: inherit; }
+#story.fx .story .col p, #story.fx .story .col li, #story[data-e="proof"].fx .pf section p, #story[data-e="proof"].fx .pf section li, #story[data-e="proof"].fx .pf .dek { font-family: var(--read); }
+#story.fx .story .col p { font-size: clamp(19px, 1.55vw, 21px); line-height: 1.62; }
+#story.fx .story .col p a, #story[data-e="proof"].fx .pf p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 #story.fx .imgph { display: grid; place-items: center; text-align: center; gap: 8px; min-height: 240px; padding: 24px; border: 1px dashed #8d939b; border-radius: 14px; color: #8d939b; font: 500 12px/1.5 var(--mono); letter-spacing: .06em; }
 
 /* work hub */
@@ -912,7 +933,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; grid-auto-rows: clamp(380px, 42vw, 600px); }
 .duo .tile { grid-column: auto; } .duo .tile b { font-size: clamp(24px, 2.4vw, 34px); } .duo .tile .tx { padding: 18px 22px 22px; }
 @media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 96vw; } }
-.dark .list { border-top-color: #3a3f46; } .dark .list a { color: var(--text); border-bottom-color: var(--line); grid-template-columns: 110px minmax(0, 1fr) auto; } .dark .list .k { color: var(--muted); } .dark .list a:hover b { color: var(--accent); }
+.dark .list { border-top-color: #3a3f46; } .dark .list a { color: var(--text); border-bottom-color: var(--line); grid-template-columns: 110px minmax(0, 1fr) auto; } .dark .list .k { color: var(--muted); } 
 .dark .list b { font-size: clamp(24px, 2.8vw, 38px); }
 @media (max-width: 640px) { .dark .list a { grid-template-columns: minmax(0, 1fr); } }
 
@@ -948,7 +969,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 /* writing */
 .list { margin-top: 44px; border-top: 1px solid var(--ink); }
 .list a { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--hair); text-decoration: none; color: var(--ink); transition: padding .4s var(--ease); }
-.list a:hover { padding-left: 14px; } .list a:hover b { color: var(--accent-ink); }
+.list a:hover { padding-left: 14px; } .list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .list .k { color: var(--ink-2); } .list b { font: 400 clamp(27px, 3.4vw, 46px)/1.04 var(--serif); letter-spacing: -.012em; transition: color .2s; }
 @media (max-width: 640px) { .list a { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
 
@@ -967,7 +988,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 /* Pixel: a small window in the corner */
 .pxl { --s: 1; position: relative; display: block; width: calc(54px * var(--s)); height: calc(66px * var(--s)); flex: none; }
 .jelly { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse at 40% 30%, #ff6b52, #ff4530 60%, #c22a1a 100%);
-  box-shadow: 2px 1px 0 rgba(51, 140, 255, .55), -2px -1px 0 rgba(64, 255, 153, .45), 0 0 22px rgba(255, 77, 51, .4), inset 0 -8px 14px rgba(115, 13, 8, .35);
+  box-shadow: 2px 1px 0 rgba(51, 140, 255, .55), -2px -1px 0 rgba(64, 255, 153, .45), inset 0 -8px 14px rgba(115, 13, 8, .35);
   animation: breathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; transition: border-radius .5s var(--ease); }
 .launch:hover .jelly, .pxl.pop .jelly { animation: jiggle .5s; }
 .eyes { position: absolute; left: 50%; top: 40%; display: flex; gap: calc(8px * var(--s)); transform: translate(calc(-50% + var(--lx, 0px)), calc(-50% + var(--ly, 0px))); transition: transform .12s ease-out; }
@@ -980,9 +1001,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 @keyframes jiggle { 25% { transform: scale(1.08, .92); } 55% { transform: scale(.95, 1.06); } 80% { transform: scale(1.02, .98); } }
 @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.12); } }
 .launch { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: flex-end; gap: 10px; padding: 0; border: 0; background: none; color: var(--text); font: 500 15px/1.3 var(--body); cursor: pointer; }
-.launch .l { padding: 10px 14px; border-radius: 16px 16px 4px 16px; border: 1px solid #33373e; background: rgba(19, 21, 24, .94); box-shadow: 0 12px 40px rgba(0, 0, 0, .45); margin-bottom: 14px; transition: transform .3s var(--ease), opacity .3s; }
+.launch .l { padding: 10px 14px; border-radius: 16px 16px 4px 16px; border: 1px solid #33373e; background: rgba(19, 21, 24, .94); margin-bottom: 14px; transition: transform .3s var(--ease), opacity .3s; }
 .launch:hover .l { transform: translateY(-2px); } .launch[aria-expanded="true"] .l { opacity: 0; transform: translateY(6px); }
-.chat { position: fixed; right: 22px; bottom: 104px; z-index: 41; width: min(420px, calc(100vw - 40px)); max-height: min(640px, calc(100svh - 120px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #33373e; border-radius: 22px; background: #131518; color: var(--text); box-shadow: 0 24px 80px rgba(0, 0, 0, .6); overflow: hidden; transform-origin: 100% 100%; transition: opacity .25s, transform .35s var(--ease), visibility .35s; }
+.chat { position: fixed; right: 22px; bottom: 104px; z-index: 41; border-color: #4a4f57 !important; width: min(420px, calc(100vw - 40px)); max-height: min(640px, calc(100svh - 120px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #33373e; border-radius: 22px; background: #131518; color: var(--text); overflow: hidden; transform-origin: 100% 100%; transition: opacity .25s, transform .35s var(--ease), visibility .35s; }
 .chat[hidden] { display: grid; visibility: hidden; opacity: 0; transform: translateY(12px) scale(.96); pointer-events: none; }
 .chat header { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-bottom: 1px solid var(--line); }
 .chat header b { font: 500 17px/1.2 var(--body); } .chat header div span { display: block; color: var(--muted); font-size: 13.5px; }
@@ -995,6 +1016,8 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 .chat .qs button:hover { border-color: #5a606a; } .chat .qs button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .chat .note { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; } .chat .note b { color: var(--accent); font-weight: 500; }
 @media (max-width: 560px) { .launch { right: 12px; bottom: 12px; } .launch span.l { display: none; } .launch .pxl { --s: .74; } .chat { right: 0; left: 0; bottom: 0; width: 100%; max-height: 82svh; border-radius: 20px 20px 0 0; } }
+
+@media (max-width: 700px) { body.reading .launch { display: none; } }
 
 /* prototype controls: hidden in the repo preview */
 .proto { display: none; }
@@ -1032,7 +1055,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
       <span class="mono" style="color:var(--gold)">Photographer · AI in practice</span>
       <h1>I test AI on real shoots <span class="se">before I ask anyone to trust it.</span></h1>
       <p>I test AI tools on real communications work, set the checks that keep people in charge, and help colleagues adopt what holds up.</p>
-      <div class="row"><a class="btn solid" href="#practice">See how I test AI</a><button class="btn ghost" type="button" data-ask>Ask Pixel</button></div>
+      <div class="row"><a class="btn accent" href="#practice">See how I test AI</a><button class="btn ghost" type="button" data-ask>Ask Pixel</button></div>
       <span class="mono who">Senior Photographer and informal AI lead at Kent State University · Four years at NASA Glenn Research Center</span>
     </div>
     <div class="cam" id="cam"><canvas id="cv" width="1000" height="696" role="img" aria-label="A wireframe drawing of a medium-format camera. As the page scrolls, it turns and its eight parts separate."></canvas><span class="mono cparts" id="parts">Eight parts · one person behind it</span></div>
@@ -1047,8 +1070,24 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
     <div class="wrap">
       <span class="mono k" data-r>AI in practice · Case study · Team test</span>
       <h2 id="proofH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Proof</h2>
-      <div class="logo" id="logo" data-r style="--i:1" role="img" aria-label="The Proof logo: a burst of frames settles into one blue pick beside the word Proof. You approve every word.">
-        <svg viewBox="0 0 640 300" aria-hidden="true">
+      <p class="line" data-r style="--i:2"><b>Proof</b> is a Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</p>
+      <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
+      <figure class="shot pfd" id="pfd" data-r style="--i:2">
+        <div class="pf-bar"><span class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Proof</span><span class="pill"><b>Fall selects</b><span id="pfCount" aria-live="polite"></span></span><span class="r"></span></div>
+        <div class="pf-main">
+          <div class="pf-stage"><div class="ph"><img id="pfImg" alt=""></div>
+            <div class="pf-foot mono"><span id="pfFile"></span><span class="nv"><button type="button" id="pfPrev" aria-label="Previous photo">←</button><span id="pfPos"></span><button type="button" id="pfNext" aria-label="Next photo">→</button></span></div></div>
+          <div class="pf-side draft" id="pfSide">
+            <div class="top"><div><b id="pfName"></b><span class="sc" id="pfSc"></span></div><span class="stt" id="pfState"></span></div>
+            <div class="job"><span class="pxl" style="--s:.5" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b id="pfJob"></b><span class="s" id="pfJobS"></span></div></div>
+            <div class="hint"><b id="pfLine"></b><span id="pfWho"></span></div>
+            <div class="act"><button type="button" id="pfAccept">Accept</button></div>
+            <span class="lb">Caption <i class="chip" id="pfChip1"></i></span><p class="fld" id="pfCap"></p>
+            <span class="lb">Alt text <i class="chip" id="pfChip2"></i></span><p class="fld sm" id="pfAlt"></p><span class="cnt" id="pfCnt"></span>
+            <span class="lb">Keywords</span><div class="keys" id="pfKeys"></div>
+            <div class="wx" id="pfWrite"></div>
+          </div>
+          <div class="logo rev" id="logo" aria-hidden="true"><svg viewBox="0 0 640 300" aria-hidden="true">
           <g transform="translate(129.5 84) scale(1.6)">
             <g class="pl lock">
               <g transform="translate(0 -3.692) scale(3.6923)">
@@ -1070,24 +1109,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
             </g>
           </g>
           <text class="pl t" x="320" y="232">You approve every word.</text>
-        </svg>
-      </div>
-      <p class="line" data-r style="--i:2"><b>Proof</b> is a Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</p>
-      <div class="row" data-r style="--i:3"><a class="btn solid" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
-      <figure class="shot pfd" id="pfd" data-r style="--i:2">
-        <div class="pf-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Proof</b><span class="t">Fall selects</span><span class="mono c" id="pfCount" aria-live="polite"></span></div>
-        <div class="pf-main">
-          <div class="pf-thumbs" id="pfThumbs" role="group" aria-label="Photos in this shoot"></div>
-          <div class="pf-stage"><img id="pfImg" alt=""></div>
-          <div class="pf-side draft" id="pfSide">
-            <span class="mono st" id="pfState"></span>
-            <span class="mono lb">Caption</span><p id="pfCap"></p>
-            <span class="mono lb">Alt text</span><p id="pfAlt" class="sm"></p>
-            <span class="mono lb">Keywords</span><div class="keys" id="pfKeys"></div>
-            <div class="act"><button type="button" id="pfAccept">Accept</button><span class="mono who" id="pfWho"></span></div>
-          </div>
+        </svg></div>
         </div>
-        <figcaption class="mono">A coded demonstration with sample captions. Press Accept yourself, or let it run.</figcaption>
+        <figcaption class="mono">A coded stand-in for the Proof app, with sample captions. Press Accept yourself, or let it run.</figcaption>
       </figure>
       <div class="gate">
         <div data-r><span class="mono t">What the tool did</span><span>Drafts captions, alt text and keywords.</span></div>
@@ -1152,10 +1176,10 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 
 <section class="say wrap dark" id="say" aria-label="The tool suggests. A person decides.">
   <p class="dsp" aria-hidden="true"><span class="g" id="sayG">The tool suggests.</span><span class="r">A person <span class="u">decides.<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M1 6 C 20 2, 38 9, 58 5 S 88 3, 99 6"/></svg></span></span></p>
-  <div class="row"><a class="btn solid" href="https://ramidaud.com/contact/">Get in touch</a><a class="btn ghost" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></div>
+  <div class="row"><a class="btn accent" href="https://ramidaud.com/contact/">Get in touch</a><a class="btn ghost" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></div>
 </section>
 </main>
-<div class="fx light" id="story" hidden><div class="bar"><a class="back" id="storyBack" href="#work-writing">← Writing</a></div><div id="storyBody"></div></div>
+<div class="fx light" id="story" hidden><div class="bar darkband"><a class="back" id="storyBack" href="#work-writing">← Writing</a></div><div id="storyBody"></div></div>
 <!--STORIES-->
 <template id="tpl-ftc-001" data-cls="ftc-premise" data-back="#work-writing|Writing">
 <article class="story">
@@ -2126,7 +2150,8 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
     nav.classList.toggle("solid", y > 40);
-    nav.classList.toggle("onlight", Array.prototype.some.call(document.querySelectorAll(".light"), function (l) { var r = l.getBoundingClientRect(); return r.top < 70 && r.bottom > 40; }));
+    var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 70 && r.bottom > 40; };
+    nav.classList.toggle("onlight", Array.prototype.some.call(document.querySelectorAll(".light"), under) && !Array.prototype.some.call(document.querySelectorAll(".darkband"), under));
     if (reduce) return;
     var span = intro.offsetHeight - window.innerHeight, p = span > 0 ? clamp(y / span) : 1;
     var z = ease(clamp(p / 0.4));
@@ -2159,7 +2184,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   }
   if ("IntersectionObserver" in window && !reduce) {
     document.documentElement.classList.add("rv"); say.classList.add("arm");
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add("in"); if (e.target === logo) logo.classList.add("go"); if (e.target === say) sayGo(); io.unobserve(e.target); }); }, { rootMargin: "0px 0px -12% 0px" });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add("in"); if (e.target === say) sayGo(); io.unobserve(e.target); }); }, { rootMargin: "0px 0px -12% 0px" });
     Array.prototype.forEach.call(document.querySelectorAll("[data-r]"), function (el) { io.observe(el); }); io.observe(say);
     setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll("[data-r]"), function (el) { var b = el.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) el.classList.add("in"); }); }, 1200);
   } else { logo.classList.add("go"); }
@@ -2177,29 +2202,34 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     rail.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); nudge(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-1); } });
   });
 
-  /* Proof screen, rebuilt in code: the tool drafts, a person accepts, then it is written */
+  /* Proof screen, rebuilt in code after the real app: the tool drafts, a person accepts, then it is written */
   (function () {
-    var P = [["kent-00.jpg","Graduates celebrate as confetti falls at Kent State\u2019s fall commencement, Dec. 13, 2025.","Graduates in caps and gowns laugh under falling gold and blue confetti.",["commencement","graduates","celebration"]],["kent-02.jpg","A presenter works the console under the red-lit dome of the Kent State planetarium, Sept. 24, 2025.","People stand at a control console beneath a red dome dotted with stars.",["planetarium","astronomy","outreach"]],["kent-20.jpg","Members of the High-Powered Rocket Team watch the sky during a test launch, March 14, 2026.","Students in winter coats point upward in a field while one carries a rocket.",["rocket team","students","test launch"]],["kent-08.jpg","A bumblebee gathers pollen in the campus pollinator garden, Aug. 12, 2025.","Close view of a bumblebee on bright yellow flowers.",["pollinator garden","campus","nature"]],["kent-04.jpg","A hug and a bouquet of yellow flowers at homecoming, Oct. 11, 2025.","Two people embrace, one holding yellow flowers and a blue and gold sash.",["homecoming","alumni","tradition"]]];
-    var thumbs = $("pfThumbs"), img = $("pfImg"), side = $("pfSide"), st = $("pfState"), cap = $("pfCap"), alt = $("pfAlt"), keys = $("pfKeys"), acc = $("pfAccept"), who = $("pfWho"), count = $("pfCount");
+    var P = [["kent-00.jpg","Fall_Commencement_2992","Fall commencement","Kent State \u00b7 Dec. 13, 2025","Graduates celebrate as confetti falls at Kent State\u2019s fall commencement, Dec. 13, 2025.","Graduates in caps and gowns laugh under falling gold and blue confetti.",["Commencement","Graduates","Celebration"]],["kent-02.jpg","KSU_Planetarium_0030","Planetarium","Kent State \u00b7 Sept. 24, 2025","A presenter works the console under the red-lit dome of the Kent State planetarium, Sept. 24, 2025.","People stand at a control console beneath a red dome dotted with stars.",["Planetarium","Astronomy","Outreach"]],["kent-20.jpg","Rocket_Team_Test_Launch_02900","Rocket Team test launch","Kent State \u00b7 March 14, 2026","Members of the High-Powered Rocket Team watch the sky during a test launch, March 14, 2026.","Students in winter coats point upward in a field while one carries a rocket.",["Rocket Team","Students","Test launch"]],["kent-08.jpg","KSU_Pollinator_Garden_00659","Pollinator garden","Kent State \u00b7 Aug. 12, 2025","A bumblebee gathers pollen in the campus pollinator garden, Aug. 12, 2025.","Close view of a bumblebee on bright yellow flowers.",["Pollinator garden","Campus","Nature"]],["kent-04.jpg","Homecoming_2615","Homecoming","Kent State \u00b7 Oct. 11, 2025","A hug and a bouquet of yellow flowers at homecoming, Oct. 11, 2025.","Two people embrace, one holding yellow flowers and a blue and gold sash.",["Homecoming","Alumni","Tradition"]]];
+    var img = $("pfImg"), side = $("pfSide"), st = $("pfState"), cap = $("pfCap"), alt = $("pfAlt"), keys = $("pfKeys"), acc = $("pfAccept"), who = $("pfWho"), line = $("pfLine"), count = $("pfCount"), intro = $("logo");
     var at = 0, done = [], timers = [], running = false, seen = false;
     function later(f, ms) { timers.push(setTimeout(f, ms)); }
     function stop() { timers.forEach(clearTimeout); timers = []; }
-    function tally() { var n = done.filter(Boolean).length; count.textContent = n + " of " + P.length + " written"; }
+    function tally() { var n = done.filter(Boolean).length; count.textContent = P.length + " photos \u00b7 " + n + " written"; }
     function typeInto(el, text, ms, then) { if (reduce) { el.textContent = text; then && then(); return; } el.textContent = ""; var n = 0; (function tick() { n += 2; el.textContent = text.slice(0, n); if (n < text.length) later(tick, ms); else then && then(); })(); }
     function fillKeys(k) { keys.innerHTML = ""; k.forEach(function (w) { var sp = document.createElement("span"); sp.textContent = w; keys.appendChild(sp); }); }
+    function state(ok) { side.className = "pf-side " + (ok ? "accepted" : "draft"); st.textContent = ok ? "Written" : "Not written"; $("pfChip1").textContent = $("pfChip2").textContent = ok ? "Accepted" : "AI draft"; acc.disabled = ok; acc.textContent = ok ? "\u2713 Accepted" : "\u2713 Accept";
+      line.textContent = ok ? "Accepted by a person." : "Here\u2019s a draft."; who.textContent = ok ? "The caption, alt text and keywords are now in the sidecar file." : "Read it, fix anything, then accept. Nothing is written until you do."; $("pfWrite").textContent = ok ? "Written to XMP" : "Write to XMP"; }
     function show(n, auto) { stop(); at = n; var p = P[n];
-      Array.prototype.forEach.call(thumbs.children, function (b, j) { b.setAttribute("aria-current", String(j === n)); });
-      img.src = "ph/" + p[0]; img.alt = p[2];
-      if (done[n]) { side.className = "pf-side accepted"; st.textContent = "Written to the file"; cap.textContent = p[1]; alt.textContent = p[2]; fillKeys(p[3]); acc.disabled = true; acc.textContent = "Accepted"; who.textContent = "Checked by a person"; if (auto) later(next, 1500); return; }
-      side.className = "pf-side draft"; st.textContent = "AI draft \u00b7 not written"; acc.disabled = false; acc.textContent = "Accept"; who.textContent = "Nothing is saved yet"; alt.textContent = ""; keys.innerHTML = "";
-      typeInto(cap, p[1], 14, function () { typeInto(alt, p[2], 12, function () { fillKeys(p[3]); if (auto) later(function () { acc.classList.add("press"); later(function () { acc.classList.remove("press"); accept(true); }, 220); }, 1700); }); }); }
-    function accept(auto) { if (done[at]) return; stop(); var p = P[at]; cap.textContent = p[1]; alt.textContent = p[2]; fillKeys(p[3]); done[at] = true; thumbs.children[at].classList.add("done"); tally();
-      side.className = "pf-side accepted"; st.textContent = "Written to the file"; acc.disabled = true; acc.textContent = "Accepted"; who.textContent = "Checked by a person"; if (running) later(next, auto ? 1500 : 2200); }
-    function next() { var n = (at + 1) % P.length; if (done.filter(Boolean).length === P.length) { done = []; Array.prototype.forEach.call(thumbs.children, function (b) { b.classList.remove("done"); }); tally(); n = 0; } show(n, running); }
-    P.forEach(function (p, n) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Photo " + (n + 1) + ": " + p[2]); var im = document.createElement("img"); im.src = "ph/" + p[0]; im.alt = ""; im.loading = "lazy"; b.appendChild(im); b.addEventListener("click", function () { show(n, running); }); thumbs.appendChild(b); });
+      img.src = "ph/" + p[0]; img.alt = p[5]; $("pfName").textContent = p[1] + ".jpg"; $("pfSc").textContent = "Sidecar: " + p[1] + ".xmp"; $("pfJob").textContent = p[2]; $("pfJobS").textContent = p[3]; $("pfFile").textContent = p[1] + ".jpg"; $("pfPos").textContent = (n + 1) + " / " + P.length;
+      if (done[n]) { state(true); cap.textContent = p[4]; alt.textContent = p[5]; $("pfCnt").textContent = p[5].length + " characters"; fillKeys(p[6]); if (auto) later(next, 1500); return; }
+      state(false); alt.textContent = ""; keys.innerHTML = ""; $("pfCnt").textContent = "";
+      typeInto(cap, p[4], 14, function () { typeInto(alt, p[5], 12, function () { $("pfCnt").textContent = p[5].length + " characters"; fillKeys(p[6]); if (auto) later(function () { acc.classList.add("press"); later(function () { acc.classList.remove("press"); accept(true); }, 220); }, 1700); }); }); }
+    function accept(auto) { if (done[at]) return; stop(); var p = P[at]; cap.textContent = p[4]; alt.textContent = p[5]; $("pfCnt").textContent = p[5].length + " characters"; fillKeys(p[6]); done[at] = true; tally(); state(true); if (running) later(next, auto ? 1500 : 2200); }
+    function next() { var n = (at + 1) % P.length; if (done.filter(Boolean).length === P.length) { done = []; tally(); n = 0; } show(n, running); }
     acc.addEventListener("click", function () { accept(false); });
+    $("pfNext").addEventListener("click", function () { show((at + 1) % P.length, running); }); $("pfPrev").addEventListener("click", function () { show((at + P.length - 1) % P.length, running); });
     tally(); show(0, false);
-    if (!reduce && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { running = e.isIntersecting; if (running) { if (!seen) { seen = true; show(at, true); } else if (done[at]) later(next, 900); else show(at, true); } else stop(); }); }, { threshold: 0.35 }).observe($("pfd"));
+    if (reduce || !("IntersectionObserver" in window)) { intro.classList.add("out"); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { running = e.isIntersecting;
+      if (!running) { stop(); return; }
+      if (!seen) { seen = true; intro.classList.add("go"); later(function () { intro.classList.add("out"); show(0, running); }, 3900); }
+      else if (!intro.classList.contains("out")) { intro.classList.add("out"); show(at, true); }
+      else if (done[at]) later(next, 900); else show(at, true); }); }, { threshold: 0.35 }).observe($("pfd"));
   })();
 
   /* work hub: Photography, Writing, Projects */
@@ -2224,11 +2254,12 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
     var dark = /ftc-dark/.test(t.getAttribute("data-cls") || ""); storyEl.classList.toggle("light", !dark);
     Array.prototype.forEach.call(storyBody.querySelectorAll("img"), function (im) { if (im.closest("[data-shot]")) return; im.addEventListener("error", function () { var d = document.createElement("div"); d.className = "imgph"; d.setAttribute("role", "img"); d.setAttribute("aria-label", im.alt); d.textContent = "This image could not load here. " + im.alt; im.replaceWith(d); }); });
+    Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark"), function (el) { el.classList.add("darkband"); });
     if (FEAT[id]) FEAT[id](); return true; }
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); storyBody.innerHTML = ""; }
   function fromHash() { var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "";
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { inside.scrollIntoView(); return; } }
-    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; if (id) window.scrollTo(0, 0); else closeStory(); onScroll(); }
+    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(); if (id) window.scrollTo(0, 0); else closeStory(); onScroll(); }
     var w = /^#work-(\w+)$/.exec(h); if (w) { setTab(w[1]); $("work").scrollIntoView(); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) t.scrollIntoView(); } }
   window.addEventListener("hashchange", fromHash);
   var WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["https://ramidaud.com/#cosmos","All Framing the Cosmos"],"p":[["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won't Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who's actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that's where community is, that's where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There's a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I've never made a game. Here's a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/#writing","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
