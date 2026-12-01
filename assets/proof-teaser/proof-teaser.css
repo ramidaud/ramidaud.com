@@ -45,3 +45,34 @@
   .proof-teaser .pt-b1,.proof-teaser .pt-b2,.proof-teaser .pt-b3,.proof-teaser .pt-b4,.proof-teaser .pt-l1,.proof-teaser .pt-l2{opacity:0}
   .proof-teaser .pt-k{fill:var(--cobalt)}
 }
+
+/* ── Intro variant: plays once inside the case study's opening app window,
+   like the real launch splash, then fades to reveal the screenshot underneath. ── */
+.proof-intro{position:absolute;inset:26px 0 0 0;background:#111111;display:grid;place-items:center;pointer-events:none;
+  animation:pi-out 4.8s ease-out both}
+.proof-intro svg{width:100%;height:100%;display:block}
+.proof-intro .pi-a{animation:4.8s cubic-bezier(.2,.8,.2,1) both}
+.proof-intro .pi-burst{transform-box:fill-box;transform-origin:center}
+.proof-intro .pi-k{fill:#204FC7}
+.proof-intro .pi-t{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:20px;letter-spacing:.02em;fill:#B9B7B0;text-anchor:middle}
+.proof-intro .pi-b1{animation-name:pi-b1}.proof-intro .pi-b2{animation-name:pi-b2}.proof-intro .pi-b3{animation-name:pi-b3}.proof-intro .pi-b4{animation-name:pi-b4}
+@keyframes pi-b1{0%,4%{opacity:0}6%,10%{opacity:.9}14%,100%{opacity:0}}
+@keyframes pi-b2{0%,8%{opacity:0}10%,14%{opacity:.75}18%,100%{opacity:0}}
+@keyframes pi-b3{0%,12%{opacity:0}14%,18%{opacity:.6}22%,100%{opacity:0}}
+@keyframes pi-b4{0%,16%{opacity:0}18%,22%{opacity:.45}26%,100%{opacity:0}}
+.proof-intro .pi-s1{animation-name:pi-s1}.proof-intro .pi-s2{animation-name:pi-s2}
+@keyframes pi-s1{0%,20%{opacity:0;transform:translateY(4px)}28%,100%{opacity:1;transform:none}}
+@keyframes pi-s2{0%,23%{opacity:0;transform:translateY(4px)}31%,100%{opacity:1;transform:none}}
+.proof-intro .pi-k{animation-name:pi-k}
+@keyframes pi-k{0%,28%{opacity:0;transform:translateY(5px) scale(.96);fill:#F4F4F2}38%{opacity:1;transform:none;fill:#F4F4F2}46%,100%{opacity:1;transform:none;fill:#204FC7}}
+.proof-intro .pi-lock{animation-name:pi-lock}
+@keyframes pi-lock{0%,48%{transform:translateX(89.5px)}60%,100%{transform:none}}
+.proof-intro .pi-word{animation-name:pi-word}
+@keyframes pi-word{0%,50%{opacity:0;clip-path:inset(0 100% 0 0)}62%,100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.proof-intro .pi-t{animation-name:pi-t}
+@keyframes pi-t{0%,62%{opacity:0;transform:translateY(6px)}68%,100%{opacity:1;transform:none}}
+@keyframes pi-out{0%,84%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.proof-intro{display:none}}
+/* With JS, hold the intro until the window scrolls into view (it sits below the fold) */
+.js .proof-intro,.js .proof-intro .pi-a{animation-play-state:paused}
+.js .proof-intro.go,.js .proof-intro.go .pi-a{animation-play-state:running}
