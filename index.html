@@ -1507,6 +1507,27 @@ body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
 .intro.still { height: auto; }
 .intro.still .pin { position: relative; height: 100vh; height: 100svh; }
 .intro.still .lcv, .intro.still .cam, .intro.still .cparts { display: none !important; }
+
+.spx-fig { margin: clamp(32px, 4vw, 48px) 0 0; }
+.spx-fig img { display: block; width: 100%; height: auto; border-radius: 12px; background: #111; }
+.spx-fig figcaption, .spx-live figcaption { margin-top: 10px; font: 400 12px/1.55 var(--mono); letter-spacing: .02em; color: var(--ink-2); max-width: 90ch; }
+.spx-live { margin: clamp(40px, 5vw, 64px) 0 0; }
+.spx-live iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 14px; background: #0b0c0e; }
+.spx-live figcaption b { color: var(--ink); font-weight: 600; }
+@media (max-width: 600px) { .spx-live iframe { aspect-ratio: 4 / 5; } }
+
+/* the portrait reads as something to press: a speech badge, a label on hover, one gentle pulse on a first visit */
+.mark { position: relative; }
+.mark .badge { position: absolute; right: 2px; bottom: 2px; width: 15px; height: 15px; border-radius: 50%; background: #f2f1ec; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg); }
+.mark .badge svg { width: 9px; height: 9px; fill: #0b0c0e; }
+.nav.onlight .mark .badge { background: #1d1d1f; box-shadow: 0 0 0 2px #f5f5f7; } .nav.onlight .mark .badge svg { fill: #fff; }
+.mark .tip { position: absolute; left: 0; top: calc(100% + 8px); transform: translate(0, -4px); white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: #f2f1ec; color: #0b0c0e; font: 500 13px/1 var(--body); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; }
+.mark:hover .tip, .mark:focus-visible .tip, .mark.hello .tip { opacity: 1; transform: none; }
+.mark[aria-expanded="true"] .tip { opacity: 0 !important; }
+@keyframes markpulse { 0% { box-shadow: 0 0 0 1px rgba(242,241,236,.28), 0 0 0 0 rgba(242,241,236,.5); } 70% { box-shadow: 0 0 0 1px rgba(242,241,236,.28), 0 0 0 10px rgba(242,241,236,0); } 100% { box-shadow: 0 0 0 1px rgba(242,241,236,.28), 0 0 0 0 rgba(242,241,236,0); } }
+.mark.hello .av { animation: markpulse 1.6s var(--ease) 2; }
+@media (prefers-reduced-motion: reduce) { .mark.hello .av { animation: none; } .mark .tip { transition: none; } }
+@media (max-width: 600px) { .mark .tip { display: none; } }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -1516,7 +1537,7 @@ body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
 <body>
 <a class="skip" href="#practice">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
-  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="next/img/rami-avatar.jpg" alt="" width="28" height="28"></button><a class="name" href="#top">Rami Daud</a></span>
+  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="next/img/rami-avatar.jpg" alt="" width="28" height="28"><span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5z"/></svg></span><span class="tip" aria-hidden="true">Ask about my work</span></button><a class="name" href="#top">Rami Daud</a></span>
   <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
   <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
@@ -3577,6 +3598,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <li><span>04 · Clean</span><b>SuperSplat</b><p>A free browser tool. Draw a sphere around the subject and delete everything outside it.</p></li>
         <li><span>05 · Direct</span><b>Blender and Resolve</b><p>Level the ground, center the subject, grade it, then time the camera moves to music.</p></li>
       </ol>
+      <figure class="spx-fig">
+        <img src="assets/img/splat/14-camera-ring.jpg" width="1536" height="1024" loading="lazy" alt="A plot seen from above: 212 dots in two loops at two heights around a chair in the middle, each with a tick showing where the camera pointed.">
+        <figcaption>Looking straight down on the solve: every dot is one of my 212 frames, with a tick showing where the camera pointed. Two loops at two heights, and Abdel in his chair in the middle.</figcaption>
+      </figure>
       <p class="ftx-src">Gold marks what a tool did. Red marks where a person decided.</p>
     </div>
   </section>
@@ -3598,6 +3623,16 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <p>Processing time was the hard part. I shared a lower-resolution version because the full one would have overwhelmed my laptop.</p>
         <p>My first cut of the reel put the headline right across his face. Now I plan where the text goes before I plan the camera moves.</p>
       </div>
+    </div>
+    <div class="ftx-col">
+      <figure class="spx-live">
+        <iframe src="/work/splat/abe/" title="Abe as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom." loading="lazy" allow="fullscreen"></iframe>
+        <figcaption><b>Try it.</b> The real splat from the first test, running in your browser. Drag to turn him around, pinch or scroll to zoom. About 5 MB, loaded only when you press the button.</figcaption>
+      </figure>
+      <figure class="spx-fig">
+        <img src="assets/img/splat/14-dot-build.jpg" width="1536" height="1024" loading="lazy" alt="Abdel halfway built from dots, with the sweep line passing through him.">
+        <figcaption>Abdel halfway built from dots, with the sweep line passing through him. A shot from the reel, directed in Blender.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -4106,7 +4141,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   chat.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
 
   /* prototype options: typeface and opening photo */
-  $("mark").addEventListener("click", function () { if (chat.hidden) openChat($("mark")); else closeChat(); });
+  $("mark").addEventListener("click", function () { $("mark").classList.remove("hello"); if (chat.hidden) openChat($("mark")); else closeChat(); });
+  (function () { var seen = false; try { seen = localStorage.getItem("rd-ask-seen") === "1"; localStorage.setItem("rd-ask-seen", "1"); } catch (e) {}
+    if (!seen) { setTimeout(function () { $("mark").classList.add("hello"); setTimeout(function () { $("mark").classList.remove("hello"); }, 4200); }, 1600); } })();
   document.addEventListener("click", function (e) { if (!chat.hidden && !e.target.closest("#chat, #mark")) closeChat(true); });
   var PHOTOS = [
     ["m31", "Andromeda", "", "Andromeda Galaxy (M31) · Rami Daud"],
