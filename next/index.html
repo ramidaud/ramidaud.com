@@ -1305,6 +1305,10 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 #story[data-k="record"].fx .iotd2 summary { grid-template-columns: 40px minmax(0, 1fr) auto; } #story[data-k="record"].fx .iotd2 .dt { font: 500 12.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-2); white-space: nowrap; }
 @media (max-width: 640px) { #story[data-k="record"].fx .iotd2 summary { grid-template-columns: 32px minmax(0, 1fr); row-gap: 2px; padding: 8px 0; } #story[data-k="record"].fx .iotd2 .dt { grid-column: 2; } }
 @media (max-width: 420px) { .pf-bar .pill b { display: none; } }
+/* gallery controls stay in reach under the pinned Work bar; photo credit clear of Pixel's bubble */
+#wp-photography .gbar { position: sticky; top: 112px; z-index: 15; background: var(--bg); margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 0; }
+@media (max-width: 760px) { #wp-photography .gbar { position: static; margin: 28px 0 0; padding: 0; background: none; } }
+.credit { right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 </style>
 </head>
 <body>
