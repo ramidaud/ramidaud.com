@@ -1488,12 +1488,23 @@ html:not([data-mark]) .mk-a, html[data-mark="a"] .mk-a, html[data-mark="b"] .mk-
 .chat[hidden] { transform: translateY(-8px) scale(.97); }
 body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
 @media (max-width: 600px) { .chat { left: 8px; right: 8px; width: auto; top: 68px; max-height: calc(100svh - 84px); } }
+
+/* the portrait beside the name opens the panel */
+.mark .av, .mkslot .av { display: block; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(242, 241, 236, .28); transition: box-shadow .25s; }
+.mark:hover .av { box-shadow: 0 0 0 2px rgba(242, 241, 236, .6); }
+.mark[aria-expanded="true"] .av { box-shadow: 0 0 0 2px #f2f1ec; }
+.nav.onlight .mark .av { box-shadow: 0 0 0 1px rgba(29, 29, 31, .25); } .nav.onlight .mark[aria-expanded="true"] .av { box-shadow: 0 0 0 2px #1d1d1f; }
+.mkslot { background: none; } .mkslot .av { width: 36px; height: 36px; }
+/* opening: the Andromeda photo, still. No pinned scroll, no lens. */
+.intro.still { height: auto; }
+.intro.still .pin { position: relative; height: 100vh; height: 100svh; }
+.intro.still .lcv, .intro.still .cam, .intro.still .cparts { display: none !important; }
 </style>
 </head>
 <body>
 <a class="skip" href="#practice">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
-  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><svg class="mk mk-a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" class="ring"/><polygon class="rest" points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10"/><polygon class="open" points="12,4 18.9,8 18.9,16 12,20 5.1,16 5.1,8"/></svg><svg class="mk mk-b" viewBox="0 0 24 24" aria-hidden="true"><path class="rest" d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path class="open" d="M6 10V6h4M14 6h4v4M18 14v4h-4M10 18H6v-4"/><text class="rest t" x="12" y="15.4" text-anchor="middle">rd</text><circle class="open dot" cx="12" cy="12" r="1.7"/></svg><svg class="mk mk-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10.5a4 4 0 0 1 4-4h1.5"/><path d="M19 3v17"/><path class="bowl" d="M19 15.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0"/></svg><svg class="mk mk-d" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring2" cx="12" cy="12" r="9"/><circle class="core" cx="12" cy="12" r="3.4"/></svg></button><a class="name" href="#top">Rami Daud</a></span>
+  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="img/rami-avatar.jpg" alt="" width="28" height="28"></button><a class="name" href="#top">Rami Daud</a></span>
   <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
   <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
@@ -3744,7 +3755,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
 <button class="launch" id="launch" type="button" aria-expanded="false" aria-controls="chat"><span class="l">Ask Pixel</span><span class="pxl" id="px" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> about Rami's work</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Ask about Rami's work" hidden>
-  <header><span class="mkslot" aria-hidden="true"><svg class="mk mk-a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" class="ring"/><polygon class="rest" points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10"/><polygon class="open" points="12,4 18.9,8 18.9,16 12,20 5.1,16 5.1,8"/></svg><svg class="mk mk-b" viewBox="0 0 24 24" aria-hidden="true"><path class="rest" d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path class="open" d="M6 10V6h4M14 6h4v4M18 14v4h-4M10 18H6v-4"/><text class="rest t" x="12" y="15.4" text-anchor="middle">rd</text><circle class="open dot" cx="12" cy="12" r="1.7"/></svg><svg class="mk mk-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10.5a4 4 0 0 1 4-4h1.5"/><path d="M19 3v17"/><path class="bowl" d="M19 15.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0"/></svg><svg class="mk mk-d" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring2" cx="12" cy="12" r="9"/><circle class="core" cx="12" cy="12" r="3.4"/></svg></span><span class="pxl" id="px2" style="--s:.62;display:none" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b>Rami Daud</b><span>Ask about my work</span></div><button class="x" id="chatX" type="button" aria-label="Close">×</button></header>
+  <header><span class="mkslot" aria-hidden="true"><img class="av" src="img/rami-avatar.jpg" alt="" width="28" height="28"></span><span class="pxl" id="px2" style="--s:.62;display:none" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b>Rami Daud</b><span>Ask about my work</span></div><button class="x" id="chatX" type="button" aria-label="Close">×</button></header>
   <div class="body">
     <div class="a" aria-live="polite"><span class="mono q" id="aq"></span><p id="ap"></p><div class="ev" id="ae"></div></div>
     <div class="qs" id="qs" role="group" aria-label="Questions for Pixel"></div>
@@ -3761,7 +3772,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <div class="proto" id="proto">
   <div class="panel" id="protoP" hidden>
     <div class="grp"><span>Opening photo</span><div class="opts" id="optPhoto"></div></div>
-    <div class="grp"><span>Mark beside the name</span><div class="opts" id="optMark"></div></div>
   </div>
   <button type="button" id="protoB" aria-expanded="false" aria-controls="protoP">Try options</button>
 </div>
@@ -3811,6 +3821,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); } else Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { a.removeAttribute("aria-current"); });
     if (reduce) return;
     var span = intro.offsetHeight - window.innerHeight, p = span > 0 ? clamp(y / span) : 1;
+    if (intro.classList.contains("still")) { SC = S0; stg.style.transform = "none"; photo.style.clipPath = "none"; photo.style.opacity = "1"; cue.style.opacity = String(1 - clamp(y / 160)); return; }
     if (intro.classList.contains("lensmode")) {
       var fade = 1 - clamp(p / 0.1); lcv.style.opacity = String(clamp((p - 0.07) / 0.07)); SC = S0; stg.style.transform = "none"; stg.style.opacity = slFar.style.opacity = slNear.style.opacity = String(fade); if (fade > 0) starPaint();
       photo.style.clipPath = "none"; photo.style.opacity = "1";
@@ -4085,7 +4096,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   /* prototype options: typeface and opening photo */
   $("mark").addEventListener("click", function () { if (chat.hidden) openChat($("mark")); else closeChat(); });
   document.addEventListener("click", function (e) { if (!chat.hidden && !e.target.closest("#chat, #mark")) closeChat(true); });
-  group($("optMark"), [["a", "Iris"], ["b", "Viewfinder"], ["c", "Monogram"], ["d", "Gate dot"]], "rd-proto-mark", function (it) { document.documentElement.setAttribute("data-mark", it[0]); });
   var PHOTOS = [
     ["m31", "Andromeda", "", "Andromeda Galaxy (M31) · Rami Daud"],
     ["observatory", "Observatory", "50% 45%", "Kent State University Observatory, Nov. 18, 2026 · Rami Daud"],
@@ -4100,7 +4110,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function set(id) { items.forEach(function (it) { it.btn.setAttribute("aria-pressed", it[0] === id ? "true" : "false"); if (it[0] === id) apply(it); }); store(key, id); }
     set(cur);
   }
-  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); Array.prototype.forEach.call(copyFade, function (el) { el.style.opacity = ""; el.style.visibility = ""; }); photo.style.transform = ""; if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { camLoad(); stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
+  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", false); intro.classList.toggle("still", lay); Array.prototype.forEach.call(copyFade, function (el) { el.style.opacity = ""; el.style.visibility = ""; }); photo.style.transform = ""; if (typeof onScroll === "function") onScroll(); if (lay) { stg.style.transform = "none"; stg.style.opacity = slFar.style.opacity = slNear.style.opacity = "1"; photo.style.clipPath = "none"; photo.style.opacity = "1"; } else { camLoad(); stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
   var pb = $("protoB"), pp = $("protoP");
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
