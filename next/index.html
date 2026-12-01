@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root { --bg: #0b0c0e; --surface: #131518; --line: #24272c; --text: #f2f1ec; --muted: #a3a7ae; --soft: #c9ccd1; --accent: #ff5b3a; --gold: #e0b85a;
   --paper: #f5f5f7; --white: #ffffff; --ink: #1d1d1f; --ink-2: #5d5d63; --hair: #d6d6d9; --accent-ink: #c43a1c; --gold-ink: #7d5c12;
@@ -1322,7 +1322,7 @@ body.past .launch .l, body.reading .launch .l { display: none; }
 .launch:focus-visible { outline-offset: 6px; } .launch:focus:not(:focus-visible), .box button:focus:not(:focus-visible), .chat button:focus:not(:focus-visible) { outline: none; }
 /* Blender aperture lens: replaces the wireframe camera when the Andromeda opening is on */
 .photo .lcv { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
-.intro.lensmode .photo .lcv { display: block; } .intro.lensmode .cam, .intro.lensmode .cparts { visibility: hidden; }
+.intro.lensmode .photo .lcv { display: block; opacity: 0; } .intro.lensmode .cam, .intro.lensmode .cparts { visibility: hidden; }
 /* fixes from the 3:30 PM jury */
 .nav.solid { background: #0b0c0e; } .nav.onlight { background: #f5f5f7; }
 .sechead.stuck .in { background: #0b0c0e; } .sechead.stuck.lt .in { background: #f5f5f7; }
@@ -1335,13 +1335,34 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
 /* one Work header: tab row on the left, mono count on the right, one line of context below */
 .gtabs .gl { flex: none; min-height: 48px; display: inline-flex; align-items: center; color: var(--text); font: 500 17px/1 var(--body); letter-spacing: -.01em; box-shadow: inset 0 -2px 0 currentColor; }
 #wp-writing .gdesc, #wp-projects .gdesc, #wp-photography .gdesc { margin-top: 18px; }
+
+/* jury round, 5 PM */
+.pf-side .stt { background: rgba(255, 255, 255, .07); color: var(--soft); }
+.pf-side .act { margin-top: 4px; }
+#wp-photography .gbar { padding-bottom: 6px; box-shadow: 0 1px 0 var(--line), 0 -12px 0 var(--bg); }
+#story .darkband:not(.pixel .darkband) { margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; border-radius: 0 !important; padding-left: calc(50vw - 50%) !important; padding-right: calc(50vw - 50%) !important; }
+#story[data-k="record"].fx .subnav { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
+.intro.lensmode .photo { transition: none; }
+@media (max-width: 860px) { .intro.lensmode .photo.m31::after { background: linear-gradient(0deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,0) 30%); } }
+/* phone menu */
+.mtog { display: none; }
+@media (max-width: 600px) {
+  .nav .mtog { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px; margin-right: -12px; border: 0; background: none; color: inherit; font: 500 15px/1 var(--body); cursor: pointer; }
+  .nav .mtog i { display: block; width: 18px; height: 10px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+  .nav ul { display: none !important; }
+  .nav.open ul { display: grid !important; position: absolute; top: 100%; left: 0; right: 0; gap: 0; padding: 8px var(--pad) 16px; margin: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav.open ul a { display: flex; align-items: center; min-height: 52px; font-size: 20px; }
+  .nav.onlight.open ul { background: #f5f5f7; border-color: var(--hair); }
+  body.pfin .launch { opacity: 0; visibility: hidden; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#practice">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
   <a class="name" href="#top">Rami Daud</a>
-  <ul>
+  <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
+  <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
@@ -1384,10 +1405,11 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
             <div class="top"><div><b id="pfName"></b><span class="sc" id="pfSc"></span></div><span class="stt" id="pfState"></span></div>
             <div class="job"><span class="pxl" style="--s:.5" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b id="pfJob"></b><span class="s" id="pfJobS"></span></div></div>
             <div class="hint"><b id="pfLine"></b><span id="pfWho"></span></div>
-            <div class="act"><button type="button" id="pfAccept">Accept</button></div>
+            
             <span class="lb">Caption <i class="chip" id="pfChip1"></i></span><p class="fld" id="pfCap"></p>
             <span class="lb">Alt text <i class="chip" id="pfChip2"></i></span><p class="fld sm" id="pfAlt"></p><span class="cnt" id="pfCnt"></span>
             <span class="lb">Keywords</span><div class="keys" id="pfKeys"></div>
+            <div class="act"><button type="button" id="pfAccept">Accept</button></div>
             <div class="wx" id="pfWrite"></div>
           </div>
           <div class="logo rev" id="logo" aria-hidden="true"><svg viewBox="0 0 640 300" aria-hidden="true">
@@ -1505,7 +1527,7 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
 </div>
   <div class="wrap reach">
     <p class="ab-sub">Write to me about AI adoption and training for communications teams, photography or science communication.</p>
-    <div class="row"><a class="btn accent" href="https://ramidaud.com/contact/">Send a message</a><a class="btn ghost" href="mailto:ramidaud@me.com">ramidaud@me.com</a><a class="btn ghost" href="https://midlifesurvivors.com/" target="_blank" rel="noopener">Midlife Survivors<span class="sr"> (opens in a new window)</span></a></div>
+    <div class="row"><a class="btn accent" href="https://ramidaud.com/contact/">Send a message</a><a class="btn ghost" href="mailto:ramidaud@me.com">ramidaud@me.com</a><a class="btn ghost" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé (PDF)</a></div>
   </div>
 </section>
 </main>
@@ -3347,16 +3369,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= 8); h.classList.toggle("gone", pb.bottom < 64 + h.offsetHeight + 60); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (cur && h.classList.contains("stuck")) cur.setAttribute("aria-current", "true"); } });
-      var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) here = id; });
+      var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.25) here = id; });
       Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); } else Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { a.removeAttribute("aria-current"); });
     if (reduce) return;
     var span = intro.offsetHeight - window.innerHeight, p = span > 0 ? clamp(y / span) : 1;
     if (intro.classList.contains("lensmode")) {
-      var fade = 1 - clamp(p / 0.14); SC = S0; stg.style.transform = "none"; stg.style.opacity = slFar.style.opacity = slNear.style.opacity = String(fade); if (fade > 0) starPaint();
+      var fade = 1 - clamp(p / 0.1); lcv.style.opacity = String(clamp((p - 0.07) / 0.07)); SC = S0; stg.style.transform = "none"; stg.style.opacity = slFar.style.opacity = slNear.style.opacity = String(fade); if (fade > 0) starPaint();
       photo.style.clipPath = "none"; photo.style.opacity = "1";
       cue.style.opacity = String(1 - clamp(p / 0.08)); credit.style.opacity = String(1 - clamp(p / 0.2));
-      LFADE = fade; var cf = 1 - clamp((p - 0.62) / 0.24); copyEl.style.opacity = String(cf); copyEl.style.visibility = cf > 0 ? "" : "hidden";
-      lgo(clamp((p - 0.02) / 0.9) * (LN - 1)); return; }
+      LFADE = fade; var cf = 1 - clamp((p - 0.62) / 0.24); Array.prototype.forEach.call(copyFade, function (el) { el.style.opacity = String(cf); el.style.visibility = cf > 0 ? "" : "hidden"; });
+      LSHARP = clamp((p - 0.84) / 0.12); photo.style.transform = innerWidth <= 860 ? "translateY(" + (27 * clamp((p - 0.55) / 0.35)) + "svh)" : "";
+      lgo(clamp((p - 0.02) / 0.9) * (LN - 1)); if (!lrun) ldraw(lcur); return; }
     var z = ease(clamp(p / 0.4));
     base = F0 + Math.round(clamp((p - 0.4) / 0.6) * (N - 1 - F0));
     var t = clamp((base - F0) / 7), r = cv.getBoundingClientRect(), pr = photo.parentElement.getBoundingClientRect();
@@ -3372,7 +3395,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     want = Math.max(F0, Math.min(N - 1, base + (base > F0 ? lean : 0))); draw(want);
     parts.style.opacity = String(clamp((p - 0.8) / 0.15));
   }
-  var LN = 44, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lcur = -1, lrun = false, lloaded = false, LFADE = 1, copyEl = document.querySelector(".intro .copy");
+  var LN = 44, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lcur = -1, lrun = false, lloaded = false, LFADE = 1, LSHARP = 0, copyEl = document.querySelector(".intro .copy"), copyFade = copyEl ? copyEl.querySelectorAll(":scope > :not(.row)") : [], lsharp = new Image(); lsharp.decoding = "async";
   /* the source frames are 1120 px wide, so a 1x canvas loses nothing and fills far fewer pixels */
   function lsize() { var r = lcv.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height)); if (lcv.width !== w || lcv.height !== h) { lcv.width = w; lcv.height = h; lshown = ""; } }
   function lready(i) { var im = limgs[i]; return im && im._ok ? im : null; }
@@ -3382,13 +3405,16 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   /* draw a fractional frame: the frame below, with the next one blended over it */
   function ldraw(f) { lwant = f; if (f < 0) return; var i0 = Math.floor(f), i1 = Math.min(LN - 1, i0 + 1), a = f - i0, A = lready(i0), B = lready(i1);
     if (!A || !B) { A = lnear(Math.round(f)); B = null; a = 0; } if (!A) return;
-    var key = A.src + "|" + (B ? B.src : "") + "|" + Math.round(a * 24) + "|" + lcv.width + "x" + lcv.height; if (key === lshown) return; lshown = key;
-    lctx.fillStyle = "#000"; lctx.fillRect(0, 0, lcv.width, lcv.height); lput(A, 1); if (B && a > 0.02) lput(B, a); }
+    var key = A.src + "|" + (B ? B.src : "") + "|" + Math.round(a * 24) + "|" + Math.round(LSHARP * 40) + "|" + lcv.width + "x" + lcv.height; if (key === lshown) return; lshown = key;
+    lctx.fillStyle = "#000"; lctx.fillRect(0, 0, lcv.width, lcv.height); lput(A, 1); if (B && a > 0.02) lput(B, a);
+    /* last stretch: the lens racks into focus on the real Proof screen */
+    if (LSHARP > 0 && lsharp.complete && lsharp.naturalWidth) { var cw = lcv.width, ch = lcv.height, k = Math.max(cw / lsharp.naturalWidth, ch / lsharp.naturalHeight), w = lsharp.naturalWidth * k, h = lsharp.naturalHeight * k;
+      if ("filter" in lctx) lctx.filter = "blur(" + ((1 - LSHARP) * 10).toFixed(1) + "px)"; lctx.globalAlpha = LSHARP; lctx.drawImage(lsharp, (cw - w) / 2, (ch - h) / 2, w, h); lctx.globalAlpha = 1; if ("filter" in lctx) lctx.filter = "none"; } }
   /* ease toward the scroll position instead of jumping to it */
   var ltarget = 0;
   function lstep() { var d = ltarget - lcur; if (lcur < 0 || Math.abs(d) < 0.02) lcur = ltarget; else lcur += d * 0.2; ldraw(lcur); if (lcur !== ltarget) requestAnimationFrame(lstep); else lrun = false; }
   function lgo(f) { ltarget = f; if (!lrun) { lrun = true; requestAnimationFrame(lstep); } }
-  function lload() { if (lloaded) return; lloaded = true; lsize(); var order = [0];
+  function lload() { if (lloaded) return; lloaded = true; lsize(); lsharp.onload = function () { lshown = ""; ldraw(lcur); }; lsharp.src = "img/proof-grid.jpg"; var order = [0];
     [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < LN; i += st) if (order.indexOf(i) < 0) order.push(i); });
     order.forEach(function (i) { var im = new Image(); im.decoding = "async"; im.src = "lens/" + (i < 10 ? "0" : "") + i + ".jpg"; limgs[i] = im;
       var done = function () { im._ok = im.naturalWidth > 0; lshown = ""; ldraw(lcur < 0 ? lwant : lcur); };
@@ -3436,6 +3462,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     rail.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); nudge(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-1); } });
   });
 
+
+  /* phone menu */
+  (function () { var b = $("mtog"); if (!b) return; function set(o) { nav.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); }
+    b.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("#navList a")) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); b.focus(); } });
+    window.addEventListener("hashchange", function () { set(false); }); })();
+  /* Pixel steps aside while the Proof screen is on a phone screen */
+  if ("IntersectionObserver" in window && $("pfd")) new IntersectionObserver(function (es) { es.forEach(function (e) { document.body.classList.toggle("pfin", e.isIntersecting); }); }, { threshold: 0.15 }).observe($("pfd"));
   /* Proof screen, rebuilt in code after the real app: the tool drafts, a person accepts, then it is written */
   (function () {
     var P = [["obs-rd-0058.jpg", "rd-0058", "Observatory night", "Kent State \u00b7 Nov. 18, 2026", "A stargazer steadies the main telescope at the Kent State University Observatory on Nov. 18, 2026.", "A person in a dark jacket looks into the eyepiece of a large blue telescope inside a white observatory dome lit by warm lights.", ["Astronomy", "Telescope", "Stargazing"]], ["obs-rd-0128.jpg", "rd-0128", "Observatory night", "Kent State \u00b7 Nov. 18, 2026", "A stargazer smiles while focusing the telescope, with the moon visible through the open dome.", "A smiling person in glasses adjusts a large black telescope; a bright moon shows through the open slit of the dome above.", ["Astronomy", "Telescope", "Moon"]], ["obs-rd-0236.jpg", "rd-0236", "Observatory night", "Kent State \u00b7 Nov. 18, 2026", "Under red light that protects night vision, a stargazer tends the telescope inside the observatory dome.", "A dome glows deep red as a person stands beside a telescope on a concrete pier.", ["Astronomy", "Telescope", "Red light"]], ["obs-rd-0270.jpg", "rd-0270", "Observatory night", "Kent State \u00b7 Nov. 18, 2026", "Phone to the eyepiece, a stargazer captures the night sky under the dome's red light.", "Under red light, a person in a hood holds a phone up to a telescope eyepiece, the screen glowing.", ["Astronomy", "Telescope", "Smartphone"]], ["obs-rd-0405.jpg", "rd-0405", "Observatory night", "Kent State \u00b7 Nov. 18, 2026", "Light washes the observatory dome as the telescope aims through the slit.", "An orange-lit observatory dome with a tall open slit; a telescope below points up toward the sky.", ["Astronomy", "Telescope", "Dome"]]];
@@ -3609,7 +3644,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function set(id) { items.forEach(function (it) { it.btn.setAttribute("aria-pressed", it[0] === id ? "true" : "false"); if (it[0] === id) apply(it); }); store(key, id); }
     set(cur);
   }
-  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); if (copyEl) { copyEl.style.opacity = ""; copyEl.style.visibility = ""; } if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
+  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); Array.prototype.forEach.call(copyFade, function (el) { el.style.opacity = ""; el.style.visibility = ""; }); photo.style.transform = ""; if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
   var pb = $("protoB"), pp = $("protoP");
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
