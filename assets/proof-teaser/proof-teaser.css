@@ -42,6 +42,6 @@
 .proof-teaser:hover .pt-a,.proof-teaser:focus-within .pt-a{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   .proof-teaser .pt-a{animation:none}
-  .proof-teaser .pt-burst,.proof-teaser .pt-l1,.proof-teaser .pt-l2{opacity:0}
+  .proof-teaser .pt-b1,.proof-teaser .pt-b2,.proof-teaser .pt-b3,.proof-teaser .pt-b4,.proof-teaser .pt-l1,.proof-teaser .pt-l2{opacity:0}
   .proof-teaser .pt-k{fill:var(--cobalt)}
 }
