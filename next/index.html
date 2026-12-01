@@ -1071,7 +1071,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (max-width: 380px) { .nav { gap: 8px; padding-left: 12px; padding-right: 12px; } .nav ul { font-size: 13px; gap: 9px; } .nav .name { font-size: 15px; } }
 /* section headers: large as they scroll in, compact once pinned under the menu */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sect { scroll-margin-top: 64px; } #proof, #more, #approach, #bio, #glance { scroll-margin-top: 128px; }
+.sect { scroll-margin-top: 64px; } #proof, #more, #approach, #bio, #glance { scroll-margin-top: 112px; }
 .sechead { position: sticky; top: 64px; z-index: 20; height: clamp(104px, 12vw, 164px); pointer-events: none; }
 .sechead .in { pointer-events: auto; box-sizing: border-box; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding: 0 max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 16px; border-bottom: 1px solid transparent; transition: height .45s var(--ease), background .3s, border-color .3s, padding .45s var(--ease); }
 .sechead .st { margin: 0; max-width: none; font: var(--dw) clamp(40px, 6vw, 88px)/1 var(--display); letter-spacing: var(--dt); color: var(--text); white-space: nowrap; transition: font-size .45s var(--ease), color .3s; }
@@ -1322,6 +1322,13 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 /* Blender aperture lens: replaces the wireframe camera when the Andromeda opening is on */
 .photo .lcv { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 .intro.lensmode .photo .lcv { display: block; } .intro.lensmode .cam, .intro.lensmode .cparts { visibility: hidden; }
+/* fixes from the 3:30 PM jury */
+.nav.solid { background: #0b0c0e; } .nav.onlight { background: #f5f5f7; }
+.sechead.stuck .in { background: #0b0c0e; } .sechead.stuck.lt .in { background: #f5f5f7; }
+.nav { padding-left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); }
+body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); padding-right: max(var(--pad), calc((100vw - 1120px) / 2)); }
+.portrait .ph { filter: grayscale(1) contrast(1.05) brightness(.92); }
+#approach { background: var(--bg); color: var(--text); }
 </style>
 </head>
 <body>
@@ -1353,7 +1360,7 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 </header>
 
 <main>
-<div class="sect" id="practice">
+<div class="sect light" id="practice">
 <div class="sechead" data-spy><div class="in"><h2 class="st">AI in practice</h2><nav class="subs" aria-label="In AI in practice"><a href="#proof">Proof</a><a href="#more">More AI work</a><a href="#approach">How I lead change</a></nav></div></div>
 <div class="light">
   <section class="plead" id="proof" aria-labelledby="proofH">
@@ -3262,7 +3269,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </div></div>
 </template>
 <!--END-STORIES-->
-<footer><div class="wrap mono"><span>Rami Daud · Kent, Ohio</span><span>Preview · built with Claude · checked by a person</span></div></footer>
+<footer><div class="wrap mono"><span>Rami Daud · Kent, Ohio</span><span>Built with Claude · checked by a person</span></div></footer>
 
 <button class="launch" id="launch" type="button" aria-expanded="false" aria-controls="chat"><span class="l">Ask Pixel</span><span class="pxl" id="px" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> about Rami's work</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Ask Pixel about Rami's work" hidden>
@@ -3310,6 +3317,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   var lights = Array.prototype.slice.call(document.querySelectorAll(".light"));
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function ease(x) { return 1 - Math.pow(1 - x, 3); }
+  function toneAt(x, y) { var els = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+    for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.closest(".nav, .sechead, .launch, .proto, .chat, .box")) continue;
+      var m = el.closest(".light, .dark, .darkband, .intro"); return !!(m && m.classList.contains("light") && !m.classList.contains("darkband")); }
+    return false; }
   var heads = document.querySelectorAll(".sechead"), mainEl = document.querySelector("main"), SECTS = ["practice", "work", "about", "contact"];
   var stg = $("stg"), slFar = $("slFar"), slNear = $("slNear"), S0 = 1.35, SC = S0;
   function update() {
@@ -3317,10 +3328,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var y = window.scrollY || window.pageYOffset; if (typeof starLoop === "function" && y < intro.offsetHeight) starLoop();
     nav.classList.toggle("solid", y > 40); document.body.classList.toggle("past", y > innerHeight * 0.6);
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
-    nav.classList.toggle("onlight", Array.prototype.some.call(document.querySelectorAll(".light"), under) && !Array.prototype.some.call(document.querySelectorAll(".darkband"), under));
+    var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); nav.classList.toggle("onlight", toneAt(innerWidth / 2, below + 2));
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
       Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= 8); h.classList.toggle("gone", pb.bottom < 64 + h.offsetHeight + 60); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
-        h.classList.toggle("lt", Array.prototype.some.call(lights, function (l) { if (l.offsetParent === null) return false; var b = l.getBoundingClientRect(); return b.top <= py && b.bottom > py; }));
+        h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (cur && h.classList.contains("stuck")) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) here = id; });
       Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); } else Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { a.removeAttribute("aria-current"); });
