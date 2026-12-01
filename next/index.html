@@ -1055,15 +1055,56 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story.fx .story .col p a, #story[data-k="case"].fx .pf p:not(.try) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 #story.fx .imgph { display: grid; place-items: center; text-align: center; gap: 8px; min-height: 240px; padding: 24px; border: 1px dashed #8d939b; border-radius: 14px; color: #8d939b; font: 500 12px/1.5 var(--mono); letter-spacing: .06em; }
 
+
+/* bigger menu at the top of the page, compact once you scroll */
+@media (min-width: 761px) {
+  .nav { transition: background .3s, border-color .3s, padding .45s var(--ease); } .nav .name, .nav ul { transition: font-size .45s var(--ease); }
+  body:not(.reading) .nav:not(.solid) { padding-top: 22px; padding-bottom: 22px; } body:not(.reading) .nav:not(.solid) .name { font-size: 26px; } body:not(.reading) .nav:not(.solid) ul { font-size: 19px; }
+}
+.nav li a[aria-current="true"] { color: #fff; box-shadow: inset 0 -1px 0 currentColor; } .nav.onlight li a[aria-current="true"] { color: #000; }
+@media (max-width: 460px) { .nav ul { font-size: 14px; gap: 11px; } .nav .name { font-size: 16px; } }
+@media (max-width: 380px) { .nav { gap: 8px; padding-left: 12px; padding-right: 12px; } .nav ul { font-size: 13px; gap: 9px; } .nav .name { font-size: 15px; } }
+/* section headers: large as they scroll in, compact once pinned under the menu */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sect { scroll-margin-top: 64px; } #proof, #more, #approach, #bio, #glance { scroll-margin-top: 128px; }
+.sechead { position: sticky; top: 64px; z-index: 20; height: clamp(104px, 12vw, 164px); pointer-events: none; }
+.sechead .in { pointer-events: auto; box-sizing: border-box; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding: 0 max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 16px; border-bottom: 1px solid transparent; transition: height .45s var(--ease), background .3s, border-color .3s, padding .45s var(--ease); }
+.sechead .st { margin: 0; max-width: none; font: var(--dw) clamp(40px, 6vw, 88px)/1 var(--display); letter-spacing: var(--dt); color: var(--text); white-space: nowrap; transition: font-size .45s var(--ease), color .3s; }
+.sechead .subs { display: flex; align-items: flex-end; gap: 0 clamp(16px, 2.4vw, 34px); min-width: 0; overflow-x: auto; scrollbar-width: none; } .sechead .subs::-webkit-scrollbar { display: none; }
+.sechead .subs a, .sechead .subs button { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; white-space: nowrap; text-decoration: none; font: 500 clamp(17px, 1.7vw, 24px)/1 var(--body); letter-spacing: -.01em; color: #8a9099; transition: font-size .45s var(--ease), color .2s; }
+.sechead .subs a:hover, .sechead .subs button:hover { color: #c9ccd1; } .sechead .subs [aria-current="true"], .sechead .subs [aria-selected="true"] { color: var(--text); box-shadow: inset 0 -1px 0 currentColor; }
+.sechead.lt .st { color: var(--ink); } .sechead.lt .subs a, .sechead.lt .subs button { color: #77777d; } .sechead.lt .subs a:hover, .sechead.lt .subs button:hover { color: #3a3a3f; } .sechead.lt .subs [aria-current="true"], .sechead.lt .subs [aria-selected="true"] { color: var(--ink); }
+.sechead.stuck .in { height: 48px; align-items: center; padding-bottom: 0; background: rgba(11, 12, 14, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+.sechead.stuck.lt .in { background: rgba(245, 245, 247, .94); border-bottom-color: var(--hair); }
+.sechead.stuck .st { font-size: 15.5px; letter-spacing: -.01em; } .sechead.stuck .subs { align-items: center; } .sechead.stuck .subs a, .sechead.stuck .subs button { font-size: 14.5px; }
+#work > .wrap { padding-top: clamp(20px, 3vw, 40px); } #practice > .light > .plead:first-child { padding-top: clamp(40px, 5vw, 72px); }
+@media (max-width: 760px) {
+  .sechead { height: 116px; } .sechead .in { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 2px; padding-bottom: 8px; }
+  .sechead .st { font-size: 40px; } .sechead .subs { max-width: 100%; align-self: stretch; gap: 0 18px; } .sechead .subs a, .sechead .subs button { font-size: 16px; }
+  .sechead.stuck .in { height: 46px; justify-content: center; } .sechead.stuck .st { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nav, .nav .name, .nav ul, .sechead .in, .sechead .st, .sechead .subs a, .sechead .subs button { transition: none; } }
+/* about and contact */
+#about { padding-bottom: clamp(80px, 11vw, 150px); }
+.ab-lead { margin: clamp(20px, 3vw, 40px) 0 0; font: var(--dw) clamp(34px, 4.6vw, 68px)/1.04 var(--display); letter-spacing: var(--dt); max-width: 18ch; } .ab-lead .se { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.015em; color: var(--accent); }
+.ab-sub { margin: 18px 0 0; max-width: 46ch; color: var(--soft); font-size: clamp(18px, 1.5vw, 21px); }
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: clamp(36px, 5vw, 64px); }
+.portrait { margin: 0; position: sticky; top: 132px; } .portrait .develop { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #111; cursor: pointer; border-radius: 22px; overflow: hidden; aspect-ratio: 900 / 1124; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .6s var(--ease); } .portrait .ph { opacity: 0; }
+.portrait .develop:hover .ph, .portrait .develop[aria-pressed="true"] .ph { opacity: 1; }
+.portrait figcaption { margin-top: 12px; font-size: 12px; letter-spacing: .04em; color: var(--muted); line-height: 1.5; } .portrait .cap-p { display: none; } .portrait:has(.develop[aria-pressed="true"]) .cap-w { display: none; } .portrait:has(.develop[aria-pressed="true"]) .cap-p { display: inline; }
+.bio p { margin: 0 0 18px; max-width: 62ch; color: var(--soft); } .bio p.first { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; letter-spacing: -.02em; color: var(--text); max-width: 30ch; margin-bottom: 26px; }
+.bio p a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 30px 0 0; border-top: 1px solid var(--line); } .glance div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.glance dt { font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); } .glance dd { margin: 4px 0 0; font-size: 16px; color: var(--text); }
+.bio .row, .reach .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+.reach { text-align: center; padding-bottom: clamp(80px, 10vw, 140px); } .reach .ab-sub { margin: 0 auto; } .reach .row { justify-content: center; }
+#contact .say { padding: clamp(40px, 6vw, 90px) 0 clamp(44px, 6vw, 80px); }
+@media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } .portrait { position: static; max-width: 280px; } .about .bio { order: -1; } .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* work hub */
-.wtabs { display: flex; flex-wrap: wrap; gap: 2px clamp(18px, 3vw, 40px); margin-bottom: 8px; }
-.wtabs button { padding: 4px 0; min-height: 48px; border: 0; background: none; cursor: pointer; font: var(--dw) clamp(34px, 5.4vw, 78px)/1.02 var(--display); letter-spacing: var(--dt); color: #565b63; transition: color .25s; }
-.wtabs button:hover { color: #9aa0a8; } .wtabs button[aria-selected="true"] { color: var(--text); }
 [role="tabpanel"][hidden] { display: none; }
 #work { transition: background .45s var(--ease), color .45s var(--ease); }
-#work.light { padding-top: clamp(64px, 8vw, 110px) !important; margin-top: calc(clamp(64px, 8vw, 110px) * -1); }
 .light .eyebrow { color: var(--gold-ink); }
-.light .wtabs button { color: #b3b3b9; } .light .wtabs button:hover { color: #7c7c83; } .light .wtabs button[aria-selected="true"] { color: var(--ink); }
 .light .gtabs button { border-color: #b9b9be; color: var(--ink-2); } .light .gtabs button:hover { border-color: var(--ink); color: var(--ink); } .light .gtabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .light .gdesc { color: var(--ink-2); }
 .light .list a { grid-template-columns: 110px minmax(0, 1fr) auto; } .light .list b { font-size: clamp(24px, 2.8vw, 38px); }
@@ -1191,8 +1232,8 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
   <ul>
     <li><a href="#practice">AI in practice</a></li>
     <li><a href="#work">Work</a></li>
-    <li><a href="https://ramidaud.com/#about">About</a></li>
-    <li><a href="#say">Contact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -1213,7 +1254,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 </header>
 
 <main>
-<div class="light" id="practice">
+<div class="sect" id="practice">
+<div class="sechead" data-spy><div class="in"><h2 class="st">AI in practice</h2><nav class="subs" aria-label="In AI in practice"><a href="#proof">Proof</a><a href="#more">More AI work</a><a href="#approach">How I lead change</a></nav></div></div>
+<div class="light">
   <section class="plead" id="proof" aria-labelledby="proofH">
     <div class="wrap">
       <span class="mono k" data-r>AI in practice · Case study · Team test</span>
@@ -1267,7 +1310,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
       </div>
     </div>
   </section>
-  <section class="more" aria-labelledby="moreH">
+  <section class="more" id="more" aria-labelledby="moreH">
     <div class="wrap head"><h3 id="moreH">More AI in practice</h3><div class="arrows" data-for="rail"><span class="mono count" aria-hidden="true"></span><button type="button" class="pv" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="nx" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     <div class="rail" id="rail" tabindex="0" aria-label="More work, scrolls sideways">
       <a class="card" href="#story-ace"><div class="im"><img src="img/ace.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard." style="object-position:0 0" loading="lazy"></div><div class="tx"><span class="mono k">Case study · User testing</span><b>ACE: approval is design work</b><span class="d">A student morning brief inside FlashLine.</span><span class="go">Read the case study</span></div></a>
@@ -1290,15 +1333,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
     </div>
   </div>
 </section>
+</div>
 
-<section class="sec dark" id="work" aria-labelledby="workH" style="padding-top:0">
-  <div class="wrap">
-    <h2 id="workH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Work</h2>
-    <div class="wtabs" id="wtabs" role="tablist" aria-label="Work" data-r style="--i:1">
+<section class="sec dark sect" id="work" aria-labelledby="workH" style="padding-top:0">
+  <div class="sechead"><div class="in"><h2 class="st" id="workH">Work</h2><div class="subs" id="wtabs" role="tablist" aria-label="Work">
       <button type="button" role="tab" id="wt-photography" aria-controls="wp-photography" aria-selected="true">Photography</button>
       <button type="button" role="tab" id="wt-writing" aria-controls="wp-writing" aria-selected="false">Writing</button>
       <button type="button" role="tab" id="wt-projects" aria-controls="wp-projects" aria-selected="false">Projects</button>
-    </div>
+  </div></div></div>
+  <div class="wrap">
     <div id="wp-photography" role="tabpanel" aria-labelledby="wt-photography">
     <div class="gbar"><div class="gtabs" id="gtabs" role="tablist" aria-label="Photo galleries"></div>
       <div class="gctl"><div class="gview" role="group" aria-label="Gallery layout"><button type="button" id="vStrip" aria-pressed="true">Filmstrip</button><button type="button" id="vGrid" aria-pressed="false">Tiles</button></div>
@@ -1322,9 +1365,35 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
   </div>
 </section>
 
-<section class="say wrap dark" id="say" aria-label="The tool suggests. A person decides.">
+<section class="sect dark" id="about" aria-labelledby="aboutH">
+  <div class="sechead" data-spy><div class="in"><h2 class="st" id="aboutH">About</h2><nav class="subs" aria-label="In About"><a href="#bio">Bio</a><a href="#glance">At a glance</a><a href="https://ramidaud.com/#record">Full record</a><a href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></nav></div></div>
+  <div class="wrap">
+    <p class="ab-lead" data-r>Much of my work is driven by <span class="se">curiosity.</span></p>
+    <p class="ab-sub" data-r style="--i:1">About how people learn, how discoveries happen, and how images shape the way we understand the world.</p>
+    <div class="about">
+      <figure class="portrait" data-r><button type="button" class="develop" id="develop" aria-pressed="false" aria-label="Show the photograph"><img class="wire" src="img/rami-profile-wire.jpg" alt="Wireframe line drawing of Rami Daud in profile, bearded, drawn in blue mesh lines on graph paper." width="900" height="1124" loading="lazy"><img class="ph" src="img/rami-profile-photo.jpg" alt="Studio portrait of Rami Daud in profile, in silhouette against a blue and pink gradient." width="900" height="1124" loading="lazy"></button><figcaption class="mono"><span class="cap-w">Rami Daud, profile. Drawn from a studio portrait. Hover or tap for the photograph.</span><span class="cap-p">The studio portrait the drawing was made from.</span></figcaption></figure>
+      <div class="bio" id="bio" data-r style="--i:1">
+        <p class="first">I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it.</p>
+        <p>At Kent State's University Communications and Marketing, I'm the senior photographer and, informally, the person colleagues come to about AI. Leadership gave me room to try tools on our real work, so that's where every recommendation starts. When something holds up, I write down how to use it, where a person has to check it, and when to leave it alone. Then I share it one colleague at a time, beginning with the tools that save the most effort. The meeting transcription tool I tested first is now part of a colleague's routine too.</p>
+        <p>Right now that work includes an <a href="#story-proof">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="#story-prompt-to-publish">field guide</a> and <a href="#story-quote-kit">workshop kit</a> on checking AI-generated quotes, and a panel at the UPAA symposium in June 2026 on how AI is changing the role of photographers and communications teams.</p>
+        <p>The foundation is twenty years of photography and video: four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, freelance work for the Associated Press, AFP and Cleveland Magazine, and <a href="#work-writing">Framing the Cosmos</a>, my writing on how space images shape what the public believes. That background is why I approach AI the way I do. I know how long it takes to earn an audience's trust in an image, and how fast it can go.</p>
+        <p>I'm working on an MS in Emerging Media and Technology at Kent State.</p>
+        <dl class="glance" id="glance"><div><dt>Now</dt><dd>Senior Photographer, Kent State UCM</dd></div><div><dt>Role</dt><dd>Informal AI lead for the team</dd></div><div><dt>Before</dt><dd>Digital Imaging Specialist, NASA Glenn</dd></div><div><dt>Camera</dt><dd>20+ years</dd></div><div><dt>NASA</dt><dd>7 Images of the Day</dd></div><div><dt>Studying</dt><dd>MS, Emerging Media and Technology</dd></div></dl>
+        <div class="row"><a class="btn solid" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Download résumé</a><a class="btn ghost" href="https://ramidaud.com/#record">See the full record</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect dark" id="contact" aria-labelledby="contactH">
+  <div class="sechead"><div class="in"><h2 class="st" id="contactH">Contact</h2><nav class="subs" aria-label="Ways to reach Rami"><a href="mailto:ramidaud@me.com">Email</a><a href="https://www.linkedin.com/in/ramidaudphoto/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new window)</span></a><a href="https://www.instagram.com/ramidaud/" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new window)</span></a><a href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Substack<span class="sr"> (opens in a new window)</span></a></nav></div></div>
+<div class="say wrap" id="say" role="group" aria-label="The tool suggests. A person decides.">
   <p class="dsp" aria-hidden="true"><span class="g" id="sayG">The tool suggests.</span><span class="r">A person <span class="u">decides.<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M1 6 C 20 2, 38 9, 58 5 S 88 3, 99 6"/></svg></span></span></p>
-  <div class="row"><a class="btn accent" href="https://ramidaud.com/contact/">Get in touch</a><a class="btn ghost" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></div>
+</div>
+  <div class="wrap reach">
+    <p class="ab-sub">I'm glad to talk about AI adoption and training for communications teams, photography or science communication. Collaborations and project ideas are welcome.</p>
+    <div class="row"><a class="btn accent" href="https://ramidaud.com/contact/">Send a message</a><a class="btn ghost" href="mailto:ramidaud@me.com">ramidaud@me.com</a><a class="btn ghost" href="https://midlifesurvivors.com/" target="_blank" rel="noopener">Midlife Survivors<span class="sr"> (opens in a new window)</span></a></div>
+  </div>
 </section>
 </main>
 <div class="fx light" id="story" hidden><div class="bar darkband"><a class="back" id="storyBack" href="#work-writing">← Writing</a></div><div id="storyBody"></div></div>
@@ -3131,12 +3200,19 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   var lights = Array.prototype.slice.call(document.querySelectorAll(".light"));
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function ease(x) { return 1 - Math.pow(1 - x, 3); }
+  var heads = document.querySelectorAll(".sechead"), mainEl = document.querySelector("main"), SECTS = ["practice", "work", "about", "contact"];
   function update() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
     nav.classList.toggle("solid", y > 40);
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 70 && r.bottom > 40; };
     nav.classList.toggle("onlight", Array.prototype.some.call(document.querySelectorAll(".light"), under) && !Array.prototype.some.call(document.querySelectorAll(".darkband"), under));
+    if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
+      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && h.parentElement.getBoundingClientRect().top <= 8); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
+        h.classList.toggle("lt", Array.prototype.some.call(lights, function (l) { if (l.offsetParent === null) return false; var b = l.getBoundingClientRect(); return b.top <= py && b.bottom > py; }));
+        if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (cur && h.classList.contains("stuck")) cur.setAttribute("aria-current", "true"); } });
+      var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) here = id; });
+      Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
     if (reduce) return;
     var span = intro.offsetHeight - window.innerHeight, p = span > 0 ? clamp(y / span) : 1;
     var z = ease(clamp(p / 0.4));
@@ -3222,9 +3298,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function setTab(id, push) { if (WT.indexOf(id) < 0) return; WT.forEach(function (k) { $("wt-" + k).setAttribute("aria-selected", String(k === id)); $("wp-" + k).hidden = k !== id; });
     $("work").classList.toggle("light", id === "writing"); $("work").classList.toggle("dark", id !== "writing"); onScroll();
     if (id === "photography" && typeof gSync === "function") gSync(); if (push) { try { history.replaceState(null, "", "#work-" + id); } catch (e) {} } }
-  WT.forEach(function (k) { $("wt-" + k).addEventListener("click", function () { setTab(k, true); }); });
+  WT.forEach(function (k) { $("wt-" + k).addEventListener("click", function () { setTab(k, true); var w = $("work"); if (w.getBoundingClientRect().top < 0) w.scrollIntoView(); }); });
+  (function () { var d = $("develop"); if (d) d.addEventListener("click", function () { var on = d.getAttribute("aria-pressed") !== "true"; d.setAttribute("aria-pressed", String(on)); d.setAttribute("aria-label", on ? "Show the drawing" : "Show the photograph"); }); })();
   $("wtabs").addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; var n = WT.indexOf(document.activeElement.id.slice(3)); if (n < 0) return; n = (n + (e.key === "ArrowRight" ? 1 : -1) + WT.length) % WT.length; setTab(WT[n], true); $("wt-" + WT[n]).focus(); });
-  var storyEl = $("story"), storyBody = $("storyBody"), mainEl = document.querySelector("main"), storyOn = "";
+  var storyEl = $("story"), storyBody = $("storyBody"), storyOn = "";
   var FEAT = { "ftc-005": function () { var r = document.getElementById("ep-focus"), img = document.getElementById("ep-img"); if (!r || !img) return; document.querySelector(".eyepiece").classList.add("live");
     function set() { var d = Math.abs(r.value - 62), px = Math.min(9, d / 5.5); img.style.filter = "blur(" + px.toFixed(1) + "px)"; r.setAttribute("aria-valuetext", d < 4 ? "Sharp" : d < 18 ? "Nearly sharp" : "Soft"); } r.addEventListener("input", set); set(); } };
   FEAT.proof = function () {
