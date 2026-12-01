@@ -1528,6 +1528,10 @@ body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
 .mark.hello .av { animation: markpulse 1.6s var(--ease) 2; }
 @media (prefers-reduced-motion: reduce) { .mark.hello .av { animation: none; } .mark .tip { transition: none; } }
 @media (max-width: 600px) { .mark .tip { display: none; } }
+
+.spx-tjlive { padding-top: 0; }
+.spx-tjlive .spx-live { margin-top: 0; }
+.ftx-dark .spx-live figcaption { color: var(--muted); } .ftx-dark .spx-live figcaption b { color: var(--text); }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -3647,6 +3651,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <p>The reel opens on one of those real photos, wipes to the 3D scene from the same spot, and ends on a camera move to a place no photo was ever taken. That last shot is new imagery built from real capture, and it should be labeled that way.</p>
         <p class="spx-note">Neither project is a product. They're how I stay close enough to new tools to judge them honestly, so that when a team asks whether something is worth adopting, I've already tried it and can tell them what it costs in time, money and trust.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="ftx-dark spx-tjlive" aria-label="TJ and Derek in 3D">
+    <div class="ftx-col">
+      <figure class="spx-live">
+        <iframe src="/work/splat/tj-derek/" title="TJ and Derek as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom." loading="lazy" allow="fullscreen"></iframe>
+        <figcaption><b>Try it.</b> The cleaned version of the second capture: just TJ and Derek, 46,796 splats cut from the 1.8 million in the full scene. Drag to turn, pinch or scroll to zoom. About 1.5 MB.</figcaption>
+      </figure>
     </div>
   </section>
 
