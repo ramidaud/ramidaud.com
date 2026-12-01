@@ -29,3 +29,20 @@
 @media (min-width: 761px) and (max-width: 900px) {
   body[data-mode="cover"] .cue { display: none; }
 }
+
+/* 2. Room between sections. Blocks on a sheet sat 24 to 40px apart, so every sheet read
+   as one continuous slab. Section starts now get 72px on laptops and up. */
+@media (min-width: 901px) {
+  .sheet > h3.sub,
+  .sheet > .change,
+  .sheet > .capstrip,
+  .sheet > .quiz,
+  .sheet > .shelf,
+  .sheet > .credit-block,
+  .sheet > .block + .block { margin-top: var(--s7); }
+  .sheet > .change > h3.sub:first-child,
+  .sheet > .capstrip > h3.sub:first-child,
+  .sheet > .block > h3.sub:first-child { margin-top: 0; }
+  .sheet > .sheet-head + * { margin-top: var(--s4); }
+  .sheet > .featured { margin-top: var(--s5); padding: var(--s5); gap: var(--s4); }
+}
