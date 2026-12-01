@@ -42,6 +42,8 @@ h1:focus, h2:focus { outline: none; }
 .zones.bot { bottom: calc(var(--frame) - 13px); left: var(--frame); right: var(--frame); }
 .zones.left, .zones.right { flex-direction: column; top: var(--frame); bottom: var(--frame); }
 .zones.left { left: 2px; } .zones.right { right: 2px; }
+/* Trial from the design review (Dec 1): the border without its zone numbers and letters. Delete this line to bring them back. */
+.zones { display: none; }
 .ui { position: absolute; inset: calc(var(--frame) + 6px); z-index: 2; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: var(--s3) var(--s5) var(--s4); }
 
 /* menu */

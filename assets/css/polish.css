@@ -1,0 +1,61 @@
+/* Design pass, Dec 1, 2026. Loaded by the home page after its own styles.
+   Each numbered block is one idea and can be deleted on its own. */
+
+/* 1. Cover: nothing collides on short laptops and tablets.
+   "Pause labels" used to sit under the copy, where the credential line ran into it at
+   1366 x 650, 1024 x 768 and iPad portrait. It now sits above the title block, next to
+   the camera it controls. */
+@media (min-width: 761px) {
+  body[data-mode="cover"] .bottombar { position: relative; }
+  body[data-mode="cover"] .bottombar .index { position: absolute; right: 0; bottom: calc(100% + 2px); justify-items: end; }
+  body[data-mode="cover"] .bottombar .cue { grid-column: 2; }
+  body[data-mode="cover"] .bottombar .titleblock { grid-column: 3; }
+}
+/* Tablets: the copy column is narrow, so the three evidence links drop their descriptions
+   (as they already do on phones) and the copy stays inside the frame. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .evidence a { grid-template-columns: 1fr; }
+  .evidence span { display: none; }
+}
+/* Very short windows: same trim, so the credential line stays inside the border. */
+@media (min-width: 1101px) and (max-height: 640px) {
+  .evidence a { grid-template-columns: 1fr; }
+  .evidence span { display: none; }
+  .cover-copy { gap: var(--s3); }
+  .cover-copy .who { margin-top: 2px; }
+}
+/* iPad portrait: the "Start with AI in Practice" cue ran under the title block.
+   The evidence links and the button already lead in, as on phones. */
+@media (min-width: 761px) and (max-width: 900px) {
+  body[data-mode="cover"] .cue { display: none; }
+}
+
+/* 2. Room between sections. Blocks on a sheet sat 24 to 40px apart, so every sheet read
+   as one continuous slab. Section starts now get 72px on laptops and up. */
+@media (min-width: 901px) {
+  .sheet > h3.sub,
+  .sheet > .change,
+  .sheet > .capstrip,
+  .sheet > .quiz,
+  .sheet > .shelf,
+  .sheet > .credit-block,
+  .sheet > .block + .block { margin-top: var(--s7); }
+  .sheet > .change > h3.sub:first-child,
+  .sheet > .capstrip > h3.sub:first-child,
+  .sheet > .block > h3.sub:first-child { margin-top: 0; }
+  .sheet > .sheet-head + * { margin-top: var(--s4); }
+  .sheet > .featured { margin-top: var(--s5); padding: var(--s5); gap: var(--s4); }
+}
+
+/* 3. AI in Practice: the one remaining case study used half the sheet and left the other
+   half empty. It now runs full width, pictures left and words right. */
+.cases.solo { grid-template-columns: 1fr; }
+@media (min-width: 1100px) {
+  .cases.solo .case { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--s6); }
+  .cases.solo .case > .kicker { grid-column: 1 / -1; }
+  .cases.solo .case-media, .cases.solo .case-body { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+}
+.cases.solo .case-media, .cases.solo .case-body { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+
+/* 4. Trial from the design review: the border without its zone numbers and letters. */
+.zones { display: none; }

@@ -1063,6 +1063,7 @@ body[data-mode="set"] .nav a { display: none; }
 </style>
 <script>document.documentElement.classList.add("js");window.RD_SHELL=true;</script>
 <link rel="stylesheet" href="assets/css/shell-pages.css">
+<link rel="stylesheet" href="assets/css/polish.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -1128,7 +1129,7 @@ body[data-mode="set"] .nav a { display: none; }
       </aside>
 
       <!-- set mode: the grid panel -->
-      <main class="panel" id="panel" tabindex="-1" aria-live="polite">
+      <main class="panel" id="panel" tabindex="-1">
 
         
 <section class="sheet" id="s-practice" data-sec="practice" aria-labelledby="practiceTitle">
@@ -1176,19 +1177,23 @@ body[data-mode="set"] .nav a { display: none; }
     </ol>
   </section>
   <h3 class="sub" data-fx="rise">More case studies</h3>
-  <div class="cases">
+  <div class="cases solo">
     <article class="case" id="case-splat" tabindex="-1" data-fx="deal" style="--i:2">
       <div class="kicker"><span class="label">Case study · Evaluate</span><span class="status progress">In progress</span></div>
+      <div class="case-media">
       <figure class="orbit" data-frames="60" data-src="assets/img/ai-work/orbit/f{n}.jpg">
         <canvas width="720" height="466" role="img" aria-label="The trained 3D scene of TJ and Derek on a campus sidewalk. Scrolling turns the camera around them."></canvas>
         <span class="orbit-hint label" aria-hidden="true">Scroll to turn the camera</span>
       </figure>
       <figure class="orbit-src"><img src="assets/img/ai-work/splat-369-frames.jpg" alt="Contact sheet of 48 of the 369 photographs: TJ and Derek standing back to back, photographed from every angle in a circle." width="1600" height="866" loading="lazy"><figcaption>Above: the trained scene, 60 frames of a working render. Below: 48 of the 369 photographs it was built from.</figcaption></figure>
+      </div>
+      <div class="case-body">
       <div class="bignum"><b>369</b><span>photographs</span><i aria-hidden="true">to</i><b class="r">1.8M</b><span>Gaussian splats</span></div>
       <span class="credit">Photographer and process lead · personal R&amp;D · 2026</span>
       <p>The TJ and Derek capture: 369 Nikon frames run through COLMAP into about 1.8 million splats, finished in Blender and Resolve. How a new tool earns a place in the workflow.</p>
       <dl class="prov"><dt>Tools</dt><dd>COLMAP, Gaussian splatting, Blender, DaVinci Resolve.</dd><dt>Honest label</dt><dd>Everything shown is from the real capture. The orbit is 60 frames of a working render from Nov 12, 2026, not a final.</dd></dl>
       <div class="btns"><a class="btn" href="https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/" target="_blank" rel="noopener">Read the devlog memo<span class="sr"> (opens in a new window)</span></a></div>
+      </div>
     </article>
   </div>
   <p class="pullq" data-reveal><span>The tool suggests.</span> <span>A person decides.</span></p>
