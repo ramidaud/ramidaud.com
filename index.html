@@ -3555,7 +3555,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     if (FEAT[id]) FEAT[id](); return true; }
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); storyBody.innerHTML = ""; }
-  function fromHash() { var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "";
+  /* links into the old home page's sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
+  var LEGACY = { camera: "#top", panel: "#top", cosmos: "#work-writing", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
+  function legacy() { var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
+    if (LEGACY[lm[1]]) { history.replaceState(null, "", LEGACY[lm[1]]); return false; }
+    if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
+  function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "";
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { inside.scrollIntoView(); return; } }
     if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (id) window.scrollTo(0, 0); else closeStory(); onScroll(); }
     var w = /^#work-(\w+)$/.exec(h); if (w) { setTab(w[1]); $("work").scrollIntoView(); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) t.scrollIntoView(); } }
@@ -3663,5 +3668,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
 </script>
+<script src="/assets/js/stats.js"></script>
+<script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
