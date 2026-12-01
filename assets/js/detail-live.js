@@ -1,4 +1,4 @@
-/* Inner pages: swap the Detail A still for the live camera from the home page, so the drawing keeps
+/* Inner pages: swap the Detail A still for the live camera from Version 7 (kept at versions/v7.html since the Dec 2026 redesign), so the drawing keeps
    its slow motion and can be turned and clicked the same way everywhere on the site.
    The still stays underneath until the live drawing has loaded, and stays put if WebGL isn't available. */
 (function () {
@@ -18,7 +18,7 @@
   box.className = "dv-view live";
   Array.prototype.forEach.call(view.querySelectorAll("img"), function (img) { box.appendChild(img); });
   var frame = document.createElement("iframe");
-  frame.src = base + "?embed=1&parts=" + (ids.join(",") || "cosmos,game");
+  frame.src = base + "versions/v7.html?embed=1&parts=" + (ids.join(",") || "cosmos,game");
   frame.title = "3D drawing of the camera" + (nums.length ? ", part " + nums.join(" and ") + " highlighted" : "") + ". Drag to turn it; click a part to open it.";
   frame.setAttribute("loading", "eager");
   frame.addEventListener("load", function () { setTimeout(function () { box.classList.add("ready"); }, 250); });
