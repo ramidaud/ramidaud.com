@@ -1071,7 +1071,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (max-width: 380px) { .nav { gap: 8px; padding-left: 12px; padding-right: 12px; } .nav ul { font-size: 13px; gap: 9px; } .nav .name { font-size: 15px; } }
 /* section headers: large as they scroll in, compact once pinned under the menu */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sect { scroll-margin-top: 64px; } #proof, #more, #approach, #bio, #glance { scroll-margin-top: 112px; }
+.sect { scroll-margin-top: 64px; } #proof, #more, #bio, #glance { scroll-margin-top: 140px; } #approach { scroll-margin-top: 112px; }
 .sechead { position: sticky; top: 64px; z-index: 20; height: clamp(104px, 12vw, 164px); pointer-events: none; }
 .sechead .in { pointer-events: auto; box-sizing: border-box; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding: 0 max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 16px; border-bottom: 1px solid transparent; transition: height .45s var(--ease), background .3s, border-color .3s, padding .45s var(--ease); }
 .sechead .st { margin: 0; max-width: none; font: var(--dw) clamp(40px, 6vw, 88px)/1 var(--display); letter-spacing: var(--dt); color: var(--text); white-space: nowrap; transition: font-size .45s var(--ease), color .3s; }
@@ -1277,7 +1277,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 
 /* fixes from the Dec 1 afternoon jury */
 .sechead.stuck .in { transition: height .45s var(--ease), background .3s, border-color .3s, padding .45s var(--ease), opacity .25s; } .sechead.stuck.gone .in { opacity: 0; pointer-events: none; }
-body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translateY(6px); pointer-events: none; }
+body.past .launch .l, body.reading .launch .l { display: none; }
 .sechead.stuck .in { background: rgba(11, 12, 14, .96); } .sechead.stuck.lt .in { background: rgba(245, 245, 247, .97); }
 .box figure { position: relative; } .box img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
 @media (max-width: 640px) {
@@ -1329,6 +1329,7 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); padding-right: max(var(--pad), calc((100vw - 1120px) / 2)); }
 .portrait .ph { filter: grayscale(1) contrast(1.05) brightness(.92); }
 #approach { background: var(--bg); color: var(--text); }
+.pin { padding-left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); }
 </style>
 </head>
 <body>
