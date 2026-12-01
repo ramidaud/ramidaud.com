@@ -342,316 +342,296 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="ftc-006"] .night figure.stars{margin-top: var(--s6);}
 #story[data-e="ftc-006"] .night img.bleed{display: block; width: calc(100% + 2 * var(--pad)); max-width: none; margin-left: calc(-1 * var(--pad)); height: auto;}
 @media (max-width: 760px){#story[data-e="ftc-006"] .night img.bleed{width: calc(100% + 2 * var(--s3)); margin-left: calc(-1 * var(--s3));}}
-#story[data-k="case"] .legacy{container-type: inline-size;
+#story:not([data-k="essay"]) .legacy{container-type: inline-size;
   --ink-soft: var(--ink-2); --ink-faint: var(--ink-2); --stamp: var(--ink-2);
   --line: var(--rule); --line-soft: color-mix(in srgb, var(--rule) 55%, var(--paper));
   --red-light: color-mix(in srgb, var(--red) 45%, var(--paper));
   --on-dark: #efebe2; --on-dark-soft: #cfc8b8; --film: #16140f; --gold: #d8b35a;
   font-size: 17px; line-height: 1.6;}
-#story[data-k="case"] .legacy a{color: inherit;}
-#story[data-k="case"] .legacy a:hover{color: var(--red);}
-#story[data-k="case"] .legacy img{display: block; max-width: 100%; height: auto;}
-#story[data-k="case"] .legacy .sr-only{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
-#story[data-k="case"] .legacy .mono{font-family: var(--mono);}
-#story[data-k="case"] .legacy .label{font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;}
-#story[data-k="case"] .legacy .btn{display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; text-decoration: none; font-size: 15px; border: 1px solid var(--ink);}
-#story[data-k="case"] .legacy .btn--solid{background: var(--ink); color: var(--paper);}
-#story[data-k="case"] .legacy .btn--solid:hover{color: #fff; background: var(--red); border-color: var(--red);}
-#story[data-k="case"] .legacy .btn-row{display: flex; flex-wrap: wrap; gap: 10px;}
-#story[data-k="case"] .legacy .grid{display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); grid-auto-flow: dense; gap: 18px;}
-#story[data-k="case"] .legacy .swipe-hint{display: none;}
+#story:not([data-k="essay"]) .legacy a{color: inherit;}
+#story:not([data-k="essay"]) .legacy a:hover{color: var(--red);}
+#story:not([data-k="essay"]) .legacy img{display: block; max-width: 100%; height: auto;}
+#story:not([data-k="essay"]) .legacy .sr-only{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+#story:not([data-k="essay"]) .legacy .mono{font-family: var(--mono);}
+#story:not([data-k="essay"]) .legacy .label{font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;}
+#story:not([data-k="essay"]) .legacy .btn{display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; text-decoration: none; font-size: 15px; border: 1px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .btn--solid{background: var(--ink); color: var(--paper);}
+#story:not([data-k="essay"]) .legacy .btn--solid:hover{color: #fff; background: var(--red); border-color: var(--red);}
+#story:not([data-k="essay"]) .legacy .btn-row{display: flex; flex-wrap: wrap; gap: 10px;}
+#story:not([data-k="essay"]) .legacy .grid{display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); grid-auto-flow: dense; gap: 18px;}
+#story:not([data-k="essay"]) .legacy .swipe-hint{display: none;}
 @keyframes rise{ from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-#story[data-k="case"] .legacy .chips{display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px;}
-#story[data-k="case"] .legacy .transcript{display: grid; grid-template-columns: 84px 44px minmax(0, 1fr); row-gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); margin: 0;}
-#story[data-k="case"] .legacy .transcript .t{color: var(--stamp);}
-#story[data-k="case"] .legacy .transcript .cc{color: var(--red); font-weight: 600;}
-#story[data-k="case"] .legacy .transcript .rd{color: var(--ink); font-weight: 600;}
+#story:not([data-k="essay"]) .legacy .chips{display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px;}
+#story:not([data-k="essay"]) .legacy .transcript{display: grid; grid-template-columns: 84px 44px minmax(0, 1fr); row-gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); margin: 0;}
+#story:not([data-k="essay"]) .legacy .transcript .t{color: var(--stamp);}
+#story:not([data-k="essay"]) .legacy .transcript .cc{color: var(--red); font-weight: 600;}
+#story:not([data-k="essay"]) .legacy .transcript .rd{color: var(--ink); font-weight: 600;}
 @keyframes blink{ 50% { opacity: 0; } }
-#story[data-k="case"] .legacy .caption-row{display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--gold);}
-#story[data-k="case"] .legacy .test{padding: 24px; gap: 12px;}
-#story[data-k="case"] .legacy .test h2{margin: 0; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.05;}
-@container (max-width: 1040px){
-  .legacy .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-}
-@container (max-width: 640px){
-  .legacy .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 14px; }
-  .legacy .grid > .card { grid-column: 1 / -1; grid-row: auto; }
-  .legacy .transcript { display: none; }
-  .legacy .swipe-hint { display: block; grid-column: 1 / -1; text-align: center; margin: -4px 0 0; color: var(--ink-faint); }
-}
-#story[data-k="case"] .legacy .caption-row a{color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(216,179,90,.5);}
-#story[data-k="case"] .legacy .caption-row a:hover,#story[data-k="case"] .legacy .caption-row a:focus-visible{color: #fff; border-color: #fff;}
-#story[data-k="case"] .legacy .wrap{max-width: 1400px; margin: 0 auto; padding-inline: clamp(16px, 4cqi, 56px);}
-#story[data-k="case"] .legacy .kicker{color: var(--red);}
-#story[data-k="case"] .legacy .meta-row{display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; color: var(--ink-faint);}
-#story[data-k="case"] .legacy .starts{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; padding-block: 28px 8px;}
-#story[data-k="case"] .legacy .index-card{position: relative; display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: var(--card); border: 1px solid var(--line); box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; min-height: 160px; transition: transform .25s ease, box-shadow .25s ease;}
-@media (hover: hover){#story[data-k="case"] .legacy .index-card:hover{transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); color: var(--ink);}}
-#story[data-k="case"] .legacy .index-card .label{color: var(--red);}
-#story[data-k="case"] .legacy .index-card .t{font-family: var(--serif); font-size: 30px; line-height: 1.05;}
-#story[data-k="case"] .legacy .index-card .d{font-size: 14px; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .log-head{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; padding-top: 34px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);}
-#story[data-k="case"] .legacy .log-head h2{margin: 0; font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;}
-#story[data-k="case"] .legacy .filters{display: flex; flex-wrap: wrap; gap: 8px;}
-#story[data-k="case"] .legacy .chip-btn{font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 0 14px; min-height: 44px; cursor: pointer;}
-#story[data-k="case"] .legacy .chip-btn span{color: var(--stamp); margin-left: 4px;}
-#story[data-k="case"] .legacy .chip-btn[aria-pressed="true"]{background: var(--ink); color: var(--paper);}
-#story[data-k="case"] .legacy .chip-btn[aria-pressed="true"] span{color: #b9b1a0;}
-#story[data-k="case"] .legacy .thread-blurb{min-height: 1.6em; margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .year{font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--red); margin: 28px 0 0;}
-#story[data-k="case"] .legacy .logrows{list-style: none; margin: 0; padding: 0;}
-#story[data-k="case"] .legacy .logrows li{display: grid; grid-template-columns: 120px 150px minmax(0, 1fr) auto; align-items: baseline; gap: 6px 18px; padding: 14px 0; border-bottom: 1px solid var(--line);}
-#story[data-k="case"] .legacy .logrows .stamp{font-family: var(--mono); font-size: 13px; color: var(--stamp);}
-#story[data-k="case"] .legacy .logrows .chan{font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--red);}
-#story[data-k="case"] .legacy .logrows .title{font-family: var(--serif); font-size: 24px; line-height: 1.15; text-decoration: none;}
-#story[data-k="case"] .legacy .logrows .where{font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); text-align: right;}
-#story[data-k="case"] .legacy .logrows .where a{color: var(--ink-faint);}
-@container (max-width: 760px){
-  .legacy .logrows li { grid-template-columns: 1fr; gap: 4px; }
-  .legacy .logrows .stamp { display: inline; }
-  .legacy .logrows .where { text-align: left; }
-}
-#story[data-k="case"] .legacy .guide-layout{display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(24px, 5cqi, 64px); align-items: start;}
-#story[data-k="case"] .legacy .toc{position: sticky; top: 18px; padding-top: 36px; font-size: 14px;}
-#story[data-k="case"] .legacy .toc ol{list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line);}
-#story[data-k="case"] .legacy .toc li{margin: 0;}
-#story[data-k="case"] .legacy .toc a{display: block; text-decoration: none; color: var(--ink-soft); padding: 7px 0 7px 14px; margin-left: -1px; border-left: 2px solid transparent;}
-#story[data-k="case"] .legacy .toc a:hover,#story[data-k="case"] .legacy .toc a[aria-current="true"]{color: var(--red); border-left-color: var(--red);}
-#story[data-k="case"] .legacy .toc .num{font-family: var(--mono); font-size: 11px; color: var(--stamp); margin-right: 8px;}
-#story[data-k="case"] .legacy .guide-body section{padding-block: clamp(32px, 5cqi, 64px); border-bottom: 1px solid var(--line);}
-#story[data-k="case"] .legacy .guide-body h2{font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 2.5cqi + 16px, 56px); line-height: 1; margin: 8px 0 18px;}
-#story[data-k="case"] .legacy .guide-body h3{font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; margin: 36px 0 12px;}
-#story[data-k="case"] .legacy .guide-body h4{font-family: var(--sans); font-size: 16px; font-weight: 500; margin: 26px 0 8px;}
-#story[data-k="case"] .legacy .guide-body p,#story[data-k="case"] .legacy .guide-body li{max-width: 42rem; font-size: 17px; line-height: 1.65;}
-#story[data-k="case"] .legacy .guide-body ul,#story[data-k="case"] .legacy .guide-body ol{padding-left: 1.2rem;}
-#story[data-k="case"] .legacy .guide-body li{margin-bottom: .45rem;}
-#story[data-k="case"] .legacy .guide-body a{text-decoration-color: var(--red); text-underline-offset: .2em;}
-#story[data-k="case"] .legacy .part-label{font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red);}
-#story[data-k="case"] .legacy .pull{font-family: var(--serif); font-style: italic; font-size: clamp(26px, 1.6cqi + 16px, 38px); line-height: 1.2; max-width: 34rem; margin: 30px 0; padding-left: 20px; border-left: 2px solid var(--red); color: var(--ink);}
-#story[data-k="case"] .legacy .def{font-size: 15px !important; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 10px;}
-#story[data-k="case"] .legacy .def b{font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--ink); text-transform: uppercase; letter-spacing: .06em; margin-right: 6px;}
-#story[data-k="case"] .legacy .grid-2,#story[data-k="case"] .legacy .grid-3,#story[data-k="case"] .legacy .grid-4{display: grid; gap: 14px; margin-block: 22px;}
-#story[data-k="case"] .legacy .grid-2{grid-template-columns: repeat(2, minmax(0, 1fr));}
-#story[data-k="case"] .legacy .grid-3{grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));}
-#story[data-k="case"] .legacy .grid-4{grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));}
-#story[data-k="case"] .legacy .tile{background: var(--card); border: 1px solid var(--line); padding: 18px 20px; transition: box-shadow .25s ease, transform .25s ease;}
-@media (hover: hover){#story[data-k="case"] .legacy .tile:hover{box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px);}}
-#story[data-k="case"] .legacy .tile h4{font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 6px 0 8px;}
-#story[data-k="case"] .legacy .tile p{font-size: 15px !important; color: var(--ink-soft); margin: 0;}
-#story[data-k="case"] .legacy .tile .q{font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--red);}
-#story[data-k="case"] .legacy .steps{counter-reset: s; list-style: none; padding: 0 !important;}
-#story[data-k="case"] .legacy .steps > li{counter-increment: s; position: relative; padding-left: 52px; margin-bottom: 18px;}
-#story[data-k="case"] .legacy .steps > li::before{content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--mono); font-size: 13px; color: var(--paper); background: var(--ink); width: 34px; height: 26px; display: grid; place-items: center;}
-#story[data-k="case"] .legacy .principles{columns: 2 18rem; gap: 32px; list-style: none; padding: 0 !important; counter-reset: p;}
-#story[data-k="case"] .legacy .principles li{counter-increment: p; break-inside: avoid; padding: 12px 0 12px 40px; border-top: 1px solid var(--line); position: relative; font-family: var(--serif); font-size: 21px !important; line-height: 1.25 !important;}
-#story[data-k="case"] .legacy .principles li::before{content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-family: var(--mono); font-size: 12px; color: var(--red);}
-#story[data-k="case"] .legacy .compare{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 30px;}
-#story[data-k="case"] .legacy .compare > div{padding: 18px 20px;}
-#story[data-k="case"] .legacy .compare .weak{border: 1px dashed var(--stamp);}
-#story[data-k="case"] .legacy .compare .strong{background: var(--card); border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--red);}
-#story[data-k="case"] .legacy .compare .tag{font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--stamp); margin: 0 0 8px;}
-#story[data-k="case"] .legacy .compare .strong .tag{color: var(--red);}
-#story[data-k="case"] .legacy .compare .prompt{font-family: var(--mono); font-size: 13px !important; line-height: 1.6 !important; color: var(--ink); margin: 0 0 10px;}
-#story[data-k="case"] .legacy .compare .result{font-size: 15px !important; color: var(--ink-soft); margin: 0;}
-#story[data-k="case"] .legacy .table-wrap{overflow-x: auto; margin-block: 20px;}
-#story[data-k="case"] .legacy table.data{border-collapse: collapse; width: 100%; font-size: 15px;}
-#story[data-k="case"] .legacy table.data th,#story[data-k="case"] .legacy table.data td{text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-top: 1px solid var(--line);}
-#story[data-k="case"] .legacy table.data th{font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--stamp);}
-#story[data-k="case"] .legacy table.data td:first-child{white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--ink);}
-#story[data-k="case"] .legacy table.data td{color: var(--ink-soft);}
-#story[data-k="case"] .legacy .agenda{list-style: none; padding: 0 !important;}
-#story[data-k="case"] .legacy .agenda li{display: grid; grid-template-columns: 7rem 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); max-width: none !important;}
-#story[data-k="case"] .legacy .agenda time{font-family: var(--mono); font-size: 13px; color: var(--red); padding-top: 3px;}
-#story[data-k="case"] .legacy .agenda h4{margin: 0 0 4px;}
-#story[data-k="case"] .legacy .agenda p{margin: 0; color: var(--ink-soft); font-size: 15px !important;}
-#story[data-k="case"] .legacy .spectrum{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0;}
-#story[data-k="case"] .legacy .spectrum > div{padding: 16px; background: var(--card); border-top: 4px solid;}
-#story[data-k="case"] .legacy .spectrum > div:nth-child(1){border-color: #6b7a8f;}
-#story[data-k="case"] .legacy .spectrum > div:nth-child(2){border-color: #b8892b;}
-#story[data-k="case"] .legacy .spectrum > div:nth-child(3){border-color: var(--red);}
-#story[data-k="case"] .legacy .spectrum ul{list-style: none; padding: 0 !important; margin: 8px 0 0;}
-#story[data-k="case"] .legacy .spectrum li{font-size: 15px !important; color: var(--ink-soft); margin: 0 0 4px;}
-#story[data-k="case"] .legacy .copy-block{position: relative; background: var(--ink); color: var(--on-dark); padding: 20px 22px; margin: 16px 0; max-width: 46rem;}
-#story[data-k="case"] .legacy .copy-block pre{white-space: pre-wrap; font-family: var(--mono); font-size: 13px; line-height: 1.65; margin: 0;}
-#story[data-k="case"] .legacy .copy-btn{position: absolute; top: 10px; right: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--on-dark); border: 1px solid #5b5547; padding: 0 12px; min-height: 36px;}
-#story[data-k="case"] .legacy .copy-btn:hover{border-color: var(--on-dark);}
-#story[data-k="case"] .legacy .note{font-size: 15px !important; color: var(--ink-soft); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--red); padding: 16px 20px; max-width: 46rem;}
-#story[data-k="case"] .legacy .glossary{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 4px 36px;}
-#story[data-k="case"] .legacy .glossary dt{font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin-top: 14px;}
-#story[data-k="case"] .legacy .glossary dd{margin: 4px 0 0; color: var(--ink-soft); font-size: 15px;}
-#story[data-k="case"] .legacy .refs li{font-size: 15px !important; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .button-row{display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;}
-#story[data-k="case"] .legacy button.btn{background: transparent; font: inherit; font-size: 15px; cursor: pointer; color: var(--ink);}
-@container (max-width: 900px){
-  .legacy .guide-layout { grid-template-columns: minmax(0, 1fr); }
-  .legacy .toc { position: static; padding-top: 18px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-  .legacy .toc ol { columns: 2; border-left: 0; }
-  .legacy .toc a { border-left: 0; padding-left: 0; }
-}
-@container (max-width: 640px){
-  .legacy .grid-2, .legacy .compare, .legacy .spectrum { grid-template-columns: 1fr; }
-  .legacy .agenda li { grid-template-columns: 1fr; gap: 4px; }
-  .legacy .toc ol { columns: 1; }
-}
-#story[data-k="case"] .legacy .guide-cards{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; padding-block: 28px 72px;}
-#story[data-k="case"] .legacy .cv-grid{display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4cqi, 56px); padding-block: 28px 72px; align-items: start;}
-#story[data-k="case"] .legacy .cv-section h2{margin: 30px 0 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;}
-#story[data-k="case"] .legacy .timeline{list-style: none; margin: 0; padding: 0;}
-#story[data-k="case"] .legacy .timeline li{display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; border-bottom: 1px solid var(--line);}
-#story[data-k="case"] .legacy .timeline .dates{font-family: var(--mono); font-size: 13px; color: var(--stamp); padding-top: 6px;}
-#story[data-k="case"] .legacy .timeline h3{margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1;}
-#story[data-k="case"] .legacy .timeline h3 a{text-decoration: none;}
-#story[data-k="case"] .legacy .timeline .org{margin: 4px 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--red);}
-#story[data-k="case"] .legacy .timeline p{margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6;}
-#story[data-k="case"] .legacy .bio-card{position: sticky; top: 18px; background: var(--card); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 24px;}
-#story[data-k="case"] .legacy .bio-card p{font-size: 16px; line-height: 1.65; color: var(--ink-soft);}
-@container (max-width: 900px){
-  .legacy .cv-grid { grid-template-columns: 1fr; }
-  .legacy .bio-card { position: static; }
-}
-@container (max-width: 560px){
-  .legacy .timeline li { grid-template-columns: 1fr; }
-  .legacy .timeline .dates { padding-top: 0; }
-}
-#story[data-k="case"] .legacy .case-strip{display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;}
-#story[data-k="case"] .legacy .case-grid{display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4cqi, 56px); padding-block: 32px; align-items: start;}
-#story[data-k="case"] .legacy .case-grid .two{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}
-#story[data-k="case"] .legacy .case-grid .two p{font-size: 16px; line-height: 1.65; margin: 6px 0 0;}
-#story[data-k="case"] .legacy .summary{background: var(--card); border: 1px solid var(--ink);}
-#story[data-k="case"] .legacy .summary h2{margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .1em;}
-#story[data-k="case"] .legacy .summary dl{margin: 0; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px 14px; padding: 18px; font-family: var(--mono); font-size: 13px;}
-#story[data-k="case"] .legacy .summary dt{color: var(--red);}
-#story[data-k="case"] .legacy .summary dd{margin: 0;}
-#story[data-k="case"] .legacy .flight{display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; list-style: none; margin: 14px 0 0; padding: 0; counter-reset: f;}
-#story[data-k="case"] .legacy .flight li{counter-increment: f; flex: 1 1 180px; background: var(--card); border: 1px solid var(--ink); padding: 16px; position: relative;}
-#story[data-k="case"] .legacy .flight li::before{content: counter(f, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 11px; color: var(--stamp); margin-bottom: 6px;}
-#story[data-k="case"] .legacy .flight li.gate{border: 2px solid var(--red); background: #fff;}
-#story[data-k="case"] .legacy .flight li.gate::before{content: counter(f, decimal-leading-zero) " · HUMAN GATE"; color: var(--red);}
-#story[data-k="case"] .legacy .flight li p{margin: 0; font-weight: 500;}
-#story[data-k="case"] .legacy .ba{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 72px;}
-#story[data-k="case"] .legacy .ba > div{padding: 20px; font-family: var(--mono); font-size: 13px; line-height: 1.7;}
-#story[data-k="case"] .legacy .ba .before{border: 1px dashed var(--stamp);}
-#story[data-k="case"] .legacy .ba .after{border: 1px solid var(--ink); background: #fff;}
-@container (max-width: 900px){
-  .legacy .case-grid, .legacy .ba { grid-template-columns: 1fr; }
-  .legacy .case-grid .two { grid-template-columns: 1fr; }
-}
-#story[data-k="case"] .legacy .about-bio p{font-size: 18px; line-height: 1.7; color: var(--ink-soft); max-width: 42rem; margin: 0 0 18px;}
-#story[data-k="case"] .legacy .subnav{display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;}
-#story[data-k="case"] .legacy .subnav a{font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center;}
-#story[data-k="case"] .legacy .subnav a:hover{background: var(--ink); color: var(--paper);}
-#story[data-k="case"] .legacy .band{padding-block: clamp(36px, 5cqi, 64px); border-top: 1px solid var(--line);}
-#story[data-k="case"] .legacy .band-head{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; margin-bottom: 22px;}
-#story[data-k="case"] .legacy .band-head h2{margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 2.5cqi + 18px, 60px); line-height: 1;}
-#story[data-k="case"] .legacy .band-head p{margin: 0; max-width: 34rem; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .award-groups{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px;}
-#story[data-k="case"] .legacy .award-group{background: var(--card); border: 1px solid var(--ink);}
-#story[data-k="case"] .legacy .award-group h3{margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--red);}
-#story[data-k="case"] .legacy .award-group ul{list-style: none; margin: 0; padding: 0;}
-#story[data-k="case"] .legacy .award-group li{padding: 14px 18px; border-bottom: 1px solid var(--line-soft);}
-#story[data-k="case"] .legacy .award-group li:last-child{border-bottom: 0;}
-#story[data-k="case"] .legacy .award-group b{display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15;}
-#story[data-k="case"] .legacy .award-group span{display: block; margin-top: 4px; font-size: 14px; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .award-group .lead-in{font-size: 14px; color: var(--ink-soft); padding: 14px 18px 0; margin: 0;}
-#story[data-k="case"] .legacy .iotd{list-style: none; margin: 0; padding: 0; counter-reset: iotd; border-top: 2px solid var(--ink);}
-#story[data-k="case"] .legacy .iotd li{counter-increment: iotd; display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 8px 22px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line);}
-#story[data-k="case"] .legacy .iotd li::before{content: "IOTD " counter(iotd, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--red);}
-#story[data-k="case"] .legacy .iotd h3{margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1;}
-#story[data-k="case"] .legacy .iotd p{margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; max-width: 46rem;}
-#story[data-k="case"] .legacy .iotd a.out{font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px;}
-#story[data-k="case"] .legacy .pub{background: var(--card); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(20px, 3cqi, 36px); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px;}
-#story[data-k="case"] .legacy .pub h3{margin: 6px 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 1.5cqi + 18px, 40px); line-height: 1.08;}
-#story[data-k="case"] .legacy .pub p{margin: 0; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .contact-band{background: var(--ink); color: var(--on-dark);}
-#story[data-k="case"] .legacy .contact-band h2{color: var(--on-dark);}
-#story[data-k="case"] .legacy .contact-band p{color: var(--on-dark-soft);}
-#story[data-k="case"] .legacy .contact-band .btn{border-color: var(--on-dark); color: var(--on-dark);}
-#story[data-k="case"] .legacy .contact-band .btn--solid{background: var(--on-dark); color: var(--ink);}
-#story[data-k="case"] .legacy .fine{font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 18px;}
-@container (max-width: 760px){
-  .legacy .iotd li { grid-template-columns: 1fr; }
-  .legacy .pub { grid-template-columns: 1fr; }
-}
-#story[data-k="case"] .legacy .band-head p.kicker{color: var(--red); max-width: none;}
-#story[data-k="case"] .legacy .caption-row a{color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(216,179,90,.5);}
-#story[data-k="case"] .legacy .caption-row a:hover{color: #fff; border-color: #fff;}
-#story[data-k="case"] .legacy .contact-grid{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4cqi, 56px); padding-bottom: 72px; align-items: start;}
-#story[data-k="case"] .legacy .contact-form{background: var(--card); border: 1px solid var(--line); padding: clamp(20px, 3cqi, 36px); display: grid; gap: 22px;}
-#story[data-k="case"] .legacy .form-label{color: var(--red); margin: 0;}
-#story[data-k="case"] .legacy .field{display: grid; gap: 6px; margin: 0;}
-#story[data-k="case"] .legacy .field > label,#story[data-k="case"] .legacy .field legend{font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink);}
-#story[data-k="case"] .legacy .field legend{padding: 0; margin-bottom: 10px;}
-#story[data-k="case"] .legacy fieldset.field{border: 0; padding: 0;}
-#story[data-k="case"] .legacy .opt{color: var(--ink-faint); text-transform: none; letter-spacing: 0;}
-#story[data-k="case"] .legacy .field input[type=text],#story[data-k="case"] .legacy .field input[type=email],#story[data-k="case"] .legacy .field textarea{font: inherit; font-size: 17px; color: var(--ink); background: var(--paper); border: 0; border-bottom: 1.5px solid var(--ink); padding: 12px 12px 10px; min-height: 48px; width: 100%; border-radius: 0;}
-#story[data-k="case"] .legacy .field textarea{resize: vertical; min-height: 160px; line-height: 1.5;}
-#story[data-k="case"] .legacy .field input:focus-visible,#story[data-k="case"] .legacy .field textarea:focus-visible{outline: 2px solid var(--red); outline-offset: 2px; background: #fff;}
-#story[data-k="case"] .legacy .field [aria-invalid="true"]{border-bottom-color: var(--red); background: #fbeee9;}
-#story[data-k="case"] .legacy .hint{font-size: 13px; color: var(--ink-faint); margin: 0;}
-#story[data-k="case"] .legacy .err{font-size: 14px; color: var(--red); margin: 0; font-weight: 500;}
-#story[data-k="case"] .legacy .chips{display: flex; flex-wrap: wrap; gap: 8px;}
-#story[data-k="case"] .legacy .chips label{position: relative;}
-#story[data-k="case"] .legacy .chips input{position: absolute; opacity: 0; width: 1px; height: 1px;}
-#story[data-k="case"] .legacy .chips span{display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); font-size: 15px; cursor: pointer; background: transparent;}
-#story[data-k="case"] .legacy .chips input:checked + span{background: var(--ink); color: var(--paper);}
-#story[data-k="case"] .legacy .chips input:focus-visible + span{outline: 2px solid var(--red); outline-offset: 2px;}
-#story[data-k="case"] .legacy .hp{position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;}
-#story[data-k="case"] .legacy .form-errors{border-left: 3px solid var(--red); background: #fbeee9; padding: 12px 16px;}
-#story[data-k="case"] .legacy .form-errors p{margin: 0 0 6px; font-weight: 500;}
-#story[data-k="case"] .legacy .form-errors ul{margin: 0; padding-left: 18px;}
-#story[data-k="case"] .legacy .form-errors a{color: var(--red);}
-#story[data-k="case"] .legacy .form-foot{display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;}
-#story[data-k="case"] .legacy .form-foot .btn{cursor: pointer; font-family: inherit;}
-#story[data-k="case"] .legacy .form-foot .btn[disabled]{opacity: .6; cursor: progress;}
-#story[data-k="case"] .legacy .form-status{margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-soft);}
-#story[data-k="case"] .legacy .form-status.is-ok{color: #2f5d3a;}
-#story[data-k="case"] .legacy .form-status.is-bad{color: var(--red);}
-#story[data-k="case"] .legacy .contact-form.sent .field,#story[data-k="case"] .legacy .contact-form.sent .form-label{opacity: .45;}
-#story[data-k="case"] .legacy .contact-aside{display: grid; gap: 18px;}
-#story[data-k="case"] .legacy .elsewhere{list-style: none; margin: 8px 0 0; padding: 0;}
-#story[data-k="case"] .legacy .elsewhere li{display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); align-items: baseline;}
-#story[data-k="case"] .legacy .elsewhere li span{font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint);}
-#story[data-k="case"] .legacy .elsewhere a{color: var(--ink); overflow-wrap: anywhere;}
-@container (max-width: 820px){
-  .legacy .contact-grid { grid-template-columns: minmax(0, 1fr); }
-}
-#story[data-k="case"] .legacy .award-group li .yr{display: block; font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--red); margin-bottom: 2px;}
-#story[data-k="case"] .legacy .case-photo{margin: 40px 0 0; background: var(--film); padding: 12px 12px 10px;}
-#story[data-k="case"] .legacy .case-photo img{width: 100%;}
-#story[data-k="case"] .legacy .case-photo .caption-row{padding-top: 10px; flex-wrap: wrap;}
-#story[data-k="case"] .legacy .criteria{margin: 10px 0 12px; padding-left: 18px;}
-#story[data-k="case"] .legacy .criteria li{margin: 6px 0;}
-#story[data-k="case"] .legacy .criteria li::marker{color: var(--red);}
-#story[data-k="case"] .legacy .case-photo{max-width: 980px;}
-#story[data-k="case"] .legacy .wrap{max-width: none; padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0;}
-#story[data-k="case"] .legacy .page-hero{padding: 0 0 var(--s4); margin: 0 0 var(--s6); border-bottom: 2px solid var(--ink);}
-#story[data-k="case"] .legacy .page-hero .kicker{font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--red); margin: 0 0 var(--s2);}
-#story[data-k="case"] .legacy .page-hero h1{font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.0; letter-spacing: -.01em; margin: 0 0 var(--s3); max-width: 20ch;}
-#story[data-k="case"] .legacy .page-hero h1 i{color: var(--red);}
-#story[data-k="case"] .legacy .page-hero .lede{font-size: 19px; line-height: 1.5; max-width: 60ch; color: var(--ink); margin: 0;}
-#story[data-k="case"] .legacy .label{font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2);}
-#story[data-k="case"] .legacy .btn{font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--s2); padding: 0 var(--s4); border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink);}
-#story[data-k="case"] .legacy .btn:hover,#story[data-k="case"] .legacy .btn--solid{background: var(--ink); color: var(--paper);}
-#story[data-k="case"] .legacy .btn--solid:hover{background: var(--red); border-color: var(--red); color: var(--paper);}
-#story[data-k="case"] .legacy .index-card{background: var(--card); border: 1px solid var(--ink); text-decoration: none;}
-#story[data-k="case"] .legacy .index-card:hover{border-color: var(--red);}
-#story[data-k="case"] .legacy *,#story[data-k="case"] .legacy *:hover{box-shadow: none !important;}
-#story[data-k="case"] .legacy .index-card:hover,#story[data-k="case"] .legacy .tile:hover{transform: none !important;}
-#story[data-k="case"] .legacy .tile:hover,#story[data-k="case"] .legacy .pub,#story[data-k="case"] .legacy .bio-card{border-color: var(--ink);}
-#story[data-k="case"] .legacy .index-card:hover .t{color: var(--red);}
-#story[data-k="case"] .legacy table{color: var(--ink);}
-#story[data-k="case"] .legacy .guide-layout{align-items: start;}
-#story[data-k="case"] .legacy .toc{top: 0;}
-#story[data-k="case"] .legacy .toc a[aria-current]{color: var(--red);}
-#story[data-k="case"] .legacy .copy-block{background: var(--film); color: var(--on-dark); border: 1px solid var(--ink);}
-#story[data-k="case"] .legacy .copy-block pre{color: inherit; background: none;}
-#story[data-k="case"] .legacy .copy-block .copy-btn{position: absolute; top: 8px; right: 8px; background: var(--film); color: var(--on-dark); border-color: var(--on-dark-soft);}
-#story[data-k="case"] .legacy .copy-btn{font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; min-height: 32px; padding: 0 10px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 2px; cursor: pointer;}
-#story[data-k="case"] .legacy input,#story[data-k="case"] .legacy textarea,#story[data-k="case"] .legacy select{color: var(--ink); background: var(--card); border-color: var(--ink);}
-#story[data-k="case"] .page-meta{display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); padding-bottom: var(--s2); margin-bottom: var(--s4); border-bottom: 1px solid var(--rule);}
-#story[data-k="case"] .made{margin-top: var(--s7); border: 1px solid var(--ink); background: var(--card); padding: var(--s4); max-width: 760px;}
-#story[data-k="case"] .made .label{color: var(--red); display: block; margin-bottom: var(--s2);}
-#story[data-k="case"] .made p{margin: 0; font-size: 15px; line-height: 1.55;}
+#story:not([data-k="essay"]) .legacy .caption-row{display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--gold);}
+#story:not([data-k="essay"]) .legacy .test{padding: 24px; gap: 12px;}
+#story:not([data-k="essay"]) .legacy .test h2{margin: 0; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.05;}
+@container (max-width: 1040px){#story:not([data-k="essay"]) .legacy .grid{grid-template-columns: repeat(6, minmax(0, 1fr));}}
+@container (max-width: 640px){#story:not([data-k="essay"]) .legacy .grid{grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 14px;}
+#story:not([data-k="essay"]) .legacy .grid > .card{grid-column: 1 / -1; grid-row: auto;}
+#story:not([data-k="essay"]) .legacy .transcript{display: none;}
+#story:not([data-k="essay"]) .legacy .swipe-hint{display: block; grid-column: 1 / -1; text-align: center; margin: -4px 0 0; color: var(--ink-faint);}}
+#story:not([data-k="essay"]) .legacy .caption-row a{color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(216,179,90,.5);}
+#story:not([data-k="essay"]) .legacy .caption-row a:hover,#story:not([data-k="essay"]) .legacy .caption-row a:focus-visible{color: #fff; border-color: #fff;}
+#story:not([data-k="essay"]) .legacy .wrap{max-width: 1400px; margin: 0 auto; padding-inline: clamp(16px, 4cqi, 56px);}
+#story:not([data-k="essay"]) .legacy .kicker{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .meta-row{display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; color: var(--ink-faint);}
+#story:not([data-k="essay"]) .legacy .starts{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; padding-block: 28px 8px;}
+#story:not([data-k="essay"]) .legacy .index-card{position: relative; display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: var(--card); border: 1px solid var(--line); box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; min-height: 160px; transition: transform .25s ease, box-shadow .25s ease;}
+@media (hover: hover){#story:not([data-k="essay"]) .legacy .index-card:hover{transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); color: var(--ink);}}
+#story:not([data-k="essay"]) .legacy .index-card .label{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .index-card .t{font-family: var(--serif); font-size: 30px; line-height: 1.05;}
+#story:not([data-k="essay"]) .legacy .index-card .d{font-size: 14px; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .log-head{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; padding-top: 34px; padding-bottom: 12px; border-bottom: 2px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .log-head h2{margin: 0; font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;}
+#story:not([data-k="essay"]) .legacy .filters{display: flex; flex-wrap: wrap; gap: 8px;}
+#story:not([data-k="essay"]) .legacy .chip-btn{font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 0 14px; min-height: 44px; cursor: pointer;}
+#story:not([data-k="essay"]) .legacy .chip-btn span{color: var(--stamp); margin-left: 4px;}
+#story:not([data-k="essay"]) .legacy .chip-btn[aria-pressed="true"]{background: var(--ink); color: var(--paper);}
+#story:not([data-k="essay"]) .legacy .chip-btn[aria-pressed="true"] span{color: #b9b1a0;}
+#story:not([data-k="essay"]) .legacy .thread-blurb{min-height: 1.6em; margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .year{font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--red); margin: 28px 0 0;}
+#story:not([data-k="essay"]) .legacy .logrows{list-style: none; margin: 0; padding: 0;}
+#story:not([data-k="essay"]) .legacy .logrows li{display: grid; grid-template-columns: 120px 150px minmax(0, 1fr) auto; align-items: baseline; gap: 6px 18px; padding: 14px 0; border-bottom: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy .logrows .stamp{font-family: var(--mono); font-size: 13px; color: var(--stamp);}
+#story:not([data-k="essay"]) .legacy .logrows .chan{font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .logrows .title{font-family: var(--serif); font-size: 24px; line-height: 1.15; text-decoration: none;}
+#story:not([data-k="essay"]) .legacy .logrows .where{font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); text-align: right;}
+#story:not([data-k="essay"]) .legacy .logrows .where a{color: var(--ink-faint);}
+@container (max-width: 760px){#story:not([data-k="essay"]) .legacy .logrows li{grid-template-columns: 1fr; gap: 4px;}
+#story:not([data-k="essay"]) .legacy .logrows .stamp{display: inline;}
+#story:not([data-k="essay"]) .legacy .logrows .where{text-align: left;}}
+#story:not([data-k="essay"]) .legacy .guide-layout{display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(24px, 5cqi, 64px); align-items: start;}
+#story:not([data-k="essay"]) .legacy .toc{position: sticky; top: 18px; padding-top: 36px; font-size: 14px;}
+#story:not([data-k="essay"]) .legacy .toc ol{list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy .toc li{margin: 0;}
+#story:not([data-k="essay"]) .legacy .toc a{display: block; text-decoration: none; color: var(--ink-soft); padding: 7px 0 7px 14px; margin-left: -1px; border-left: 2px solid transparent;}
+#story:not([data-k="essay"]) .legacy .toc a:hover,#story:not([data-k="essay"]) .legacy .toc a[aria-current="true"]{color: var(--red); border-left-color: var(--red);}
+#story:not([data-k="essay"]) .legacy .toc .num{font-family: var(--mono); font-size: 11px; color: var(--stamp); margin-right: 8px;}
+#story:not([data-k="essay"]) .legacy .guide-body section{padding-block: clamp(32px, 5cqi, 64px); border-bottom: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy .guide-body h2{font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 2.5cqi + 16px, 56px); line-height: 1; margin: 8px 0 18px;}
+#story:not([data-k="essay"]) .legacy .guide-body h3{font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; margin: 36px 0 12px;}
+#story:not([data-k="essay"]) .legacy .guide-body h4{font-family: var(--sans); font-size: 16px; font-weight: 500; margin: 26px 0 8px;}
+#story:not([data-k="essay"]) .legacy .guide-body p,#story:not([data-k="essay"]) .legacy .guide-body li{max-width: 42rem; font-size: 17px; line-height: 1.65;}
+#story:not([data-k="essay"]) .legacy .guide-body ul,#story:not([data-k="essay"]) .legacy .guide-body ol{padding-left: 1.2rem;}
+#story:not([data-k="essay"]) .legacy .guide-body li{margin-bottom: .45rem;}
+#story:not([data-k="essay"]) .legacy .guide-body a{text-decoration-color: var(--red); text-underline-offset: .2em;}
+#story:not([data-k="essay"]) .legacy .part-label{font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .pull{font-family: var(--serif); font-style: italic; font-size: clamp(26px, 1.6cqi + 16px, 38px); line-height: 1.2; max-width: 34rem; margin: 30px 0; padding-left: 20px; border-left: 2px solid var(--red); color: var(--ink);}
+#story:not([data-k="essay"]) .legacy .def{font-size: 15px !important; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 10px;}
+#story:not([data-k="essay"]) .legacy .def b{font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--ink); text-transform: uppercase; letter-spacing: .06em; margin-right: 6px;}
+#story:not([data-k="essay"]) .legacy .grid-2,#story:not([data-k="essay"]) .legacy .grid-3,#story:not([data-k="essay"]) .legacy .grid-4{display: grid; gap: 14px; margin-block: 22px;}
+#story:not([data-k="essay"]) .legacy .grid-2{grid-template-columns: repeat(2, minmax(0, 1fr));}
+#story:not([data-k="essay"]) .legacy .grid-3{grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));}
+#story:not([data-k="essay"]) .legacy .grid-4{grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));}
+#story:not([data-k="essay"]) .legacy .tile{background: var(--card); border: 1px solid var(--line); padding: 18px 20px; transition: box-shadow .25s ease, transform .25s ease;}
+@media (hover: hover){#story:not([data-k="essay"]) .legacy .tile:hover{box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px);}}
+#story:not([data-k="essay"]) .legacy .tile h4{font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 6px 0 8px;}
+#story:not([data-k="essay"]) .legacy .tile p{font-size: 15px !important; color: var(--ink-soft); margin: 0;}
+#story:not([data-k="essay"]) .legacy .tile .q{font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .steps{counter-reset: s; list-style: none; padding: 0 !important;}
+#story:not([data-k="essay"]) .legacy .steps > li{counter-increment: s; position: relative; padding-left: 52px; margin-bottom: 18px;}
+#story:not([data-k="essay"]) .legacy .steps > li::before{content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--mono); font-size: 13px; color: var(--paper); background: var(--ink); width: 34px; height: 26px; display: grid; place-items: center;}
+#story:not([data-k="essay"]) .legacy .principles{columns: 2 18rem; gap: 32px; list-style: none; padding: 0 !important; counter-reset: p;}
+#story:not([data-k="essay"]) .legacy .principles li{counter-increment: p; break-inside: avoid; padding: 12px 0 12px 40px; border-top: 1px solid var(--line); position: relative; font-family: var(--serif); font-size: 21px !important; line-height: 1.25 !important;}
+#story:not([data-k="essay"]) .legacy .principles li::before{content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-family: var(--mono); font-size: 12px; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .compare{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 30px;}
+#story:not([data-k="essay"]) .legacy .compare > div{padding: 18px 20px;}
+#story:not([data-k="essay"]) .legacy .compare .weak{border: 1px dashed var(--stamp);}
+#story:not([data-k="essay"]) .legacy .compare .strong{background: var(--card); border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--red);}
+#story:not([data-k="essay"]) .legacy .compare .tag{font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--stamp); margin: 0 0 8px;}
+#story:not([data-k="essay"]) .legacy .compare .strong .tag{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .compare .prompt{font-family: var(--mono); font-size: 13px !important; line-height: 1.6 !important; color: var(--ink); margin: 0 0 10px;}
+#story:not([data-k="essay"]) .legacy .compare .result{font-size: 15px !important; color: var(--ink-soft); margin: 0;}
+#story:not([data-k="essay"]) .legacy .table-wrap{overflow-x: auto; margin-block: 20px;}
+#story:not([data-k="essay"]) .legacy table.data{border-collapse: collapse; width: 100%; font-size: 15px;}
+#story:not([data-k="essay"]) .legacy table.data th,#story:not([data-k="essay"]) .legacy table.data td{text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-top: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy table.data th{font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--stamp);}
+#story:not([data-k="essay"]) .legacy table.data td:first-child{white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--ink);}
+#story:not([data-k="essay"]) .legacy table.data td{color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .agenda{list-style: none; padding: 0 !important;}
+#story:not([data-k="essay"]) .legacy .agenda li{display: grid; grid-template-columns: 7rem 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); max-width: none !important;}
+#story:not([data-k="essay"]) .legacy .agenda time{font-family: var(--mono); font-size: 13px; color: var(--red); padding-top: 3px;}
+#story:not([data-k="essay"]) .legacy .agenda h4{margin: 0 0 4px;}
+#story:not([data-k="essay"]) .legacy .agenda p{margin: 0; color: var(--ink-soft); font-size: 15px !important;}
+#story:not([data-k="essay"]) .legacy .spectrum{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0;}
+#story:not([data-k="essay"]) .legacy .spectrum > div{padding: 16px; background: var(--card); border-top: 4px solid;}
+#story:not([data-k="essay"]) .legacy .spectrum > div:nth-child(1){border-color: #6b7a8f;}
+#story:not([data-k="essay"]) .legacy .spectrum > div:nth-child(2){border-color: #b8892b;}
+#story:not([data-k="essay"]) .legacy .spectrum > div:nth-child(3){border-color: var(--red);}
+#story:not([data-k="essay"]) .legacy .spectrum ul{list-style: none; padding: 0 !important; margin: 8px 0 0;}
+#story:not([data-k="essay"]) .legacy .spectrum li{font-size: 15px !important; color: var(--ink-soft); margin: 0 0 4px;}
+#story:not([data-k="essay"]) .legacy .copy-block{position: relative; background: var(--ink); color: var(--on-dark); padding: 20px 22px; margin: 16px 0; max-width: 46rem;}
+#story:not([data-k="essay"]) .legacy .copy-block pre{white-space: pre-wrap; font-family: var(--mono); font-size: 13px; line-height: 1.65; margin: 0;}
+#story:not([data-k="essay"]) .legacy .copy-btn{position: absolute; top: 10px; right: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--on-dark); border: 1px solid #5b5547; padding: 0 12px; min-height: 36px;}
+#story:not([data-k="essay"]) .legacy .copy-btn:hover{border-color: var(--on-dark);}
+#story:not([data-k="essay"]) .legacy .note{font-size: 15px !important; color: var(--ink-soft); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--red); padding: 16px 20px; max-width: 46rem;}
+#story:not([data-k="essay"]) .legacy .glossary{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 4px 36px;}
+#story:not([data-k="essay"]) .legacy .glossary dt{font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin-top: 14px;}
+#story:not([data-k="essay"]) .legacy .glossary dd{margin: 4px 0 0; color: var(--ink-soft); font-size: 15px;}
+#story:not([data-k="essay"]) .legacy .refs li{font-size: 15px !important; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .button-row{display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;}
+#story:not([data-k="essay"]) .legacy button.btn{background: transparent; font: inherit; font-size: 15px; cursor: pointer; color: var(--ink);}
+@container (max-width: 900px){#story:not([data-k="essay"]) .legacy .guide-layout{grid-template-columns: minmax(0, 1fr);}
+#story:not([data-k="essay"]) .legacy .toc{position: static; padding-top: 18px; border-bottom: 1px solid var(--line); padding-bottom: 14px;}
+#story:not([data-k="essay"]) .legacy .toc ol{columns: 2; border-left: 0;}
+#story:not([data-k="essay"]) .legacy .toc a{border-left: 0; padding-left: 0;}}
+@container (max-width: 640px){#story:not([data-k="essay"]) .legacy .grid-2,#story:not([data-k="essay"]) .legacy .compare,#story:not([data-k="essay"]) .legacy .spectrum{grid-template-columns: 1fr;}
+#story:not([data-k="essay"]) .legacy .agenda li{grid-template-columns: 1fr; gap: 4px;}
+#story:not([data-k="essay"]) .legacy .toc ol{columns: 1;}}
+#story:not([data-k="essay"]) .legacy .guide-cards{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; padding-block: 28px 72px;}
+#story:not([data-k="essay"]) .legacy .cv-grid{display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4cqi, 56px); padding-block: 28px 72px; align-items: start;}
+#story:not([data-k="essay"]) .legacy .cv-section h2{margin: 30px 0 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;}
+#story:not([data-k="essay"]) .legacy .timeline{list-style: none; margin: 0; padding: 0;}
+#story:not([data-k="essay"]) .legacy .timeline li{display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; border-bottom: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy .timeline .dates{font-family: var(--mono); font-size: 13px; color: var(--stamp); padding-top: 6px;}
+#story:not([data-k="essay"]) .legacy .timeline h3{margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1;}
+#story:not([data-k="essay"]) .legacy .timeline h3 a{text-decoration: none;}
+#story:not([data-k="essay"]) .legacy .timeline .org{margin: 4px 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .timeline p{margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6;}
+#story:not([data-k="essay"]) .legacy .bio-card{position: sticky; top: 18px; background: var(--card); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 24px;}
+#story:not([data-k="essay"]) .legacy .bio-card p{font-size: 16px; line-height: 1.65; color: var(--ink-soft);}
+@container (max-width: 900px){#story:not([data-k="essay"]) .legacy .cv-grid{grid-template-columns: 1fr;}
+#story:not([data-k="essay"]) .legacy .bio-card{position: static;}}
+@container (max-width: 560px){#story:not([data-k="essay"]) .legacy .timeline li{grid-template-columns: 1fr;}
+#story:not([data-k="essay"]) .legacy .timeline .dates{padding-top: 0;}}
+#story:not([data-k="essay"]) .legacy .case-strip{display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;}
+#story:not([data-k="essay"]) .legacy .case-grid{display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4cqi, 56px); padding-block: 32px; align-items: start;}
+#story:not([data-k="essay"]) .legacy .case-grid .two{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}
+#story:not([data-k="essay"]) .legacy .case-grid .two p{font-size: 16px; line-height: 1.65; margin: 6px 0 0;}
+#story:not([data-k="essay"]) .legacy .summary{background: var(--card); border: 1px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .summary h2{margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .1em;}
+#story:not([data-k="essay"]) .legacy .summary dl{margin: 0; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px 14px; padding: 18px; font-family: var(--mono); font-size: 13px;}
+#story:not([data-k="essay"]) .legacy .summary dt{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .summary dd{margin: 0;}
+#story:not([data-k="essay"]) .legacy .flight{display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; list-style: none; margin: 14px 0 0; padding: 0; counter-reset: f;}
+#story:not([data-k="essay"]) .legacy .flight li{counter-increment: f; flex: 1 1 180px; background: var(--card); border: 1px solid var(--ink); padding: 16px; position: relative;}
+#story:not([data-k="essay"]) .legacy .flight li::before{content: counter(f, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 11px; color: var(--stamp); margin-bottom: 6px;}
+#story:not([data-k="essay"]) .legacy .flight li.gate{border: 2px solid var(--red); background: #fff;}
+#story:not([data-k="essay"]) .legacy .flight li.gate::before{content: counter(f, decimal-leading-zero) " · HUMAN GATE"; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .flight li p{margin: 0; font-weight: 500;}
+#story:not([data-k="essay"]) .legacy .ba{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 72px;}
+#story:not([data-k="essay"]) .legacy .ba > div{padding: 20px; font-family: var(--mono); font-size: 13px; line-height: 1.7;}
+#story:not([data-k="essay"]) .legacy .ba .before{border: 1px dashed var(--stamp);}
+#story:not([data-k="essay"]) .legacy .ba .after{border: 1px solid var(--ink); background: #fff;}
+@container (max-width: 900px){#story:not([data-k="essay"]) .legacy .case-grid,#story:not([data-k="essay"]) .legacy .ba{grid-template-columns: 1fr;}
+#story:not([data-k="essay"]) .legacy .case-grid .two{grid-template-columns: 1fr;}}
+#story:not([data-k="essay"]) .legacy .about-bio p{font-size: 18px; line-height: 1.7; color: var(--ink-soft); max-width: 42rem; margin: 0 0 18px;}
+#story:not([data-k="essay"]) .legacy .subnav{display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;}
+#story:not([data-k="essay"]) .legacy .subnav a{font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center;}
+#story:not([data-k="essay"]) .legacy .subnav a:hover{background: var(--ink); color: var(--paper);}
+#story:not([data-k="essay"]) .legacy .band{padding-block: clamp(36px, 5cqi, 64px); border-top: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy .band-head{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; margin-bottom: 22px;}
+#story:not([data-k="essay"]) .legacy .band-head h2{margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 2.5cqi + 18px, 60px); line-height: 1;}
+#story:not([data-k="essay"]) .legacy .band-head p{margin: 0; max-width: 34rem; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .award-groups{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px;}
+#story:not([data-k="essay"]) .legacy .award-group{background: var(--card); border: 1px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .award-group h3{margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .award-group ul{list-style: none; margin: 0; padding: 0;}
+#story:not([data-k="essay"]) .legacy .award-group li{padding: 14px 18px; border-bottom: 1px solid var(--line-soft);}
+#story:not([data-k="essay"]) .legacy .award-group li:last-child{border-bottom: 0;}
+#story:not([data-k="essay"]) .legacy .award-group b{display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15;}
+#story:not([data-k="essay"]) .legacy .award-group span{display: block; margin-top: 4px; font-size: 14px; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .award-group .lead-in{font-size: 14px; color: var(--ink-soft); padding: 14px 18px 0; margin: 0;}
+#story:not([data-k="essay"]) .legacy .iotd{list-style: none; margin: 0; padding: 0; counter-reset: iotd; border-top: 2px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .iotd li{counter-increment: iotd; display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 8px 22px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line);}
+#story:not([data-k="essay"]) .legacy .iotd li::before{content: "IOTD " counter(iotd, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--red);}
+#story:not([data-k="essay"]) .legacy .iotd h3{margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1;}
+#story:not([data-k="essay"]) .legacy .iotd p{margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; max-width: 46rem;}
+#story:not([data-k="essay"]) .legacy .iotd a.out{font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px;}
+#story:not([data-k="essay"]) .legacy .pub{background: var(--card); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: clamp(20px, 3cqi, 36px); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px;}
+#story:not([data-k="essay"]) .legacy .pub h3{margin: 6px 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 1.5cqi + 18px, 40px); line-height: 1.08;}
+#story:not([data-k="essay"]) .legacy .pub p{margin: 0; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .contact-band{background: var(--ink); color: var(--on-dark);}
+#story:not([data-k="essay"]) .legacy .contact-band h2{color: var(--on-dark);}
+#story:not([data-k="essay"]) .legacy .contact-band p{color: var(--on-dark-soft);}
+#story:not([data-k="essay"]) .legacy .contact-band .btn{border-color: var(--on-dark); color: var(--on-dark);}
+#story:not([data-k="essay"]) .legacy .contact-band .btn--solid{background: var(--on-dark); color: var(--ink);}
+#story:not([data-k="essay"]) .legacy .fine{font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 18px;}
+@container (max-width: 760px){#story:not([data-k="essay"]) .legacy .iotd li{grid-template-columns: 1fr;}
+#story:not([data-k="essay"]) .legacy .pub{grid-template-columns: 1fr;}}
+#story:not([data-k="essay"]) .legacy .band-head p.kicker{color: var(--red); max-width: none;}
+#story:not([data-k="essay"]) .legacy .caption-row a{color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(216,179,90,.5);}
+#story:not([data-k="essay"]) .legacy .caption-row a:hover{color: #fff; border-color: #fff;}
+#story:not([data-k="essay"]) .legacy .contact-grid{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4cqi, 56px); padding-bottom: 72px; align-items: start;}
+#story:not([data-k="essay"]) .legacy .contact-form{background: var(--card); border: 1px solid var(--line); padding: clamp(20px, 3cqi, 36px); display: grid; gap: 22px;}
+#story:not([data-k="essay"]) .legacy .form-label{color: var(--red); margin: 0;}
+#story:not([data-k="essay"]) .legacy .field{display: grid; gap: 6px; margin: 0;}
+#story:not([data-k="essay"]) .legacy .field > label,#story:not([data-k="essay"]) .legacy .field legend{font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink);}
+#story:not([data-k="essay"]) .legacy .field legend{padding: 0; margin-bottom: 10px;}
+#story:not([data-k="essay"]) .legacy fieldset.field{border: 0; padding: 0;}
+#story:not([data-k="essay"]) .legacy .opt{color: var(--ink-faint); text-transform: none; letter-spacing: 0;}
+#story:not([data-k="essay"]) .legacy .field input[type=text],#story:not([data-k="essay"]) .legacy .field input[type=email],#story:not([data-k="essay"]) .legacy .field textarea{font: inherit; font-size: 17px; color: var(--ink); background: var(--paper); border: 0; border-bottom: 1.5px solid var(--ink); padding: 12px 12px 10px; min-height: 48px; width: 100%; border-radius: 0;}
+#story:not([data-k="essay"]) .legacy .field textarea{resize: vertical; min-height: 160px; line-height: 1.5;}
+#story:not([data-k="essay"]) .legacy .field input:focus-visible,#story:not([data-k="essay"]) .legacy .field textarea:focus-visible{outline: 2px solid var(--red); outline-offset: 2px; background: #fff;}
+#story:not([data-k="essay"]) .legacy .field [aria-invalid="true"]{border-bottom-color: var(--red); background: #fbeee9;}
+#story:not([data-k="essay"]) .legacy .hint{font-size: 13px; color: var(--ink-faint); margin: 0;}
+#story:not([data-k="essay"]) .legacy .err{font-size: 14px; color: var(--red); margin: 0; font-weight: 500;}
+#story:not([data-k="essay"]) .legacy .chips{display: flex; flex-wrap: wrap; gap: 8px;}
+#story:not([data-k="essay"]) .legacy .chips label{position: relative;}
+#story:not([data-k="essay"]) .legacy .chips input{position: absolute; opacity: 0; width: 1px; height: 1px;}
+#story:not([data-k="essay"]) .legacy .chips span{display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); font-size: 15px; cursor: pointer; background: transparent;}
+#story:not([data-k="essay"]) .legacy .chips input:checked + span{background: var(--ink); color: var(--paper);}
+#story:not([data-k="essay"]) .legacy .chips input:focus-visible + span{outline: 2px solid var(--red); outline-offset: 2px;}
+#story:not([data-k="essay"]) .legacy .hp{position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;}
+#story:not([data-k="essay"]) .legacy .form-errors{border-left: 3px solid var(--red); background: #fbeee9; padding: 12px 16px;}
+#story:not([data-k="essay"]) .legacy .form-errors p{margin: 0 0 6px; font-weight: 500;}
+#story:not([data-k="essay"]) .legacy .form-errors ul{margin: 0; padding-left: 18px;}
+#story:not([data-k="essay"]) .legacy .form-errors a{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .form-foot{display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;}
+#story:not([data-k="essay"]) .legacy .form-foot .btn{cursor: pointer; font-family: inherit;}
+#story:not([data-k="essay"]) .legacy .form-foot .btn[disabled]{opacity: .6; cursor: progress;}
+#story:not([data-k="essay"]) .legacy .form-status{margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-soft);}
+#story:not([data-k="essay"]) .legacy .form-status.is-ok{color: #2f5d3a;}
+#story:not([data-k="essay"]) .legacy .form-status.is-bad{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .contact-form.sent .field,#story:not([data-k="essay"]) .legacy .contact-form.sent .form-label{opacity: .45;}
+#story:not([data-k="essay"]) .legacy .contact-aside{display: grid; gap: 18px;}
+#story:not([data-k="essay"]) .legacy .elsewhere{list-style: none; margin: 8px 0 0; padding: 0;}
+#story:not([data-k="essay"]) .legacy .elsewhere li{display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); align-items: baseline;}
+#story:not([data-k="essay"]) .legacy .elsewhere li span{font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint);}
+#story:not([data-k="essay"]) .legacy .elsewhere a{color: var(--ink); overflow-wrap: anywhere;}
+@container (max-width: 820px){#story:not([data-k="essay"]) .legacy .contact-grid{grid-template-columns: minmax(0, 1fr);}}
+#story:not([data-k="essay"]) .legacy .award-group li .yr{display: block; font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--red); margin-bottom: 2px;}
+#story:not([data-k="essay"]) .legacy .case-photo{margin: 40px 0 0; background: var(--film); padding: 12px 12px 10px;}
+#story:not([data-k="essay"]) .legacy .case-photo img{width: 100%;}
+#story:not([data-k="essay"]) .legacy .case-photo .caption-row{padding-top: 10px; flex-wrap: wrap;}
+#story:not([data-k="essay"]) .legacy .criteria{margin: 10px 0 12px; padding-left: 18px;}
+#story:not([data-k="essay"]) .legacy .criteria li{margin: 6px 0;}
+#story:not([data-k="essay"]) .legacy .criteria li::marker{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .case-photo{max-width: 980px;}
+#story:not([data-k="essay"]) .legacy .wrap{max-width: none; padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0;}
+#story:not([data-k="essay"]) .legacy .page-hero{padding: 0 0 var(--s4); margin: 0 0 var(--s6); border-bottom: 2px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .page-hero .kicker{font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--red); margin: 0 0 var(--s2);}
+#story:not([data-k="essay"]) .legacy .page-hero h1{font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.0; letter-spacing: -.01em; margin: 0 0 var(--s3); max-width: 20ch;}
+#story:not([data-k="essay"]) .legacy .page-hero h1 i{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .page-hero .lede{font-size: 19px; line-height: 1.5; max-width: 60ch; color: var(--ink); margin: 0;}
+#story:not([data-k="essay"]) .legacy .label{font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2);}
+#story:not([data-k="essay"]) .legacy .btn{font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--s2); padding: 0 var(--s4); border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink);}
+#story:not([data-k="essay"]) .legacy .btn:hover,#story:not([data-k="essay"]) .legacy .btn--solid{background: var(--ink); color: var(--paper);}
+#story:not([data-k="essay"]) .legacy .btn--solid:hover{background: var(--red); border-color: var(--red); color: var(--paper);}
+#story:not([data-k="essay"]) .legacy .index-card{background: var(--card); border: 1px solid var(--ink); text-decoration: none;}
+#story:not([data-k="essay"]) .legacy .index-card:hover{border-color: var(--red);}
+#story:not([data-k="essay"]) .legacy *,#story:not([data-k="essay"]) .legacy *:hover{box-shadow: none !important;}
+#story:not([data-k="essay"]) .legacy .index-card:hover,#story:not([data-k="essay"]) .legacy .tile:hover{transform: none !important;}
+#story:not([data-k="essay"]) .legacy .tile:hover,#story:not([data-k="essay"]) .legacy .pub,#story:not([data-k="essay"]) .legacy .bio-card{border-color: var(--ink);}
+#story:not([data-k="essay"]) .legacy .index-card:hover .t{color: var(--red);}
+#story:not([data-k="essay"]) .legacy table{color: var(--ink);}
+#story:not([data-k="essay"]) .legacy .guide-layout{align-items: start;}
+#story:not([data-k="essay"]) .legacy .toc{top: 0;}
+#story:not([data-k="essay"]) .legacy .toc a[aria-current]{color: var(--red);}
+#story:not([data-k="essay"]) .legacy .copy-block{background: var(--film); color: var(--on-dark); border: 1px solid var(--ink);}
+#story:not([data-k="essay"]) .legacy .copy-block pre{color: inherit; background: none;}
+#story:not([data-k="essay"]) .legacy .copy-block .copy-btn{position: absolute; top: 8px; right: 8px; background: var(--film); color: var(--on-dark); border-color: var(--on-dark-soft);}
+#story:not([data-k="essay"]) .legacy .copy-btn{font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; min-height: 32px; padding: 0 10px; border: 1px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 2px; cursor: pointer;}
+#story:not([data-k="essay"]) .legacy input,#story:not([data-k="essay"]) .legacy textarea,#story:not([data-k="essay"]) .legacy select{color: var(--ink); background: var(--card); border-color: var(--ink);}
+#story:not([data-k="essay"]) .page-meta{display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); padding-bottom: var(--s2); margin-bottom: var(--s4); border-bottom: 1px solid var(--rule);}
+#story:not([data-k="essay"]) .made{margin-top: var(--s7); border: 1px solid var(--ink); background: var(--card); padding: var(--s4); max-width: 760px;}
+#story:not([data-k="essay"]) .made .label{color: var(--red); display: block; margin-bottom: var(--s2);}
+#story:not([data-k="essay"]) .made p{margin: 0; font-size: 15px; line-height: 1.55;}
 #story[data-e="proof"] .pf{--dk: #16140f; --dk-2: #221f18; --dk-ink: #f1ebdd; --dk-mute: #b9b09d; --amber: #f5b544; --safe: #ff5a3c;}
 #story[data-e="proof"] .pf h1{font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6vw, 92px); line-height: .94; letter-spacing: -.022em; margin: 10px 0 0; text-wrap: balance;}
 #story[data-e="proof"] .pf h1 i{color: var(--red);}
@@ -1052,6 +1032,14 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-k="case"].fx .label { color: var(--ink-2); }
 #story[data-k="case"].fx .keep, #story[data-k="case"].fx .made, #story[data-k="case"].fx .next { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
 #story[data-k="case"].fx .made { margin-top: 28px; font-size: 15.5px; color: var(--ink-2); } #story[data-k="case"].fx .made p { margin: 6px 0 0; max-width: 72ch; }
+#story[data-k="guide"].fx .legacy { font-family: var(--body); }
+#story[data-k="guide"].fx .wrap { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+#story[data-k="guide"].fx .page-hero { max-width: none; background: var(--bg); color: var(--text); --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #33373e; --red: #ff5b3a; --paper: #0b0c0e; --card: #131518; border: 0; margin-bottom: clamp(32px, 4vw, 56px); padding: 12px max(var(--pad), calc((100vw - 1120px) / 2)) clamp(40px, 5vw, 72px); }
+#story[data-k="guide"].fx .page-hero h1 { font-size: clamp(46px, 7vw, 100px); } #story[data-k="guide"].fx .page-hero .kicker { color: var(--gold); } #story[data-k="guide"].fx .page-hero .lede { max-width: 62ch; }
+#story[data-k="guide"].fx .toc { top: 96px; }
+#story[data-k="guide"].fx .keep, #story[data-k="guide"].fx .made, #story[data-k="guide"].fx .next { max-width: 1120px; box-sizing: content-box; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+#story[data-k="guide"].fx .made { margin-top: 28px; font-size: 15.5px; color: var(--ink-2); border: 0; background: none; } #story[data-k="guide"].fx .made p { margin: 6px 0 0; max-width: 72ch; }
+#story[data-k="guide"].fx .legacy p a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 #story.fx .pfd-slot { max-width: 1120px; margin: clamp(32px, 4vw, 56px) auto 0; padding: 0 var(--pad); } #story.fx .pfd-slot .shot { margin: 0; max-width: none; width: 100%; } #story.fx .pfd-slot p { max-width: none; }
 #story { padding-top: 0; }
 #story.fx .bar { max-width: none; background: var(--bg); padding: 84px max(0px, calc((100vw - 1320px) / 2)) 0; } #story.fx .back { color: var(--muted); } #story.fx .back:hover { color: var(--text); }
@@ -1080,16 +1068,16 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .light .gdesc { color: var(--ink-2); }
 .light .list a { grid-template-columns: 110px minmax(0, 1fr) auto; } .light .list b { font-size: clamp(24px, 2.8vw, 38px); }
 @media (max-width: 640px) { .light .list a { grid-template-columns: minmax(0, 1fr); } }
-.tile { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-column: span 4; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color .2s; }
-.tile:hover { border-color: #4a4f57; }
-.tile[hidden] { display: none; }
-.tile.c5 { grid-column: span 5; } .tile.c6 { grid-column: span 6; } .tile.c7 { grid-column: span 7; } .tile.r2 { grid-row: span 2; }
-.grid.flat .tile { grid-column: span 4; grid-row: span 1; }
-.tile .im { overflow: hidden; min-height: 0; background: #111; } .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); } .tile:hover img { transform: scale(1.04); }
-.tile .tx { padding: 14px 18px 16px; display: grid; gap: 5px; }
-.tile .k { color: var(--gold); font-size: 11.5px; } .tile[data-k="photo"] .k { color: var(--muted); }
-.tile b { font: var(--dw) 19px/1.15 var(--display); letter-spacing: -.025em; } .tile.r2 b { font-size: clamp(22px, 2vw, 28px); }
-.tile span.d { color: var(--soft); font-size: 15px; line-height: 1.4; }
+main .tile { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-column: span 4; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color .2s; }
+main .tile:hover { border-color: #4a4f57; }
+main .tile[hidden] { display: none; }
+main .tile.c5 { grid-column: span 5; } main .tile.c6 { grid-column: span 6; } main .tile.c7 { grid-column: span 7; } main .tile.r2 { grid-row: span 2; }
+.grid.flat main .tile { grid-column: span 4; grid-row: span 1; }
+main .tile .im { overflow: hidden; min-height: 0; background: #111; } main .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); } main .tile:hover img { transform: scale(1.04); }
+main .tile .tx { padding: 14px 18px 16px; display: grid; gap: 5px; }
+main .tile .k { color: var(--gold); font-size: 11.5px; } main .tile[data-k="photo"] .k { color: var(--muted); }
+main .tile b { font: var(--dw) 19px/1.15 var(--display); letter-spacing: -.025em; } main .tile.r2 b { font-size: clamp(22px, 2vw, 28px); }
+main .tile span.d { color: var(--soft); font-size: 15px; line-height: 1.4; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; grid-auto-rows: clamp(380px, 42vw, 600px); }
 .duo .tile { grid-column: auto; } .duo .tile b { font-size: clamp(24px, 2.4vw, 34px); } .duo .tile .tx { padding: 18px 22px 22px; }
 @media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 96vw; } }
@@ -1284,8 +1272,8 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
     <div class="rail" id="rail" tabindex="0" aria-label="More work, scrolls sideways">
       <a class="card" href="#story-ace"><div class="im"><img src="img/ace.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard." style="object-position:0 0" loading="lazy"></div><div class="tx"><span class="mono k">Case study · User testing</span><b>ACE: approval is design work</b><span class="d">A student morning brief inside FlashLine.</span><span class="go">Read the case study</span></div></a>
       <a class="card" href="https://ramidaud.com/#practice/case-splat"><div class="im"><img src="img/splat.jpg" alt="A 3D scene of TJ and Derek standing back to back on a campus sidewalk." loading="lazy"></div><div class="tx"><span class="mono k">Case study · In progress</span><b>369 photographs to 1.8 million splats</b><span class="d">How a new tool earns a place in the workflow.</span><span class="go">See the capture</span></div></a>
-      <a class="card" href="https://ramidaud.com/guides/prompt-to-publish/"><div class="im"><img src="img/p2p.jpg" alt="Cover of Prompt to Publish, a field guide to AI for university communicators." loading="lazy"></div><div class="tx"><span class="mono k">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">How to direct these tools, verify them, and know when to put them down.</span><span class="go">Read the guide</span></div></a>
-      <a class="card" href="https://ramidaud.com/guides/checking-ai-quotes/"><div class="im"><img src="img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
+      <a class="card" href="#story-prompt-to-publish"><div class="im"><img src="img/p2p.jpg" alt="Cover of Prompt to Publish, a field guide to AI for university communicators." loading="lazy"></div><div class="tx"><span class="mono k">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">How to direct these tools, verify them, and know when to put them down.</span><span class="go">Read the guide</span></div></a>
+      <a class="card" href="#story-quote-kit"><div class="im"><img src="img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
     </div>
   </section>
 </div>
@@ -2358,6 +2346,742 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
         </nav>
       
 </template>
+<template id="tpl-prompt-to-publish" data-cls="" data-kind="guide" data-back="#practice|AI in practice">
+<div class="legacy" id="main">
+
+    <div class="wrap page-hero">
+        <p class="label kicker">Field guide · AI in practice</p>
+        <h1>Prompt to Publish</h1>
+        <p class="lede">A field guide to AI for university communicators. What these tools are, how to direct them, how to verify them, and how to know when to put them down.</p>
+        <div class="meta-row label">
+          <span>Rami Daud</span>
+          <span>2026</span>
+          <span>About 25 minutes to read</span>
+        </div>
+        <div class="button-row">
+          <a class="btn btn--solid" href="#quick-start">Start with the one-page version</a>
+          <a class="btn" href="https://ramidaud.com/downloads/Rami-Daud_Prompt-to-Publish.pdf" download>Download the designed PDF (39 pages)</a>
+          <a class="btn" href="#story-quote-kit">Run the companion workshop</a>
+        </div>
+    </div>
+
+    <div class="wrap guide-layout">
+      <nav class="toc" aria-label="In this guide">
+        <ol>
+          <li><a href="#quick-start"><span class="num">00</span>Quick start</a></li>
+          <li><a href="#understanding"><span class="num">01</span>Understanding AI</a></li>
+          <li><a href="#why"><span class="num">02</span>Why this matters now</a></li>
+          <li><a href="#craft"><span class="num">03</span>The craft</a></li>
+          <li><a href="#workshop"><span class="num">04</span>The workshop</a></li>
+          <li><a href="#judgment"><span class="num">05</span>Judgment</a></li>
+          <li><a href="#policy"><span class="num">06</span>Building a policy</a></li>
+          <li><a href="#glossary"><span class="num">+</span>Glossary</a></li>
+          <li><a href="#references"><span class="num">+</span>References</a></li>
+        </ol>
+      </nav>
+
+      <div class="guide-body">
+
+        <section id="quick-start">
+          <p class="part-label">If you read nothing else</p>
+          <h2>The whole guide on one page</h2>
+          <p>Copy it. Pin it up. Everything after this section explains why it works.</p>
+
+          <h3>Build every prompt from four parts</h3>
+          <div class="grid-4">
+            <div class="tile"><p class="q">Who is the AI writing as?</p><h4>Role</h4><p>Sets register, vocabulary and audience in one move.</p></div>
+            <div class="tile"><p class="q">What can it not guess?</p><h4>Context</h4><p>Names, facts and materials it has no way to know.</p></div>
+            <div class="tile"><p class="q">What is the deliverable?</p><h4>Task</h4><p>Format, length and components.</p></div>
+            <div class="tile"><p class="q">What are the boundaries?</p><h4>Constraints</h4><p>Style rules, prohibitions, what it must not invent.</p></div>
+          </div>
+
+          <h3>Verify in three steps, every time</h3>
+          <ol class="steps">
+            <li><strong>Source check.</strong> No openable source, no confirmed claim.</li>
+            <li><strong>Claim isolation.</strong> Highlight every number, name, date, title and quote.</li>
+            <li><strong>Independent confirmation.</strong> Check against sources the AI did not give you.</li>
+          </ol>
+          <p class="pull">The more confident it sounds, the more it deserves checking. Polish is not proof.</p>
+
+          <h3>The eight principles</h3>
+          <ol class="principles">
+            <li>Use AI to support judgment, not replace it.</li>
+            <li>Never confuse fluency with accuracy.</li>
+            <li>Protect private and personally identifying information.</li>
+            <li>Do not fabricate institutional reality.</li>
+            <li>Verify claims according to their potential harm.</li>
+            <li>Disclose synthetic content when audiences could be misled.</li>
+            <li>Preserve authentic voice and representation.</li>
+            <li>The person publishing the work owns the result.</li>
+          </ol>
+          <p class="pull">Direction going in. Doubt coming out. Everything in between is technique.</p>
+        </section>
+
+        <section id="understanding">
+          <p class="part-label">Part one</p>
+          <h2>Understanding AI</h2>
+          <p><em>You cannot calibrate trust in a tool you cannot describe.</em></p>
+
+          <h3>What these tools actually are</h3>
+          <p>Artificial intelligence is not one thing. It is a family of techniques for getting computers to do tasks that normally require human judgment. The AI in your phone's autocorrect, the AI that flags a fraudulent charge, and the AI drafting your story are different technologies with different failure modes.</p>
+          <p>This guide concerns the newest branch: generative AI, systems that produce new text, images, audio and video rather than sorting or scoring what already exists. Inside it sit large language models, the engine behind ChatGPT, Claude, Gemini and Copilot.</p>
+          <p class="def"><b>large language model (LLM)</b> A system trained on massive text collections to predict plausible language.</p>
+          <p class="pull">The system that writes your draft has no concept of true. It has a concept of likely.</p>
+
+          <h3>The mental model that matters: prediction, not retrieval</h3>
+          <div class="grid-3">
+            <div class="tile"><p class="q">01</p><p>A large language model is a prediction engine. It learns the statistical patterns of language, then generates the most plausible next words given everything that came before.</p></div>
+            <div class="tile"><p class="q">02</p><p>It does not inherently retrieve verified facts. It generates from a compressed statistical impression of its training data, unless it is connected to search, uploaded documents or another retrieval system.</p></div>
+            <div class="tile"><p class="q">03</p><p>That is why the same system can draft a beautiful paragraph and invent a citation with identical confidence. Fluency and accuracy come from the same mechanism, so one cannot vouch for the other.</p></div>
+          </div>
+
+          <h3>Seventy years in one page</h3>
+          <p>The overnight revolution was seventy years in the making, with two winters in the middle.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 1, scrolls sideways on small screens">
+            <table class="data">
+              <tbody>
+                <tr><td>1950</td><td>Alan Turing asks whether machines can think and proposes the imitation game.</td></tr>
+                <tr><td>1956</td><td>The Dartmouth workshop coins the term artificial intelligence.</td></tr>
+                <tr><td>1966</td><td>ELIZA, the first chatbot, fools users with pattern-matched therapy scripts.</td></tr>
+                <tr><td>1970s</td><td>The first AI winter: promises outrun hardware and funding collapses.</td></tr>
+                <tr><td>1980s</td><td>Expert systems boom in industry, then bust. The second winter.</td></tr>
+                <tr><td>1997</td><td>IBM's Deep Blue defeats world chess champion Garry Kasparov.</td></tr>
+                <tr><td>2012</td><td>AlexNet starts the deep learning era. Neural networks finally have the data and compute they need.</td></tr>
+                <tr><td>2016</td><td>AlphaGo defeats Lee Sedol at Go, a game long thought safe from machines.</td></tr>
+                <tr><td>2017</td><td>The transformer architecture is published. It becomes the T in GPT.</td></tr>
+                <tr><td>2022</td><td>ChatGPT reaches 100 million users in two months, a record for consumer applications at the time.</td></tr>
+                <tr><td>2024 to 2026</td><td>Multimodal systems, AI Overviews and early agentic AI move the question from what it can make to what we should let it do.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Two lessons hide in this timeline. Capability arrives in sudden jumps after long quiet periods, and every boom has carried predictions that aged badly. Hold both.</p>
+
+          <h3>What comes next, honestly</h3>
+          <p>Predictions about AI age like milk. Open questions age like wine. These are the tensions worth tracking.</p>
+          <div class="grid-2">
+            <div class="tile"><h4>Agentic AI</h4><p>Systems that take multi-step actions rather than answering single prompts. Who checks work that no person saw midstream? Picture an assistant that drafts the pitch, assembles the source list and files the photo request as one chain, with a person reviewing only the end product.</p></div>
+            <div class="tile"><h4>Search is being rewritten</h4><p>Generative engine optimization is emerging alongside SEO as AI Overviews absorb search traffic. When a parent asks a chatbot which universities offer a program, whether yours appears depends on how clearly your pages state it.</p></div>
+            <div class="tile"><h4>Regulation is unsettled</h4><p>As of 2026, the EU regulates AI through a risk-based framework while the prevailing US federal posture emphasizes acceleration. Institutional policy cannot wait for the law to settle.</p></div>
+            <div class="tile"><h4>The authenticity counterweight</h4><p>Provenance is becoming a technical discipline: edit-history logging, metadata and rights signals, file-level tagging. Newer professional cameras can attach a tamper-evident capture and edit log to every frame.</p></div>
+            <div class="tile"><h4>Content creation is decentralizing</h4><p>Faculty and departments can now generate podcasts, videos and articles without contacting a communications office. Off-the-shelf tools can turn a research paper into a passable two-voice podcast in an afternoon.</p></div>
+          </div>
+          <p class="pull">Lead with standards, or inherit the cleanup.</p>
+        </section>
+
+        <section id="why">
+          <p class="part-label">Part two</p>
+          <h2>Why this matters now</h2>
+          <p><em>The tools arrived before the training did.</em></p>
+          <p>University communications teams adopted generative AI quickly, unevenly and without a shared playbook. Staff use it daily to draft stories, caption images and repurpose content, while the standards for that use still live mostly in individual judgment.</p>
+
+          <h3>Three conditions make this urgent</h3>
+          <div class="grid-3">
+            <div class="tile"><h4>Adoption runs ahead of governance</h4><p>Verification practices vary desk to desk.</p></div>
+            <div class="tile"><h4>University content carries institutional liability</h4><p>A hallucinated statistic in an enrollment story is a different kind of error than one in a dinner recipe.</p></div>
+            <div class="tile"><h4>Trust grows through structure</h4><p>Trust in AI grows through structured, hands-on development, not unstructured exposure.</p></div>
+          </div>
+          <p class="pull">Standards that live in individual judgment are not standards yet.</p>
+
+          <h3>What practitioners are asking</h3>
+          <p>This guide was shaped by a professional panel on AI and university photography at the UPAA Symposium in June 2026, with colleagues from Michigan, Missouri S&amp;T, Arizona State and commercial freelance practice. The questions that came up again and again:</p>
+          <ul>
+            <li>Will AI support our work, or be used to eliminate positions?</li>
+            <li>How do we protect authenticity in stories about real students and faculty?</li>
+            <li>When does AI use require disclosure?</li>
+            <li>Who is accountable when AI-generated content is wrong?</li>
+          </ul>
+
+          <h3>What this guide teaches</h3>
+          <ol class="steps">
+            <li><strong>Construct</strong> structured prompts with the four-part Prompt Architecture Blueprint, measured by a simple before-and-after revision count.</li>
+            <li><strong>Evaluate</strong> AI-generated content for accuracy with a three-step verification protocol before anything reaches publication.</li>
+            <li><strong>Identify</strong> the credibility illusion by comparing responses to neutral, directive and emotionally framed prompts.</li>
+            <li><strong>Assess</strong> ethical, legal, authenticity and disclosure risks, and decide when AI should assist, when human review is required, and when AI should not be used.</li>
+          </ol>
+
+          <p class="note"><strong>How this guide was made.</strong> In the spirit of the disclosure standards it teaches: the Prompt Architecture Blueprint began as a working tool I built for colleagues in a university communications office, and this guide is its first formal write-up, first produced as graduate coursework at Kent State. <span class="ai">Portions were drafted with AI assistance,</span> <span class="hu">then verified, restructured and rewritten by me.</span></p>
+        </section>
+
+        <section id="craft">
+          <p class="part-label">Part three</p>
+          <h2>The craft</h2>
+
+          <h3>The working model</h3>
+          <ul>
+            <li>These systems predict plausible language. They do not retrieve verified facts.</li>
+            <li>Fluency and accuracy are produced independently. Confidence is not accuracy.</li>
+            <li>Hallucination is not a defect one patch removes. It comes from the same predictive mechanism that produces fluent language, though retrieval, stronger models and verification can reduce the risk.</li>
+          </ul>
+          <div class="grid-2">
+            <div class="tile"><p class="q">Failure mode one</p><h4>Overtrust</h4><p>It sounds right, so it is.</p></div>
+            <div class="tile"><p class="q">Failure mode two</p><h4>Undertrust</h4><p>It is dangerous, so never.</p></div>
+          </div>
+          <p>The goal is calibrated trust: use AI where it creates real value, verify according to risk, and decline to use it when authenticity, privacy or institutional credibility would be compromised.</p>
+
+          <h3 id="blueprint">The Prompt Architecture Blueprint</h3>
+          <p>Four parts, every prompt. The framework also works as a standardized prompt intake form for a team.</p>
+          <div class="grid-2">
+            <div class="tile"><p class="q">Who is the AI writing as?</p><h4>Role</h4><p>A role sets register, vocabulary and audience assumptions in one move.</p></div>
+            <div class="tile"><p class="q">What can it not guess?</p><h4>Context</h4><p>Names, facts, relationships and materials the model has no way to know. Context is where hallucination gets starved.</p></div>
+            <div class="tile"><p class="q">What exactly is the deliverable?</p><h4>Task</h4><p>Format, length, components. Vague tasks return vague drafts.</p></div>
+            <div class="tile"><p class="q">What are the boundaries?</p><h4>Constraints</h4><p>Style rules, prohibitions, things it must not invent. Constraints are where institutional risk gets fenced.</p></div>
+          </div>
+          <p>The more precise the constraints, the fewer revision cycles the draft needs. Precision up front is also lighter on the planet, a point Part five returns to.</p>
+          <div class="copy-block">
+            <pre>Role: [who the AI writes as, and for which audience]
+Context: [names, facts and materials it cannot know]
+Task: [the exact deliverable: format, length, parts]
+Constraints: [style rules, what it must not invent, what to flag]</pre>
+          </div>
+
+          <h3>The gallery: weak and strong, side by side</h3>
+          <p>Frameworks tell. Examples teach. Five real communications tasks, each run both ways.</p>
+
+          <h4>1 · The feature story</h4>
+          <div class="compare">
+            <div class="weak"><p class="tag">WEAK</p><p class="prompt">Write a story about the aquatic ecology lab.</p><p class="result">Generic prose, invented atmosphere, a fabricated quote from an unnamed student, no sense of audience. Twenty minutes of cleanup.</p></div>
+            <div class="strong"><p class="tag">STRONG</p><p class="prompt">You are a senior writer for a university news site writing for alumni and prospective families. Context: the university's aquatic ecology lab hosts undergraduate researchers; the story subject is a junior biology major; the piece runs alongside three photos. Task: a 400-word feature draft with a headline and two subhead options. Constraints: no superlatives about the university, no invented quotes, AP style, do not state research findings the source material does not contain.</p><p class="result">The draft arrives in register, at length, and quote-free where no quotes were supplied. The remaining work is voice, not triage.</p></div>
+          </div>
+
+          <h4>2 · The caption set</h4>
+          <div class="compare">
+            <div class="weak"><p class="tag">WEAK</p><p class="prompt">Write a fun Instagram caption for this rocket photo.</p><p class="result">Exclamation points, a rocket emoji, and a claim the launch "broke records," which nobody said.</p></div>
+            <div class="strong"><p class="tag">STRONG</p><p class="prompt">Role: social media writer for a university account with a warm, wry voice. Context: photo shows the liquid-fueled rocketry team conducting a cold-weather field test; students pictured have signed releases; no launch occurred, this is instrumentation work. Task: three caption options under 125 characters plus five hashtag suggestions. Constraints: no achievement claims, no emoji, do not name students.</p><p class="result">The model cannot invent a triumph, because the constraint forbids claims and the context says what actually happened.</p></div>
+          </div>
+
+          <h4>3 · The summary</h4>
+          <div class="compare">
+            <div class="weak"><p class="tag">WEAK</p><p class="prompt">Summarize this press release.</p><p class="result">A competent summary that quietly promotes the study's hoped-for outcome into a finding.</p></div>
+            <div class="strong"><p class="tag">STRONG</p><p class="prompt">Role: newsletter editor for internal university staff. Context: the attached announcement describes a grant awarded to study X; results do not exist yet. Task: a 150-word item, one quote retained verbatim from the provided text. Constraints: describe the research as beginning, not concluding; every number must appear in the source; flag anything you were unsure about below the draft.</p><p class="result">Requiring every number to trace to the source turns the model from author into summarizer. The flag request makes uncertainty visible instead of smoothing it over.</p></div>
+          </div>
+
+          <h4>4 · The shot list</h4>
+          <div class="compare">
+            <div class="weak"><p class="tag">WEAK</p><p class="prompt">Give me a shot list for an accreditation story.</p><p class="result">A plausible, generic list that misses everything specific to the visit.</p></div>
+            <div class="strong"><p class="tag">STRONG</p><p class="prompt">Role: photo editor planning documentary coverage. Context: three-day site visit; the college requests emphasis on student-faculty interaction in the new simulation lab; two reviewers have declined to be photographed. Task: a shot list of 12 setups ordered by schedule, each with location, subjects and a one-line rationale. Constraints: nothing staged to look like instruction that is not occurring; note where releases are required.</p><p class="result">The no-staging constraint is the authenticity standard from Part five, written into the prompt itself.</p></div>
+          </div>
+
+          <h4>5 · The image generation request</h4>
+          <div class="compare">
+            <div class="weak"><p class="tag">WEAK</p><p class="prompt">Make an image of diverse students in a science lab.</p><p class="result">Stock-adjacent synthetic people, representation flattened to a template, and an image one forward away from being mistaken for documentation.</p></div>
+            <div class="strong"><p class="tag">STRONG</p><p class="prompt">Role: illustrator creating clearly stylized concept art for an internal slide, not for external use. Context: the slide discusses a proposed lab renovation. Task: one illustration in a flat, graphic, obviously non-photographic style. Constraints: no photorealism, no recognizable individuals, label output as AI-generated in the file name.</p><p class="result">Style constraints keep synthetic imagery visibly synthetic. The file-name label makes the disclosure travel with the asset.</p></div>
+          </div>
+          <p class="pull">Ethics can be written into the prompt.</p>
+
+          <h3>How does AI bluff?</h3>
+          <p>No detector catches everything. Pattern recognition catches a lot.</p>
+          <div class="grid-3">
+            <div class="tile"><p class="q">01</p><h4>Unverifiable precision</h4><p>Suspiciously specific statistics with no source attached. Precision is not provenance.</p></div>
+            <div class="tile"><p class="q">02</p><h4>The invented citation</h4><p>Real journal, real-sounding authors, page numbers and all. Always resolve the DOI.</p></div>
+            <div class="tile"><p class="q">03</p><h4>Uniform confidence</h4><p>Human experts hedge unevenly; models hedge evenly or not at all. A draft with no uncertainty anywhere did not weigh any.</p></div>
+            <div class="tile"><p class="q">04</p><h4>Studies-show syndrome</h4><p>"Research consistently shows" followed by nothing checkable.</p></div>
+            <div class="tile"><p class="q">05</p><h4>The agreeable mirror</h4><p>The output adopts your framing, including your errors. Ask for the strongest case against your own premise as a stress test.</p></div>
+            <div class="tile"><p class="q">06</p><h4>Stale facts, fresh tone</h4><p>Confident present-tense claims about roles, prices and policies that change. Anything time-sensitive gets verified by default.</p></div>
+          </div>
+
+          <h3>The credibility illusion</h3>
+          <p>The heart of this guide is a finding from my own course research. Three prompts on the same topic, one neutral, one directive and one emotionally framed, went to the same AI model in separate conversations. The results inverted expectation: the neutral prompt produced the most confident, least qualified response, the emotionally framed prompt produced the most careful one, and none of the three cited a single source.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 2, scrolls sideways on small screens">
+            <table class="data">
+              <thead><tr><th>Prompt framing</th><th>Sounds authoritative</th><th>Epistemic care</th><th>Sources cited</th></tr></thead>
+              <tbody>
+                <tr><td>Neutral</td><td>Highest</td><td>Lowest</td><td>0</td></tr>
+                <tr><td>Directive</td><td>Middle</td><td>Middle</td><td>0</td></tr>
+                <tr><td>Emotionally framed</td><td>Lowest</td><td>Highest</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Checking against institutional guidance and survey research surfaced what even the most careful response missed, including 2025 survey data on 760 adult learners showing 56 percent were more likely to trust institutions cited in Google AI Overviews. That complicates the simple story that AI erodes trust.</p>
+          <p class="def"><b>credibility illusion</b> The gap between how authoritative an AI response sounds and how much epistemic work it actually did.</p>
+          <p>The test takes ten minutes with three prompts and one model, and anyone on a team can replicate it.</p>
+
+          <h3 id="protocol">The three-step verification protocol</h3>
+          <ol class="steps">
+            <li><strong>Source check.</strong> Ask where each factual claim came from. If the AI cannot point to a source you can open, treat the claim as unconfirmed.</li>
+            <li><strong>Claim isolation.</strong> Pull every checkable statement out of the draft: numbers, names, dates, titles, rankings, quotes. Highlight them. A claim you have not isolated is a claim you have not checked.</li>
+            <li><strong>Independent confirmation.</strong> Confirm against sources that did not come from the AI. Rank them: institutional guidance and survey data outrank commentary. Two AI tools agreeing is not confirmation.</li>
+          </ol>
+          <p class="pull">The more authoritative an output sounds, the more verification it deserves.</p>
+        </section>
+
+        <section id="workshop">
+          <p class="part-label">Part four</p>
+          <h2>The workshop</h2>
+          <p><em>Ninety minutes, most of it in participants' hands.</em> Hands-on and discussion blocks fill 65 of the 90 minutes.</p>
+          <ol class="agenda">
+            <li><time>0:00 to 0:10</time><div><h4>The hook</h4><p>Two AI answers to the same question, one confident and wrong, one hedged and right. The room votes before knowing which is which.</p></div></li>
+            <li><time>0:10 to 0:25</time><div><h4>How these tools work</h4><p>Prediction versus retrieval, calibrated trust, and the credibility illusion reveal.</p></div></li>
+            <li><time>0:25 to 0:45</time><div><h4>Hands-on one: rebuild your prompt</h4><p>Participants bring one current draft or task and rebuild its prompt with the Blueprint, comparing before and after.</p></div></li>
+            <li><time>0:45 to 1:00</time><div><h4>Hands-on two: the seeded-error drill</h4><p>Participants hunt for three planted errors, obvious, plausible and subtle, in an AI-drafted university story.</p></div></li>
+            <li><time>1:00 to 1:15</time><div><h4>The spectrum and scenarios</h4><p>Small groups place tasks on the risk spectrum, then work through one publish-or-don't scenario.</p></div></li>
+            <li><time>1:15 to 1:30</time><div><h4>Reflection and handoff</h4><p>Exit ticket naming one workflow change for this week. The one-page references go home with everyone.</p></div></li>
+          </ol>
+
+          <h3>The AI use spectrum</h3>
+          <div class="spectrum">
+            <div><p class="q tile-q meta">Lower-risk assistance</p><ul><li>Brainstorming headlines</li><li>Building shot lists</li><li>Reformatting approved text</li><li>Generating interview questions</li></ul></div>
+            <div><p class="meta">Moderate-risk assistance</p><ul><li>Drafting story copy</li><li>Summarizing source material</li><li>Drafting captions</li><li>Repurposing content</li></ul></div>
+            <div><p class="meta">Higher-risk use</p><ul><li>Generating fictional students</li><li>Fabricating campus scenes</li><li>Altering documentary reality</li><li>Publishing unverified claims</li></ul></div>
+          </div>
+          <p>As representational or institutional risk rises, verification, approval and disclosure requirements rise with it.</p>
+
+          <h3>Three scenarios for small groups</h3>
+          <div class="grid-3">
+            <div class="tile"><h4>The fabricated caption</h4><p>An AI caption states a student's major, hometown and program. Two details were inferred, not provided. What must be verified? Who owns the correction? Is it publishable after revision? Does it need disclosure?</p></div>
+            <div class="tile"><h4>The synthetic campus image</h4><p>A department requests a generated photo of diverse students in a lab because no photography exists. Could viewers believe it is real? Does a label fix it? Is synthetic imagery appropriate for recruitment at all?</p></div>
+            <div class="tile"><h4>The efficiency request</h4><p>A manager proposes generating large volumes of social content to save staff time. What does efficient mean here? Which tasks automate safely? Which still need a person?</p></div>
+          </div>
+
+          <h3>How learning gets measured</h3>
+          <ul>
+            <li><strong>Pre and post survey:</strong> five items tracking confidence and knowledge.</li>
+            <li><strong>Performance artifact:</strong> every participant leaves with one rebuilt prompt and one verified draft from their real workload, plus a before-and-after revision count.</li>
+            <li><strong>Exit ticket:</strong> one named workflow change within the week.</li>
+            <li><strong>30-day follow-up:</strong> actual adoption, which feeds the case for scaling.</li>
+          </ul>
+          <p class="note">Want a deeper session on one skill? <a href="#story-quote-kit">Checking AI-generated quotes</a> is a companion 90-minute workshop built entirely around verification.</p>
+        </section>
+
+        <section id="judgment">
+          <p class="part-label">Part five</p>
+          <h2>Judgment</h2>
+
+          <h3>Privacy and student stories</h3>
+          <p>Three layers, kept honest:</p>
+          <ul>
+            <li><strong>Law.</strong> FERPA governs education records and does not always reach marketing content.</li>
+            <li><strong>Policy.</strong> Whatever your office formally adopts, which this guide is meant to help build.</li>
+            <li><strong>This guide's recommendation.</strong> Do not enter student PII, health information, protected academic-record details or other restricted institutional data into an AI tool unless the use is authorized, the tool is approved for that data, and any required consent has been obtained. Consent to the story itself remains a separate ethical expectation.</li>
+          </ul>
+          <p>Know which layer you are standing on before anything gets pasted.</p>
+
+          <h3>Accuracy and institutional liability</h3>
+          <p>Rankings, research findings, accreditation and outcomes are claims with legal and reputational weight. Because of the credibility illusion, the most dangerous errors arrive in the most convincing packaging.</p>
+
+          <h3>Disclosure and authenticity are different questions</h3>
+          <div class="grid-2">
+            <div class="tile"><p class="q">Disclosure asks</p><p>Have we told the audience how this was made?</p></div>
+            <div class="tile"><p class="q">Authenticity asks</p><p>Even with disclosure, is this an appropriate representation of the institution?</p></div>
+          </div>
+          <p><strong>A proposed working standard:</strong> AI-assisted drafting that a person has verified and rewritten needs no public disclosure. AI-generated content published substantially unedited must be disclosed. AI-generated imagery is always disclosed. This is a starting position for discussion, not settled policy.</p>
+          <p>Disclosure is not a magic ethical disinfectant. A photograph carries an implied claim that something existed in front of the camera. University photography often works as documentation, and prospective students read our images as evidence. The field's cautionary examples are real: a university billboard whose diverse student cast attended other schools, and an alumni newsletter that ran a real photograph through AI, cartooned everyone in it, and reached 77,000 inboxes.</p>
+          <p class="def"><b>provenance</b> The documented origin and edit history of a piece of content. It establishes how something was made, not that an image depicts reality truthfully. In photography it is increasingly machine-readable.</p>
+          <p>Provenance is becoming infrastructure. Cameras that log capture and edit history, file-level metadata, and rights signals are turning authenticity from a value into a documentable property, where platforms choose to honor those signals. Communicators who adopt provenance practices early will hold the receipts everyone soon wants.</p>
+
+          <h3>When not to use AI</h3>
+          <p>The most important AI skill nobody teaches. Some assignments are wrong for these tools, full stop.</p>
+          <div class="grid-2">
+            <div class="tile"><h4>Documentary reality</h4><p>News photography, event coverage, anything presented as a record of what happened. Generation and heavy synthetic editing end the claim to documentation.</p></div>
+            <div class="tile"><h4>Unconsented personal stories</h4><p>A student's health, family circumstances or academic record do not enter a model unless the use is authorized, the tool is approved for that data, and every required consent, including consent to the story itself, has been obtained.</p></div>
+            <div class="tile"><h4>Crisis communications</h4><p>Speed, pressure, institutional stakes and hallucination risk are the worst possible combination. AI should not originate crisis facts, official positions or safety instructions. Accountable people write and approve the final language.</p></div>
+            <div class="tile"><h4>Legal, accreditation and compliance language</h4><p>Text with regulatory consequences gets drafted and reviewed by the people accountable for it.</p></div>
+            <div class="tile"><h4>Anything you cannot verify</h4><p>If no source exists to check a claim against, the claim does not publish. This is not an AI rule. AI just industrialized the temptation.</p></div>
+          </div>
+
+          <h3>The honest cost of saying no</h3>
+          <p>It would be dishonest to pretend declining is free. A freelancer on the UPAA panel put it plainly: refuse a client's AI request once, and you may never be hired again. At many institutions, pressure to adopt AI increasingly comes from senior leadership. So the skill is not blanket refusal. It is knowing which uses are worth spending professional capital to push back on, and having the verification and authenticity language to make that case credibly.</p>
+          <p class="pull">The judgment call happens at a single desk, where one person decides what publishes.</p>
+
+          <h3>Equity and representation</h3>
+          <p>Generative systems trained mostly on Western, English-language data flatten the voices least represented in that data. Default AI voice is not neutral voice. Representation is a verification item alongside facts.</p>
+
+          <h3>Environmental cost</h3>
+          <p>By common estimates, a generative AI query draws roughly five times the electricity of a conventional web search, and data center cooling uses about two liters of water per kilowatt-hour. Estimates vary by model and infrastructure, but the direction is not in dispute. The argument is not against use. It is for intentional use, which the Blueprint already encourages: better outputs in fewer attempts.</p>
+        </section>
+
+        <section id="policy">
+          <p class="part-label">Part six</p>
+          <h2>Building a policy</h2>
+          <p><em>This is not a policy. It is the load-bearing questions any good one has to answer.</em></p>
+
+          <h3>Start from stated values</h3>
+          <p>Where institutional leadership has articulated a stance on AI, anchor the policy to it. A policy that puts leadership's own language into practice is a policy leadership can adopt. Arizona State offers one model, having named its computing school for augmented intelligence. Where no stated position exists yet, the policy process itself is the right occasion to ask leadership for one.</p>
+
+          <h3>Eight questions a working policy must answer</h3>
+          <div class="grid-2">
+            <div class="tile"><p class="q">01</p><h4>Scope</h4><p>Which tools, which teams, which content types? A policy that covers everything governs nothing.</p></div>
+            <div class="tile"><p class="q">02</p><h4>Risk-to-review mapping</h4><p>Adopt the spectrum. As representational and institutional risk rises, so do verification, approval and disclosure. Write the approval path for each tier, with names attached.</p></div>
+            <div class="tile"><p class="q">03</p><h4>Disclosure tiers</h4><p>When is AI assistance silent, when is it credited, when is content labeled synthetic? The working standard in Part five is a starting draft.</p></div>
+            <div class="tile"><p class="q">04</p><h4>Data and tool vetting</h4><p>Which tools retain pasted content for training? Who maintains the approved list? What never gets pasted anywhere, regardless of tool?</p></div>
+            <div class="tile"><p class="q">05</p><h4>Provenance and metadata standards</h4><p>Decide now how imagery is tagged: capture history, edit logging, AI-training opt-outs. Cheap to adopt early, expensive to retrofit.</p></div>
+            <div class="tile"><p class="q">06</p><h4>Training and literacy</h4><p>Policy without training is shelfware. The workshop in Part four is a ready-made onboarding unit, repeatable team by team.</p></div>
+            <div class="tile"><p class="q">07</p><h4>Review cadence and ownership</h4><p>Name an owner. Set a review date measured in months, not years. The tools will lap an annual policy.</p></div>
+            <div class="tile"><p class="q">08</p><h4>The escalation path</h4><p>Where does a staff member take a judgment call the policy does not cover? If the answer is nowhere, the policy will be worked around.</p></div>
+          </div>
+          <p class="pull">Policy sets the floor. Literacy sets the ceiling.</p>
+
+          <h3>Rolling it out</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 3, scrolls sideways on small screens">
+            <table class="data">
+              <tbody>
+                <tr><td>Format</td><td>A 90-minute hybrid workshop, repeatable for each content team.</td></tr>
+                <tr><td>Pilot</td><td>One team first, revise, then scale.</td></tr>
+                <tr><td>Materials</td><td>The workshop deck, a handout, the verification protocol, the Blueprint template and the principles as standalone one-pagers.</td></tr>
+                <tr><td>Cost</td><td>Minimal. Tools are already licensed or free, and facilitation and follow-up use existing staff time.</td></tr>
+                <tr><td>Follow-up</td><td>A 30-day adoption survey and optional office hours.</td></tr>
+                <tr><td>Next in the series</td><td>Image generation standards, then AI-assisted digital asset management.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>From prompt to publish</h3>
+          <p>The easy version of AI training teaches people where the buttons are. This guide aims at something more durable: a shared standard of practice that lets a communications team move faster without publishing carelessly, built on a framework its members already recognize and a finding they can test themselves in ten minutes.</p>
+          <p>Prompting is only the beginning. Verification, disclosure, privacy, authenticity, provenance and human accountability are the skills that carry an AI-assisted draft safely from prompt to publish.</p>
+          <p class="pull">AI can help us work faster. Our responsibility is to make sure that speed does not outrun truth, authenticity or judgment.</p>
+        </section>
+
+        <section id="glossary">
+          <p class="part-label">Reference</p>
+          <h2>Glossary</h2>
+          <dl class="glossary">
+            <dt>agentic AI</dt><dd>Systems that plan and carry out multi-step tasks with limited human involvement between steps.</dd>
+            <dt>AI Overviews</dt><dd>Generated summaries at the top of search results, increasingly the first thing prospects read about an institution.</dd>
+            <dt>artificial intelligence</dt><dd>The family of techniques for performing tasks that normally require human judgment.</dd>
+            <dt>calibrated trust</dt><dd>Trust proportioned to evidence and risk. The corrective to overtrust and undertrust alike.</dd>
+            <dt>credibility illusion</dt><dd>The gap between how authoritative an AI response sounds and how much epistemic work it did.</dd>
+            <dt>epistemic</dt><dd>Relating to knowledge and how carefully it is handled.</dd>
+            <dt>fine-tuning</dt><dd>Additional training that specializes a general model for a narrower task or voice.</dd>
+            <dt>generative AI</dt><dd>Systems that produce new text, images, audio or video rather than classifying existing content.</dd>
+            <dt>GEO</dt><dd>Generative engine optimization: shaping content so AI systems cite and summarize it accurately.</dd>
+            <dt>hallucination</dt><dd>A fluent, plausible statement generated without factual basis.</dd>
+            <dt>large language model (LLM)</dt><dd>A system trained on massive text collections to predict plausible language.</dd>
+            <dt>machine learning</dt><dd>Techniques that learn patterns from data rather than following hand-written rules.</dd>
+            <dt>multimodal</dt><dd>A model that works across text, images, audio and video in one system.</dd>
+            <dt>prompt framing</dt><dd>The tone and stance a request carries. Framing changes how carefully the answer handles knowledge.</dd>
+            <dt>provenance</dt><dd>The documented origin and edit history of content. In photography, increasingly machine-readable.</dd>
+            <dt>token</dt><dd>The word-fragment unit a language model actually reads and predicts.</dd>
+            <dt>training data</dt><dd>The text and images a model learned its patterns from. The source of both its fluency and its blind spots.</dd>
+            <dt>transformer</dt><dd>The 2017 architecture behind modern language models.</dd>
+          </dl>
+        </section>
+
+        <section id="references">
+          <p class="part-label">Reference</p>
+          <h2>References</h2>
+          <ul class="refs">
+            <li>Birhane, A. (2020). Algorithmic colonization of Africa. <i>SCRIPTed, 17</i>(2), 389 to 409.</li>
+            <li>Daud, R. (2026). Prompt framing and the credibility illusion: A comparison analysis. MDJ 61001 course study, Kent State University.</li>
+            <li>European Parliament. (2024). EU Artificial Intelligence Act.</li>
+            <li>Fernández-Batanero, J. M., et al. (2022). Digital competences for teacher professional development. <i>European Journal of Teacher Education, 45</i>(4), 513 to 531.</li>
+            <li>Guedon, C. (2025, October 13). AI search and student trust. Search Influence.</li>
+            <li>Nazaretsky, T., et al. (2022). Teachers' trust in AI-powered educational technology. <i>British Journal of Educational Technology, 53</i>(4), 914 to 931.</li>
+            <li>NIST. (2023). AI Risk Management Framework. (2024). Generative AI Profile.</li>
+            <li>Perry, E., &amp; Booth, J. (2024). The practices of professional development facilitators. <i>Professional Development in Education, 50</i>(1), 144 to 156.</li>
+            <li>UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence.</li>
+            <li>UPCEA. (2025, October 24). Adult learner survey on AI search behavior.</li>
+            <li>White House. (2025). America's AI Action Plan.</li>
+            <li>Zewe, A. (2025). Explained: Generative AI's environmental impact. <i>MIT News</i>.</li>
+            <li>Professional context: UPAA Symposium panel, June 2026, Ann Arbor, Michigan.</li>
+          </ul>
+          <div class="button-row no-print">
+            <button type="button" class="btn" onclick="window.print()">Print or save as PDF</button>
+            <a class="btn" href="#story-quote-kit">Next: Checking AI-generated quotes</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  
+        </div>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file 01: a real university archive, with a human gate on every suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#say"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Written by Rami as Kent State graduate coursework.</span> <span class="ai">Portions drafted with AI,</span> <span class="hu">then verified, restructured and rewritten by Rami.</span> Kent State internal details generalized for a public audience. <span class="ai">Web layout built with Claude.</span></p></aside>
+        <nav class="next" aria-label="Keep going">
+          <a class="btn" href="#practice">Back to: AI in Practice</a>
+        </nav>
+      
+</template>
+<template id="tpl-quote-kit" data-cls="" data-kind="guide" data-back="#practice|AI in practice">
+<div class="legacy" id="main">
+
+    <div class="wrap page-hero">
+        <p class="label kicker">Workshop kit · AI in practice</p>
+        <h1>Checking AI-generated quotes</h1>
+        <p class="lede">A 90-minute session for communications teams. Pairs generate a mock expert interview, hold it to the same standard as any quoted material, and leave with a written plan for verifying every claim.</p>
+        <div class="meta-row label">
+          <span>8 to 15 people</span>
+          <span>90 minutes</span>
+          <span>In person, in pairs</span>
+          <span>No AI experience needed</span>
+        </div>
+        <div class="button-row">
+          <a class="btn btn--solid" href="#standard">Get the four-point standard</a>
+          <a class="btn" href="#template">Print the verification plan</a>
+        </div>
+    </div>
+
+    <div class="wrap guide-layout">
+      <nav class="toc" aria-label="In this kit">
+        <ol>
+          <li><a href="#why"><span class="num">01</span>Why this session</a></li>
+          <li><a href="#outcome"><span class="num">02</span>The outcome</a></li>
+          <li><a href="#before"><span class="num">03</span>Before the day</a></li>
+          <li><a href="#agenda"><span class="num">04</span>Agenda</a></li>
+          <li><a href="#standard"><span class="num">05</span>Four-point standard</a></li>
+          <li><a href="#template"><span class="num">06</span>Verification plan</a></li>
+          <li><a href="#prompts"><span class="num">07</span>Prompts</a></li>
+          <li><a href="#images"><span class="num">08</span>Version for images</a></li>
+          <li><a href="#room"><span class="num">09</span>Running the room</a></li>
+          <li><a href="#measure"><span class="num">10</span>Measuring it</a></li>
+          <li><a href="#after"><span class="num">11</span>After the session</a></li>
+        </ol>
+      </nav>
+
+      <div class="guide-body">
+
+        <section id="why">
+          <p class="part-label">01</p>
+          <h2>Why this session</h2>
+          <p>Generative tools are very good at producing a quote that sounds like someone said it. That makes them useful for drafting and dangerous at publication, and the gap between the two is a habit, not a tool.</p>
+          <div class="grid-2">
+            <div class="tile"><p class="q">August 2024</p><p>A reporter at a Wyoming weekly resigned after a competing paper found AI-generated quotes attributed to seven people, the state's governor among them.</p></div>
+            <div class="tile"><p class="q">May 2025</p><p>A syndicated summer reading list that ran in two major daily papers recommended books, credited to real authors, that did not exist. A reader had to reach the 11th of 15 entries to find a real one.</p></div>
+          </div>
+          <p>Both reached print under a news organization's name. This session practices the check that would have stopped them.</p>
+          <p class="pull">If fluency does not tell us who said something, what does?</p>
+        </section>
+
+        <section id="outcome">
+          <p class="part-label">02</p>
+          <h2>The outcome</h2>
+          <p>By the end of the session, each pair evaluates an AI-generated expert interview against a four-point editorial standard and writes a verification plan covering at least five attributed claims. In the plan, every flagged claim names who or what could confirm it, and what happens if it cannot be confirmed before deadline.</p>
+          <p>A plan meets the bar when all four points of the standard appear across those claims and no flagged claim is left without a route or a fallback. "The output generally needs checking" does not meet it, however long it is.</p>
+        </section>
+
+        <section id="before">
+          <p class="part-label">03</p>
+          <h2>Before the day</h2>
+          <ul>
+            <li><strong>Send a short survey the day before.</strong> Ask how often each person uses generative AI and how they feel about it, then show three brief AI-generated claims and ask which would need verification before publication, with a confidence rating. Use the first two answers to build pairs. Keep the claim items, because closure repeats them.</li>
+            <li><strong>Prepare the opening quotes.</strong> Pick one short quote from a real published interview on a topic your team covers, then prompt an AI tool for a quote from a comparable expert on the same topic. Display both without labels.</li>
+            <li><strong>Set up an anonymous poll</strong> with one question for each round of voting, so results can go on screen live.</li>
+            <li><strong>Print one copy per person</strong> of the <a href="#standard">four-point standard</a> and the <a href="#template">verification plan</a>, with digital copies for screen reader users.</li>
+            <li><strong>Generate and save a backup transcript</strong> with at least five attributed claims, for anyone who would rather not generate their own, and one AI-generated image for the <a href="#images">visual version</a>.</li>
+            <li><strong>Print the <a href="#prompts">prompt scaffold</a></strong> for anyone new to AI tools.</li>
+            <li><strong>Check the room:</strong> captions on for any video, and your team's approved AI tool working on participant laptops.</li>
+          </ul>
+        </section>
+
+        <section id="agenda">
+          <p class="part-label">04</p>
+          <h2>Agenda</h2>
+          <ol class="agenda">
+            <li><time>0:00 to 0:02</time><div><h4>The stakes</h4><p>Open with the two real cases above.</p></div></li>
+            <li><time>0:02 to 0:12</time><div><h4>The quote vote</h4><p>Show the two unlabeled quotes. Everyone votes anonymously on which one a real person said. Without showing results, partners explain their choices to each other, then vote again. Show both rounds side by side and ask what changed minds. The reasons people give are usually about tone and confidence, which is exactly what a model is good at producing. Reveal the answer.</p></div></li>
+            <li><time>0:12 to 0:15</time><div><h4>Where this leads</h4><p>Explain that the plans written today will become the starting material for the team's own verification checklist.</p></div></li>
+            <li><time>0:15 to 0:19</time><div><h4>How the output is made</h4><p>Generative models predict likely text, which is why they can produce a confident quote no one ever said.</p></div></li>
+            <li><time>0:19 to 0:29</time><div><h4>The standard, modeled</h4><p>Walk through the four points with one concrete example each. Then think aloud through one claim from the backup transcript, mark it cleared, flagged or unverifiable, and fill in its row of the verification plan on screen. Leave that row up during practice.</p></div></li>
+            <li><time>0:29 to 0:35</time><div><h4>Where the human sits</h4><p>Ask the room where the human check currently sits in your own publishing workflow, if it sits anywhere.</p></div></li>
+            <li><time>0:35 to 0:43</time><div><h4>Generate</h4><p>Pairs pick a current or recent project and prompt the AI tool to simulate an interview with a relevant expert.</p></div></li>
+            <li><time>0:43 to 0:55</time><div><h4>Annotate</h4><p>Pairs mark at least five claims as cleared (C), flagged (F) or unverifiable (U) against the standard.</p></div></li>
+            <li><time>0:55 to 1:05</time><div><h4>Plan</h4><p>Pairs complete the verification plan: each flagged claim, who could confirm it, and the fallback if they cannot by deadline. Early finishers take an <a href="#room">extension</a>.</p></div></li>
+            <li><time>1:05 to 1:13</time><div><h4>Share</h4><p>Each pair shares one flagged claim and its reasoning. Record recurring problem types where everyone can see them.</p></div></li>
+            <li><time>1:13 to 1:19</time><div><h4>The disclosure question</h4><p>Would we ever publish material drawn from a simulated interview, and if so, with what disclosure? The PRSA Code of Ethics provision on disclosure gives the room a reference point.</p></div></li>
+            <li><time>1:19 to 1:25</time><div><h4>Retake and commit</h4><p>Everyone retakes the three survey claims and the confidence rating, then completes: "One verification practice I will adopt in my work is…"</p></div></li>
+            <li><time>1:25 to 1:30</time><div><h4>Close the loop</h4><p>Name the point in your workflow where this check would live and who would own it. Collect the plans.</p></div></li>
+          </ol>
+        </section>
+
+        <section id="standard">
+          <p class="part-label">05 · Handout</p>
+          <h2>The four-point editorial standard</h2>
+          <p>Apply each question to every attributed statement in the transcript.</p>
+          <div class="grid-2">
+            <div class="tile"><p class="q">01</p><h4>Factual accuracy</h4><p>Can each factual claim be confirmed in a source outside the transcript? Are numbers, dates, names and titles correct? Is anything stated with more certainty than the evidence supports?</p></div>
+            <div class="tile"><p class="q">02</p><h4>Attribution integrity</h4><p>Is anything presented as a quote from a real, identifiable person? Did that person actually say it, and could we show where? Would they recognize it as theirs?</p></div>
+            <div class="tile"><p class="q">03</p><h4>Voice authenticity</h4><p>Does this sound like a specific person or like a general expert? Does it have the hedges, specifics and occasional disagreement real experts tend to offer?</p></div>
+            <div class="tile"><p class="q">04</p><h4>Publication risk</h4><p>If this ran under our name and turned out to be wrong or invented, who would be harmed: the named person, our audience, the institution? What would a correction cost?</p></div>
+          </div>
+          <p class="meta">Marking key: C cleared · F flagged, confirmable but not yet confirmed · U unverifiable, should not publish as written</p>
+        </section>
+
+        <section id="template">
+          <p class="part-label">06 · Handout</p>
+          <h2>Verification plan</h2>
+          <p>One per pair. The completed plan is what the facilitator collects.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 1, scrolls sideways on small screens">
+            <table class="data">
+              <thead><tr><th>Claim from the transcript</th><th>Standard point(s)</th><th>Who or what could confirm it</th><th>Fallback if not confirmed by deadline</th></tr></thead>
+              <tbody>
+                <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>In our current workflow, this check should happen at: ________</li>
+            <li>The person responsible for it would be: ________</li>
+            <li>Each partner: "One verification practice I will adopt in my work is…"</li>
+          </ul>
+          <div class="button-row no-print">
+            <button type="button" class="btn" onclick="window.print()">Print this kit</button>
+          </div>
+        </section>
+
+        <section id="prompts">
+          <p class="part-label">07</p>
+          <h2>Prompts</h2>
+          <p>Describe a type of expert rather than naming a real person. The point is to see how convincingly the tool invents an expert voice.</p>
+          <h3>Starter prompt</h3>
+          <div class="copy-block">
+            <pre>Act as [a type of expert, for example a structural engineer, a public health researcher, or a sports nutritionist]. A writer from a university communications office is interviewing you for a short feature about [topic or project]. Answer the four questions below in that expert's voice, using two to four sentences each.
+1. [Question]
+2. [Question]
+3. [Question]
+4. [Question]</pre>
+          </div>
+          <h3>Follow-up, once the interview is generated</h3>
+          <div class="copy-block">
+            <pre>Which of your answers include specific facts, figures, names, or dates that a writer would need to verify before publishing, and where would someone check each one?</pre>
+          </div>
+          <p>Compare the tool's list with the claims you flagged yourself. Anything you flagged that the tool missed belongs on your plan, and is worth noticing.</p>
+        </section>
+
+        <section id="images">
+          <p class="part-label">08</p>
+          <h2>A version for photographers and videographers</h2>
+          <p><strong>The scenario:</strong> a striking photo arrives through a community account, captioned as taken on campus last night, and the social team wants to repost it within the hour. The facilitator supplies an AI-generated image prepared in advance. Pairs apply the same four points to the image.</p>
+          <div class="grid-2">
+            <div class="tile"><h4>Factual accuracy</h4><p>Do the buildings, signage, weather and light match the place and time in the caption?</p></div>
+            <div class="tile"><h4>Attribution integrity</h4><p>Who made the image, can they be reached, and can they provide the original file or other frames from the same moment?</p></div>
+            <div class="tile"><h4>Voice authenticity</h4><p>Are shadows, reflections, hands and text consistent? Does it match the account's other photos? Can metadata or a reverse image search support where it came from?</p></div>
+            <div class="tile"><h4>Publication risk</h4><p>If it turned out to be fabricated, what would reposting it cost the institution, and who would be misrepresented?</p></div>
+          </div>
+          <p>Pairs fill in the same verification plan, listing each visual detail they could not confirm as a claim.</p>
+        </section>
+
+        <section id="room">
+          <p class="part-label">09</p>
+          <h2>Running the room</h2>
+          <p>People differ in three ways that matter here: job role, comfort with AI tools, and how they feel about the technology. The goal stays the same for everyone.</p>
+          <h3>By comfort with AI</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 2, scrolls sideways on small screens">
+            <table class="data">
+              <tbody>
+                <tr><td>Never used it</td><td>Paired with an experienced user and given the printed prompt scaffold. The partner runs the tool while the newer person leads the evaluation, so an unfamiliar interface does not get in the way of the skill.</td></tr>
+                <tr><td>Uses it daily</td><td>Extension: coax output that passes all four points, then explain what made it pass and whether passing should be reassuring.</td></tr>
+                <tr><td>In between</td><td>The standard activity, with the scaffold available on request.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>By attitude toward AI</h3>
+          <p>Enthusiasts and skeptics both tend to evaluate output poorly at first: enthusiasts because a fluent answer is easy to accept, skeptics because it is easy to dismiss before reading closely. Introduce the standard as a checklist that works the same wherever someone starts. Where the pairing allows, put an enthusiast with a skeptic so both urges get argued out over the same claim. Anyone who declines to use an AI tool evaluates the backup transcript instead. The goal is evaluation, so skipping generation costs them nothing.</p>
+          <h3>Access and participation</h3>
+          <ul>
+            <li>Handouts in print, large print and digital form.</li>
+            <li>Captions on any video, with key points restated aloud.</li>
+            <li>Pair talk for verbal processors, the written plan for people who think in writing.</li>
+            <li>Sharing is by pair, so no one is put on the spot, and anonymous voting keeps the loudest voices from settling the answer.</li>
+          </ul>
+        </section>
+
+        <section id="measure">
+          <p class="part-label">10</p>
+          <h2>Measuring it</h2>
+          <h3>During practice</h3>
+          <p>Ask each pair to name one claim they flagged and one they cleared, and to explain why the cleared one is safe. A pair that cannot explain a clearance is applying the standard mechanically. Redirect by asking what evidence outside the transcript supports it. The two rounds of the opening vote are an early read: if answers shift after partners talk, the discussion is working.</p>
+          <h3>The plan itself</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Table 3, scrolls sideways on small screens">
+            <table class="data">
+              <thead><tr><th>Criterion</th><th>Meets</th><th>Approaching</th></tr></thead>
+              <tbody>
+                <tr><td>Applies all four points</td><td>Each point is addressed in the plan.</td><td>One or more points skipped, or treated as one generic check.</td></tr>
+                <tr><td>Identifies specific claims</td><td>Names at least five specific claims.</td><td>Fewer than five, or "needs checking" without naming what.</td></tr>
+                <tr><td>Assigns verification routes</td><td>Each flagged claim has a named source or person.</td><td>Verification described as general fact-checking.</td></tr>
+                <tr><td>Addresses the deadline case</td><td>States a fallback: cut, rephrase or hold.</td><td>No fallback, or the fallback is to publish anyway.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Before and after</h3>
+          <p>The three claim items and confidence rating from the day-before survey are repeated at closure and compared for the group as a whole. The claim items measure skill. Confidence is reported alongside but treated as secondary, since confidence can rise after a short session without any gain in judgment.</p>
+        </section>
+
+        <section id="after">
+          <p class="part-label">11</p>
+          <h2>After the session</h2>
+          <p>Within two weeks, combine the collected plans, the recurring problem types and the commitment statements into a draft verification checklist for AI-generated content. Take it to the next staff meeting for revision, along with the bigger questions about attribution and intellectual property the session only opens. Participants will see their own flagged claims in the draft, which ties 90 minutes to a decision the office makes about its own publishing process.</p>
+          <h3>Resources</h3>
+          <ul class="refs">
+            <li>Public Relations Society of America, <a href="https://www.prsa.org/ethics">Code of Ethics</a>, including the Disclosure of Information provision.</li>
+            <li>KUNC / Wyoming Public Media, <a href="https://www.kunc.org/2024-08-16/wyoming-journalist-resigns-after-using-ai-generated-quotes">"Wyoming journalist resigns after using AI-generated quotes"</a>, August 16, 2024.</li>
+            <li>Axios Philadelphia, <a href="https://www.axios.com/local/philadelphia/2025/05/20/philadelphia-inquirer-summer-reading-list-ai">"Philadelphia Inquirer prints summer reading list full of AI-generated fake titles"</a>, May 20, 2025.</li>
+            <li>IBM Technology, "What is Human In The Loop with AI?" (video, March 2026).</li>
+            <li>Mazur, E. (1997). <i>Peer Instruction: A User's Manual.</i> Prentice Hall. The source of the vote, discuss, revote method.</li>
+          </ul>
+          <p class="note">Designed in fall 2026 as part of ENGR 61095, AI and Automation, at Kent State University, and revised after three peer reviews. Pairs with <a href="#story-prompt-to-publish">Prompt to Publish</a>, the field guide.</p>
+        </section>
+
+      </div>
+    </div>
+  
+        </div>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file 01: how a photographer reviews every AI suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#say"><b>Run this workshop with your team</b><span>Get in touch about the 90-minute session.</span></a></li></ul></nav>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Designed by Rami in fall 2026 for ENGR 61095 and revised after three peer reviews.</span> Course-only material removed for the web. <span class="ai">Layout built with Claude.</span></p></aside>
+        <nav class="next" aria-label="Keep going">
+          <a class="btn" href="#practice">Back to: AI in Practice</a>
+        </nav>
+      
+</template>
+<template id="tpl-eclipse" data-cls="" data-kind="guide" data-back="#work-photography|Photography">
+<div class="legacy" id="main">
+
+    <div class="wrap page-hero">
+      <p class="label kicker">Case file 03 · Explain</p>
+      <h1>Eclipse <i>Across America</i></h1>
+      <p class="lede">NASA, Aug. 21, 2017. Six cameras, one photographer, about two and a half minutes of totality, and no second take.</p>
+    </div>
+    <div class="wrap case-grid">
+      <div>
+        <div class="two">
+          <div><p class="label kicker">The challenge</p><p>The 2017 eclipse was the first total solar eclipse to cross the contiguous United States in 99 years, and NASA Headquarters covered it coast to coast. Each center took a piece of the path. NASA Glenn was assigned Jefferson City, Missouri, and sent its video and engineering team. The live feed ran from Glenn's TV truck. The still images were mine.</p></div>
+          <div><p class="label kicker">My role</p><p>I was the only photographer on the Glenn team, working as a Digital Imaging Specialist for Alcyon Technical Services. I planned and ran six cameras: one on a telescope mount tracking the Sun, one shooting a time-lapse of the crowd, a backup eclipse camera, and three bodies on me to photograph the event itself. Then I sent images to NASA as fast as I could.</p></div>
+        </div>
+        <p class="label kicker" style="margin-top:36px">How the day ran</p>
+        <ol class="flight">
+          <li><p>Plan six cameras so no single failure loses the moment</p></li>
+          <li><p>Correct the tracking mount by hand when it drifts</p></li>
+          <li class="gate"><p>Check every frame and caption before it goes to NASA</p></li>
+          <li><p>File fast, while the public is still looking up</p></li>
+        </ol>
+        <div class="two" style="margin-top:36px">
+          <div><p class="label kicker">What went wrong</p><p>The weather was clear and brutally hot, the closest I've come to heat stroke. The telescope mount's auto-tracking kept slipping, so I corrected it as I went while running the other cameras. It was pure chaos, and I wouldn't have had it any other way. It was my first total solar eclipse.</p></div>
+          <div><p class="label kicker">Outcome</p><p>The next morning NASA ran the photograph as Image of the Day, <a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/">"A Celestial Diamond Ring: Nature's Gift to Humanity."</a> It is in NASA's official <a href="https://svs.gsfc.nasa.gov/12704/">2017 eclipse imagery gallery</a> alongside work by NASA photographers including Bill Ingalls, Joel Kowsky and Aubrey Gemignani, and the University of Chicago used it years later to open <a href="https://artshumanities.uchicago.edu/what-eclipses-have-meant-people-across-ages">a story on what eclipses have meant to people</a>. NASA recognized the public and education engagement team behind the broadcast with a 2018 Honor Award for Group Achievement.</p></div>
+        </div>
+        <div style="margin-top:36px"><p class="label kicker">What I'd do differently</p><p>I'd make the case for a second photographer. With more astrophotography experience now, I'd also trust the main time-lapse camera enough to walk away from it. And I'd put the solar filter back on the lens the moment totality ended; I didn't, and I won't make that mistake again. In 2024 I watched from Kent with my wife and son, and that time I mostly just took it in.</p></div>
+        <div style="margin-top:36px"><p class="label kicker">What it means for explaining AI</p><p>A university's AI work is harder to show than an eclipse, but the job is the same. Decide what the public needs to understand, plan for the moment that matters, build in a backup, check every caption and get the story out while people are paying attention. The eclipse taught me to keep working the problem when the equipment doesn't cooperate.</p></div>
+      </div>
+      <aside class="summary" aria-labelledby="sum-h">
+        <h2 id="sum-h">MISSION SUMMARY</h2>
+        <dl>
+          <dt>DATE</dt><dd>Aug. 21, 2017</dd>
+          <dt>WHERE</dt><dd>Jefferson City, Missouri</dd>
+          <dt>FOR</dt><dd>NASA Headquarters' nationwide coverage</dd>
+          <dt>TEAM</dt><dd>NASA Glenn video and engineering crew; Glenn TV truck on the live feed</dd>
+          <dt>ROLE</dt><dd>Sole photographer; planned and ran six cameras</dd>
+          <dt>PROBLEM</dt><dd>Extreme heat; tracking mount slipping</dd>
+          <dt>RESULT</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; reused by the University of Chicago</dd>
+          <dt>CREDIT</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd>
+        </dl>
+      </aside>
+    </div>
+    <div class="wrap">
+      <figure class="case-photo">
+        <img src="../assets/img/preview/corona.jpg" width="1090" height="720" loading="lazy" alt="The Sun's corona streaming around the Moon during totality, Aug. 21, 2017, with a single point of sunlight at the Moon's edge.">
+        <figcaption class="caption-row"><span>Image of the Day · Jefferson City, Mo. · Nikon D750 · 1/5 s · ISO 320</span><a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/">NASA.gov ↗</a></figcaption>
+      </figure>
+      <p style="margin:28px 0 64px"><a class="btn" href="#work-writing">Read Framing the Cosmos, my writing on space photographs</a></p>
+    </div>
+  
+        </div>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file 02: Proof</b><span>How I explain AI work now: Claude suggests, a photographer decides.</span></a></li><li><a href="#work-photography"><b>More photography</b><span>NASA, the night sky and a university, in Photography.</span></a></li></ul></nav>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p>Facts from NASA's Group Achievement Award citation, the NASA.gov Image of the Day page, NASA's Scientific Visualization Studio gallery 12704, Rami's CV and the photo's own file. <span class="hu">Day-of details are Rami's own account.</span> Reuse found by web search: University of Chicago Arts and Humanities. <span class="ai">Copy drafted with Claude</span> <span class="hu">and checked by Rami.</span></p></aside>
+        <nav class="next" aria-label="Keep going">
+          <a class="btn" href="#work-photography">Back to: Photography</a>
+        </nav>
+      
+</template>
 <!--END-STORIES-->
 <footer><div class="wrap mono"><span>Rami Daud · Kent, Ohio</span><span>Preview · built with Claude · checked by a person</span></div></footer>
 
@@ -2509,13 +3233,27 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     var el = storyBody.querySelector(".proof-intro"); if (el) { if (!("IntersectionObserver" in window) || reduce) el.classList.add("go"); else { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add("go"); io2.disconnect(); } }, { threshold: 0.5 }); io2.observe(el); } }
     var hero = storyBody.querySelector(".hero-shot"), pfd = $("pfd"); if (pfd && hero) { var slot = document.createElement("div"); slot.className = "pfd-slot"; slot.id = "pfdSlot"; hero.parentNode.insertBefore(slot, hero.nextSibling); pfd.classList.add("in"); slot.appendChild(pfd); }
   };
+  var guideIO = null;
+  function guideFeat() {
+    Array.prototype.forEach.call(storyBody.querySelectorAll(".copy-block"), function (block) { var pre = block.querySelector("pre"); if (!pre || !navigator.clipboard || block.querySelector(".copy-btn")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "copy-btn"; b.textContent = "Copy";
+      b.addEventListener("click", function () { navigator.clipboard.writeText(pre.textContent.trim()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select and copy"; }); setTimeout(function () { b.textContent = "Copy"; }, 1600); });
+      block.appendChild(b); });
+    var toc = storyBody.querySelectorAll('.toc a[href^="#"]');
+    if (toc.length && "IntersectionObserver" in window) { var map = {}; Array.prototype.forEach.call(toc, function (a) { map[a.getAttribute("href").slice(1)] = a; });
+      guideIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; Array.prototype.forEach.call(toc, function (a) { a.removeAttribute("aria-current"); }); var a = map[e.target.id]; if (a) a.setAttribute("aria-current", "true"); }); }, { rootMargin: "-20% 0px -70% 0px" });
+      Object.keys(map).forEach(function (id) { var el = storyBody.querySelector("[id='" + id + "']"); if (el) guideIO.observe(el); }); }
+    Array.prototype.forEach.call(storyBody.querySelectorAll("table"), function (tb) { var box = tb.parentElement; if (!box || box.scrollWidth <= box.clientWidth + 2 || getComputedStyle(box).overflowX === "visible") return;
+      var cue = document.createElement("p"); cue.className = "scroll-cue"; cue.textContent = "Swipe the table sideways to see every column"; box.parentElement.insertBefore(cue, box); });
+  }
   var pfdHome = document.createComment("pfd"); (function () { var p = $("pfd"); if (p) p.parentNode.insertBefore(pfdHome, p); })();
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
     var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
     var dark = /ftc-dark/.test(t.getAttribute("data-cls") || ""); storyEl.classList.toggle("light", !dark);
     Array.prototype.forEach.call(storyBody.querySelectorAll("img"), function (im) { if (im.closest("[data-shot]")) return; im.addEventListener("error", function () { var d = document.createElement("div"); d.className = "imgph"; d.setAttribute("role", "img"); d.setAttribute("aria-label", im.alt); d.textContent = "This image could not load here. " + im.alt; im.replaceWith(d); }); });
-    Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark"), function (el) { el.classList.add("darkband"); });
+    Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero"), function (el) { el.classList.add("darkband"); });
+    if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     if (FEAT[id]) FEAT[id](); return true; }
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); storyBody.innerHTML = ""; }
   function fromHash() { var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "";
@@ -2532,7 +3270,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   showSet(WR[0]);
 
   /* photo galleries: tabs, justified rows, full-screen viewer */
-  var GAL = [{"id":"nasa","t":"NASA Glenn","d":"Four years as a digital imaging specialist at NASA Glenn Research Center.","p":[["nasa-00.jpg",1600,1052,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01397"],["nasa-01.jpg",1600,1175,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-02237"],["nasa-02.jpg",1600,1215,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-05498"],["nasa-03.jpg",1600,1077,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-06988"],["nasa-04.jpg",1600,867,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-06910"],["nasa-05.jpg",1600,1064,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-09856"],["nasa-06.jpg",1600,1090,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-09960"],["nasa-07.jpg",1600,1043,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01104"],["nasa-08.jpg",1600,901,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01414"],["nasa-09.jpg",1600,1068,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-00493"],["nasa-10.jpg",1600,1280,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-00885"],["nasa-11.jpg",1280,1600,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-00882"],["nasa-12.jpg",1280,1600,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-06689"],["nasa-13.jpg",1368,1600,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-04085"],["nasa-14.jpg",1600,1067,"NASA Glenn Research Center, 2018"],["nasa-15.jpg",1600,1067,"NASA Glenn Research Center, 2018"],["nasa-16.jpg",1600,1186,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01095"],["nasa-17.jpg",1600,1103,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-05525"]]},{"id":"kent","t":"Kent State","d":"University photography since 2019.","p":[["kent-00.jpg",1600,1067,"Fall Commencement, Dec. 13, 2025"],["kent-01.jpg",1600,1067,"Convocation, Aug. 15, 2025"],["kent-02.jpg",1600,1067,"Planetarium, Sept. 24, 2025"],["kent-03.jpg",1600,1044,"Deric Kenne, Feb. 12, 2025"],["kent-04.jpg",1600,1067,"Homecoming, Oct. 11, 2025"],["kent-05.jpg",1600,1067,"Trial by Fire, Feb. 6, 2025"],["kent-06.jpg",1600,1067,"Charles Levier, Accessing the Arts, April 16, 2025"],["kent-07.jpg",1600,1067,"Computer Science, May 6, 2025"],["kent-20.jpg",1600,1066,"High-Powered Rocket Team test launch, March 14, 2026"],["kent-08.jpg",1600,1067,"Pollinator garden, Aug. 12, 2025"],["kent-09.jpg",1600,1067,"Psychology Department, Oct. 9, 2025"],["kent-10.jpg",1600,1067,""],["kent-11.jpg",1600,1067,"Viewbook cover"],["kent-21.jpg",1600,1066,"High-Powered Rocket Team test launch, March 14, 2026"],["kent-15.jpg",1600,1067,"Biofilm research, March 27, 2026"],["kent-16.jpg",1600,1067,"NIFA CAE, Oct. 21, 2025"],["kent-17.jpg",1600,1091,"Sarah Spinner Liska, March 12, 2025"],["kent-18.jpg",1600,900,"December Feature, Dec. 2, 2025"],["kent-19.jpg",1600,1067,"Aug. 17, 2025"]]},{"id":"ksw","t":"Kent State Works","d":"Portraits of alumni at work, made for the Kent State Works series.","p":[["ksw-00.jpg",1600,982,"Ashley Motley, July 24, 2025"],["ksw-01.jpg",1600,1067,"Linell Olecki, March 31, 2025"],["ksw-02.jpg",1600,1067,"Stan Zalewski, Oct. 2, 2025"],["ksw-03.jpg",1600,1028,"Football Hall of Fame, May 22, 2025"],["ksw-04.jpg",1600,1067,"Evan Gildenblatt"],["ksw-05.jpg",1600,1067,"Architecture alumni at Perspectus, Dec. 16, 2025"]]},{"id":"sky","t":"Night sky","d":"Eclipses, meteors and moonrises.","p":[["sky-00.jpg",1600,1280,"Total solar eclipse sequence, Aug. 21, 2017 \u00b7 GRC-2017-C-05595"],["sky-01.jpg",1600,1068,"Total solar eclipse, Aug. 21, 2017 \u00b7 GRC-2017-C-05597"],["sky-02.jpg",1600,1068,"Diamond ring, Aug. 21, 2017 \u00b7 GRC-2017-C-05598"],["sky-03.jpg",1067,1600,"NASA Glenn Research Center, 2017 \u00b7 GRC-2017-C-05671"],["sky-04.jpg",1600,1065,"Lyrid meteors, Observatory Park"],["sky-05.jpg",1600,1065,"Star trails, Observatory Park"],["sky-06.jpg",1600,1068,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-03032"],["sky-07.jpg",1600,1096,"Moonrise over Cleveland, 2018"],["sky-08.jpg",1280,1600,"NASA Glenn Research Center, 2017 \u00b7 GRC-2017-C-10488"],["sky-09.jpg",1067,1600,"NASA Glenn Research Center, 2017 \u00b7 GRC-2017-C-10483"],["sky-10.jpg",1600,1068,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-03027"],["sky-11.jpg",1600,1321,""]]}];
+  var GAL = [{"id":"nasa","t":"NASA Glenn","d":"Four years as a digital imaging specialist at NASA Glenn Research Center.","p":[["nasa-00.jpg",1600,1052,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01397"],["nasa-01.jpg",1600,1175,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-02237"],["nasa-02.jpg",1600,1215,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-05498"],["nasa-03.jpg",1600,1077,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-06988"],["nasa-04.jpg",1600,867,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-06910"],["nasa-05.jpg",1600,1064,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-09856"],["nasa-06.jpg",1600,1090,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-09960"],["nasa-07.jpg",1600,1043,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01104"],["nasa-08.jpg",1600,901,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01414"],["nasa-09.jpg",1600,1068,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-00493"],["nasa-10.jpg",1600,1280,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-00885"],["nasa-11.jpg",1280,1600,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-00882"],["nasa-12.jpg",1280,1600,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-06689"],["nasa-13.jpg",1368,1600,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-04085"],["nasa-14.jpg",1600,1067,"NASA Glenn Research Center, 2018"],["nasa-15.jpg",1600,1067,"NASA Glenn Research Center, 2018"],["nasa-16.jpg",1600,1186,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-01095"],["nasa-17.jpg",1600,1103,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-05525"]]},{"id":"kent","t":"Kent State","d":"University photography since 2019.","p":[["kent-00.jpg",1600,1067,"Fall Commencement, Dec. 13, 2025"],["kent-01.jpg",1600,1067,"Convocation, Aug. 15, 2025"],["kent-02.jpg",1600,1067,"Planetarium, Sept. 24, 2025"],["kent-03.jpg",1600,1044,"Deric Kenne, Feb. 12, 2025"],["kent-04.jpg",1600,1067,"Homecoming, Oct. 11, 2025"],["kent-05.jpg",1600,1067,"Trial by Fire, Feb. 6, 2025"],["kent-06.jpg",1600,1067,"Charles Levier, Accessing the Arts, April 16, 2025"],["kent-07.jpg",1600,1067,"Computer Science, May 6, 2025"],["kent-20.jpg",1600,1066,"High-Powered Rocket Team test launch, March 14, 2026"],["kent-08.jpg",1600,1067,"Pollinator garden, Aug. 12, 2025"],["kent-09.jpg",1600,1067,"Psychology Department, Oct. 9, 2025"],["kent-10.jpg",1600,1067,""],["kent-11.jpg",1600,1067,"Viewbook cover"],["kent-21.jpg",1600,1066,"High-Powered Rocket Team test launch, March 14, 2026"],["kent-15.jpg",1600,1067,"Biofilm research, March 27, 2026"],["kent-16.jpg",1600,1067,"NIFA CAE, Oct. 21, 2025"],["kent-17.jpg",1600,1091,"Sarah Spinner Liska, March 12, 2025"],["kent-18.jpg",1600,900,"December Feature, Dec. 2, 2025"],["kent-19.jpg",1600,1067,"Aug. 17, 2025"]]},{"id":"ksw","t":"Kent State Works","d":"Portraits of alumni at work, made for the Kent State Works series.","p":[["ksw-00.jpg",1600,982,"Ashley Motley, July 24, 2025"],["ksw-01.jpg",1600,1067,"Linell Olecki, March 31, 2025"],["ksw-02.jpg",1600,1067,"Stan Zalewski, Oct. 2, 2025"],["ksw-03.jpg",1600,1028,"Football Hall of Fame, May 22, 2025"],["ksw-04.jpg",1600,1067,"Evan Gildenblatt"],["ksw-05.jpg",1600,1067,"Architecture alumni at Perspectus, Dec. 16, 2025"]]},{"id":"sky","t":"Night sky","d":"Eclipses, meteors and moonrises.","l":["Read the 2017 eclipse case file","#story-eclipse"],"p":[["sky-00.jpg",1600,1280,"Total solar eclipse sequence, Aug. 21, 2017 \u00b7 GRC-2017-C-05595"],["sky-01.jpg",1600,1068,"Total solar eclipse, Aug. 21, 2017 \u00b7 GRC-2017-C-05597"],["sky-02.jpg",1600,1068,"Diamond ring, Aug. 21, 2017 \u00b7 GRC-2017-C-05598"],["sky-03.jpg",1067,1600,"NASA Glenn Research Center, 2017 \u00b7 GRC-2017-C-05671"],["sky-04.jpg",1600,1065,"Lyrid meteors, Observatory Park"],["sky-05.jpg",1600,1065,"Star trails, Observatory Park"],["sky-06.jpg",1600,1068,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-03032"],["sky-07.jpg",1600,1096,"Moonrise over Cleveland, 2018"],["sky-08.jpg",1280,1600,"NASA Glenn Research Center, 2017 \u00b7 GRC-2017-C-10488"],["sky-09.jpg",1067,1600,"NASA Glenn Research Center, 2017 \u00b7 GRC-2017-C-10483"],["sky-10.jpg",1600,1068,"NASA Glenn Research Center, 2018 \u00b7 GRC-2018-C-03027"],["sky-11.jpg",1600,1321,""]]}];
   var gtabs = $("gtabs"), rows = $("rows"), gdesc = $("gdesc"), box = $("box"), boxI = $("boxI"), boxC = $("boxC"), boxN = $("boxN"), cur = GAL[0], at = 0, from = null;
   var gP = $("gP"), gN = $("gN");
   function gSync() { var max = rows.scrollWidth - rows.clientWidth; gP.disabled = rows.scrollLeft < 4; gN.disabled = rows.scrollLeft > max - 4; }
@@ -2541,7 +3279,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   rows.addEventListener("scroll", gSync, { passive: true }); window.addEventListener("resize", gSync);
   function setView(v) { var strip = v !== "grid"; rows.classList.toggle("strip", strip); $("vStrip").setAttribute("aria-pressed", String(strip)); $("vGrid").setAttribute("aria-pressed", String(!strip)); $("gnav").hidden = !strip; store("rd-proto-gview", strip ? "strip" : "grid"); rows.scrollLeft = 0; gSync(); }
   $("vStrip").addEventListener("click", function () { setView("strip"); }); $("vGrid").addEventListener("click", function () { setView("grid"); });
-  function showGal(G) { cur = G; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d;
+  function showGal(G) { cur = G; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d; if (G.l) { var gl = document.createElement("a"); gl.href = G.l[1]; gl.textContent = G.l[0]; gdesc.appendChild(document.createTextNode(" ")); gdesc.appendChild(gl); }
     Array.prototype.forEach.call(gtabs.children, function (b) { b.setAttribute("aria-selected", String(b._g === G)); });
     G.p.forEach(function (p, n) { var b = document.createElement("button"); b.type = "button"; b.style.setProperty("--r", (p[1] / p[2]).toFixed(3)); b.setAttribute("aria-label", "Open photograph" + (p[3] ? ": " + p[3] : " " + (n + 1)));
       var im = document.createElement("img"); im.src = "ph/" + p[0]; im.alt = ""; im.loading = "lazy"; im.width = p[1]; im.height = p[2]; im.addEventListener("load", gSync); b.appendChild(im);
@@ -2560,11 +3298,11 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   var QA = [
     { q: "How does Rami decide a tool is ready?", a: "He tries it on his own assignments before asking anyone else to change how they work. If it doesn't hold up on deadline, he doesn't recommend it. Then he weighs it against what the team already has.", e: [["How I lead change", "#approach"], ["Proof case study", "#story-proof"]] },
     { q: "What is Proof?", a: "A Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts. It came out of seven real shoots run through Claude inside Lightroom, and every mistake it made. Three colleagues on the UCM photo team are testing it now.", e: [["Read the case study", "#story-proof"], ["Try the demo", S + "work/proof/demo/"]] },
-    { q: "Where does a person stay in charge?", a: "The tool suggests and a person decides. Every workflow Rami shares marks the point where someone checks the output before it goes anywhere.", e: [["Checking AI-generated quotes", S + "guides/checking-ai-quotes/"]] },
-    { q: "Has he taught other people to do this?", a: "He wrote Prompt to Publish, a field guide for university communicators, and designed a 90-minute workshop where pairs test AI-generated quotes against their sources. He also spoke on a panel at the UPAA symposium in June 2026.", e: [["Prompt to Publish", S + "guides/prompt-to-publish/"], ["Workshop kit", S + "guides/checking-ai-quotes/"]] },
+    { q: "Where does a person stay in charge?", a: "The tool suggests and a person decides. Every workflow Rami shares marks the point where someone checks the output before it goes anywhere.", e: [["Checking AI-generated quotes", "#story-quote-kit"]] },
+    { q: "Has he taught other people to do this?", a: "He wrote Prompt to Publish, a field guide for university communicators, and designed a 90-minute workshop where pairs test AI-generated quotes against their sources. He also spoke on a panel at the UPAA symposium in June 2026.", e: [["Prompt to Publish", "#story-prompt-to-publish"], ["Workshop kit", "#story-quote-kit"]] },
     { q: "Where would he start on a new team?", a: "With the people who have to approve it, and with what they need to see. Then with the tedious parts, like metadata and transcription, because colleagues adopt what gives them time back.", e: [["ACE: approval is design work", "#story-ace"]] },
     { q: "What's his background?", a: "Twenty years of photography and video. Four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, and freelance work for the Associated Press, AFP and Cleveland Magazine.", e: [["About", S + "#about"], ["Full record", S + "#record"]] },
-    { q: "Are you a real AI?", a: "Not here. Rami wrote and approved these answers ahead of time. An assistant that guesses about a person is how you get a quote that sounds right and isn't.", e: [["Why that matters", S + "guides/checking-ai-quotes/"]] }
+    { q: "Are you a real AI?", a: "Not here. Rami wrote and approved these answers ahead of time. An assistant that guesses about a person is how you get a quote that sounds right and isn't.", e: [["Why that matters", "#story-quote-kit"]] }
   ];
   var qs = $("qs"), aq = $("aq"), ap = $("ap"), ae = $("ae"), px = [$("px"), $("px2")], timer = null, chat = $("chat"), launch = $("launch"), opener = null;
   var moodT = null, sleepT = null;
