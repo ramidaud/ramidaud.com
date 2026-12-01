@@ -65,3 +65,16 @@ body[data-sec="page"] #nextNav { display: none; }
 :where(#s-page) .steps li b { font-family: revert; font-weight: revert; font-size: revert; }
 :where(#s-page) .steps li b::before { content: none; }
 :where(#s-page) .steps li span { font-size: revert; color: revert; }
+/* Proof case study: its "Where it stands" note shares a class name with the status chips on the bill of materials. */
+:where(#s-page) .status { font-family: revert; font-size: revert; letter-spacing: revert; text-transform: revert; padding: revert; border: revert; border-radius: revert; white-space: revert; justify-self: revert; }
+/* Proof case study: its serif sub-heads picked up the home page's small-caps label style. */
+:where(#s-page) h3.sub { letter-spacing: revert; text-transform: revert; }
+:where(#s-page) .k-ai, :where(#s-page) .k-hu { display: revert; }
+/* Prompt to Publish: its numbered principles share a class name with "How I lead change" on AI in Practice. */
+:where(#s-page) .principles { list-style: revert; margin: revert; padding: revert; display: revert; grid-template-columns: revert; border-top: revert; border-left: revert; }
+:where(#s-page) .principles li { border-right: revert; border-bottom: revert; padding: revert; background: revert; font-size: revert; color: revert; }
+:where(#s-page) .principles b { display: revert; color: revert; font-family: revert; font-weight: revert; font-size: revert; line-height: revert; margin-bottom: revert; }
+/* "How this page was made" notes: gold for what a tool did, red for where a person decided.
+   These two rules only lived in v7-shell.css, so the colors were missing when a page opened inside the home page. */
+#s-page .ai { color: var(--machine); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--machine) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+#s-page .hu { color: var(--red); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--red) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
