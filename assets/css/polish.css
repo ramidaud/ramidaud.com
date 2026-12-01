@@ -59,3 +59,7 @@
 
 /* 4. Trial from the design review: the border without its zone numbers and letters. */
 .zones { display: none; }
+
+/* 5. AI in Practice: "What I do with AI, and where to see it" repeated "How I lead change",
+   so it is gone and each principle now ends with its link to the work. */
+.principles a.go { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: var(--s1); font-size: 14px; color: var(--ink); text-underline-offset: 3px; }
