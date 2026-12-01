@@ -3355,7 +3355,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       var fade = 1 - clamp(p / 0.14); SC = S0; stg.style.transform = "none"; stg.style.opacity = slFar.style.opacity = slNear.style.opacity = String(fade); if (fade > 0) starPaint();
       photo.style.clipPath = "none"; photo.style.opacity = "1";
       cue.style.opacity = String(1 - clamp(p / 0.08)); credit.style.opacity = String(1 - clamp(p / 0.2));
-      ldraw(Math.round(clamp((p - 0.02) / 0.92) * (LN - 1))); return; }
+      LFADE = fade; var cf = 1 - clamp((p - 0.62) / 0.24); copyEl.style.opacity = String(cf); copyEl.style.visibility = cf > 0 ? "" : "hidden";
+      lgo(clamp((p - 0.02) / 0.9) * (LN - 1)); return; }
     var z = ease(clamp(p / 0.4));
     base = F0 + Math.round(clamp((p - 0.4) / 0.6) * (N - 1 - F0));
     var t = clamp((base - F0) / 7), r = cv.getBoundingClientRect(), pr = photo.parentElement.getBoundingClientRect();
@@ -3371,15 +3372,27 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     want = Math.max(F0, Math.min(N - 1, base + (base > F0 ? lean : 0))); draw(want);
     parts.style.opacity = String(clamp((p - 0.8) / 0.15));
   }
-  var LN = 50, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lloaded = false;
-  function lsize() { var r = lcv.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d)); if (lcv.width !== w || lcv.height !== h) { lcv.width = w; lcv.height = h; lshown = ""; } }
-  function ldraw(i) { lwant = i; var im = null; for (var d = 0; d < LN && !im; d++) { var a = limgs[i - d], b = limgs[i + d]; if (a && a.complete && a.naturalWidth) im = a; else if (b && b.complete && b.naturalWidth) im = b; }
-    if (!im) return; var key = im.src + "|" + lcv.width + "x" + lcv.height; if (key === lshown) return; lshown = key;
-    var cw = lcv.width, ch = lcv.height, wide = cw / ch > 1.2, ax = wide ? 0.66 : 0.5, k = Math.max(cw / im.naturalWidth, ch / im.naturalHeight, wide ? cw * 1.32 / im.naturalWidth : 0), w = im.naturalWidth * k, h = im.naturalHeight * k;
-    lctx.fillStyle = "#000"; lctx.fillRect(0, 0, cw, ch); lctx.drawImage(im, cw * ax - w / 2, (ch - h) / 2, w, h); }
+  var LN = 44, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lcur = -1, lrun = false, lloaded = false, LFADE = 1, copyEl = document.querySelector(".intro .copy");
+  /* the source frames are 1120 px wide, so a 1x canvas loses nothing and fills far fewer pixels */
+  function lsize() { var r = lcv.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height)); if (lcv.width !== w || lcv.height !== h) { lcv.width = w; lcv.height = h; lshown = ""; } }
+  function lready(i) { var im = limgs[i]; return im && im._ok ? im : null; }
+  function lnear(i) { for (var d = 0; d < LN; d++) { var a = lready(i - d) || lready(i + d); if (a) return a; } return null; }
+  function lput(im, alpha) { var cw = lcv.width, ch = lcv.height, wide = cw / ch > 1.2, ax = wide ? 0.66 : 0.5, k = Math.max(cw / im.naturalWidth, ch / im.naturalHeight, wide ? cw * 1.32 / im.naturalWidth : 0), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    lctx.globalAlpha = alpha; lctx.drawImage(im, cw * ax - w / 2, (ch - h) / 2, w, h); lctx.globalAlpha = 1; }
+  /* draw a fractional frame: the frame below, with the next one blended over it */
+  function ldraw(f) { lwant = f; if (f < 0) return; var i0 = Math.floor(f), i1 = Math.min(LN - 1, i0 + 1), a = f - i0, A = lready(i0), B = lready(i1);
+    if (!A || !B) { A = lnear(Math.round(f)); B = null; a = 0; } if (!A) return;
+    var key = A.src + "|" + (B ? B.src : "") + "|" + Math.round(a * 24) + "|" + lcv.width + "x" + lcv.height; if (key === lshown) return; lshown = key;
+    lctx.fillStyle = "#000"; lctx.fillRect(0, 0, lcv.width, lcv.height); lput(A, 1); if (B && a > 0.02) lput(B, a); }
+  /* ease toward the scroll position instead of jumping to it */
+  var ltarget = 0;
+  function lstep() { var d = ltarget - lcur; if (lcur < 0 || Math.abs(d) < 0.02) lcur = ltarget; else lcur += d * 0.2; ldraw(lcur); if (lcur !== ltarget) requestAnimationFrame(lstep); else lrun = false; }
+  function lgo(f) { ltarget = f; if (!lrun) { lrun = true; requestAnimationFrame(lstep); } }
   function lload() { if (lloaded) return; lloaded = true; lsize(); var order = [0];
     [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < LN; i += st) if (order.indexOf(i) < 0) order.push(i); });
-    order.forEach(function (i) { var im = new Image(); im.decoding = "async"; im.onload = function () { lshown = ""; ldraw(lwant); }; im.src = "lens/" + (i < 10 ? "0" : "") + i + ".jpg"; limgs[i] = im; }); }
+    order.forEach(function (i) { var im = new Image(); im.decoding = "async"; im.src = "lens/" + (i < 10 ? "0" : "") + i + ".jpg"; limgs[i] = im;
+      var done = function () { im._ok = im.naturalWidth > 0; lshown = ""; ldraw(lcur < 0 ? lwant : lcur); };
+      if (im.decode) im.decode().then(done, done); else im.onload = done; }); }
   window.addEventListener("resize", function () { if (lloaded) { lsize(); ldraw(lwant); } });
   var base = F0, lean = 0;
   /* Andromeda: the stars sit on two layers that drift and pull back at different rates */
@@ -3388,7 +3401,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var nx = (Math.sin(tm * 0.21) * 7 + mx * 12) * live, ny = (Math.cos(tm * 0.17) * 5 + my * 8) * live, fx = (Math.sin(tm * 0.13 + 2) * -3 - mx * 4) * live, fy = (Math.cos(tm * 0.11 + 1) * -2 - my * 3) * live;
     slNear.style.transform = "translate(" + nx.toFixed(2) + "px," + ny.toFixed(2) + "px) scale(" + (S0 * Math.pow(SC / S0, 1.3)).toFixed(4) + ")";
     slFar.style.transform = "translate(" + fx.toFixed(2) + "px," + fy.toFixed(2) + "px) scale(" + (S0 * Math.pow(SC / S0, 0.86)).toFixed(4) + ")"; }
-  function starTick() { if (slNear.hidden || reduce || intro.hidden || (window.scrollY || 0) > intro.offsetHeight) { starOn = false; return; } starPaint(); requestAnimationFrame(starTick); }
+  function starTick() { if ((intro.classList.contains("lensmode") && LFADE <= 0) || slNear.hidden || reduce || intro.hidden || (window.scrollY || 0) > intro.offsetHeight) { starOn = false; return; } starPaint(); requestAnimationFrame(starTick); }
   function starLoop() { if (!starOn && !reduce) { starOn = true; requestAnimationFrame(starTick); } }
   window.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   window.addEventListener("pointermove", function (e) { if (reduce || e.pointerType === "touch") return; var l = Math.round((e.clientX / innerWidth - 0.5) * 6); if (l !== lean) { lean = l; if (base > F0) { want = Math.max(F0, Math.min(N - 1, base + lean)); draw(want); } } }, { passive: true });
@@ -3596,7 +3609,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function set(id) { items.forEach(function (it) { it.btn.setAttribute("aria-pressed", it[0] === id ? "true" : "false"); if (it[0] === id) apply(it); }); store(key, id); }
     set(cur);
   }
-  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
+  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); if (copyEl) { copyEl.style.opacity = ""; copyEl.style.visibility = ""; } if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
   var pb = $("protoB"), pp = $("protoP");
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
