@@ -1070,6 +1070,7 @@ body[data-mode="set"] .nav a { display: none; }
 <script>document.documentElement.classList.add("js");window.RD_SHELL=true;</script>
 <link rel="stylesheet" href="assets/css/shell-pages.css">
 <link rel="stylesheet" href="assets/css/polish.css">
+<link rel="stylesheet" href="assets/css/reel.css?v=1201a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -1144,20 +1145,79 @@ body[data-mode="set"] .nav a { display: none; }
     <h2 id="practiceTitle" tabindex="-1">What I would bring to a <em>communications team.</em></h2>
     <p>How I test AI on real work before a team adopts it, and the guides that came out of that testing.</p>
   </div>
-  <figure class="lead-shot" data-reveal aria-labelledby="leadCap">
-    <a class="lead-frame" href="work/proof/"><img src="assets/img/proof/draft.jpg" alt="Proof, a Mac app, showing an observatory photo beside an amber AI draft of its caption and alt text. The draft is marked Not written, with an Accept button waiting for a person." width="1600" height="1000" decoding="async"></a>
-    <figcaption id="leadCap"><span>The tool drafts. A person approves. Nothing is written before that.</span><span>Proof, a working test on a real shoot · Nov. 2026</span></figcaption>
-  </figure>
-  <article class="featured" id="case-proof" tabindex="-1" data-fx="rise">
-    <div class="kicker"><span class="label">Featured case study</span><span class="status progress">Team test</span></div>
-    <h3>Proof: from a fragile bridge to a tool with a gate</h3>
-    <ol class="arc">
-      <li><b>How I was working.</b> Seven real shoots run through Claude inside Lightroom, and every mistake it made.</li>
-      <li><b>How I want to work.</b> Five rules a tool has to meet before it touches a university archive.</li>
-      <li><b>What I built to get there.</b> A Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</li>
-    </ol>
-    <div class="btns"><a class="btn solid" href="work/proof/">Read the case study</a><a class="btn" href="work/proof/demo/">Try the demo</a></div>
-  </article>
+  <section class="reel" id="reel" aria-labelledby="reelTitle" data-fx="rise">
+    <h3 class="sr" id="reelTitle">Five projects</h3>
+    <div class="reel-strip">
+      <div class="reel-tabs" role="tablist" aria-label="Five projects">
+        <button type="button" role="tab" id="tab-proof" aria-controls="case-proof" aria-selected="true"><img src="assets/img/reel/proof-thumb.jpg" alt="" width="480" height="300"><span class="n">01 · Case study</span><b>Proof</b></button>
+        <button type="button" role="tab" id="tab-ace" aria-controls="case-ace" aria-selected="false" tabindex="-1"><img src="assets/img/reel/ace-thumb.jpg" alt="" width="480" height="300" loading="lazy"><span class="n">02 · Case study</span><b>ACE</b></button>
+        <button type="button" role="tab" id="tab-splat" aria-controls="case-splat" aria-selected="false" tabindex="-1"><img src="assets/img/reel/splat-thumb.jpg" alt="" width="480" height="300" loading="lazy"><span class="n">03 · Case study</span><b>Gaussian splatting</b></button>
+        <button type="button" role="tab" id="tab-p2p" aria-controls="guide-p2p" aria-selected="false" tabindex="-1"><img src="assets/img/reel/p2p-thumb.jpg" alt="" width="480" height="300" loading="lazy"><span class="n">04 · Field guide</span><b>Prompt to Publish</b></button>
+        <button type="button" role="tab" id="tab-quotes" aria-controls="guide-quotes" aria-selected="false" tabindex="-1"><img src="assets/img/reel/kit-thumb.jpg" alt="" width="480" height="300" loading="lazy"><span class="n">05 · Workshop kit</span><b>Checking AI quotes</b></button>
+      </div>
+      <p class="reel-foot"><span>Five frames · pick one</span><a href="guides/">All guides on one page</a></p>
+    </div>
+    <div class="reel-stage">
+      <article class="reel-panel" id="case-proof" role="tabpanel" aria-labelledby="tab-proof" tabindex="-1">
+        <figure class="reel-media"><a href="work/proof/" tabindex="-1"><img src="assets/img/proof/draft.jpg" alt="Proof, a Mac app, showing an observatory photo beside an amber AI draft of its caption and alt text. The draft is marked Not written, with an Accept button waiting for a person." width="1600" height="1000" decoding="async"></a></figure>
+        <div class="reel-body">
+          <div class="kicker"><span class="label"><i>01</i> Case study</span><span class="status progress">Team test</span></div>
+          <h4>Proof: from a fragile bridge to a tool with a gate</h4>
+          <ol class="arc">
+            <li><b>How I was working.</b> Seven real shoots run through Claude inside Lightroom, and every mistake it made.</li>
+            <li><b>How I want to work.</b> Five rules a tool has to meet before it touches a university archive.</li>
+            <li><b>What I built to get there.</b> A Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</li>
+          </ol>
+          <div class="btns"><a class="btn solid" href="work/proof/">Read the case study</a><a class="btn" href="work/proof/demo/">Try the demo</a></div>
+        </div>
+      </article>
+      <article class="reel-panel" id="case-ace" role="tabpanel" aria-labelledby="tab-ace" tabindex="-1">
+        <figure class="reel-media top-left"><a href="work/ace/" tabindex="-1"><img src="assets/img/ace/flashline.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard: Good morning, Jordan. 3 things need you today." width="1600" height="849" loading="lazy" decoding="async"></a></figure>
+        <div class="reel-body">
+          <div class="kicker"><span class="label"><i>02</i> Case study</span><span class="status progress">User testing</span></div>
+          <h4>ACE: approval is design work</h4>
+          <span class="credit">Prototype, design system and project site · EMAT capstone, team of four · fall 2026</span>
+          <p>A student morning brief inside FlashLine. One conversation about security and accessibility reviews (HECVAT and VPAT) moved approval from the end of our plan to the start.</p>
+          <dl class="prov"><dt>AI did</dt><dd>Ranks and summarizes three next steps. The brief still works as a plain list if the AI is off.</dd><dt>Checked</dt><dd>Eight user test sessions against today's portals. Made-up student data only.</dd></dl>
+          <div class="btns"><a class="btn solid" href="work/ace/">Read the case study</a></div>
+        </div>
+      </article>
+      <article class="reel-panel" id="case-splat" role="tabpanel" aria-labelledby="tab-splat" tabindex="-1">
+        <div class="reel-media">
+          <figure class="orbit" data-frames="60" data-src="assets/img/ai-work/orbit/f{n}.jpg">
+            <canvas width="720" height="466" role="img" aria-label="The trained 3D scene of TJ and Derek on a campus sidewalk. Scrolling turns the camera around them."></canvas>
+            <span class="orbit-hint label" aria-hidden="true">Scroll to turn the camera</span>
+          </figure>
+        </div>
+        <div class="reel-body">
+          <div class="kicker"><span class="label"><i>03</i> Case study</span><span class="status progress">In progress</span></div>
+          <div class="bignum"><b>369</b><span>photographs</span><i aria-hidden="true">to</i><b class="r">1.8M</b><span>Gaussian splats</span></div>
+          <span class="credit">Photographer and process lead · personal R&amp;D · 2026</span>
+          <p>The TJ and Derek capture: 369 Nikon frames run through COLMAP into about 1.8 million splats, finished in Blender and Resolve. How a new tool earns a place in the workflow.</p>
+          <dl class="prov"><dt>Tools</dt><dd>COLMAP, Gaussian splatting, Blender, DaVinci Resolve.</dd><dt>Honest label</dt><dd>Everything shown is from the real capture. The orbit is 60 frames of a working render from Nov 12, 2026, not a final.</dd></dl>
+          <div class="btns"><a class="btn" href="https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/" target="_blank" rel="noopener">Read the devlog memo<span class="sr"> (opens in a new window)</span></a></div>
+        </div>
+      </article>
+      <article class="reel-panel" id="guide-p2p" role="tabpanel" aria-labelledby="tab-p2p" tabindex="-1">
+        <figure class="reel-media"><a href="guides/prompt-to-publish/" tabindex="-1"><img src="assets/img/reel/p2p-cover.jpg" alt="The cover of Prompt to Publish, a field guide to AI for university communicators, over an evening view of a crowded campus plaza." width="1600" height="1000" loading="lazy" decoding="async"></a></figure>
+        <div class="reel-body">
+          <div class="kicker"><span class="label"><i>04</i> Field guide · about 25 minutes</span><span class="status progress">Guide</span></div>
+          <h4>Prompt to Publish</h4>
+          <p>What these tools are, how to direct them, how to verify them, and how to know when to put them down. Includes the Prompt Architecture Blueprint, a three-step verification protocol and eight principles.</p>
+          <div class="btns"><a class="btn solid" href="guides/prompt-to-publish/">Read the guide</a><a class="btn" href="downloads/Rami-Daud_Prompt-to-Publish.pdf">PDF</a></div>
+        </div>
+      </article>
+      <article class="reel-panel" id="guide-quotes" role="tabpanel" aria-labelledby="tab-quotes" tabindex="-1">
+        <figure class="reel-media kit"><a href="guides/checking-ai-quotes/" tabindex="-1"><img src="assets/img/reel/kit-kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties surrounded by data graphics." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption aria-hidden="true"><span>Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><em>Which one did a person actually say?</em></figcaption></figure>
+        <div class="reel-body">
+          <div class="kicker"><span class="label"><i>05</i> Workshop kit · 90 minutes</span><span class="status progress">Kit</span></div>
+          <h4>Checking AI-generated quotes</h4>
+          <p>A facilitator-ready session where pairs test an AI-generated interview against a four-point editorial standard and leave with a verification plan for every claim.</p>
+          <div class="btns"><a class="btn solid" href="guides/checking-ai-quotes/">Open the kit</a><a class="btn" href="#practice/quiz">Take the 30-second test</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
   <section class="change" data-fx="rise" aria-labelledby="changeTitle" id="change" tabindex="-1">
     <h3 class="sub" id="changeTitle" tabindex="-1">How I lead change</h3>
     <p class="change-lede">AI should make a communications team better at the work it already does. It shouldn't replace the people doing that work, and it shouldn't arrive as a mandate. Here's how I bring it in.</p>
@@ -1172,60 +1232,8 @@ body[data-mode="set"] .nav a { display: none; }
       <p>When I started on AI training for communicators, the expected version would have taught people to get more out of a chatbot. I went the other way. For a university newsroom, the real risk is a quote that sounds right and isn't. So I designed <a href="guides/prompt-to-publish/">Prompt to Publish</a> and <a href="guides/checking-ai-quotes/">its workshop</a> around checking: a 90-minute session where communicators test AI-generated quotes against their sources, a knowledge check at the end, and a plan to measure whether people actually change how they verify. Trust comes from checking, so that's where the training starts.</p>
     </div>
   </section>
-  <h3 class="sub" data-fx="rise">More case studies</h3>
-  <div class="cases solo">
-    <article class="case" id="case-ace" tabindex="-1" data-fx="deal" style="--i:0">
-      <div class="kicker"><span class="label">Case study · Approve</span><span class="status progress">User testing</span></div>
-      <div class="case-media">
-      <figure class="case-shot"><a href="work/ace/"><img src="assets/img/ace/flashline.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard: Good morning, Jordan. 3 things need you today." width="1600" height="849" loading="lazy"></a></figure>
-      </div>
-      <div class="case-body">
-      <h3>ACE: approval is design work</h3>
-      <span class="credit">Prototype, design system and project site · EMAT capstone, team of four · fall 2026</span>
-      <p>A student morning brief inside FlashLine. One conversation about security and accessibility reviews (HECVAT and VPAT) moved approval from the end of our plan to the start.</p>
-      <dl class="prov"><dt>AI did</dt><dd>Ranks and summarizes three next steps. The brief still works as a plain list if the AI is off.</dd><dt>Checked</dt><dd>Eight user test sessions against today's portals. Made-up student data only.</dd></dl>
-      <div class="btns"><a class="btn solid" href="work/ace/">Read the case study</a></div>
-      </div>
-    </article>
-    <article class="case" id="case-splat" tabindex="-1" data-fx="deal" style="--i:2">
-      <div class="kicker"><span class="label">Case study · Evaluate</span><span class="status progress">In progress</span></div>
-      <div class="case-media">
-      <figure class="orbit" data-frames="60" data-src="assets/img/ai-work/orbit/f{n}.jpg">
-        <canvas width="720" height="466" role="img" aria-label="The trained 3D scene of TJ and Derek on a campus sidewalk. Scrolling turns the camera around them."></canvas>
-        <span class="orbit-hint label" aria-hidden="true">Scroll to turn the camera</span>
-      </figure>
-      <figure class="orbit-src"><img src="assets/img/ai-work/splat-369-frames.jpg" alt="Contact sheet of 48 of the 369 photographs: TJ and Derek standing back to back, photographed from every angle in a circle." width="1600" height="866" loading="lazy"><figcaption>Above: the trained scene, 60 frames of a working render. Below: 48 of the 369 photographs it was built from.</figcaption></figure>
-      </div>
-      <div class="case-body">
-      <div class="bignum"><b>369</b><span>photographs</span><i aria-hidden="true">to</i><b class="r">1.8M</b><span>Gaussian splats</span></div>
-      <span class="credit">Photographer and process lead · personal R&amp;D · 2026</span>
-      <p>The TJ and Derek capture: 369 Nikon frames run through COLMAP into about 1.8 million splats, finished in Blender and Resolve. How a new tool earns a place in the workflow.</p>
-      <dl class="prov"><dt>Tools</dt><dd>COLMAP, Gaussian splatting, Blender, DaVinci Resolve.</dd><dt>Honest label</dt><dd>Everything shown is from the real capture. The orbit is 60 frames of a working render from Nov 12, 2026, not a final.</dd></dl>
-      <div class="btns"><a class="btn" href="https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/" target="_blank" rel="noopener">Read the devlog memo<span class="sr"> (opens in a new window)</span></a></div>
-      </div>
-    </article>
-  </div>
   <p class="pullq" data-reveal><span>The tool suggests.</span> <span>A person decides.</span></p>
   <p class="small-src">Case file 03, <a href="work/eclipse-2017/">Eclipse Across America</a>, sits on the Photography sheet. It ends with what that day taught me about explaining complex work.</p>
-  <h3 class="sub" data-fx="rise">Guides <a class="sub-more" href="guides/">All guides on one page</a></h3>
-  <div class="guides2">
-    <article class="program" id="guide-p2p" tabindex="-1" data-fx="unfold" style="--i:3">
-      <div>
-        <span class="label">Guide · Field guide · about 25 minutes</span>
-        <h3>Prompt to Publish</h3>
-        <p>What these tools are, how to direct them, how to verify them, and how to know when to put them down. Includes the Prompt Architecture Blueprint, a three-step verification protocol and eight principles.</p>
-        <div class="btns"><a class="btn solid" href="guides/prompt-to-publish/">Read the guide</a><a class="btn" href="downloads/Rami-Daud_Prompt-to-Publish.pdf">PDF</a></div>
-      </div>
-    </article>
-    <article class="program" id="guide-quotes" tabindex="-1" data-fx="unfold" style="--i:4">
-      <div>
-        <span class="label">Guide · Workshop kit · 90 minutes</span>
-        <h3>Checking AI-generated quotes</h3>
-        <p>A facilitator-ready session where pairs test an AI-generated interview against a four-point editorial standard and leave with a verification plan for every claim.</p>
-        <div class="btns"><a class="btn solid" href="guides/checking-ai-quotes/">Open the kit</a></div>
-      </div>
-    </article>
-  </div>
   
   <section class="quiz" id="quiz" tabindex="-1" data-fx="rise" style="--i:3" aria-labelledby="quizTitle">
     <span class="label">Test · 30 seconds</span>
@@ -1668,6 +1676,7 @@ body[data-mode="set"] .nav a { display: none; }
       var chip = document.querySelector('.chip[data-f="' + r.anchor + '"]');
       if (chip && chip.getAttribute("aria-pressed") !== "true") chip.click();
       var an = document.getElementById(r.anchor);
+      if (an && window.rdReel) window.rdReel(r.anchor);
       if (an && panel.contains(an)) setTimeout(function () {
         var top = an.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 16;
         panel.scrollTo({ top: Math.max(0, top), behavior: instant || reduce.matches ? "auto" : "smooth" });
@@ -1715,6 +1724,7 @@ body[data-mode="set"] .nav a { display: none; }
 
   function jumpTo(id) {
     var t = document.getElementById(id); if (!t || !panel.contains(t)) return;
+    if (window.rdReel) window.rdReel(id);
     var top = t.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 16;
     panel.scrollTo({ top: Math.max(0, top), behavior: reduce.matches ? "auto" : "smooth" });
     if (t.tabIndex < 0 && !t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
@@ -2356,6 +2366,7 @@ body[data-mode="set"] .nav a { display: none; }
 })();
 </script>
 <script src="assets/js/motion.js?v=1201a" defer></script>
+<script src="assets/js/reel.js?v=1201a" defer></script>
 <script>
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll(".quiz"), function (q) {
