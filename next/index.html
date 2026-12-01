@@ -1410,6 +1410,26 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
 @media (max-width: 900px) { .ftx-intro, .ftx-lead { grid-template-columns: 1fr; } .ftx-covers, .ftx-astro, .ftx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .ftx-covers, .ftx-astro, .ftx-steps { grid-template-columns: 1fr; } .ftx-cover { min-height: 78svh; } .ftx-cap { left: var(--pad); right: var(--pad); bottom: 16px; } .ftx-cover-in { padding-bottom: 64px; } .ftx-glance div { grid-template-columns: 1fr; gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .ftx img { transition: none; } }
+
+/* Gaussian splat case (#story-splat) */
+.spx { width: min(calc(1120px + 2 * var(--pad)), 100%); margin: 0 auto; padding: 24px var(--pad) 0; color: var(--text); }
+.spx-head { display: grid; gap: 18px; max-width: 820px; }
+.spx-kick, .spx-credit { font: 500 12px/1.45 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.spx-st { color: var(--soft); }
+#story.fx.fx.fx .spx h1 { font: 600 clamp(44px, 6vw, 92px)/1 var(--display); letter-spacing: -.045em; margin: 0; color: var(--text); }
+.spx-dek { margin: 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: #dcdee2; }
+.spx-orbit { margin: clamp(32px, 4vw, 56px) 0 0; }
+.spx-orbit canvas { display: block; width: 100%; height: auto; aspect-ratio: 720 / 466; border-radius: 14px; background: #000; }
+.spx-orbit figcaption { margin-top: 10px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.spx-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
+.spx-num { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 14px; }
+.spx-num b { font: 600 clamp(48px, 5vw, 76px)/1 var(--display); letter-spacing: -.04em; }
+.spx-num span { color: var(--soft); } .spx-num i { grid-column: 1 / -1; font: italic 400 22px/1 var(--serif); color: var(--muted); }
+.spx-prov { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.spx-prov div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.spx-prov dt { font: 500 12px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); } .spx-prov dd { margin: 0; color: var(--soft); }
+.spx-body .btn { grid-column: 2; justify-self: start; }
+@media (max-width: 760px) { .spx-body { grid-template-columns: 1fr; } .spx-body .btn { grid-column: 1; } .spx-prov div { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 </head>
 <body>
@@ -1503,7 +1523,7 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
     <div class="wrap head"><h3 id="moreH">More AI in practice</h3><div class="arrows" data-for="rail"><span class="mono count" aria-hidden="true"></span><button type="button" class="pv" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="nx" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     <div class="rail" id="rail" tabindex="0" aria-label="More work, scrolls sideways">
       <a class="card" href="#story-ace"><div class="im"><img src="img/ace.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard." style="object-position:0 0" loading="lazy"></div><div class="tx"><span class="mono k">Case study · User testing</span><b>ACE: one morning brief</b><span class="d">A student morning brief inside FlashLine.</span><span class="go">Read the case study</span></div></a>
-      <a class="card" href="https://ramidaud.com/#practice/case-splat"><div class="im"><img src="img/splat.jpg" alt="A 3D scene of TJ and Derek standing back to back on a campus sidewalk." loading="lazy"></div><div class="tx"><span class="mono k">Case study · In progress</span><b>369 photographs to 1.8 million splats</b><span class="d">How a new tool earns a place in the workflow.</span><span class="go">See the capture</span></div></a>
+      <a class="card" href="#story-splat"><div class="im"><img src="img/splat.jpg" alt="A 3D scene of TJ and Derek standing back to back on a campus sidewalk." loading="lazy"></div><div class="tx"><span class="mono k">Case study · In progress</span><b>369 photographs to 1.8 million splats</b><span class="d">How a new tool earns a place in the workflow.</span><span class="go">See the capture</span></div></a>
       <a class="card" href="#story-prompt-to-publish"><div class="im"><img src="img/p2p.jpg" alt="Cover of Prompt to Publish, a field guide to AI for university communicators." loading="lazy"></div><div class="tx"><span class="mono k">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">How to direct these tools, verify them, and know when to put them down.</span><span class="go">Read the guide</span></div></a>
       <a class="card" href="#story-quote-kit"><div class="im"><img src="img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
     </div>
@@ -3419,6 +3439,26 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </nav>
       
 </template>
+<template id="tpl-splat" data-cls="ftc-dark" data-kind="feature" data-back="#more|More AI work">
+<div class="spx">
+  <header class="spx-head">
+    <span class="spx-kick">Case study · <span class="spx-st">In progress</span></span>
+    <h1>Gaussian splatting</h1>
+    <p class="spx-dek">The TJ and Derek capture: 369 Nikon frames run through COLMAP into about 1.8 million splats, finished in Blender and Resolve. How a new tool earns a place in the workflow.</p>
+    <span class="spx-credit">Photographer and process lead · personal R&amp;D · 2026</span>
+  </header>
+  <figure class="spx-orbit" data-frames="60" data-src="../assets/img/ai-work/orbit/f{n}.jpg">
+    <canvas width="720" height="466" role="img" aria-label="The trained 3D scene of TJ and Derek on a campus sidewalk. Scrolling turns the camera around them."></canvas>
+    <figcaption>Scroll to turn the camera</figcaption>
+  </figure>
+  <div class="spx-body">
+    <div class="spx-num"><b>369</b><span>photographs</span><i aria-hidden="true">to</i><b>1.8M</b><span>Gaussian splats</span></div>
+    <dl class="spx-prov"><div><dt>Tools</dt><dd>COLMAP, Gaussian splatting, Blender, DaVinci Resolve.</dd></div><div><dt>Honest label</dt><dd>Everything shown is from the real capture. The orbit is 60 frames of a working render from Nov 12, 2026, not a final.</dd></div></dl>
+    <a class="btn ghost" href="https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/" target="_blank" rel="noopener">Read the devlog memo<span class="sr"> (opens in a new window)</span></a>
+  </div>
+</div>
+
+</template>
 <template id="tpl-cosmos" data-cls="ftc-dark" data-kind="feature" data-back="#work-writing|Writing">
 <div class="ftx">
   <header class="ftx-cover">
@@ -3749,6 +3789,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       var cue = document.createElement("p"); cue.className = "scroll-cue"; cue.textContent = "Swipe the table sideways to see every column"; box.parentElement.insertBefore(cue, box); });
   }
   var pfdHome = document.createComment("pfd"); (function () { var p = $("pfd"); if (p) p.parentNode.insertBefore(pfdHome, p); })();
+  /* Gaussian splat case: 60 frames of the working render, turned by scroll */
+  function spxOrbit(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), n = +fig.getAttribute("data-frames"), src = fig.getAttribute("data-src"), ims = [], cur = -1;
+    for (var i = 0; i < n; i++) { var im = new Image(); im.decoding = "async"; im.src = src.replace("{n}", (i < 10 ? "0" : "") + i); ims.push(im); if (i === 0) im.onload = function () { draw(); }; }
+    function draw() { if (!fig.isConnected) { window.removeEventListener("scroll", draw); return; } var r = fig.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))), k = reduce ? 0 : Math.round(t * (n - 1) * 1.5) % n, im = ims[k];
+      if (!(im && im.complete && im.naturalWidth)) im = ims[0]; if (!(im.complete && im.naturalWidth) || k === cur) return; cur = k; cx.drawImage(im, 0, 0, cv.width, cv.height); }
+    window.addEventListener("scroll", draw, { passive: true }); draw(); }
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
     var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
@@ -3757,13 +3803,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     if (FEAT[id]) FEAT[id](); return true; }
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); storyBody.innerHTML = ""; }
   /* links into the old home page's sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
   var LEGACY = { camera: "#top", panel: "#top", cosmos: "#story-cosmos", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
-  function legacy() { var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
+  function legacy() { var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
     if (LEGACY[lm[1]]) { history.replaceState(null, "", LEGACY[lm[1]]); return false; }
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
   function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "";
