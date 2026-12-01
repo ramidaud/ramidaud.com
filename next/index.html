@@ -1462,12 +1462,38 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - 1120px) / 2)); p
 .spx-made a { color: inherit; }
 @media (max-width: 1000px) { .spx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .spx-steps li:nth-child(odd) { border-left: 0; } .spx-steps li:nth-child(n+3) { border-top: 1px solid var(--rule); } }
 @media (max-width: 520px) { .spx-steps { grid-template-columns: 1fr; } }
+
+/* Rami Daud mark beside the name: opens the "ask about my work" panel (replaces the floating Pixel) */
+html:not([data-mark]) { --mk: a; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.mark { display: inline-grid; place-items: center; width: 40px; height: 40px; margin: -8px -4px -8px -10px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background .2s; }
+.mark:hover { background: rgba(127, 127, 127, .14); }
+.mk { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; overflow: visible; }
+html:not([data-mark]) .mk-a, html[data-mark="a"] .mk-a, html[data-mark="b"] .mk-b, html[data-mark="c"] .mk-c, html[data-mark="d"] .mk-d { display: block; }
+.mk .open { opacity: 0; } .mk .rest, .mk .open, .mk .bowl, .mk .ring, .mk .ring2 { transition: opacity .35s var(--ease), stroke .35s, transform .45s var(--ease); transform-origin: 12px 12px; }
+.mk-b .t { stroke: none; fill: currentColor; font: 600 8.5px/1 var(--body); }
+.mk-b .dot, .mk-d .core { stroke: none; } .mk-b .dot { fill: var(--gold); }
+.mk-c path { stroke-width: 2; stroke-linecap: round; }
+.mk-d .ring2 { stroke: var(--gold); stroke-dasharray: 3 2.6; } .mk-d .core { fill: var(--accent); }
+.mark[aria-expanded="true"] .mk .rest { opacity: 0; } .mark[aria-expanded="true"] .mk .open { opacity: 1; }
+.mark[aria-expanded="true"] .mk-a .open, .mark[aria-expanded="true"] .mk-a .ring { stroke: var(--gold); }
+.mark[aria-expanded="true"] .mk-b .open { stroke: var(--gold); }
+.mark[aria-expanded="true"] .mk-c .bowl { stroke: var(--gold); }
+.mark[aria-expanded="true"] .mk-d .ring2 { stroke-dasharray: none; transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) { .mark:hover .mk-a .rest { transform: rotate(30deg); } }
+.mkslot { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #1b1e22; color: var(--text); }
+.mkslot .mk .open { opacity: 1; } .mkslot .mk .rest { opacity: 0; } .mkslot .mk-a .open, .mkslot .mk-a .ring, .mkslot .mk-b .open, .mkslot .mk-c .bowl { stroke: var(--gold); } .mkslot .mk-b .t { opacity: 0; }
+.launch { display: none !important; }
+.chat { top: 72px; bottom: auto; right: auto; left: max(12px, calc((100vw - 1320px) / 2 + var(--pad) - 8px)); transform-origin: 20px 0; }
+.chat[hidden] { transform: translateY(-8px) scale(.97); }
+body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
+@media (max-width: 600px) { .chat { left: 8px; right: 8px; width: auto; top: 68px; max-height: calc(100svh - 84px); } }
 </style>
 </head>
 <body>
 <a class="skip" href="#practice">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="name" href="#top">Rami Daud</a>
+  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><svg class="mk mk-a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" class="ring"/><polygon class="rest" points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10"/><polygon class="open" points="12,4 18.9,8 18.9,16 12,20 5.1,16 5.1,8"/></svg><svg class="mk mk-b" viewBox="0 0 24 24" aria-hidden="true"><path class="rest" d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path class="open" d="M6 10V6h4M14 6h4v4M18 14v4h-4M10 18H6v-4"/><text class="rest t" x="12" y="15.4" text-anchor="middle">rd</text><circle class="open dot" cx="12" cy="12" r="1.7"/></svg><svg class="mk mk-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10.5a4 4 0 0 1 4-4h1.5"/><path d="M19 3v17"/><path class="bowl" d="M19 15.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0"/></svg><svg class="mk mk-d" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring2" cx="12" cy="12" r="9"/><circle class="core" cx="12" cy="12" r="3.4"/></svg></button><a class="name" href="#top">Rami Daud</a></span>
   <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
   <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
@@ -3717,13 +3743,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <footer><div class="wrap mono"><span>Rami Daud · Kent, Ohio</span><span>Built with Claude · checked by a person</span></div></footer>
 
 <button class="launch" id="launch" type="button" aria-expanded="false" aria-controls="chat"><span class="l">Ask Pixel</span><span class="pxl" id="px" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> about Rami's work</span></button>
-<div class="chat" id="chat" role="dialog" aria-label="Ask Pixel about Rami's work" hidden>
-  <header><span class="pxl" id="px2" style="--s:.62" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b>Pixel</b><span>Ask me about Rami's work</span></div><button class="x" id="chatX" type="button" aria-label="Close">×</button></header>
+<div class="chat" id="chat" role="dialog" aria-label="Ask about Rami's work" hidden>
+  <header><span class="mkslot" aria-hidden="true"><svg class="mk mk-a" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" class="ring"/><polygon class="rest" points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10"/><polygon class="open" points="12,4 18.9,8 18.9,16 12,20 5.1,16 5.1,8"/></svg><svg class="mk mk-b" viewBox="0 0 24 24" aria-hidden="true"><path class="rest" d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path class="open" d="M6 10V6h4M14 6h4v4M18 14v4h-4M10 18H6v-4"/><text class="rest t" x="12" y="15.4" text-anchor="middle">rd</text><circle class="open dot" cx="12" cy="12" r="1.7"/></svg><svg class="mk mk-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10.5a4 4 0 0 1 4-4h1.5"/><path d="M19 3v17"/><path class="bowl" d="M19 15.5a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0"/></svg><svg class="mk mk-d" viewBox="0 0 24 24" aria-hidden="true"><circle class="ring2" cx="12" cy="12" r="9"/><circle class="core" cx="12" cy="12" r="3.4"/></svg></span><span class="pxl" id="px2" style="--s:.62;display:none" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b>Rami Daud</b><span>Ask about my work</span></div><button class="x" id="chatX" type="button" aria-label="Close">×</button></header>
   <div class="body">
     <div class="a" aria-live="polite"><span class="mono q" id="aq"></span><p id="ap"></p><div class="ev" id="ae"></div></div>
     <div class="qs" id="qs" role="group" aria-label="Questions for Pixel"></div>
   </div>
-  <div class="note mono"><b>Written ahead of time and approved by Rami.</b> Pixel doesn't guess about a person.</div>
+  <div class="note mono"><b>Written ahead of time and approved by Rami.</b> Nothing here is generated on the spot.</div>
 </div>
 
 <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
@@ -3735,6 +3761,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <div class="proto" id="proto">
   <div class="panel" id="protoP" hidden>
     <div class="grp"><span>Opening photo</span><div class="opts" id="optPhoto"></div></div>
+    <div class="grp"><span>Mark beside the name</span><div class="opts" id="optMark"></div></div>
   </div>
   <button type="button" id="protoB" aria-expanded="false" aria-controls="protoP">Try options</button>
 </div>
@@ -4026,7 +4053,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     { q: "Has he taught other people to do this?", a: "He wrote Prompt to Publish, a field guide for university communicators, and designed a 90-minute workshop where pairs test AI-generated quotes against their sources. He also spoke on a panel at the UPAA symposium in June 2026.", e: [["Prompt to Publish", "#story-prompt-to-publish"], ["Workshop kit", "#story-quote-kit"]] },
     { q: "Where would he start on a new team?", a: "With the people who have to approve it, and with what they need to see. Then with the tedious parts, like metadata and transcription, because colleagues adopt what gives them time back.", e: [["ACE case study", "#story-ace"]] },
     { q: "What's his background?", a: "Twenty years of photography and video. Four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, and freelance work for the Associated Press, AFP and Cleveland Magazine.", e: [["About", S + "#about"], ["Full record", S + "#record"]] },
-    { q: "Are you a real AI?", a: "Not here. Rami wrote and approved these answers ahead of time. An assistant that guesses about a person is how you get a quote that sounds right and isn't.", e: [["Why that matters", "#story-quote-kit"]] }
+    { q: "Is this a live AI?", a: "Not here. Rami wrote and approved these answers ahead of time. An assistant that guesses about a person is how you get a quote that sounds right and isn't.", e: [["Why that matters", "#story-quote-kit"]] }
   ];
   var qs = $("qs"), aq = $("aq"), ap = $("ap"), ae = $("ae"), px = [$("px"), $("px2")], timer = null, chat = $("chat"), launch = $("launch"), opener = null;
   var moodT = null, sleepT = null;
@@ -4048,14 +4075,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   }
   QA.forEach(function (it, k) { var b = document.createElement("button"); b.type = "button"; b.textContent = it.q; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { show(k); chat.querySelector(".body").scrollTop = 0; }); qs.appendChild(b); });
   show(0, true);
-  function openChat(from) { opener = from || launch; chat.hidden = false; mood("surprised", 700); launch.setAttribute("aria-expanded", "true"); setTimeout(function () { $("chatX").focus(); }, 60); }
-  function closeChat(quiet) { if (!chat || chat.hidden) return; chat.hidden = true; launch.setAttribute("aria-expanded", "false"); if (quiet !== true && opener && opener.focus) opener.focus(); }
+  function openChat(from) { opener = from || $("mark"); chat.hidden = false; $("mark").setAttribute("aria-expanded", "true"); mood("surprised", 700); launch.setAttribute("aria-expanded", "true"); setTimeout(function () { $("chatX").focus(); }, 60); }
+  function closeChat(quiet) { if (!chat || chat.hidden) return; chat.hidden = true; $("mark").setAttribute("aria-expanded", "false"); launch.setAttribute("aria-expanded", "false"); if (quiet !== true && opener && opener.focus) opener.focus(); }
   launch.addEventListener("click", function () { if (chat.hidden) openChat(launch); else closeChat(); });
   $("chatX").addEventListener("click", closeChat);
   Array.prototype.forEach.call(document.querySelectorAll("[data-ask]"), function (b) { b.addEventListener("click", function () { openChat(b); }); });
   chat.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
 
   /* prototype options: typeface and opening photo */
+  $("mark").addEventListener("click", function () { if (chat.hidden) openChat($("mark")); else closeChat(); });
+  document.addEventListener("click", function (e) { if (!chat.hidden && !e.target.closest("#chat, #mark")) closeChat(true); });
+  group($("optMark"), [["a", "Iris"], ["b", "Viewfinder"], ["c", "Monogram"], ["d", "Gate dot"]], "rd-proto-mark", function (it) { document.documentElement.setAttribute("data-mark", it[0]); });
   var PHOTOS = [
     ["m31", "Andromeda", "", "Andromeda Galaxy (M31) · Rami Daud"],
     ["observatory", "Observatory", "50% 45%", "Kent State University Observatory, Nov. 18, 2026 · Rami Daud"],
