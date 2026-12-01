@@ -46,3 +46,13 @@
   .sheet > .sheet-head + * { margin-top: var(--s4); }
   .sheet > .featured { margin-top: var(--s5); padding: var(--s5); gap: var(--s4); }
 }
+
+/* 3. AI in Practice: the one remaining case study used half the sheet and left the other
+   half empty. It now runs full width, pictures left and words right. */
+.cases.solo { grid-template-columns: 1fr; }
+@media (min-width: 1100px) {
+  .cases.solo .case { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--s6); }
+  .cases.solo .case > .kicker { grid-column: 1 / -1; }
+  .cases.solo .case-media, .cases.solo .case-body { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+}
+.cases.solo .case-media, .cases.solo .case-body { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
