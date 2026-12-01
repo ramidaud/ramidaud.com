@@ -1319,6 +1319,9 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 #story.fx .night figcaption, #story.fx .night figcaption * { color: #a3a7ae; }
 #story[data-e="ftc-002"].fx .fig-cap { color: var(--ink-2); } #story[data-e="ftc-004"].fx .fig-cap { color: #a3a7ae; }
 .launch:focus-visible { outline-offset: 6px; } .launch:focus:not(:focus-visible), .box button:focus:not(:focus-visible), .chat button:focus:not(:focus-visible) { outline: none; }
+/* Blender aperture lens: replaces the wireframe camera when the Andromeda opening is on */
+.photo .lcv { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.intro.lensmode .photo .lcv { display: block; } .intro.lensmode .cam, .intro.lensmode .cparts { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -1335,7 +1338,7 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 
 <header class="intro" id="top">
   <div class="pin">
-    <div class="photo m31" id="photo" aria-hidden="true"><div class="stg" id="stg"><img id="photoImg" src="img/m31-base.jpg" alt=""></div><img class="sl" id="slFar" src="img/m31-far.jpg" alt=""><img class="sl" id="slNear" src="img/m31-near.jpg" alt=""></div>
+    <div class="photo m31" id="photo" aria-hidden="true"><canvas class="lcv" id="lcv" width="1120" height="700"></canvas><div class="stg" id="stg"><img id="photoImg" src="img/m31-base.jpg" alt=""></div><img class="sl" id="slFar" src="img/m31-far.jpg" alt=""><img class="sl" id="slNear" src="img/m31-near.jpg" alt=""></div>
     <div class="copy">
       <span class="mono" style="color:var(--soft)">Photographer · AI in practice</span>
       <h1>I test AI on real shoots <span class="se">before I ask anyone to trust it.</span></h1>
@@ -3323,6 +3326,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); } else Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { a.removeAttribute("aria-current"); });
     if (reduce) return;
     var span = intro.offsetHeight - window.innerHeight, p = span > 0 ? clamp(y / span) : 1;
+    if (intro.classList.contains("lensmode")) {
+      var fade = 1 - clamp(p / 0.14); SC = S0; stg.style.transform = "none"; stg.style.opacity = slFar.style.opacity = slNear.style.opacity = String(fade); if (fade > 0) starPaint();
+      photo.style.clipPath = "none"; photo.style.opacity = "1";
+      cue.style.opacity = String(1 - clamp(p / 0.08)); credit.style.opacity = String(1 - clamp(p / 0.2));
+      ldraw(Math.round(clamp((p - 0.02) / 0.92) * (LN - 1))); return; }
     var z = ease(clamp(p / 0.4));
     base = F0 + Math.round(clamp((p - 0.4) / 0.6) * (N - 1 - F0));
     var t = clamp((base - F0) / 7), r = cv.getBoundingClientRect(), pr = photo.parentElement.getBoundingClientRect();
@@ -3338,6 +3346,16 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     want = Math.max(F0, Math.min(N - 1, base + (base > F0 ? lean : 0))); draw(want);
     parts.style.opacity = String(clamp((p - 0.8) / 0.15));
   }
+  var LN = 36, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lloaded = false;
+  function lsize() { var r = lcv.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d)); if (lcv.width !== w || lcv.height !== h) { lcv.width = w; lcv.height = h; lshown = ""; } }
+  function ldraw(i) { lwant = i; var im = null; for (var d = 0; d < LN && !im; d++) { var a = limgs[i - d], b = limgs[i + d]; if (a && a.complete && a.naturalWidth) im = a; else if (b && b.complete && b.naturalWidth) im = b; }
+    if (!im) return; var key = im.src + "|" + lcv.width + "x" + lcv.height; if (key === lshown) return; lshown = key;
+    var cw = lcv.width, ch = lcv.height, wide = cw / ch > 1.2, ax = wide ? 0.66 : 0.5, k = Math.max(cw / im.naturalWidth, ch / im.naturalHeight, wide ? cw * 1.32 / im.naturalWidth : 0), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    lctx.fillStyle = "#000"; lctx.fillRect(0, 0, cw, ch); lctx.drawImage(im, cw * ax - w / 2, (ch - h) / 2, w, h); }
+  function lload() { if (lloaded) return; lloaded = true; lsize(); var order = [0];
+    [8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < LN; i += st) if (order.indexOf(i) < 0) order.push(i); });
+    order.forEach(function (i) { var im = new Image(); im.decoding = "async"; im.onload = function () { lshown = ""; ldraw(lwant); }; im.src = "lens/" + (i < 10 ? "0" : "") + i + ".jpg"; limgs[i] = im; }); }
+  window.addEventListener("resize", function () { if (lloaded) { lsize(); ldraw(lwant); } });
   var base = F0, lean = 0;
   /* Andromeda: the stars sit on two layers that drift and pull back at different rates */
   var mx = 0, my = 0, starOn = false;
@@ -3553,7 +3571,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function set(id) { items.forEach(function (it) { it.btn.setAttribute("aria-pressed", it[0] === id ? "true" : "false"); if (it[0] === id) apply(it); }); store(key, id); }
     set(cur);
   }
-  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; if (typeof starLoop === "function") starLoop(); });
+  group($("optPhoto"), PHOTOS, "rd-proto-photo2", function (it) { var im = $("photoImg"), lay = it[0] === "m31"; im.src = "img/" + (lay ? "m31-base" : it[0]) + ".jpg"; im.style.objectPosition = it[2]; photo.classList.toggle("m31", lay); $("slFar").hidden = !lay; $("slNear").hidden = !lay; credit.textContent = it[3]; intro.classList.toggle("lensmode", lay && !reduce); if (typeof onScroll === "function") onScroll(); if (lay && !reduce) lload(); else { stg.style.opacity = $("slFar").style.opacity = $("slNear").style.opacity = ""; } if (typeof starLoop === "function") starLoop(); });
   var pb = $("protoB"), pp = $("protoP");
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
