@@ -970,6 +970,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 .lead-frame:hover { border-color: var(--red); }
 .lead-shot figcaption { display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin-top: 8px; font: 10.5px/1.5 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
 .lead-shot figcaption span:first-child { color: var(--red); text-transform: uppercase; letter-spacing: .12em; }
+.case-shot { margin: 0 0 4px; } .case-shot a { display: block; border: 1px solid var(--ink); line-height: 0; } .case-shot img { width: 100%; height: auto; display: block; }
 .featured { margin-top: var(--s4); border: 1px solid var(--ink); border-top-width: 3px; background: var(--card); padding: var(--s4); display: grid; gap: var(--s3); }
 .featured .kicker { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
 .featured h3 { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.1 var(--serif); }
@@ -1173,6 +1174,19 @@ body[data-mode="set"] .nav a { display: none; }
   </section>
   <h3 class="sub" data-fx="rise">More case studies</h3>
   <div class="cases solo">
+    <article class="case" id="case-ace" tabindex="-1" data-fx="deal" style="--i:0">
+      <div class="kicker"><span class="label">Case study · Approve</span><span class="status progress">User testing</span></div>
+      <div class="case-media">
+      <figure class="case-shot"><a href="work/ace/"><img src="assets/img/ace/flashline.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard: Good morning, Jordan. 3 things need you today." width="1600" height="849" loading="lazy"></a></figure>
+      </div>
+      <div class="case-body">
+      <h3>ACE: approval is design work</h3>
+      <span class="credit">Prototype, design system and project site · EMAT capstone, team of four · fall 2026</span>
+      <p>A student morning brief inside FlashLine. One conversation about security and accessibility reviews (HECVAT and VPAT) moved approval from the end of our plan to the start.</p>
+      <dl class="prov"><dt>AI did</dt><dd>Ranks and summarizes three next steps. The brief still works as a plain list if the AI is off.</dd><dt>Checked</dt><dd>Eight user test sessions against today's portals. Made-up student data only.</dd></dl>
+      <div class="btns"><a class="btn solid" href="work/ace/">Read the case study</a></div>
+      </div>
+    </article>
     <article class="case" id="case-splat" tabindex="-1" data-fx="deal" style="--i:2">
       <div class="kicker"><span class="label">Case study · Evaluate</span><span class="status progress">In progress</span></div>
       <div class="case-media">
