@@ -3371,7 +3371,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     want = Math.max(F0, Math.min(N - 1, base + (base > F0 ? lean : 0))); draw(want);
     parts.style.opacity = String(clamp((p - 0.8) / 0.15));
   }
-  var LN = 36, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lloaded = false;
+  var LN = 50, limgs = [], lcv = $("lcv"), lctx = lcv.getContext("2d"), lshown = "", lwant = 0, lloaded = false;
   function lsize() { var r = lcv.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d)); if (lcv.width !== w || lcv.height !== h) { lcv.width = w; lcv.height = h; lshown = ""; } }
   function ldraw(i) { lwant = i; var im = null; for (var d = 0; d < LN && !im; d++) { var a = limgs[i - d], b = limgs[i + d]; if (a && a.complete && a.naturalWidth) im = a; else if (b && b.complete && b.naturalWidth) im = b; }
     if (!im) return; var key = im.src + "|" + lcv.width + "x" + lcv.height; if (key === lshown) return; lshown = key;
