@@ -1,0 +1,63 @@
+/* Site frame for standalone pages in the Dec 2026 design (dark, one column, the home page's menu).
+   Carries the tokens and the few shared classes older page styles (ms.css) expect from the Version 7 shell. */
+:root {
+  --bg: #0b0c0e; --text: #f2f1ec; --muted: #a3a7ae; --line: #24272c; --accent: #ff5b3a; --gold-ui: #e0b85a;
+  --paper: #0b0c0e; --card: #131518; --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #2c3036; --red: #ff5b3a; --gold: #e0b85a; --machine: #e0b85a; --film: #050506;
+  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --pad: clamp(20px, 5vw, 72px); --col: calc(1120px + 2 * var(--pad));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body.sf { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+body.sf img, body.sf video { max-width: 100%; height: auto; }
+body.sf a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.sf-skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--text); color: var(--bg); border-radius: 8px; }
+.sf-skip:focus { top: 12px; }
+
+.sf-nav { position: sticky; top: 0; z-index: 40; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 max(var(--pad), calc((100vw - 1120px) / 2)); background: var(--bg); border-bottom: 1px solid var(--line); }
+.sf-name { font: 600 17px/1 var(--sans); text-decoration: none; letter-spacing: -.01em; }
+.sf-nav ul { list-style: none; display: flex; gap: clamp(16px, 2.2vw, 30px); margin: 0; padding: 0; }
+.sf-nav ul a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #c9ccd1; }
+.sf-nav ul a:hover, .sf-nav ul a[aria-current="true"] { color: var(--text); }
+.sf-nav ul a[aria-current="true"] { box-shadow: inset 0 -2px 0 currentColor; }
+.sf-tog { display: none; }
+@media (max-width: 600px) {
+  .sf-tog { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; margin-right: -12px; border: 0; background: none; color: inherit; font: 500 15px/1 var(--sans); cursor: pointer; }
+  .sf-tog i { display: block; width: 18px; height: 10px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+  .sf-nav ul { display: none; }
+  .sf-nav.open ul { display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 8px var(--pad) 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .sf-nav.open ul a { min-height: 52px; font-size: 20px; }
+}
+.sf-bar, .sf-page, .sf-foot { width: min(var(--col), 100%); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.sf-bar { padding-top: 18px; }
+.sf-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-size: 15.5px; }
+.sf-back:hover { color: var(--text); }
+.sf-page { padding-bottom: clamp(64px, 8vw, 110px); }
+.sf-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--line); font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* shared classes from the Version 7 shell */
+.panel { position: relative; outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid #3a3f46; background: transparent; color: var(--text); font: 500 15px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { border-color: var(--text); }
+.btn.solid { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn.solid:hover { background: #fff; }
+.ai { color: var(--machine); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--machine) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hu { color: var(--red); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--red) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.keep { border-top: 1px solid var(--rule); margin-top: var(--s7); padding-top: var(--s4); }
+.keep > .label { display: block; margin-bottom: var(--s3); }
+.keep ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
+.keep a { display: grid; gap: 4px; min-height: 44px; height: 100%; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); text-decoration: none; }
+.keep a b { font: 400 22px/1.15 var(--serif); }
+.keep a span { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.keep a:hover { border-color: var(--text); }
+.made::after { content: "Gold: what a tool did \00b7  Red: where a person decided"; display: block; margin-top: 10px; font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.next { display: flex; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: var(--s4); margin-top: var(--s4); }
+
+/* the game page inside the new frame: neutral headings and chart bars, red kept for people's calls */
+.sf .ms { --bar: #c9ccd1; }
+.sf .ms h2 em { color: inherit; }
