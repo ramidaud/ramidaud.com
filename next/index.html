@@ -41,14 +41,14 @@ section, .light { scroll-margin-top: 64px; }
 
 /* nav */
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-.nav.solid { background: rgba(11, 12, 14, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+.nav.solid { background: rgba(11, 12, 14, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav .name { font: 600 18px/1 var(--body); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 460px) { .nav { gap: 10px; padding-left: 16px; padding-right: 16px; } .nav .name { font-size: 16px; } .nav ul { gap: 11px; font-size: 14px; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; } }
 @media (max-width: 700px) { .nav ul { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 28px; } }
 .nav ul { display: flex; gap: clamp(14px, 2.2vw, 30px); list-style: none; margin: 0; padding: 0; font-size: 15.5px; overflow-x: auto; scrollbar-width: none; }
 .nav ul::-webkit-scrollbar { display: none; }
 .nav li a { text-decoration: none; color: #d7d9dd; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; } .nav li a:hover { color: #fff; }
-.nav.onlight { background: rgba(245, 245, 247, .94); border-bottom-color: var(--hair); } .nav.onlight .name { color: var(--ink); } .nav.onlight li a { color: #3a3a3f; } .nav.onlight li a:hover { color: #000; }
+.nav.onlight { background: rgba(245, 245, 247, .97); border-bottom-color: var(--hair); } .nav.onlight .name { color: var(--ink); } .nav.onlight li a { color: #3a3a3f; } .nav.onlight li a:hover { color: #000; }
 
 /* opening */
 .intro { position: relative; height: 215vh; }
@@ -1273,6 +1273,19 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 .rows.strip button img { opacity: .38; transition: opacity .6s var(--ease), transform 1s var(--ease); } .rows.strip button.on img, .rows.strip button:hover img, .rows.strip button:focus-visible img { opacity: 1; }
 .rows button { animation: gin .7s var(--ease) both; animation-delay: calc(min(var(--n, 0), 8) * 45ms); } @keyframes gin { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .rows button { animation: none; } .rows.strip button img { transition: none; } }
+
+/* fixes from the Dec 1 afternoon jury */
+.sechead.stuck .in { transition: height .45s var(--ease), background .3s, border-color .3s, padding .45s var(--ease), opacity .25s; } .sechead.stuck.gone .in { opacity: 0; pointer-events: none; }
+body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.sechead.stuck .in { background: rgba(11, 12, 14, .96); } .sechead.stuck.lt .in { background: rgba(245, 245, 247, .97); }
+.box figure { position: relative; } .box img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+@media (max-width: 640px) {
+  .rows.strip { align-items: center; } .rows.strip button { height: auto; width: min(84vw, calc(46vh * var(--r))); aspect-ratio: var(--r); }
+  .gbar .gtabs, .sechead .subs, #story[data-k="record"].fx .subnav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); padding-right: 28px; }
+}
+.pf-side { grid-template-columns: minmax(0, 1fr); } .pf-side > * { min-width: 0; }
+@media (max-width: 900px) { .pf-bar { grid-template-columns: auto minmax(0, 1fr); } .pf-bar .pill { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+@media (max-width: 640px) { .rows.strip { align-items: flex-start; } }
 </style>
 </head>
 <body>
@@ -3266,11 +3279,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function update() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset; if (typeof starLoop === "function" && y < intro.offsetHeight) starLoop();
-    nav.classList.toggle("solid", y > 40);
-    var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 70 && r.bottom > 40; };
+    nav.classList.toggle("solid", y > 40); document.body.classList.toggle("past", y > innerHeight * 0.6);
+    var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
     nav.classList.toggle("onlight", Array.prototype.some.call(document.querySelectorAll(".light"), under) && !Array.prototype.some.call(document.querySelectorAll(".darkband"), under));
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
-      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && h.parentElement.getBoundingClientRect().top <= 8); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
+      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= 8); h.classList.toggle("gone", pb.bottom < 64 + h.offsetHeight + 60); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", Array.prototype.some.call(lights, function (l) { if (l.offsetParent === null) return false; var b = l.getBoundingClientRect(); return b.top <= py && b.bottom > py; }));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (cur && h.classList.contains("stuck")) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) here = id; });
