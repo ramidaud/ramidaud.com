@@ -1034,6 +1034,32 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
 }
 .wordmark:hover .wm-ai { animation: none; }
 @media (prefers-reduced-motion: reduce) { .wm-ai { animation: none; } }
+
+/* ===== Design review, Nov 30 (Jason Zehner) =====
+   1. One navigation: the sheet list on the left is the menu, so the top links step aside wherever it shows.
+      The wordmark and the theme button stay, which also keeps the button from wrapping under the links on tablets.
+   2. The name steps back: smaller, in the sans, so the serif headline leads.
+   3. The red mark on the current sheet holds longer before it settles. */
+@keyframes rd-fill-hold {
+  0%   { --mark-p: 0%;   color: var(--mark-rest); animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  6%   { color: var(--ink); }
+  20%  { --mark-p: 100%; color: var(--ink); }
+  24%  { color: var(--paper); }
+  80%  { --mark-p: 100%; color: var(--paper); animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  85%  { color: var(--ink); }
+  96%  { color: var(--ink); }
+  100% { --mark-p: 0%;   color: var(--mark-rest); }
+}
+.sheets a[aria-current="true"], .nav a[aria-current="true"], .nav a[aria-current="page"] { animation-name: rd-fill-hold; animation-duration: 3.4s; }
+.wordmark { font-family: var(--sans); font-size: 21px; font-weight: 500; letter-spacing: -.005em; }
+@media (max-width: 760px) { .wordmark { font-size: 19px; } }
+body[data-mode="set"] .nav a { display: none; }
+/* Tablets on the cover: the links get their own row under the name, and the theme button stays top right */
+@media (min-width: 761px) and (max-width: 1100px) {
+  body:not([data-mode="set"]) .topbar { flex-wrap: wrap; position: relative; row-gap: 0; }
+  body:not([data-mode="set"]) .nav { flex-basis: 100%; justify-content: flex-start; margin-left: -10px; }
+  body:not([data-mode="set"]) .tbtn { position: absolute; top: 5px; right: 0; margin: 0; }
+}
 </style>
 <script>document.documentElement.classList.add("js");window.RD_SHELL=true;</script>
 <link rel="stylesheet" href="assets/css/shell-pages.css">
@@ -1073,7 +1099,7 @@ html.js .quiz:not(.picked) .qa-answer { display: none; }
           <a href="#practice/changeTitle"><b>How I lead change</b><span>Four principles, and one decision I owned.</span></a>
           <a href="guides/prompt-to-publish/"><b>Prompt to Publish</b><span>A field guide for university communicators.</span></a>
         </nav>
-        <p class="who"><a href="#about">Senior Photographer and informal AI lead, University Communications and Marketing, Kent State University · Four years at NASA Glenn Research Center</a></p>
+        <p class="who"><a href="#about">Senior Photographer and informal AI lead at Kent State University · Four years at NASA Glenn Research Center</a></p>
         <nav class="cover-menu" aria-label="Sheets"><a href="#practice"><span>02</span>AI in Practice</a><a href="#projects"><span>03</span>Projects</a><a href="#writing"><span>04</span>Writing</a><a href="#photography"><span>05</span>Photography</a><a href="#about"><span>06</span>About</a><a href="#record"><span>07</span>Record</a></nav>
         <p class="fallback" id="fallback" hidden>The 3D drawing can't run in this browser. Every section is in the menu.</p>
       </div>

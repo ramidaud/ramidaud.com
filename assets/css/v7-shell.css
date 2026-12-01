@@ -213,6 +213,7 @@ html.rv .rv-i:not(.rv-on) img, html.rv img.rv-i:not(.rv-on) { filter: brightness
   0%   { --mark-x: 0px;  animation-timing-function: cubic-bezier(.22, .9, .3, 1); }
   35%  { --mark-x: 11px; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
   100% { --mark-x: 0px; }
+}
 @property --mark-p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @keyframes rd-fill {
   0%   { --mark-p: 0%;   color: var(--mark-rest); animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
@@ -269,3 +270,23 @@ html.rv .rv-i:not(.rv-on) img, html.rv img.rv-i:not(.rv-on) { filter: brightness
 }
 .wordmark:hover .wm-ai { animation: none; }
 @media (prefers-reduced-motion: reduce) { .wm-ai { animation: none; } }
+
+/* ===== Design review, Nov 30 (Jason Zehner) =====
+   1. One navigation: the sheet list on the left is the menu, so the top links step aside wherever it shows.
+      The wordmark and the theme button stay, which also keeps the button from wrapping under the links on tablets.
+   2. The name steps back: smaller, in the sans, so the serif headline leads.
+   3. The red mark on the current sheet holds longer before it settles. */
+@keyframes rd-fill-hold {
+  0%   { --mark-p: 0%;   color: var(--mark-rest); animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  6%   { color: var(--ink); }
+  20%  { --mark-p: 100%; color: var(--ink); }
+  24%  { color: var(--paper); }
+  80%  { --mark-p: 100%; color: var(--paper); animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  85%  { color: var(--ink); }
+  96%  { color: var(--ink); }
+  100% { --mark-p: 0%;   color: var(--mark-rest); }
+}
+.sheets a[aria-current="true"], .nav a[aria-current="true"], .nav a[aria-current="page"] { animation-name: rd-fill-hold; animation-duration: 3.4s; }
+.wordmark { font-family: var(--sans); font-size: 21px; font-weight: 500; letter-spacing: -.005em; }
+@media (max-width: 760px) { .wordmark { font-size: 19px; } }
+.nav a { display: none; }
