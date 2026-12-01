@@ -1,0 +1,68 @@
+/* Midlife Survivors on the Dec 2026 case-study system: dark hero with a stat row, light reading
+   sections, dark bands for the live game data and the art. Loaded after ms.css. */
+body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
+.msp .sf-bar { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.msp .sf-page { padding-bottom: 0; }
+
+/* light tokens for the page body; the dark bands below swap them back */
+.msp .ms { --paper: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --ink-2: #5d5d63; --rule: #d6d6d9; --red: #c43a1c; --machine: #7d5c12; --gold: #7d5c12;
+  --serif: "Manrope", system-ui, sans-serif; --it: "Instrument Serif", Georgia, serif; color: var(--ink); padding-bottom: clamp(72px, 8vw, 120px); }
+
+/* hero: full-bleed, the panorama behind, case-study type */
+.msp .ms-hero { margin: 0 calc(50% - 50vw); border: 0; background: #16140f; }
+.msp .ms-hero .in { width: min(calc(1120px + 2 * var(--pad)), 100%); margin: 0 auto; padding: clamp(96px, 13vw, 170px) var(--pad) 24px; gap: 18px; }
+.msp .ms-hero .kick { font: 500 11px/1.45 var(--mono); letter-spacing: .12em; color: #c9c2b2; }
+.msp .ms-hero .kick b { font-weight: 500; }
+.msp .ms-hero h1 { font: 600 clamp(56px, 7.5vw, 108px)/1 "Manrope", system-ui, sans-serif; letter-spacing: -.045em; color: #f2f1ec; }
+.msp .ms-hero h1 em { font-family: var(--it); font-weight: 400; letter-spacing: -.015em; color: inherit; }
+.msp .ms-hero .tag { font: 400 clamp(18px, 1.5vw, 21px)/1.55 "Manrope", system-ui, sans-serif; color: #e6e1d6; max-width: 46ch; }
+.msp .ms-hero .takeaway { font: 400 15px/1.55 "Manrope", system-ui, sans-serif; letter-spacing: 0; border-left-color: rgba(242, 241, 236, .35); color: #d9d3c6; max-width: 56ch; }
+.msp .ms-hero .btn.solid { background: #f2f1ec; color: #0b0c0e; border-color: #f2f1ec; }
+.msp .ms-hero .btn:not(.solid) { color: #f2f1ec; border-color: rgba(242, 241, 236, .35); }
+.msp .ms-hero .btn:not(.solid):hover { border-color: #f2f1ec; }
+.msp .ms-road { width: min(calc(1120px + 2 * var(--pad)), 100%); margin: 0 auto; padding: 0 var(--pad); }
+
+/* the spec strip becomes the hero's stat row */
+.msp .spec { margin: 0 calc(50% - 50vw); padding: 0 max(var(--pad), calc((100vw - 1120px) / 2)) clamp(36px, 4vw, 56px); background: #16140f; border: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+.msp .spec > div, .msp .spec > div:nth-child(n) { border: 0; border-top: 1px solid rgba(242, 241, 236, .16); padding: 14px 0 0; }
+.msp .spec > div:last-child { grid-column: auto; }
+.msp .spec dt { font: 400 10.5px/1.6 var(--mono); letter-spacing: .12em; color: #a3a7ae; }
+.msp .spec dd { margin-top: 4px; font: 600 clamp(19px, 1.7vw, 24px)/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.02em; color: #f2f1ec; }
+
+/* section heads: mono kicker, sans headline with a serif italic turn */
+.msp .ms .sec { margin-top: clamp(72px, 8vw, 120px); }
+.msp .ms .sec-head { border-top-color: var(--ink); }
+.msp .ms .sec-head .no { color: var(--ink-2); font-size: 11px; letter-spacing: .12em; }
+.msp .ms h2 { font: 600 clamp(32px, 3.4vw, 48px)/1.04 "Manrope", system-ui, sans-serif; letter-spacing: -.035em; }
+.msp .ms h2 em { font-family: var(--it); font-weight: 400; font-style: italic; letter-spacing: -.015em; color: inherit; }
+.msp .ms .intro .big, .msp .ms .story b, .msp .ms .memo .tt, .msp .ms .log .ttl, .msp .ms .cast .who, .msp .ms .floor .head { font-weight: 600; letter-spacing: -.02em; }
+.msp .ms .intro .big { letter-spacing: -.03em; }
+.msp .ms .cast blockquote, .msp .ms .log .tz { font-family: var(--it); }
+
+/* quieter frames: hairline rules instead of black boxes, rounded like the case studies */
+.msp .ms * { border-color: var(--rule); }
+.msp .ms .sec-head { border-top-color: var(--ink); }
+.msp .ms figure img, .msp .ms figure video { border-radius: 10px; }
+
+/* dark bands: the live numbers, the board and the building, the key art */
+.msp .ms #live, .msp .ms #board, .msp .ms #building, .msp .ms #art {
+  --paper: #0b0c0e; --card: #131518; --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #2c3036; --red: #ff7a5c; --machine: #e0b85a; --gold: #e0b85a;
+  background: #0b0c0e; color: var(--ink); margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  padding: clamp(64px, 7vw, 104px) max(var(--pad), calc((100vw - 1120px) / 2)); }
+.msp .ms #board + #building { margin-top: 0; padding-top: 0; }
+.msp .ms #art + .sec { margin-top: clamp(72px, 8vw, 120px); }
+
+@media (max-width: 860px) { .msp .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } .msp .spec > div:last-child { grid-column: 1 / -1; } }
+
+/* the frame around the light page keeps its dark tones */
+.msp .sf-nav, .msp .sf-bar { color: var(--text); }
+.msp .sf-back { color: var(--muted); } .msp .sf-back:hover { color: var(--text); }
+.msp .keep a { background: #fff; color: #1d1d1f; border-color: #d6d6d9; }
+.msp .keep a span { color: #5d5d63; } .msp .keep a:hover { border-color: #1d1d1f; }
+.msp .label { color: #5d5d63; }
+.msp .ms .btn:not(.solid) { color: inherit; border-color: color-mix(in srgb, currentColor 30%, transparent); }
+.msp .ms .btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.msp .sf-foot { color: #5d5d63; border-top-color: #d6d6d9; }
+.msp .ms .ms-hero .btn.solid { background: #f2f1ec; color: #0b0c0e; border-color: #f2f1ec; }
+.msp .ms .ms-hero .btn:not(.solid) { color: #f2f1ec; border-color: rgba(242, 241, 236, .35); }
+.msp .keep a b { font: 600 18px/1.25 "Manrope", system-ui, sans-serif; letter-spacing: -.015em; }
