@@ -1209,15 +1209,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--m
 
 /* Pixel: a small window in the corner */
 .pxl { --s: 1; position: relative; display: block; width: calc(54px * var(--s)); height: calc(66px * var(--s)); flex: none; }
-.jelly { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse at 40% 30%, #ff6b52, #ff4530 60%, #c22a1a 100%);
-  box-shadow: 2px 1px 0 rgba(51, 140, 255, .55), -2px -1px 0 rgba(64, 255, 153, .45), inset 0 -8px 14px rgba(115, 13, 8, .35);
+.jelly { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse at 40% 30%, #f6d98c, #e0b85a 60%, #a07c22 100%);
+  box-shadow: inset 0 -8px 14px rgba(92, 64, 8, .35);
   animation: breathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; transition: border-radius .5s var(--ease); }
 .launch:hover .jelly, .pxl.pop .jelly { animation: jiggle .5s; }
 .eyes { position: absolute; left: 50%; top: 40%; display: flex; gap: calc(8px * var(--s)); transform: translate(calc(-50% + var(--lx, 0px)), calc(-50% + var(--ly, 0px))); transition: transform .12s ease-out; }
-.eyes i { box-sizing: border-box; width: calc(8px * var(--s)); height: calc(17px * var(--s)); border-radius: 999px; background: linear-gradient(#fff, #ece5ea); box-shadow: 0 1px 1px rgba(102, 8, 5, .35); animation: blink 5.5s infinite; transform-origin: 50% 60%; transition: height .25s var(--ease), width .25s var(--ease); }
+.eyes i { box-sizing: border-box; width: calc(8px * var(--s)); height: calc(17px * var(--s)); border-radius: 999px; background: #1d1a12; box-shadow: none; animation: blink 5.5s infinite; transform-origin: 50% 60%; transition: height .25s var(--ease), width .25s var(--ease); }
 .pxl.focused .eyes i { height: calc(9px * var(--s)); }
 .pxl.surprised .eyes i { height: calc(22px * var(--s)); width: calc(9px * var(--s)); } .pxl.surprised .jelly { border-radius: 46% 54% 50% 50% / 44% 46% 54% 56%; }
-.pxl.happy .eyes i { height: calc(8px * var(--s)); width: calc(13px * var(--s)); background: none; border: calc(3.2px * var(--s)) solid #fff; border-bottom: 0; border-radius: 999px 999px 0 0; box-shadow: none; animation: none; }
+.pxl.happy .eyes i { height: calc(8px * var(--s)); width: calc(13px * var(--s)); background: none; border: calc(3.2px * var(--s)) solid #1d1a12; border-bottom: 0; border-radius: 999px 999px 0 0; box-shadow: none; animation: none; }
 .pxl.sleepy .eyes i { height: calc(3px * var(--s)); width: calc(10px * var(--s)); animation: none; } .pxl.sleepy .jelly { animation-duration: 6s; }
 @keyframes breathe { 50% { transform: scale(1.025, .975); } }
 @keyframes jiggle { 25% { transform: scale(1.08, .92); } 55% { transform: scale(.95, 1.06); } 80% { transform: scale(1.02, .98); } }
@@ -1309,6 +1309,15 @@ body.past .launch .l, body.reading .launch .l { opacity: 0; transform: translate
 #wp-photography .gbar { position: sticky; top: 112px; z-index: 15; background: var(--bg); margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 0; }
 @media (max-width: 760px) { #wp-photography .gbar { position: static; margin: 28px 0 0; padding: 0; background: none; } }
 .credit { right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+
+/* Rami's call, Dec 1: essays keep their serif; every other inner page sets headlines and big numbers in the sans */
+#story:not([data-k="essay"]).fx.fx.fx h1, #story:not([data-k="essay"]).fx.fx.fx h2, #story:not([data-k="essay"]).fx.fx.fx h3, #story:not([data-k="essay"]).fx.fx.fx .facts dd, #story:not([data-k="essay"]).fx.fx.fx .keep a b, #story:not([data-k="essay"]).fx.fx.fx .legacy .rule .n, #story:not([data-k="essay"]).fx.fx.fx .legacy .principles li, #story:not([data-k="essay"]).fx.fx.fx .legacy .tile b, #story:not([data-k="essay"]).fx.fx.fx .pf .parts b, #story:not([data-k="essay"]).fx.fx.fx .legacy .summary dd b { font-family: var(--display); font-weight: var(--dw); letter-spacing: -.035em; line-height: 1.04; }
+#story:not([data-k="essay"]).fx.fx.fx h1 { letter-spacing: -.045em; line-height: 1; } #story:not([data-k="essay"]).fx.fx.fx h3 { letter-spacing: -.02em; }
+#story:not([data-k="essay"]).fx.fx.fx h1 i, #story:not([data-k="essay"]).fx.fx.fx h2 i, #story:not([data-k="essay"]).fx.fx.fx h1 em, #story:not([data-k="essay"]).fx.fx.fx h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
+#story:not([data-k="essay"]).fx.fx.fx .legacy .principles li { font-size: 1.05em; }
+#story:not([data-k="essay"]).fx.fx.fx h4 { font-family: var(--display); font-weight: var(--dw); letter-spacing: -.02em; }
+#story.fx .night figcaption, #story.fx .night figcaption * { color: #a3a7ae; }
+#story[data-e="ftc-002"].fx .fig-cap { color: var(--ink-2); } #story[data-e="ftc-004"].fx .fig-cap { color: #a3a7ae; }
 </style>
 </head>
 <body>
