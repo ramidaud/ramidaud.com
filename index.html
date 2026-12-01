@@ -1532,6 +1532,13 @@ body.reading .chat { left: max(12px, calc((100vw - 1120px) / 2 - 8px)); }
 .spx-tjlive { padding-top: 0; }
 .spx-tjlive .spx-live { margin-top: 0; }
 .ftx-dark .spx-live figcaption { color: var(--muted); } .ftx-dark .spx-live figcaption b { color: var(--text); }
+
+/* jury 2 quick fixes */
+#story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
+.nav.onlight .mtog { color: var(--ink); }
+#story.fx .ftx-media .btn.ghost, #story.fx .ftx-dark .btn.ghost, #story.fx .ftx-hero .btn.ghost { color: #f2f1ec !important; border-color: #3a3f46 !important; background: transparent !important; }
+#story.fx .ftx-media .btn.ghost:hover { border-color: #f2f1ec !important; }
+.chat { max-height: calc(100svh - 88px); }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
