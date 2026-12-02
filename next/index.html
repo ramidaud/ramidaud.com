@@ -1648,11 +1648,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #proof.split .pl .row { justify-content: flex-start; margin: 0; }
 #proof.split .pl .gate { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 6px 0 0; }
 #proof.split #pfd { margin: 0; }
-#proof.split .pgrid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+#proof.split .pgrid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
 #proof.split .pf-main { grid-template-columns: minmax(0, 1fr); }
 #proof.split .pf-side { border-left: 0; border-top: 1px solid var(--pl); }
 #proof.split { padding-top: clamp(64px, 7vw, 112px); }
-#proof.split .pl { top: calc(64px + clamp(104px, 12vw, 164px) + 24px); padding: clamp(28px, 3vw, 44px); border-radius: 22px; background: #ececef; }
+#proof.split .pl { top: 136px; padding: clamp(28px, 3vw, 44px); border-radius: 22px; background: #ececef; }
 #proof.split .pl .gate > div { background: #f7f7f9; }
 /* both halves slide in */
 #proof.split .pgrid > #pfd, #proof.split .pgrid > .pl { transition: transform 1s var(--ease), opacity .9s var(--ease); }
@@ -1665,7 +1665,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   #proof.split .pgrid:not(.inview) > #pfd { transform: translateY(32px); } #proof.split .pgrid:not(.inview) > .pl { transform: translateY(32px); } }
 @media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
-.sechead .in { position: relative; } .sechead:not(.stuck) .in::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 36px; background: linear-gradient(var(--sbg, transparent), transparent); pointer-events: none; }
+/* section titles lock on the grid, then snap to the compact bar */
+.sechead .in { transition: height .28s cubic-bezier(.2, .8, .2, 1), padding .28s cubic-bezier(.2, .8, .2, 1), background .2s, border-color .2s !important; }
+.sechead .st { transition: font-size .28s cubic-bezier(.2, .8, .2, 1), color .2s !important; }
+#proof.split .pl { padding: clamp(28px, 2.6vw, 40px) clamp(22px, 2.2vw, 34px); }
+#proof.split .pl .line { max-width: none; }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -4066,7 +4070,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
     var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); nav.classList.toggle("onlight", toneAt(innerWidth / 2, below + 2));
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
-      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -Math.min(innerHeight * 0.45, 420)); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
+      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -Math.min(innerHeight * 0.16, 150)); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (!cur) cur = h.querySelector('.subs a[href^="#"]'); if (cur) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.25) here = id; });
