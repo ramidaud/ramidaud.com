@@ -1576,6 +1576,19 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .mph { flex: none; width: min(84vw, calc(min(62vh, 580px) * 16 / 9)); aspect-ratio: 16 / 9; scroll-snap-align: start; border: 1px dashed #3a3f46; border-radius: 14px; background: #131518; display: grid; place-content: center; justify-items: center; gap: 14px; color: #9aa0a8; }
 .mph svg { width: 44px; height: 44px; fill: #3a3f46; } .mph .mono { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .mph:first-child { border-style: solid; border-color: #2c3036; }
+/* Opening, type first (Rami, Dec 1): no image, one headline, one button */
+.intro.typefirst { height: auto; }
+.intro.typefirst .pin { position: relative; height: auto; min-height: 92vh; min-height: 92svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: center; padding-top: 96px; padding-bottom: 8vh; overflow: visible; }
+.intro.typefirst .photo, .intro.typefirst .cam, .intro.typefirst .credit, .intro.typefirst .cparts { display: none !important; }
+.intro.typefirst .copy { grid-row: auto; max-width: none; gap: 0; }
+.intro.typefirst .kick { color: var(--muted); margin: 0 0 28px; }
+.intro.typefirst h1 { font-size: clamp(40px, 5.6vw, 92px); line-height: 1.02; max-width: 17ch; }
+.intro.typefirst h1 .se { font-size: 1.08em; line-height: .95; }
+.intro.typefirst p { margin: 32px 0 0; max-width: 44ch; color: var(--soft); }
+.intro.typefirst .row { margin-top: 36px; }
+.intro.typefirst .cue { left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); right: auto; bottom: 28px; }
+@media (max-width: 600px) { .intro.typefirst .pin { padding-top: 88px; min-height: 86svh; } .intro.typefirst .kick { margin-bottom: 20px; } .intro.typefirst p { margin-top: 24px; } .intro.typefirst .row { margin-top: 28px; } }
+.ab-fly { margin: 28px 0; } .ab-fly img { display: block; width: 100%; height: auto; border-radius: 14px; } .ab-fly figcaption { margin-top: 10px; font: 400 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--muted); }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1605,15 +1618,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   </ul>
 </nav>
 
-<header class="intro" id="top" tabindex="-1">
+<header class="intro typefirst" id="top" tabindex="-1">
   <div class="pin">
     <div class="photo m31" id="photo" aria-hidden="true"><canvas class="lcv" id="lcv" width="1120" height="700"></canvas><div class="stg" id="stg"><img id="photoImg" src="next/img/m31-base.jpg" alt=""></div><img class="sl" id="slFar" src="next/img/m31-far.jpg" alt=""><img class="sl" id="slNear" src="next/img/m31-near.jpg" alt=""></div>
     <div class="copy">
-      <span class="mono" style="color:var(--soft)">Photographer · AI in practice</span>
-      <h1>I test AI on real shoots <span class="se">before I ask anyone to trust it.</span></h1>
-      <p>Then I set the checks that keep a person in charge, and help colleagues adopt what holds up.</p>
-      <div class="row"><a class="btn accent" href="#practice">See how I test AI</a><a class="btn ghost" href="#story-proof">Read the Proof case study</a></div>
-      <span class="mono who">Senior Photographer and informal AI lead at Kent State University · Four years at NASA Glenn Research Center</span>
+      <span class="mono kick">Senior Photographer · Kent State University</span>
+      <h1>Twenty years behind a camera taught me to check every frame. <span class="se">I check AI the same way.</span></h1>
+      <p>Four years at NASA Glenn, seven at Kent State. I test AI tools on real work first, then set the checks that keep a person in charge and help colleagues adopt what holds up.</p>
+      <div class="row"><a class="btn accent" href="#practice">See how I test AI</a></div>
     </div>
     <div class="cam" id="cam"><canvas id="cv" width="1000" height="696" role="img" aria-label="A wireframe drawing of a medium-format camera. As the page scrolls, it turns and its eight parts separate."></canvas><span class="mono cparts" id="parts">Eight parts · one person behind it</span></div>
     <span class="mono cue" id="cue" aria-hidden="true"><i></i>Scroll</span>
@@ -1754,6 +1766,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         <p>At Kent State's University Communications and Marketing, I'm the senior photographer and, informally, the person colleagues come to about AI. Leadership gave me room to try tools on our real work, so that's where every recommendation starts. When something holds up, I write down how to use it, where a person has to check it, and when to leave it alone. Then I share it one colleague at a time, beginning with the tools that save the most effort. The meeting transcription tool I tested first is now part of a colleague's routine too.</p>
         <p>That work includes an <a href="#story-proof">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="#story-prompt-to-publish">field guide</a> and a <a href="#story-quote-kit">workshop kit</a> on checking AI-generated quotes. In June 2026 I spoke on a panel at the UPAA symposium about how AI is changing the role of photographers and communications teams.</p>
         <p>The foundation is twenty years of photography and video: four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, freelance work for the Associated Press, AFP and Cleveland Magazine, and <a href="#work-writing">Framing the Cosmos</a>, my writing on how space images shape what the public believes. That background is why I approach AI the way I do. I know how long it takes to earn an audience's trust in an image, and how fast it can go.</p>
+        <figure class="ab-fly"><img src="next/ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="lazy"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor, where I flew several photo missions for Glenn, Oct. 3, 2018</figcaption></figure>
         <p>I'm working on an MS in Emerging Media and Technology at Kent State.</p>
         <dl class="glance" id="glance"><div><dt>Now</dt><dd>Senior Photographer, Kent State UCM</dd></div><div><dt>Role</dt><dd>Informal AI lead for the team</dd></div><div><dt>Before</dt><dd>Digital Imaging Specialist, NASA Glenn</dd></div><div><dt>Camera</dt><dd>20+ years</dd></div><div><dt>NASA</dt><dd>7 Images of the Day</dd></div><div><dt>Studying</dt><dd>MS, Emerging Media and Technology</dd></div></dl>
         <div class="row"><a class="btn solid" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Download résumé</a><a class="btn ghost" href="#story-record">See the full record</a></div>
