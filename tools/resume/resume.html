@@ -3,80 +3,92 @@
 <head>
 <meta charset="utf-8">
 <title>Rami Daud · Résumé</title>
+<!-- Dec 2026 design: matches the ramidaud.com redesign (Manrope, Instrument Serif, Geist Mono; dark opening, light sheet). -->
 <style>
-@font-face { font-family: "Serif"; src: url(fonts/InstrumentSerif-Regular.ttf); }
-@font-face { font-family: "Serif"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
-@font-face { font-family: "Sans"; src: url(fonts/PlexSans.ttf); font-weight: 100 900; }
-@font-face { font-family: "Sans"; font-style: italic; src: url(fonts/PlexSans-Italic.ttf); font-weight: 100 900; }
-@font-face { font-family: "Mono"; src: url(fonts/IBMPlexMono-Regular.ttf); font-weight: 400; }
-@font-face { font-family: "Mono"; src: url(fonts/IBMPlexMono-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Manrope"; src: url(fonts/Manrope.ttf); font-weight: 200 800; }
+@font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Regular.ttf); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
+@font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono.ttf); font-weight: 100 900; }
 @page { size: Letter; margin: 0; }
-:root { --paper: #f5f1e9; --ink: #1d1b18; --ink2: #4a4640; --mute: #77726a; --red: #b8322a; --rule: #cfc8bb; --card: #f8f5ee; }
+/* Tokens from ramidaud.com (claude/design-system.md). Gold = what a tool produced. Red = where a person decided. Everything else neutral. */
+:root { --bg: #0b0c0e; --line: #24272c; --text: #f2f1ec; --soft: #c9ccd1; --muted: #a3a7ae;
+  --paper: #f5f5f7; --white: #fff; --ink: #1d1d1f; --ink2: #5d5d63; --hair: #d6d6d9;
+  --accent-ink: #b3341a; --gold-ink: #7d5c12;
+  --sans: "Manrope", sans-serif; --serif: "Instrument Serif", serif; --mono: "Geist Mono", monospace; --pad: 0.5in; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Sans"; font-size: 9.6pt; line-height: 1.42; }
-.page { width: 8.5in; height: 11in; padding: 0.42in 0.5in 0.38in; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 450; font-size: 8.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; background: var(--bg); position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
 .page:last-child { page-break-after: auto; }
-.run { display: flex; justify-content: space-between; font-family: "Mono"; font-size: 6.8pt; letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
-.foot { margin-top: auto; border-top: 1px solid var(--ink); padding-top: 6px; }
-h1 { font-family: "Serif"; font-weight: 400; font-size: 40pt; line-height: 1; margin: 10px 0 4px; letter-spacing: -.01em; }
-.tag { font-family: "Serif"; font-size: 15.5pt; margin: 0 0 9px; }
-.tag em { color: var(--red); }
-.contact { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 5px 0; font-family: "Mono"; font-size: 7.4pt; display: flex; gap: 18px; }
-.contact b { color: var(--red); font-weight: 600; letter-spacing: .08em; margin-right: 4px; }
-.label { font-family: "Mono"; font-size: 6.8pt; letter-spacing: .14em; color: var(--red); text-transform: uppercase; margin: 0 0 4px; }
-.cols { display: grid; grid-template-columns: 1fr 2.05in; gap: 0.24in; margin-top: 12px; }
-.summary p { margin: 0; font-size: 10.2pt; line-height: 1.45; }
-h2 { font-family: "Serif"; font-weight: 400; font-size: 17pt; margin: 12px 0 0; padding-bottom: 3px; border-bottom: 1px solid var(--ink); }
-.job { display: grid; grid-template-columns: 0.95in 1fr; gap: 0 10px; padding-top: 8px; }
-.job + .job { border-top: 1px solid var(--rule); margin-top: 5px; }
-.when { font-family: "Mono"; font-size: 7pt; color: var(--red); line-height: 1.35; }
-.job h3 { margin: 0; font-size: 10pt; font-weight: 600; }
-.org { font-family: "Mono"; font-size: 7pt; color: var(--mute); margin: 1px 0 3px; }
-.grp { font-family: "Mono"; font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin: 5px 0 1px; }
-ul { margin: 0; padding-left: 13px; }
+.mono { font-family: var(--mono); font-weight: 500; font-size: 6.5pt; letter-spacing: .1em; text-transform: uppercase; }
+.band { color: var(--text); padding: 0.34in var(--pad) 0.44in; }
+.band .kick { color: var(--muted); display: flex; justify-content: space-between; }
+.band h1 { font-weight: 600; font-size: 36pt; line-height: 1; letter-spacing: -.045em; margin: 13px 0 7px; }
+.band .tag { white-space: nowrap; font-weight: 500; font-size: 13pt; line-height: 1.2; letter-spacing: -.02em; color: var(--soft); margin: 0; }
+.band .tag em { font-family: var(--serif); font-weight: 400; font-size: 1.14em; letter-spacing: -.01em; color: var(--text); }
+.contact { display: flex; gap: 22px; margin-top: 13px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 7.2pt; color: var(--text); }
+.contact b { font-weight: 500; font-size: 6.3pt; letter-spacing: .1em; color: var(--muted); margin-right: 6px; }
+.strip { color: var(--muted); padding: 0.3in var(--pad) 0.44in; display: flex; justify-content: space-between; }
+.sheet { flex: 1; background: var(--paper); border-radius: 20pt 20pt 0 0; margin-top: -0.2in; padding: 0.28in var(--pad) 0.27in; display: flex; flex-direction: column; min-height: 0; }
+.foot { margin-top: auto; padding-top: 7px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; color: var(--ink2); }
+.label { color: var(--ink2); margin: 0 0 5px; }
+.ai { color: var(--gold-ink); font-weight: 600; }
+.hu { color: var(--accent-ink); font-weight: 600; }
+p, li, h1, h2, h3 { text-wrap: pretty; }
+.cols { display: grid; grid-template-columns: 1fr 2.08in; gap: 0.24in; }
+.summary p:last-child { margin: 0; font-size: 9.5pt; line-height: 1.46; font-weight: 500; letter-spacing: -.005em; }
+h2 { font-weight: 600; font-size: 13.5pt; letter-spacing: -.035em; line-height: 1.1; margin: 11px 0 0; padding-bottom: 5px; border-bottom: 1px solid var(--hair); }
+.job { display: grid; grid-template-columns: 0.82in 1fr; gap: 0 10px; padding-top: 8px; }
+.job + .job { border-top: 1px solid var(--hair); margin-top: 6px; }
+.when { font-family: var(--mono); font-weight: 500; font-size: 6.5pt; letter-spacing: .04em; color: var(--ink2); line-height: 1.45; padding-top: 1.5px; }
+.job h3 { margin: 0; font-size: 9.8pt; font-weight: 700; letter-spacing: -.015em; }
+.org { font-family: var(--mono); font-size: 6.7pt; color: var(--ink2); margin: 2px 0 4px; }
+.grp { font-family: var(--mono); font-weight: 500; font-size: 6.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin: 6px 0 2px; }
+ul { margin: 0; padding-left: 12px; }
 li { margin: 1.5px 0; }
-li::marker { color: var(--red); }
-aside { display: flex; flex-direction: column; gap: 9px; }
-.card { background: var(--card); border: 1px solid var(--rule); padding: 8px 10px; }
-.item { margin-top: 6px; }
-.item .k { font-family: "Mono"; font-size: 6.4pt; letter-spacing: .1em; color: var(--red); text-transform: uppercase; }
-.item b { display: block; font-weight: 600; font-size: 8.8pt; }
-.item p { margin: 0; font-size: 8pt; color: var(--ink2); line-height: 1.35; }
+li::marker { color: #9a9aa0; }
+aside { display: flex; flex-direction: column; gap: 7px; }
+.card { background: var(--white); border-radius: 11pt; padding: 8px 12px 9px; }
+.item { margin-top: 5px; }
+.item .k { font-family: var(--mono); font-weight: 500; font-size: 6pt; letter-spacing: .1em; color: var(--ink2); text-transform: uppercase; }
+.item b { display: block; font-weight: 700; font-size: 8.6pt; letter-spacing: -.01em; }
+.item p { margin: 0; font-size: 7.7pt; color: var(--ink2); line-height: 1.38; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.chips span { font-family: "Mono"; font-size: 6.6pt; border: 1px solid var(--ink); padding: 1px 4px; }
-/* page 2 */
-h2.big { font-size: 17pt; margin-top: 14px; }
-table.rec { width: 100%; border-collapse: collapse; margin-top: 2px; }
-.rec td { padding: 4px 0; border-bottom: 1px dashed var(--rule); vertical-align: top; font-size: 8.4pt; }
-.rec td.y { font-family: "Mono"; font-size: 7pt; color: var(--red); width: 0.42in; padding-top: 5px; }
-.rec td.src { font-family: "Mono"; font-size: 6.6pt; color: var(--mute); text-align: right; width: 1.55in; padding-top: 5px; }
-.rec b { font-weight: 600; }
+.chips span { font-family: var(--mono); font-size: 6.3pt; border: 1px solid var(--hair); border-radius: 5pt; padding: 2px 6px; background: var(--paper); }
+h2.big { margin-top: 0; }
+h2.big ~ h2.big { margin-top: 16px; }
+table.rec { width: 100%; border-collapse: collapse; }
+.rec td { padding: 4px 0; border-bottom: 1px solid var(--hair); vertical-align: top; font-size: 8.2pt; }
+.rec td.y { font-family: var(--mono); font-weight: 500; font-size: 6.5pt; color: var(--ink2); width: 0.42in; padding-top: 7px; }
+.rec td.src { font-family: var(--mono); font-size: 6.2pt; letter-spacing: .04em; color: var(--ink2); text-align: right; width: 1.6in; padding-top: 7px; }
+.rec b { font-weight: 700; letter-spacing: -.01em; }
 .rec span { color: var(--ink2); }
-.intro { font-size: 8.4pt; color: var(--ink2); margin: 4px 0 2px; }
+.intro { font-size: 8.2pt; color: var(--ink2); margin: 6px 0 2px; }
 .iotd { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.3in; }
-.iotd div { font-family: "Serif"; font-size: 10.5pt; padding: 3px 0; border-bottom: 1px dashed var(--rule); }
-.iotd i { font-family: "Mono"; font-style: normal; font-size: 6.8pt; color: var(--red); margin-right: 8px; }
+.iotd div { font-weight: 600; font-size: 8.8pt; letter-spacing: -.01em; padding: 5px 0; border-bottom: 1px solid var(--hair); }
+.iotd i { font-family: var(--mono); font-style: normal; font-weight: 500; font-size: 6.4pt; color: var(--ink2); margin-right: 9px; }
 .three { display: grid; grid-template-columns: 1.15fr 1fr 0.8fr; gap: 0.24in; }
-.three h2 { margin-top: 14px; }
-.e { margin-top: 6px; }
+.three h2 { margin-top: 16px; }
+.e { margin-top: 7px; }
 .e .when { display: block; }
-.e b { display: block; font-weight: 600; font-size: 8.6pt; }
-.e p { margin: 0; font-size: 8pt; color: var(--ink2); line-height: 1.35; }
-.e p.pub { color: var(--ink); font-family: "Serif"; font-size: 11pt; line-height: 1.15; margin: 3px 0; }
+.e b { display: block; font-weight: 700; font-size: 8.4pt; letter-spacing: -.01em; }
+.e p { margin: 0; font-size: 7.7pt; color: var(--ink2); line-height: 1.38; }
+.e p.pub { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 12.5pt; line-height: 1.1; margin: 4px 0 5px; }
 </style>
 </head>
 <body>
 
 <section class="page">
-  <div class="run"><span>Rami Daud</span><span>Résumé · Page 1 of 2</span></div>
+  <header class="band">
+  <div class="kick mono"><span>Senior Photographer · Kent State University</span><span>Résumé · Page 1 of 2</span></div>
   <h1>Rami Daud</h1>
-  <p class="tag">I help communications teams use AI <em>without losing the human in the story.</em></p>
+  <p class="tag">Twenty years behind a camera taught me to check every frame. <em>I check AI the same way.</em></p>
   <div class="contact"><span><b>EMAIL</b>ramidaud@me.com</span><span><b>WEB</b>ramidaud.com</span><span><b>LINKEDIN</b>in/ramidaudphoto</span><span><b>BASE</b>Kent, Ohio</span></div>
-
+  </header>
+  <div class="sheet">
   <div class="cols">
     <main>
       <div class="summary">
-        <p class="label">Summary</p>
+        <p class="label mono">Summary</p>
         <p>I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it. As Kent State's senior photographer and my team's go-to for AI, I test tools on real assignments, write the guidance and verification steps, and bring colleagues along one tool at a time. Twenty years of photography and video, four at NASA Glenn, taught me how trust in an image is earned.</p>
       </div>
 
@@ -89,7 +101,7 @@ table.rec { width: 100%; border-collapse: collapse; margin-top: 2px; }
           <div class="org">University Communications and Marketing · Kent State University</div>
           <div class="grp">Trusted AI lead for the team since 2022</div>
           <ul>
-            <li>Evaluated a lighter alternative to PhotoShelter's AI add-on: Proof, a Mac app built with Claude, where a photographer approves every AI draft. It keeps the team to one rating, captioning and keywording standard and ties shoots to Airtable.</li>
+            <li>Evaluated a lighter alternative to PhotoShelter's AI add-on: Proof, a Mac app built with Claude, where <span class="hu">a photographer approves</span> every <span class="ai">AI draft</span>. It keeps the team to one rating, captioning and keywording standard and ties shoots to Airtable.</li>
             <li>Facilitated one of three UCM working groups on better serving each college; used AI to turn meetings into next steps and introduced a transcription tool a colleague still uses.</li>
             <li>Wrote <i>Prompt to Publish</i>, a field guide for university communicators, and designed a 90-minute quote-verification workshop with a knowledge check and an adoption measure.</li>
           </ul>
@@ -126,33 +138,35 @@ table.rec { width: 100%; border-collapse: collapse; margin-top: 2px; }
 
     <aside>
       <div class="card">
-        <p class="label">AI adoption and communication</p>
+        <p class="label mono">AI adoption and communication</p>
         <div class="item"><span class="k">2026 · Field guide</span><b>Prompt to Publish</b><p>How these tools work, how to direct and verify them, and when to put them down.</p></div>
         <div class="item"><span class="k">2026 · Workshop kit</span><b>Checking AI-generated quotes</b><p>A 90-minute session for communications staff, built on a four-point editorial standard.</p></div>
         <div class="item"><span class="k">06/2026 · Panel</span><b>UPAA Symposium</b><p>How AI is changing the role of photographers and communications teams. Ann Arbor, Michigan.</p></div>
         <div class="item"><span class="k">Ongoing · Devlog</span><b>Midlife Survivors</b><p>A public log testing AI tools on a creative project, with every tool credited.</p></div>
       </div>
       <div class="card">
-        <p class="label">Writing</p>
+        <p class="label mono">Writing</p>
         <div class="item" style="margin-top:2px"><b>Framing the Cosmos</b><p>Substack on how iconic space photographs shape public understanding of science.</p></div>
       </div>
       <div class="card">
-        <p class="label">Education</p>
+        <p class="label mono">Education</p>
         <div class="item" style="margin-top:2px"><span class="k">Expected 12/2027</span><b>MS, Emerging Media and Technology</b><p>Kent State University. Research on photography and the public understanding of science.</p></div>
         <div class="item"><span class="k">05/2026</span><b>Bachelor of Integrative Studies</b><p>Kent State University</p></div>
       </div>
       <div class="card">
-        <p class="label">Tools</p>
+        <p class="label mono">Tools</p>
         <div class="chips"><span>Claude</span><span>Granola</span><span>Lightroom Classic</span><span>Photoshop</span><span>DaVinci Resolve Studio</span><span>PhotoShelter for Brands</span><span>Airtable</span></div>
       </div>
     </aside>
   </div>
 
-  <div class="run foot"><span>Rami Daud</span><span>ramidaud.com</span></div>
+  <div class="foot mono"><span>Rami Daud</span><span>ramidaud.com</span></div>
+  </div>
 </section>
 
 <section class="page">
-  <div class="run"><span>Rami Daud</span><span>Résumé · Page 2 of 2</span></div>
+  <div class="strip mono"><span>Rami Daud</span><span>Résumé · Page 2 of 2</span></div>
+  <div class="sheet">
 
   <h2 class="big">Recognition</h2>
   <table class="rec">
@@ -203,7 +217,8 @@ table.rec { width: 100%; border-collapse: collapse; margin-top: 2px; }
     </div>
   </div>
 
-  <div class="run foot"><span>Rami Daud · ramidaud@me.com</span><span>Full portfolio and writing at ramidaud.com</span></div>
+  <div class="foot mono"><span>Rami Daud · ramidaud@me.com</span><span>Full portfolio and writing at ramidaud.com</span></div>
+  </div>
 </section>
 </body>
 </html>

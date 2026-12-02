@@ -26,6 +26,6 @@ Then build with the venv's Python instead of `python3`:
 ~/.venvs/resume/bin/python tools/resume/build-pdf.py "$PWD/tools/resume/resume.html" "$PWD/downloads/Rami-Daud-Resume.pdf"
 ```
 
-Check the result is still two pages before committing. Fonts (Instrument Serif, IBM Plex Sans, IBM Plex Mono) are in `fonts/` under the SIL Open Font License.
+Check the result is still two pages before committing. Fonts (Manrope, Instrument Serif, Geist Mono, matching the site) are in `fonts/` under the SIL Open Font License.
 
 Keep it at two pages: cut words before shrinking type.
