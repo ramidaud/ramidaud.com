@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /next/
+Disallow: /versions/
+Disallow: /tools/
+
+Sitemap: https://ramidaud.com/sitemap.xml
