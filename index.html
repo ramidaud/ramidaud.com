@@ -1901,6 +1901,16 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #gtabs.more-l, #mtabs.more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
 #gtabs.more-l.more-r, #mtabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
 @media (max-width: 760px) { #gtabs, #mtabs { scroll-snap-type: x proximity; scroll-padding: 0 24px; } #gtabs button, #mtabs button { scroll-snap-align: start; } }
+
+/* Phone gallery pass (Dec 2): bigger photos, less dead space, tabs closer to the section bar */
+@media (max-width: 640px) {
+  .rows.story { --H: clamp(340px, 50svh, 440px); --fit: calc(100vw - 28px); --cap: 60px; }
+  #wp-photography .gtop, #wp-motion .gtop { margin-top: 18px !important; position: sticky !important; top: 110px !important; z-index: 6; }
+  #wp-photography .gstage { padding-top: 12px !important; padding-bottom: 14px !important; }
+  #wp-photography .gstage .gprog { margin-top: 10px !important; }
+  #wp-photography .gbar { margin-top: 18px !important; }
+  .rows.story figcaption { padding-top: 8px; }
+}
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -4309,7 +4319,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
     var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); nav.classList.toggle("onlight", toneAt(innerWidth / 2, below + 2));
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
-      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -Math.min(innerHeight * 0.16, 150)); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
+      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -(innerWidth <= 640 ? 36 : Math.min(innerHeight * 0.16, 150))); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (!cur) cur = h.querySelector('.subs a[href^="#"]'); if (cur) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.25) here = id; });
