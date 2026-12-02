@@ -1543,6 +1543,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 /* usability pass, Dec 1: inactive tabs and small demo labels reach 4.5:1 */
 .light .gtabs button, #work.light .gtabs button, .sechead.lt .subs a, .sechead.lt .subs button { color: #6b6b70; }
 .pfd .pf-foot, .pfd .pf-foot * { color: #9aa0a8; }
+#story h1[tabindex="-1"]:focus, .intro[tabindex="-1"]:focus { outline: none; }
+.gcap { margin: 12px 0 0; min-height: 1.4em; font-size: 14px; color: var(--ink-2); }
+@media (min-width: 761px) { .gcap { display: none; } }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1556,7 +1559,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 </head>
 <body>
-<a class="skip" href="#practice">Skip to content</a>
+<a class="skip" href="#top" id="skipLink">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
   <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="next/img/rami-avatar.jpg" alt="" width="28" height="28"><span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5z"/></svg></span><span class="tip" aria-hidden="true">Ask about my work</span></button><a class="name" href="#top">Rami Daud</a></span>
   <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
@@ -1568,7 +1571,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   </ul>
 </nav>
 
-<header class="intro" id="top">
+<header class="intro" id="top" tabindex="-1">
   <div class="pin">
     <div class="photo m31" id="photo" aria-hidden="true"><canvas class="lcv" id="lcv" width="1120" height="700"></canvas><div class="stg" id="stg"><img id="photoImg" src="next/img/m31-base.jpg" alt=""></div><img class="sl" id="slFar" src="next/img/m31-far.jpg" alt=""><img class="sl" id="slNear" src="next/img/m31-near.jpg" alt=""></div>
     <div class="copy">
@@ -1680,6 +1683,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         <div class="gnav" id="gnav"><button type="button" id="gP" aria-label="Scroll photographs back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="gN" aria-label="Scroll photographs forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
     <p class="gdesc" id="gdesc"></p>
     <div class="rows strip" id="rows" role="tabpanel" aria-labelledby="photoH"></div>
+    <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-writing" role="tabpanel" aria-labelledby="wt-writing" hidden>
       <div class="gbar"><div class="gtabs" id="wsets" role="group" aria-label="Writing series"></div><div class="gctl"><span class="mono gcount" id="wCount"></span></div></div>
@@ -3893,7 +3897,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
       Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= 8); h.classList.toggle("gone", pb.bottom < 64 + h.offsetHeight + 60); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
-        if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (cur && h.classList.contains("stuck")) cur.setAttribute("aria-current", "true"); } });
+        if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (!cur) cur = h.querySelector('.subs a[href^="#"]'); if (cur) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.25) here = id; });
       Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); } else Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { a.removeAttribute("aria-current"); });
     if (reduce) return;
@@ -4035,7 +4039,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   WT.forEach(function (k) { $("wt-" + k).addEventListener("click", function () { setTab(k, true); var w = $("work"); if (w.getBoundingClientRect().top < 0) w.scrollIntoView(); }); });
   (function () { var d = $("develop"); if (d) d.addEventListener("click", function () { var on = d.getAttribute("aria-pressed") !== "true"; d.setAttribute("aria-pressed", String(on)); d.setAttribute("aria-label", on ? "Show the photograph" : "Show the drawing"); }); })();
   $("wtabs").addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; var n = WT.indexOf(document.activeElement.id.slice(3)); if (n < 0) return; n = (n + (e.key === "ArrowRight" ? 1 : -1) + WT.length) % WT.length; setTab(WT[n], true); $("wt-" + WT[n]).focus(); });
-  var storyEl = $("story"), storyBody = $("storyBody"), storyOn = "", lastStory = "";
+  var storyEl = $("story"), storyBody = $("storyBody"), storyOn = "", lastStory = "", origin = null, baseTitle = document.title;
   var FEAT = { "ftc-005": function () { var r = document.getElementById("ep-focus"), img = document.getElementById("ep-img"); if (!r || !img) return; document.querySelector(".eyepiece").classList.add("live");
     function set() { var d = Math.abs(r.value - 62), px = Math.min(9, d / 5.5); img.style.filter = "blur(" + px.toFixed(1) + "px)"; r.setAttribute("aria-valuetext", d < 4 ? "Sharp" : d < 18 ? "Nearly sharp" : "Soft"); } r.addEventListener("input", set); set(); } };
   FEAT.proof = function () {
@@ -4065,8 +4069,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       if (!(im && im.complete && im.naturalWidth)) im = ims[0]; if (!(im.complete && im.naturalWidth) || k === cur) return; cur = k; cx.drawImage(im, 0, 0, cv.width, cv.height); }
     window.addEventListener("scroll", draw, { passive: true }); draw(); }
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
-    storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
-    var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
+    storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) el.id = "s-" + el.id; }); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
+    var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); if (origin && !storyOn) bk = [origin.href, origin.label]; $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
     var dark = /ftc-dark/.test(t.getAttribute("data-cls") || ""); storyEl.classList.toggle("light", !dark);
     Array.prototype.forEach.call(storyBody.querySelectorAll("img"), function (im) { if (im.closest("[data-shot]")) return; im.addEventListener("error", function () { var d = document.createElement("div"); d.className = "imgph"; d.setAttribute("role", "img"); d.setAttribute("aria-label", im.alt); d.textContent = "This image could not load here. " + im.alt; im.replaceWith(d); }); });
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
@@ -4082,11 +4086,28 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function legacy() { var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
     if (LEGACY[lm[1]]) { history.replaceState(null, "", LEGACY[lm[1]]); return false; }
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
-  function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "";
+  function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { inside.scrollIntoView(); return; } }
-    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); }
-    var w = /^#work-(\w+)$/.exec(h); if (w) { setTab(w[1]); $("work").scrollIntoView(); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) t.scrollIntoView(); } }
+    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); }
+    if (!id && !leaving) origin = null;
+    if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
+    var w = /^#work-(\w+)$/.exec(h); if (w) { setTab(w[1]); settleTo($("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
+  /* keep a deep-linked section in place while images and fonts above it finish layout */
+  var settleOff = null;
+  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el) el.scrollIntoView(); else window.scrollTo(0, y); }, done = false, ro = null;
+    var stop = function () { if (done) return; done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { removeEventListener(ev, stop, true); }); settleOff = null; };
+    settleOff = stop; go(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, stop, true); });
+    if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!done) go(); }); ro.observe(document.body); }
+    addEventListener("load", function () { if (!done) go(); }, { once: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) go(); });
+    setTimeout(stop, 2500); }
   window.addEventListener("hashchange", fromHash);
+  $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
+  /* remember where a story was opened from, so its back link, Escape and Back return there */
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#story-"]'); if (!a || storyOn || !mainEl.contains(a)) return;
+    var sec = a.closest(".sect, section[id], [id='work'], [id='about'], [id='contact']"), sid = sec ? sec.id : "", label = "", href = "";
+    if (a.closest("#work")) { var tb = document.querySelector('#wtabs [aria-selected="true"]'); var k = tb ? tb.id.slice(3) : "projects"; href = "#work-" + k; label = tb ? tb.textContent.trim() : "Work"; }
+    else if (sid) { href = "#" + sid; var st = sec.querySelector(".st"); label = st ? st.textContent.trim() : sid; }
+    origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
   document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
   var WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won't Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who's actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that's where community is, that's where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There's a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I've never made a game. Here's a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
@@ -4104,10 +4125,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   var gCount = $("gCount"), gOn = -1, gTick = false;
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function gFocus() { gTick = false; var kids = rows.children, n = kids.length; if (!n) return;
-    if (!rows.classList.contains("strip")) { if (gOn > -1 && kids[gOn]) kids[gOn].classList.remove("on"); gOn = -1; gCount.textContent = n + " photographs"; return; }
+    if (!rows.classList.contains("strip")) { if (gOn > -1 && kids[gOn]) kids[gOn].classList.remove("on"); gOn = -1; gCount.textContent = n + " photographs"; if ($("gCap")) $("gCap").textContent = ""; return; }
     var max = rows.scrollWidth - rows.clientWidth, pr = max > 0 ? Math.min(1, Math.max(0, rows.scrollLeft / max)) : 0, rr = rows.getBoundingClientRect(), cs = getComputedStyle(rows), l = rr.left + parseFloat(cs.paddingLeft), r = rr.right - parseFloat(cs.paddingRight), x = l + (r - l) * pr, best = 0, bd = 1e9;
     for (var i = 0; i < n; i++) { var b = kids[i].getBoundingClientRect(), d = x < b.left ? b.left - x : x > b.right ? x - b.right : 0; if (d < bd) { bd = d; best = i; } }
-    if (best !== gOn) { if (gOn > -1 && kids[gOn]) kids[gOn].classList.remove("on"); kids[best].classList.add("on"); gOn = best; } gCount.textContent = pad2(best + 1) + " / " + pad2(n); }
+    if (best !== gOn) { if (gOn > -1 && kids[gOn]) kids[gOn].classList.remove("on"); kids[best].classList.add("on"); gOn = best; } gCount.textContent = pad2(best + 1) + " / " + pad2(n); var gc = $("gCap"); if (gc && cur && cur.p[best]) gc.textContent = cur.p[best][3] || ""; }
   function gSync() { var max = rows.scrollWidth - rows.clientWidth; gP.disabled = rows.scrollLeft < 4; gN.disabled = rows.scrollLeft > max - 4; if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }
   function gMove(d) { var kids = rows.children, k = kids[Math.max(0, gOn)], w = k ? k.getBoundingClientRect().width + 10 : rows.clientWidth * 0.8; rows.scrollBy({ left: d * Math.max(w, rows.clientWidth * 0.34), behavior: reduce ? "auto" : "smooth" }); }
   gP.addEventListener("click", function () { gMove(-1); }); gN.addEventListener("click", function () { gMove(1); });
@@ -4128,9 +4149,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var out = boxI.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + (-dir * 26) + "px)" }], { duration: 150, easing: "ease-in", fill: "forwards" });
     out.onfinish = function () { if (seq !== boxSeq) return; put(); var come = function () { if (seq !== boxSeq) return; boxI.animate([{ opacity: 0, transform: "translateX(" + (dir * 26) + "px)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: "cubic-bezier(.19, 1, .22, 1)", fill: "forwards" }); };
       if (boxI.decode) boxI.decode().then(come, come); else come(); }; }
-  function openBox(n) { setBox(n); box.hidden = false; document.documentElement.style.overflow = "hidden"; $("boxX").focus(); }
+  function openBox(n) { setBox(n); if (box.hidden) try { history.pushState({ box: 1 }, "", location.href); } catch (e) {} box.hidden = false; document.documentElement.style.overflow = "hidden"; $("boxX").focus(); }
   box.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var f = Array.prototype.filter.call(box.querySelectorAll("button, a[href]"), function (el) { return el.offsetParent && !el.disabled; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
-  function closeBox() { if (box.hidden) return; box.hidden = true; document.documentElement.style.overflow = ""; if (from) from.focus(); }
+  addEventListener("popstate", function () { if (!box.hidden) closeBox(true); });
+  function closeBox(fromPop) { if (box.hidden) return; if (fromPop !== true && history.state && history.state.box) { history.back(); return; } box.hidden = true; document.documentElement.style.overflow = ""; if (from) from.focus(); }
   $("boxX").addEventListener("click", closeBox); $("boxP").addEventListener("click", function () { setBox(at - 1, -1); }); $("boxN2").addEventListener("click", function () { setBox(at + 1, 1); });
   box.addEventListener("click", function (e) { if (e.target === box || e.target.tagName === "FIGURE") closeBox(); });
   document.addEventListener("keydown", function (e) { if (box.hidden) return; if (e.key === "Escape") closeBox(); else if (e.key === "ArrowRight") setBox(at + 1, 1); else if (e.key === "ArrowLeft") setBox(at - 1, -1); });
@@ -4171,6 +4193,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   launch.addEventListener("click", function () { if (chat.hidden) openChat(launch); else closeChat(); });
   $("chatX").addEventListener("click", closeChat);
   Array.prototype.forEach.call(document.querySelectorAll("[data-ask]"), function (b) { b.addEventListener("click", function () { openChat(b); }); });
+  chat.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var f = Array.prototype.filter.call(chat.querySelectorAll("button, a[href], input, textarea"), function (el) { return el.offsetParent && !el.disabled; }); if (!f.length) return; var a1 = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a1) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a1.focus(); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !chat.hidden) { e.stopImmediatePropagation(); closeChat(); } }, true);
 
   /* prototype options: typeface and opening photo */
