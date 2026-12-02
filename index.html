@@ -1558,6 +1558,13 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (max-width: 640px) { #wp-photography .gtabs { flex-wrap: wrap; overflow: visible; gap: 0 18px; } }
 #work.light .gtabs button[aria-selected="true"] { color: var(--ink); }
 .ctocl a { gap: 12px; } .ctocl a span, .ctocl a b, .ctocl a i { font: 500 12px var(--mono); color: var(--ink-2); font-style: normal; min-width: 1.6em; }
+.ctoc.hide { opacity: 0; pointer-events: none; } .ctoc { transition: opacity .2s; }
+.mark:hover .tip, .mark:focus-visible .tip, .mark.hello .tip { pointer-events: auto; cursor: pointer; }
+.mark { z-index: 2; }
+#proof, #more, #approach { scroll-margin-top: 120px; }
+.sect.light .sechead .subs a, .sect.light .sechead .subs button, #work .sechead .subs button { color: #6b6b70; }
+.sect.light .sechead .subs [aria-current="true"], #work .sechead .subs [aria-selected="true"] { color: var(--ink); }
+.st[tabindex="-1"]:focus { outline: none; }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -4012,6 +4019,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   (function () { var b = $("mtog"); if (!b) return; function set(o) { nav.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); }
     b.addEventListener("click", function () { set(!nav.classList.contains("open")); });
     nav.addEventListener("click", function (e) { if (e.target.closest("#navList a")) set(false); });
+    nav.addEventListener("click", function (e) { var a = e.target.closest('#navList a[href^="#"]'); if (!a) return; setTimeout(function () { var id = a.getAttribute("href").slice(1).replace(/^work-.*/, "work"), sec = document.getElementById(id), hd = sec && sec.querySelector(".st, h2"); if (hd) { hd.setAttribute("tabindex", "-1"); try { hd.focus({ preventScroll: true }); } catch (x) {} } }, 60); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); b.focus(); } });
     window.addEventListener("hashchange", function () { set(false); }); })();
   /* Pixel steps aside while the Proof screen is on a phone screen */
@@ -4074,8 +4082,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       var cl = document.createElement("nav"); cl.className = "ctocl"; cl.id = "ctocList"; cl.setAttribute("aria-label", "Contents"); cl.hidden = true;
       var top = document.createElement("a"); top.href = "#"; top.textContent = "Back to top"; top.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo(0, 0); var h1 = storyBody.querySelector("h1"); if (h1) h1.focus({ preventScroll: true }); });
       cl.appendChild(top); Array.prototype.forEach.call(toc, function (a) { var c = a.cloneNode(true); c.removeAttribute("aria-current"); cl.appendChild(c); });
-      var setC = function (o) { cl.hidden = !o; cb.setAttribute("aria-expanded", String(o)); };
-      cb.addEventListener("click", function () { setC(cl.hidden); }); cl.addEventListener("click", function (e) { if (e.target.closest("a")) setC(false); });
+      var setC = function (o, fromPop) { if (o === !cl.hidden) return; cl.hidden = !o; cb.setAttribute("aria-expanded", String(o)); if (o) { try { history.pushState({ toc: 1 }, "", location.href); } catch (x) {} } else if (fromPop !== true && history.state && history.state.toc) history.back(); };
+      var pendingGo = null; addEventListener("popstate", function () { if (!cl.hidden) setC(false, true); if (pendingGo) { var g = pendingGo; pendingGo = null; setTimeout(g, 30); } });
+      var pageToc = storyBody.querySelector(".toc"); if (pageToc && "IntersectionObserver" in window) { var tio = new IntersectionObserver(function (es) { cb.classList.toggle("hide", es[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }); tio.observe(pageToc); }
+      cb.addEventListener("click", function () { setC(cl.hidden); }); cl.addEventListener("click", function (e) { var la = e.target.closest("a"); if (!la) return; e.preventDefault(); var hr = la.getAttribute("href"); var go = function () { if (hr === "#") { window.scrollTo(0, 0); return; } var tg = storyBody.querySelector("[id='" + hr.slice(1) + "']"); if (tg) { tg.scrollIntoView(); tg.setAttribute("tabindex", "-1"); try { tg.focus({ preventScroll: true }); } catch (x) {} } }; if (history.state && history.state.toc) { pendingGo = go; setC(false); } else { setC(false, true); go(); } });
       cl.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setC(false); cb.focus(); } });
       storyBody.appendChild(cb); storyBody.appendChild(cl); }
     if (toc.length && "IntersectionObserver" in window) { var map = {}; Array.prototype.forEach.call(toc, function (a) { map[a.getAttribute("href").slice(1)] = a; });
@@ -4190,7 +4200,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     { q: "Where does a person stay in charge?", a: "The tool suggests and a person decides. Every workflow Rami shares marks the point where someone checks the output before it goes anywhere.", e: [["Checking AI-generated quotes", "#story-quote-kit"]] },
     { q: "Has he taught other people to do this?", a: "He wrote Prompt to Publish, a field guide for university communicators, and designed a 90-minute workshop where pairs test AI-generated quotes against their sources. He also spoke on a panel at the UPAA symposium in June 2026.", e: [["Prompt to Publish", "#story-prompt-to-publish"], ["Workshop kit", "#story-quote-kit"]] },
     { q: "Where would he start on a new team?", a: "With the people who have to approve it, and with what they need to see. Then with the tedious parts, like metadata and transcription, because colleagues adopt what gives them time back.", e: [["ACE case study", "#story-ace"]] },
-    { q: "What's his background?", a: "Twenty years of photography and video. Four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, and freelance work for the Associated Press, AFP and Cleveland Magazine.", e: [["About", S + "#about"], ["Full record", S + "#record"]] },
+    { q: "What's his background?", a: "Twenty years of photography and video. Four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, and freelance work for the Associated Press, AFP and Cleveland Magazine.", e: [["About", S + "#about"], ["Full record", S + "#story-record"]] },
     { q: "Is this a live AI?", a: "Not here. Rami wrote and approved these answers ahead of time. An assistant that guesses about a person is how you get a quote that sounds right and isn't.", e: [["Why that matters", "#story-quote-kit"]] }
   ];
   var qs = $("qs"), aq = $("aq"), ap = $("ap"), ae = $("ae"), px = [$("px"), $("px2")], timer = null, chat = $("chat"), launch = $("launch"), opener = null;
