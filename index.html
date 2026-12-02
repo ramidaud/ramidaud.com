@@ -1649,6 +1649,21 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #practice .sechead.stuck .in, #work.light .sechead.stuck .in { border-bottom-color: var(--hair) !important; }
 #contact .contact-form { margin-left: auto; margin-right: auto; text-align: left; }
 #contact .reach-alt { text-align: center; }
+/* Proof block, split (Rami, Dec 2): live demo left, the story on the right and in view while you scroll */
+#proof.split .wrap { text-align: left; }
+#proof.split .pgrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr); gap: clamp(32px, 4.5vw, 64px); align-items: start; }
+#proof.split .pl { position: sticky; top: 140px; display: grid; gap: 22px; }
+#proof.split .pl .k { justify-self: start; margin: 0; }
+#proof.split .pfh { position: static; width: auto; height: auto; overflow: visible; clip: auto; margin: 0; font: var(--dw) clamp(56px, 6.6vw, 108px)/.95 var(--display); letter-spacing: var(--dt); color: var(--ink); }
+#proof.split .pl .line { margin: 0; max-width: 24ch; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.35; text-align: left; }
+#proof.split .pl .row { justify-content: flex-start; margin: 0; }
+#proof.split .pl .gate { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 6px 0 0; }
+#proof.split #pfd { margin: 0; }
+#proof.split .pgrid { grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); }
+#proof.split .pf-main { grid-template-columns: minmax(0, 1fr); }
+#proof.split .pf-side { border-left: 0; border-top: 1px solid var(--pl); }
+@media (max-width: 900px) { #proof.split .pgrid { grid-template-columns: 1fr; gap: 28px; } #proof.split .pl { display: contents; } #proof.split .pl > * { order: -1; } #proof.split .pl > .gate { order: 1; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1697,12 +1712,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <div class="sect light" id="practice">
 <div class="sechead" data-spy><div class="in"><h2 class="st">AI in practice</h2><nav class="subs" aria-label="In AI in practice"><a href="#proof">Proof</a><a href="#more">More AI work</a><a href="#approach">How I lead change</a></nav></div></div>
 <div class="light">
-  <section class="plead" id="proof" aria-labelledby="proofH">
+  <section class="plead split" id="proof" aria-labelledby="proofH">
     <div class="wrap">
-      <span class="mono k" data-r>AI in practice · Case study · Team test</span>
-      <h2 id="proofH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Proof</h2>
-      <p class="line" data-r style="--i:2"><b>Proof</b> is a Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</p>
-      <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
+    <div class="pgrid">
       <figure class="shot pfd" id="pfd" data-r style="--i:2">
         <div class="pf-bar"><span class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Proof</span><span class="pill"><b>Observatory night</b><span id="pfCount" aria-live="polite"></span></span><span class="r"></span></div>
         <div class="pf-main">
@@ -1745,10 +1757,17 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         </div>
         <figcaption class="mono">A coded stand-in for the Proof app, with sample captions. Press Accept yourself, or let it run.</figcaption>
       </figure>
+    <div class="pl">
+      <span class="mono k" data-r>AI in practice · Case study · Team test</span>
+      <h2 id="proofH" class="pfh" data-r>Proof</h2>
+      <p class="line" data-r style="--i:2">A Mac app that drafts captions, alt text and keywords. It writes nothing until a person accepts.</p>
+      <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
       <div class="gate">
         <div data-r><span class="mono t">What the tool did</span><span>Drafts captions, alt text and keywords.</span></div>
         <div data-r style="--i:1"><span class="mono p">Where a person decided</span><span>Nothing is written before someone accepts.</span></div>
       </div>
+    </div>
+    </div>
     </div>
   </section>
   <section class="more" id="more" aria-labelledby="moreH">
