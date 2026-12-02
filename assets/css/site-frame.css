@@ -5,7 +5,7 @@
   --paper: #0b0c0e; --card: #131518; --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #2c3036; --red: #ff5b3a; --gold: #e0b85a; --machine: #e0b85a; --film: #050506;
   --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --pad: clamp(20px, 5vw, 72px); --col: calc(1120px + 2 * var(--pad));
+  --pad: clamp(20px, 5vw, 72px); --cw: calc(1320px - 2 * var(--pad)); --col: calc(var(--cw) + 2 * var(--pad));
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@ body.sf a { color: inherit; }
 .sf-skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--text); color: var(--bg); border-radius: 8px; }
 .sf-skip:focus { top: 12px; }
 
-.sf-nav { position: sticky; top: 0; z-index: 40; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 max(var(--pad), calc((100vw - 1120px) / 2)); background: var(--bg); border-bottom: 1px solid var(--line); }
+.sf-nav { position: sticky; top: 0; z-index: 40; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 max(var(--pad), calc((100vw - var(--cw)) / 2)); background: var(--bg); border-bottom: 1px solid var(--line); }
 .sf-name { font: 600 17px/1 var(--sans); text-decoration: none; letter-spacing: -.01em; }
 .sf-nav ul { list-style: none; display: flex; gap: clamp(16px, 2.2vw, 30px); margin: 0; padding: 0; }
 .sf-nav ul a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #c9ccd1; }
@@ -61,3 +61,12 @@ body.sf a { color: inherit; }
 /* the game page inside the new frame: neutral headings and chart bars, red kept for people's calls */
 .sf .ms { --bar: #c9ccd1; }
 .sf .ms h2 em { color: inherit; }
+
+/* Ask portrait, matching the home nav (Dec 1) */
+.sf-brand { display: inline-flex; align-items: center; gap: 10px; }
+.sf-ask { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; margin: -8px -4px -8px -10px; border-radius: 50%; }
+.sf-ask img { display: block; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(242, 241, 236, .28); transition: box-shadow .25s; }
+.sf-ask:hover img, .sf-ask:focus-visible img { box-shadow: 0 0 0 2px #f2f1ec; }
+.sf-ask .badge { position: absolute; right: 2px; bottom: 2px; width: 15px; height: 15px; border-radius: 50%; background: #f2f1ec; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg, #0b0c0e); }
+.sf-ask .badge svg { width: 9px; height: 9px; fill: #0b0c0e; }
+.sf-name { display: inline-flex; align-items: center; min-height: 44px; }

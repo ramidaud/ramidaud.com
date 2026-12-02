@@ -10,7 +10,7 @@ body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
 
 /* hero: full-bleed, the panorama behind, case-study type */
 .msp .ms-hero { margin: 0 calc(50% - 50vw); border: 0; background: #16140f; }
-.msp .ms-hero .in { width: min(calc(1120px + 2 * var(--pad)), 100%); margin: 0 auto; padding: clamp(96px, 13vw, 170px) var(--pad) 24px; gap: 18px; }
+.msp .ms-hero .in { width: min(calc(var(--cw) + 2 * var(--pad)), 100%); margin: 0 auto; padding: clamp(96px, 13vw, 170px) var(--pad) 24px; gap: 18px; }
 .msp .ms-hero .kick { font: 500 11px/1.45 var(--mono); letter-spacing: .12em; color: #c9c2b2; }
 .msp .ms-hero .kick b { font-weight: 500; }
 .msp .ms-hero h1 { font: 600 clamp(56px, 7.5vw, 108px)/1 "Manrope", system-ui, sans-serif; letter-spacing: -.045em; color: #f2f1ec; }
@@ -20,10 +20,10 @@ body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
 .msp .ms-hero .btn.solid { background: #f2f1ec; color: #0b0c0e; border-color: #f2f1ec; }
 .msp .ms-hero .btn:not(.solid) { color: #f2f1ec; border-color: rgba(242, 241, 236, .35); }
 .msp .ms-hero .btn:not(.solid):hover { border-color: #f2f1ec; }
-.msp .ms-road { width: min(calc(1120px + 2 * var(--pad)), 100%); margin: 0 auto; padding: 0 var(--pad); }
+.msp .ms-road { width: min(calc(var(--cw) + 2 * var(--pad)), 100%); margin: 0 auto; padding: 0 var(--pad); }
 
 /* the spec strip becomes the hero's stat row */
-.msp .spec { margin: 0 calc(50% - 50vw); padding: 0 max(var(--pad), calc((100vw - 1120px) / 2)) clamp(36px, 4vw, 56px); background: #16140f; border: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+.msp .spec { margin: 0 calc(50% - 50vw); padding: 0 max(var(--pad), calc((100vw - var(--cw)) / 2)) clamp(36px, 4vw, 56px); background: #16140f; border: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
 .msp .spec > div, .msp .spec > div:nth-child(n) { border: 0; border-top: 1px solid rgba(242, 241, 236, .16); padding: 14px 0 0; }
 .msp .spec > div:last-child { grid-column: auto; }
 .msp .spec dt { font: 400 10.5px/1.6 var(--mono); letter-spacing: .12em; color: #a3a7ae; }
@@ -48,7 +48,7 @@ body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
 .msp .ms #live, .msp .ms #board, .msp .ms #building, .msp .ms #art {
   --paper: #0b0c0e; --card: #131518; --ink: #f2f1ec; --ink-2: #a3a7ae; --rule: #2c3036; --red: #ff7a5c; --machine: #e0b85a; --gold: #e0b85a;
   background: #0b0c0e; color: var(--ink); margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
-  padding: clamp(64px, 7vw, 104px) max(var(--pad), calc((100vw - 1120px) / 2)); }
+  padding: clamp(64px, 7vw, 104px) max(var(--pad), calc((100vw - var(--cw)) / 2)); }
 .msp .ms #board + #building { margin-top: 0; padding-top: 0; }
 .msp .ms #art + .sec { margin-top: clamp(72px, 8vw, 120px); }
 
@@ -66,3 +66,19 @@ body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
 .msp .ms .ms-hero .btn.solid { background: #f2f1ec; color: #0b0c0e; border-color: #f2f1ec; }
 .msp .ms .ms-hero .btn:not(.solid) { color: #f2f1ec; border-color: rgba(242, 241, 236, .35); }
 .msp .keep a b { font: 600 18px/1.25 "Manrope", system-ui, sans-serif; letter-spacing: -.015em; }
+
+/* Colour rule (Dec 1 review): red marks a person's decision. Nothing on this page is one, so dates, links, section numbers and live markers go neutral. */
+.msp .ms .story li > .mono, .msp .ms .sec-head .no, .msp .ms .log .tz, .msp .ms .board li:first-child .r { color: var(--ink-2); }
+.msp .ms .story .more { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; }
+.msp .ms .story .more:hover, .msp .ms .memo:hover .tt, .msp .ms details.data summary:hover { color: var(--ink); text-decoration-color: currentColor; }
+.msp .ms h2 em { color: inherit; }
+.msp .ms .live-line.is-live .dot, .msp .ms .tile.is-live .s .dot, .msp .ms .livechip .dot { background: currentColor; border-color: currentColor; }
+.msp .ms .board .tabs button[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--ink); }
+.msp .ms { --bar: var(--ink-2); --soft: color-mix(in srgb, var(--ink) 10%, var(--card)); }
+
+/* Phones: the panorama sits behind the whole text column, so darken it more */
+@media (max-width: 760px) { .msp .ms-hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,15,.45) 0%, rgba(22,20,15,.78) 30%, rgba(22,20,15,.9) 60%, #16140f 100%); } }
+
+/* Credit line on light sections: darker red and gold so both reach 4.5:1 */
+.msp .hu { color: #b3341a; } .msp .ai { color: #7d5c12; }
+.msp .ms .dark .hu, .msp .ms [data-theme="dark"] .hu { color: #ff7a5c; } .msp .ms .dark .ai { color: #e0b85a; }
