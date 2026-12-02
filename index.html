@@ -1695,6 +1695,15 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #story.fx .ftx-media .btn.ghost, #story.fx .ftx-dark .btn.ghost, #story.fx .ftx-hero .btn.ghost { color: #f2f1ec !important; border-color: #3a3f46 !important; background: transparent !important; }
 #story.fx .ftx-media .btn.ghost:hover { border-color: #f2f1ec !important; }
 .chat { max-height: calc(100svh - 88px); }
+
+/* About: T-34C photo bleeds from the top of the card down to where the inline photo ends */
+#about { position: relative; isolation: isolate; }
+#about .ab-bg { position: absolute; left: 0; right: 0; top: 0; height: var(--abh, 0px); z-index: -1; overflow: hidden; border-radius: 28px 28px 0 0; pointer-events: none; }
+#about .ab-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; display: block; }
+#about .ab-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,18,21,.72) 0%, rgba(17,18,21,.5) 45%, rgba(17,18,21,.38) 100%); }
+#about.has-bg .sechead:not(.stuck) .in { background: transparent; }
+#about.has-bg .ab-fly img { visibility: hidden; }
+@media (max-width: 760px) { #about .ab-bg img { object-position: 64% 60%; } #about .ab-bg::after { background: linear-gradient(180deg, rgba(17,18,21,.8) 0%, rgba(17,18,21,.6) 55%, rgba(17,18,21,.42) 100%); } }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -1860,6 +1869,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </section>
 
 <section class="sect dark" id="about" aria-labelledby="aboutH">
+  <div class="ab-bg" aria-hidden="true"><img src="next/ph/nasa-14.jpg" alt="" loading="lazy"></div>
   <div class="sechead" data-spy><div class="in"><h2 class="st" id="aboutH">About</h2><nav class="subs" aria-label="In About"><a href="#bio">Bio</a><a href="#glance">At a glance</a><a href="#story-record">Full record</a><a href="#people">People</a><a href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></nav></div></div>
   <div class="wrap">
     <p class="ab-lead" data-r>Much of my work is driven by <span class="se">curiosity.</span></p>
@@ -4442,6 +4452,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 })();
 </script>
 <script src="assets/js/contact.js" defer></script>
+<script>
+(function(){var sec=document.getElementById("about"),fig=sec&&sec.querySelector(".ab-fly img");if(!sec||!fig)return;
+function fit(){var h=fig.getBoundingClientRect().bottom-sec.getBoundingClientRect().top;if(h>0){sec.style.setProperty("--abh",Math.round(h)+"px");sec.classList.add("has-bg");}}
+fit();addEventListener("load",fit);addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(sec);})();
+</script>
 <script src="/assets/js/stats.js"></script>
 <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
