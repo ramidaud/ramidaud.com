@@ -1851,6 +1851,23 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-motion .gbar { margin-top: 0; border-bottom: 0; padding-top: 16px; }
 #wp-motion .gbar .gdesc { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 760px; font: 400 clamp(17px, 1.5vw, 21px)/1.45 var(--body); color: var(--text); }
 @media (max-width: 760px) { #wp-motion .gtop { position: relative; top: auto; margin-top: 46px; } #mtabs button { padding: 0 14px; font-size: 15px; min-height: 42px; } #wp-motion .mreel { height: calc(100vw * 9 / 16); } #wp-motion .gbar .gdesc { width: 100%; font-size: 17px; } }
+
+/* Motion & XR: XR tab with a 360 photograph you can drag around, and the Gaussian splat */
+.xstage { padding: clamp(18px, 2vw, 28px) 0 26px !important; }
+.pano { position: relative; margin: 0; height: min(56vh, 620px); min-height: 280px; background: #000 url("ph/xr-360-lab.jpg") repeat-x 0 50% / auto 150%; cursor: grab; touch-action: pan-y; outline: none; user-select: none; }
+.pano:active { cursor: grabbing; } .pano:focus-visible { box-shadow: inset 0 0 0 2px #f2f1ec; }
+.pano .phint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(12, 13, 15, .62); color: #f2f1ec; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; transition: opacity .5s; backdrop-filter: blur(6px); }
+.pano.moved .phint { opacity: 0; }
+.xcap, .xrow { margin-left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); margin-right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); }
+.xcap { margin-top: 12px; margin-bottom: 0; font: 400 13px/1.45 var(--body); color: #8a9099; max-width: 760px; }
+.xrow { display: flex; gap: 14px; margin-top: 26px; }
+.xcard { display: flex; gap: 18px; align-items: center; width: min(100%, 640px); padding: 12px; border-radius: 14px; background: #16181b; color: #f2f1ec; text-decoration: none; transition: background .2s; }
+.xcard:hover { background: #1d2024; } .xcard:focus-visible { outline: 2px solid #f2f1ec; outline-offset: 3px; }
+.xcard .xim { flex: none; width: 168px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; } .xcard .xim img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xcard .xtx { display: grid; gap: 6px; } .xcard .xtx .mono { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #9aa0a8; } .xcard .xtx b { font: 600 18px/1.25 var(--body); } .xcard .xtx span:last-child { color: #c9ccd1; font-size: 15px; line-height: 1.45; }
+@media (max-width: 640px) { .pano { height: 62vw; min-height: 240px; } .xcard { flex-direction: column; align-items: stretch; } .xcard .xim { width: 100%; } }
+
+@media (max-width: 420px) { #work .sechead .subs { gap: 0 14px; } #work .sechead .subs button { font-size: 15px; } }
 </style>
 </head>
 <body>
@@ -1863,7 +1880,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <li><a href="#work">Work</a></li>
     <li class="msub"><a href="#work-projects">Projects</a></li>
     <li class="msub"><a href="#work-photography">Photography</a></li>
-    <li class="msub"><a href="#work-motion">Motion</a></li>
+    <li class="msub"><a href="#work-motion">Motion &amp; XR</a></li>
     <li class="msub"><a href="#work-writing">Writing</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1977,7 +1994,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   <div class="sechead"><div class="in"><h2 class="st" id="workH">Work</h2><div class="subs" id="wtabs" role="tablist" aria-label="Work">
       <button type="button" role="tab" id="wt-projects" aria-controls="wp-projects" aria-selected="true">Projects</button>
       <button type="button" role="tab" id="wt-photography" aria-controls="wp-photography" aria-selected="false">Photography</button>
-      <button type="button" role="tab" id="wt-motion" aria-controls="wp-motion" aria-selected="false">Motion</button>
+      <button type="button" role="tab" id="wt-motion" aria-controls="wp-motion" aria-selected="false">Motion &amp; XR</button>
       <button type="button" role="tab" id="wt-writing" aria-controls="wp-writing" aria-selected="false">Writing</button>
   </div></div></div>
   <div class="wrap">
@@ -1990,9 +2007,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
-      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Films"><button type="button" role="tab" aria-selected="true" aria-controls="reel">Reel<sup>0:38</sup></button></div></div>
-      <div class="gstage mstage"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" poster="../assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
-      <div class="gbar"><p class="gdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p><div class="gctl"><span class="mono gcount">1 film</span></div></div>
+      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-xr" aria-selected="false" aria-controls="mp-xr">XR<sup>2</sup></button></div></div>
+      <div class="gstage mstage" id="mp-reel" role="tabpanel" aria-labelledby="mt-reel"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" poster="../assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
+      <div class="gstage mstage xstage" id="mp-xr" role="tabpanel" aria-labelledby="mt-xr" hidden>
+        <figure class="pano" id="pano" tabindex="0" role="img" aria-label="A 360-degree photograph of a NASA Glenn lab. Drag or use the arrow keys to look around."><span class="phint mono" aria-hidden="true">Drag to look around</span></figure>
+        <p class="xcap">A 360 photograph of a NASA Glenn lab, made for Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871</p>
+        <div class="xrow"><a class="xcard" href="#story-splat"><span class="xim"><img src="img/splat.jpg" alt="" loading="lazy"></span><span class="xtx"><span class="mono">Gaussian splat · live in your browser</span><b>369 photographs to 1.8 million splats</b><span>TJ and Derek on campus, as a 3D scene you can move through.</span></span></a></div>
+      </div>
+      <div class="gbar"><p class="gdesc" id="mdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p><div class="gctl"><span class="mono gcount" id="mcount">1 film</span></div></div>
     </div>
     <div id="wp-writing" role="tabpanel" aria-labelledby="wt-writing" hidden>
       <div class="gbar"><div class="gtabs" id="wsets" role="group" aria-label="Writing series"></div><div class="gctl"><span class="mono gcount" id="wCount"></span></div></div>
@@ -4698,6 +4720,24 @@ new MutationObserver(function(){requestAnimationFrame(head);setTimeout(head,500)
 if(!("IntersectionObserver" in window)){bar.classList.add("up");return;}
 new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle("up",e.isIntersecting);});},{rootMargin:"0px 0px -8% 0px",threshold:0.15}).observe(rows);
 document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.classList.add("up");});})();
+</script>
+<script>
+(function(){ var tabs = document.querySelectorAll("#mtabs [role=tab]"); if (!tabs.length) return;
+  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.", "1 film"], "mp-xr": ["360 photography and Gaussian splatting: places and people you can move through, not just look at.", "2 pieces"] };
+  function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
+    var id = t.getAttribute("aria-controls"), d = desc[id]; document.getElementById("mdesc").textContent = d[0]; document.getElementById("mcount").textContent = d[1];
+    var v = document.getElementById("reelV"); if (id !== "mp-reel" && v && !v.paused) v.pause(); }
+  tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(b); }); b.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n); }); });
+  /* 360: drag to look around; it drifts slowly on its own until someone touches it (not with reduced motion) */
+  var P = document.getElementById("pano"); if (!P) return; var x = 0, v = 0, drag = false, lx = 0, touched = false, red = matchMedia("(prefers-reduced-motion: reduce)").matches, vis = false;
+  function draw() { P.style.backgroundPositionX = Math.round(x) + "px"; }
+  P.addEventListener("pointerdown", function (e) { drag = true; touched = true; lx = e.clientX; v = 0; P.setPointerCapture(e.pointerId); P.classList.add("moved"); });
+  P.addEventListener("pointermove", function (e) { if (!drag) return; var d = e.clientX - lx; lx = e.clientX; x += d; v = d; draw(); });
+  ["pointerup", "pointercancel"].forEach(function (t) { P.addEventListener(t, function () { drag = false; }); });
+  P.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { x += 60; } else if (e.key === "ArrowRight") { x -= 60; } else return; e.preventDefault(); touched = true; P.classList.add("moved"); draw(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(P);
+  (function tick() { if (vis && !drag) { if (Math.abs(v) > .2) { x += v; v *= .94; draw(); } else if (!touched && !red) { x -= .35; draw(); } } requestAnimationFrame(tick); })();
+})();
 </script>
 </body>
 </html>
