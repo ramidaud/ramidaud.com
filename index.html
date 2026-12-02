@@ -1921,6 +1921,10 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #pfAccept.ready { animation: pfready 1.8s ease-in-out infinite; }
 #pfAccept:disabled:not(.ready) { opacity: .55; cursor: default; }
 @media (prefers-reduced-motion: reduce) { #pfAccept.ready { animation: none; } }
+
+.ldg-team { margin: 28px 0 0; font-size: 17px; line-height: 1.5; color: var(--soft); max-width: 62ch; }
+.ldg-team a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ldg-team a:hover { text-decoration-thickness: 2px; }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -2033,7 +2037,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   </section>
 </div>
 
-<section class="sec dark" id="approach" aria-labelledby="appH">
+<section class="sec dark" id="approach" aria-labelledby="appH" data-label="How I lead change">
   <div class="wrap">
     <h2 id="appH" data-r style="--i:1">AI should make a communications team better at the work it already does.</h2>
     <div class="ldg">
@@ -2043,6 +2047,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <div class="lr" data-r style="--i:2"><b>Start with the tedious parts</b><span class="d">Colleagues adopt what gives them time back.</span><span class="e">Three colleagues on the photo team are testing Proof now.</span></div>
       <div class="lr" data-r style="--i:3"><b>Compare before adding</b><span class="d">Before adding a tool, I test it against simpler options, including what we already have.</span><span class="e">PhotoShelter’s AI add-on didn’t fit our needs, so I tested whether a lighter tool could do the job with a person approving every word.</span></div>
     </div>
+    <p class="ldg-team" data-r style="--i:4">The best work I’ve done was with a team: CASE, PRSA and NASA group awards. <a href="#story-record" data-to="ab-rec">See the team awards</a></p>
   </div>
 </section>
 </div>
@@ -4559,7 +4564,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#story-"]'); if (!a || storyOn || !mainEl.contains(a)) return;
     var sec = a.closest(".sect, section[id], [id='work'], [id='about'], [id='contact']"), sid = sec ? sec.id : "", label = "", href = "";
     if (a.closest("#work")) { var tb = document.querySelector('#wtabs [aria-selected="true"]'); var k = tb ? tb.id.slice(3) : "projects"; href = "#work-" + k; label = tb ? tb.textContent.trim() : "Work"; }
-    else if (sid) { href = "#" + sid; var st = sec.querySelector(".st"); label = st ? st.textContent.trim() : sid; }
+    else if (sid) { href = "#" + sid; var st = sec.querySelector(".st"); label = sec.getAttribute("data-label") || (st ? st.textContent.trim() : sid); }
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
   document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
@@ -4853,6 +4858,11 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
   function show() { var b = t.querySelector('[aria-selected="true"]'); if (!b || t.scrollWidth <= t.clientWidth) return; var l = b.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft, r = l + b.offsetWidth; if (l < t.scrollLeft + 24 || r > t.scrollLeft + t.clientWidth - 24) t.scrollTo({ left: Math.max(0, l - (t.clientWidth - b.offsetWidth) / 2), behavior: "smooth" }); }
   t.addEventListener("click", function () { setTimeout(show, 30); }); t.addEventListener("keyup", function () { setTimeout(show, 30); });
   edge(); }); })();
+</script>
+<script>
+/* Links that open a story and land on one part of it (the team awards in the Full record) */
+document.addEventListener("click", function (e) { var a = e.target.closest("a[data-to]"); if (!a) return; var id = a.getAttribute("data-to"), n = 0;
+  (function look() { var el = document.getElementById(id) || document.getElementById("s-" + id); if (el && el.offsetParent) { el.style.scrollMarginTop = "150px"; el.scrollIntoView({ block: "start" }); return; } if (++n < 40) setTimeout(look, 80); })(); });
 </script>
 <script src="/assets/js/stats.js"></script>
 <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
