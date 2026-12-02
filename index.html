@@ -1879,6 +1879,16 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (max-width: 640px) { .pano { height: 62vw; min-height: 240px; } .xcard { flex-direction: column; align-items: stretch; } .xcard .xim { width: 100%; } }
 
 @media (max-width: 420px) { #work .sechead .subs { gap: 0 14px; } #work .sechead .subs button { font-size: 15px; } }
+
+.splatbox { position: relative; height: min(56.25vw, calc(100vh - 230px)); min-height: 280px; background: #000; overflow: hidden; }
+.splatbox img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.splatbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0c0e; }
+.splatbox .mbig { position: absolute; left: 50%; top: 50%; z-index: 1; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 1px solid rgba(242, 241, 236, .55); border-radius: 50%; background: rgba(12, 13, 15, .62); color: #f2f1ec; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); }
+.splatbox .mbig svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
+.splatbox .phint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(12, 13, 15, .62); color: #f2f1ec; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+.splatbox.live .mbig, .splatbox.live .phint, .splatbox.live img { display: none; }
+.xcap a { color: #c9ccd1; }
+@media (max-width: 640px) { .splatbox { height: auto; aspect-ratio: 4 / 5; max-height: 72vh; } }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -2022,12 +2032,15 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
-      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-xr" aria-selected="false" aria-controls="mp-xr">XR<sup>2</sup></button></div></div>
+      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-360" aria-selected="false" aria-controls="mp-360">360</button><button type="button" role="tab" id="mt-splat" aria-selected="false" aria-controls="mp-splat">Gaussian splat</button></div></div>
       <div class="gstage mstage" id="mp-reel" role="tabpanel" aria-labelledby="mt-reel"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" poster="assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
-      <div class="gstage mstage xstage" id="mp-xr" role="tabpanel" aria-labelledby="mt-xr" hidden>
+      <div class="gstage mstage xstage" id="mp-360" role="tabpanel" aria-labelledby="mt-360" hidden>
         <figure class="pano" id="pano" tabindex="0" role="img" aria-label="A 360-degree photograph of a NASA Glenn lab. Drag or use the arrow keys to look around."><span class="phint mono" aria-hidden="true">Drag to look around</span></figure>
-        <p class="xcap">A 360 photograph of a NASA Glenn lab, made for Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871</p>
-        <div class="xrow"><a class="xcard" href="#story-splat"><span class="xim"><img src="next/img/splat.jpg" alt="" loading="lazy"></span><span class="xtx"><span class="mono">Gaussian splat · live in your browser</span><b>369 photographs to 1.8 million splats</b><span>TJ and Derek on campus, as a 3D scene you can move through.</span></span></a></div>
+        <p class="xcap">A 360 photograph of a NASA Glenn lab, made for NASA&#8217;s Modern Figures tour on Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871</p>
+      </div>
+      <div class="gstage mstage xstage" id="mp-splat" role="tabpanel" aria-labelledby="mt-splat" hidden>
+        <div class="splatbox" id="splatbox"></div>
+        <p class="xcap">TJ and Derek on a campus sidewalk: 369 photographs turned into about 1.8 million splats you can move through. <a href="#story-splat">Read how it was made</a></p>
       </div>
       <div class="gbar"><p class="gdesc" id="mdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p><div class="gctl"><span class="mono gcount" id="mcount">1 film</span></div></div>
     </div>
@@ -4738,7 +4751,7 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 </script>
 <script>
 (function(){ var tabs = document.querySelectorAll("#mtabs [role=tab]"); if (!tabs.length) return;
-  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.", "1 film"], "mp-xr": ["360 photography and Gaussian splatting: places and people you can move through, not just look at.", "2 pieces"] };
+  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.", "1 film"], "mp-360": ["A room you can look around: 360 photography made at NASA Glenn for Google Expeditions.", "1 scene"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
   function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
     var id = t.getAttribute("aria-controls"), d = desc[id]; document.getElementById("mdesc").textContent = d[0]; document.getElementById("mcount").textContent = d[1];
     var v = document.getElementById("reelV"); if (id !== "mp-reel" && v && !v.paused) v.pause(); }
@@ -4753,6 +4766,10 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(P);
   (function tick() { if (vis && !drag) { if (Math.abs(v) > .2) { x += v; v *= .94; draw(); } else if (!touched && !red) { x -= .35; draw(); } } requestAnimationFrame(tick); })();
 })();
+</script>
+<script>
+(function(){ var t = document.getElementById("mt-splat"), box = document.getElementById("splatbox"); if (!t || !box) return;
+  t.addEventListener("click", function () { if (box.firstChild) return; var f = document.createElement("iframe"); f.src = "/work/splat/tj-derek-full/"; f.title = "TJ and Derek on a campus sidewalk as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom."; f.allow = "fullscreen"; box.appendChild(f); }); })();
 </script>
 <script src="/assets/js/stats.js"></script>
 <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
