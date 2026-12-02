@@ -1930,6 +1930,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .oscap { position: absolute; z-index: 2; right: max(var(--pad), calc((100vw - var(--col)) / 2)); bottom: 46px; margin: 0; max-width: 46ch; text-align: right; font-size: 12.5px; line-height: 1.45; color: rgba(242, 241, 236, .66); transition: opacity .45s ease; }
 .oscap.swap { opacity: 0; }
 @media (max-width: 760px) { .oscap { left: var(--pad); right: var(--pad); bottom: 36px; max-width: none; text-align: left; font-size: 10.5px; line-height: 1.38; color: rgba(242, 241, 236, .55); } .oscap .grc { display: none; } .intro.typefirst .omore { margin-bottom: 58px; } }
+
+#mp-splat .xc-lite { display: none; }
+#mp-splat.lite .xc-full { display: none; }
+#mp-splat.lite .xc-lite { display: inline; }
+.xc-more { font: inherit; color: var(--text); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -2083,7 +2088,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       </div>
       <div class="gstage mstage xstage" id="mp-splat" role="tabpanel" aria-labelledby="mt-splat" hidden>
         <div class="splatbox" id="splatbox"></div>
-        <p class="xcap">TJ and Derek on a campus sidewalk: 369 photographs turned into about 1.8 million splats you can move through. <a href="#story-splat">Read how it was made</a></p>
+        <p class="xcap"><span class="xc-full">TJ and Derek on a campus sidewalk: 369 photographs turned into about 1.8 million splats you can move through.</span><span class="xc-lite">TJ and Derek as a lighter 3D scene for phones, without the sidewalk around them. <button type="button" class="xc-more" id="splatFull">Load the full scene (11.5 MB)</button></span> <a href="#story-splat">Read how it was made</a></p>
       </div>
       <div class="gbar"><p class="gdesc" id="mdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p><div class="gctl"><span class="mono gcount" id="mcount">1 film</span></div></div>
     </div>
@@ -4855,8 +4860,12 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 })();
 </script>
 <script>
-(function(){ var t = document.getElementById("mt-splat"), box = document.getElementById("splatbox"); if (!t || !box) return;
-  t.addEventListener("click", function () { if (box.firstChild) return; var f = document.createElement("iframe"); f.src = "/work/splat/tj-derek-full/"; f.title = "TJ and Derek on a campus sidewalk as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom."; f.allow = "fullscreen"; box.appendChild(f); }); })();
+(function(){ var t = document.getElementById("mt-splat"), box = document.getElementById("splatbox"), panel = document.getElementById("mp-splat"), more = document.getElementById("splatFull"); if (!t || !box) return;
+  /* Phones start with the 1.5 MB subject-only scene and can ask for the 11.5 MB full one (jury, Dec 2) */
+  var full = !matchMedia("(max-width: 760px)").matches;
+  function load() { box.innerHTML = ""; var f = document.createElement("iframe"); f.src = full ? "/work/splat/tj-derek-full/" : "/work/splat/tj-derek/"; f.title = full ? "TJ and Derek on a campus sidewalk as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom." : "TJ and Derek as a lighter Gaussian splat for phones, interactive 3D viewer. Drag to turn, pinch to zoom."; f.allow = "fullscreen"; box.appendChild(f); panel.classList.toggle("lite", !full); }
+  t.addEventListener("click", function () { if (!box.firstChild) load(); });
+  if (more) more.addEventListener("click", function () { full = true; load(); }); })();
 </script>
 <script>
 (function(){ ["gtabs", "mtabs"].forEach(function (id) { var t = document.getElementById(id); if (!t) return;
