@@ -1822,7 +1822,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 
 /* gallery tabs as folder tabs on top of the viewer: the selected tab is the colour of the panel it opens */
 #wp-photography .gtop { position: sticky; top: 112px; z-index: 6; margin: 26px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%); background: var(--sbg, #18191c); }
-#gtabs { gap: 2px !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin: 0 0 0 -2px; align-items: flex-end !important; }
+#gtabs { gap: 2px !important; flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; margin: 0 0 0 -2px; align-items: flex-end !important; }
 #gtabs::-webkit-scrollbar { display: none; }
 #gtabs button { flex: none; min-height: 46px !important; padding: 0 20px !important; border-radius: 10px 10px 0 0 !important; background: transparent !important; color: #9aa0a8 !important; font-size: 16px !important; }
 #gtabs button:hover { color: #d8dade !important; }
@@ -1884,6 +1884,12 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .splatbox.live .mbig, .splatbox.live .phint, .splatbox.live img { display: none; }
 .xcap a { color: #c9ccd1; }
 @media (max-width: 640px) { .splatbox { height: auto; aspect-ratio: 4 / 5; max-height: 72vh; } }
+
+/* Folder tabs that don't fit (phones): the strip scrolls sideways, a soft fade marks the side with more tabs, and the chosen tab slides into view */
+#gtabs.more-r, #mtabs.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+#gtabs.more-l, #mtabs.more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
+#gtabs.more-l.more-r, #mtabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+@media (max-width: 760px) { #gtabs, #mtabs { scroll-snap-type: x proximity; scroll-padding: 0 24px; } #gtabs button, #mtabs button { scroll-snap-align: start; } }
 </style>
 </head>
 <body>
@@ -4745,29 +4751,46 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
   var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.", "1 film"], "mp-360": ["A room you can look around: 360 photography made at NASA Glenn for Google Expeditions.", "1 scene"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
   function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
     var id = t.getAttribute("aria-controls"), d = desc[id]; document.getElementById("mdesc").textContent = d[0]; document.getElementById("mcount").textContent = d[1];
-    var v = document.getElementById("reelV"); if (id !== "mp-reel" && v && !v.paused) v.pause(); }
+    var v = document.getElementById("reelV"); if (id !== "mp-reel" && v && !v.paused) v.pause();
+    /* The splat viewer is heavy; let it go when you leave its tab so the 360 keeps its graphics memory on phones */
+    var sb = document.getElementById("splatbox"); if (id !== "mp-splat" && sb && sb.firstChild) sb.innerHTML = "";
+    var pn = document.getElementById("pano"); if (id === "mp-360" && pn && pn.revive) requestAnimationFrame(pn.revive); }
   tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(b); }); b.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n); }); });
   /* 360: a real spherical view. WebGL projects the equirectangular photo onto a sphere you look around from the inside.
      Drag to turn (mouse and keys can also tilt), scroll or pinch to zoom. Falls back to the flat strip if WebGL is missing. */
   var P = document.getElementById("pano"); if (!P) return;
   var red = matchMedia("(prefers-reduced-motion: reduce)").matches, vis = false, touched = false, drag = false, lx = 0, ly = 0, vx = 0, vy = 0;
-  var yaw = 0, pitch = 0, fov = 75, dirty = true, cv = document.createElement("canvas"), gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false });
-  if (!gl) { var x = 0; P.addEventListener("pointerdown", function (e) { drag = true; lx = e.clientX; P.setPointerCapture(e.pointerId); P.classList.add("moved"); }); P.addEventListener("pointermove", function (e) { if (drag) { x += e.clientX - lx; lx = e.clientX; P.style.backgroundPositionX = x + "px"; } }); P.addEventListener("pointerup", function () { drag = false; }); return; }
+  var yaw = 0, pitch = 0, fov = 75, dirty = true, cv, gl, U, tx, ready = false, img = new Image();
   var SRC = (getComputedStyle(P).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1];
-  P.classList.add("gl"); cv.setAttribute("aria-hidden", "true"); P.insertBefore(cv, P.firstChild);
+  var probe = document.createElement("canvas").getContext("webgl");
+  if (!probe) { var x = 0; P.addEventListener("pointerdown", function (e) { drag = true; lx = e.clientX; P.setPointerCapture(e.pointerId); P.classList.add("moved"); }); P.addEventListener("pointermove", function (e) { if (drag) { x += e.clientX - lx; lx = e.clientX; P.style.backgroundPositionX = x + "px"; } }); P.addEventListener("pointerup", function () { drag = false; }); return; }
+  var pl = probe.getExtension("WEBGL_lose_context"); if (pl) pl.loseContext(); probe = null;
+  P.classList.add("gl");
   function sh(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-  var pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}"));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision highp float;varying vec2 q;uniform sampler2D t;uniform float yw,pt,f,a;void main(){vec3 d=normalize(vec3(q.x*f*a,q.y*f,-1.));float c=cos(pt),s=sin(pt);d=vec3(d.x,c*d.y-s*d.z,s*d.y+c*d.z);c=cos(yw);s=sin(yw);d=vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);float u=atan(d.x,-d.z)/6.2831853+.5;float v=.5-asin(clamp(d.y,-1.,1.))/3.1415927;gl_FragColor=texture2D(t,vec2(fract(u),v));}"));
-  gl.linkProgram(pr); gl.useProgram(pr);
-  var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  var lp = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-  var U = { yw: gl.getUniformLocation(pr, "yw"), pt: gl.getUniformLocation(pr, "pt"), f: gl.getUniformLocation(pr, "f"), a: gl.getUniformLocation(pr, "a") };
-  var tx = gl.createTexture(), ready = false, img = new Image();
-  img.onload = function () { gl.bindTexture(gl.TEXTURE_2D, tx); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); ready = true; dirty = true; P.classList.add("on"); };
+  function upload() { if (!gl || !img.complete || !img.naturalWidth) return; gl.bindTexture(gl.TEXTURE_2D, tx); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); ready = true; dirty = true; P.classList.add("on"); }
+  /* Build (or rebuild) the canvas and GL state. Phones drop WebGL contexts when another 3D view (the splat tab) needs the memory, so this runs again whenever the context is lost. */
+  function setup() {
+    if (cv) cv.remove(); ready = false; P.classList.remove("on");
+    cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); P.insertBefore(cv, P.firstChild);
+    gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false }); if (!gl) return;
+    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); ready = false; P.classList.remove("on"); });
+    cv.addEventListener("webglcontextrestored", function () { setup(); });
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision highp float;varying vec2 q;uniform sampler2D t;uniform float yw,pt,f,a;void main(){vec3 d=normalize(vec3(q.x*f*a,q.y*f,-1.));float c=cos(pt),s=sin(pt);d=vec3(d.x,c*d.y-s*d.z,s*d.y+c*d.z);c=cos(yw);s=sin(yw);d=vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);float u=atan(d.x,-d.z)/6.2831853+.5;float v=.5-asin(clamp(d.y,-1.,1.))/3.1415927;gl_FragColor=texture2D(t,vec2(fract(u),v));}"));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var lp = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    U = { yw: gl.getUniformLocation(pr, "yw"), pt: gl.getUniformLocation(pr, "pt"), f: gl.getUniformLocation(pr, "f"), a: gl.getUniformLocation(pr, "a") };
+    tx = gl.createTexture(); upload(); dirty = true;
+  }
+  function revive() { if (!gl || gl.isContextLost()) setup(); else dirty = true; }
+  P.revive = revive;
+  img.onload = upload;
   function load() { if (!img.src && SRC) img.src = SRC; }
+  setup();
   function size() { var r = Math.min(devicePixelRatio || 1, 2), w = Math.round(P.clientWidth * r), h = Math.round(P.clientHeight * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = true; } }
-  function render() { size(); if (!ready || !cv.width) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(U.yw, yaw); gl.uniform1f(U.pt, pitch); gl.uniform1f(U.f, Math.tan(fov * Math.PI / 360)); gl.uniform1f(U.a, cv.width / cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); dirty = false; }
+  function render() { if (!gl || gl.isContextLost()) return; size(); if (!ready || !cv.width) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(U.yw, yaw); gl.uniform1f(U.pt, pitch); gl.uniform1f(U.f, Math.tan(fov * Math.PI / 360)); gl.uniform1f(U.a, cv.width / cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); dirty = false; }
   function turn(dx, dy) { var k = fov / P.clientHeight * Math.PI / 180; yaw -= dx * k; pitch = Math.max(-1.35, Math.min(1.35, pitch + dy * k)); dirty = true; }
   function hit() { touched = true; P.classList.add("moved"); }
   var pts = {}, pinch = 0;
@@ -4786,6 +4809,14 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 <script>
 (function(){ var t = document.getElementById("mt-splat"), box = document.getElementById("splatbox"); if (!t || !box) return;
   t.addEventListener("click", function () { if (box.firstChild) return; var f = document.createElement("iframe"); f.src = "/work/splat/tj-derek-full/"; f.title = "TJ and Derek on a campus sidewalk as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom."; f.allow = "fullscreen"; box.appendChild(f); }); })();
+</script>
+<script>
+(function(){ ["gtabs", "mtabs"].forEach(function (id) { var t = document.getElementById(id); if (!t) return;
+  function edge() { var m = t.scrollWidth - t.clientWidth; t.classList.toggle("more-l", t.scrollLeft > 4); t.classList.toggle("more-r", m > 4 && t.scrollLeft < m - 4); }
+  t.addEventListener("scroll", edge, { passive: true }); addEventListener("resize", edge); if ("ResizeObserver" in window) new ResizeObserver(edge).observe(t);
+  function show() { var b = t.querySelector('[aria-selected="true"]'); if (!b || t.scrollWidth <= t.clientWidth) return; var l = b.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft, r = l + b.offsetWidth; if (l < t.scrollLeft + 24 || r > t.scrollLeft + t.clientWidth - 24) t.scrollTo({ left: Math.max(0, l - (t.clientWidth - b.offsetWidth) / 2), behavior: "smooth" }); }
+  t.addEventListener("click", function () { setTimeout(show, 30); }); t.addEventListener("keyup", function () { setTimeout(show, 30); });
+  edge(); }); })();
 </script>
 </body>
 </html>
