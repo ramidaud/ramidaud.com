@@ -1882,6 +1882,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (max-width: 640px) { .pano { height: 62vw; min-height: 240px; } .xcard { flex-direction: column; align-items: stretch; } .xcard .xim { width: 100%; } }
 
 @media (max-width: 420px) { #work .sechead .subs { gap: 0 14px; } #work .sechead .subs button { font-size: 15px; } }
+/* Phones: every section bar fits on one line without scrolling (About has five links) */
+@media (max-width: 430px) { .sechead .subs { column-gap: 12px !important; } .sechead .subs > a, .sechead .subs > button { font-size: 14px !important; } }
+@media (max-width: 380px) { .sechead .subs { column-gap: 10px !important; } .sechead .subs > a, .sechead .subs > button { font-size: 13px !important; } }
 
 .splatbox { position: relative; height: min(56.25vw, calc(100vh - 230px)); min-height: 280px; background: #000; overflow: hidden; }
 .splatbox img { width: 100%; height: 100%; object-fit: contain; display: block; }
