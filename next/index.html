@@ -1731,6 +1731,12 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #gtabs button[aria-selected="true"] { background: #f2f1ec !important; color: var(--sbg, #18191c) !important; }
 #gtabs button[aria-selected="true"] sup { color: inherit; opacity: .6; }
 #work.light #gtabs button[aria-selected="true"] { background: var(--ink) !important; color: var(--sbg, #f5f5f7) !important; }
+
+/* photo galleries: gallery tabs on top, the gallery's description in the bottom bar with the controls */
+#wp-photography .gtop { order: 1; margin-top: 22px; } #wp-photography .gtop .gtabs { margin-top: 0; }
+#wp-photography .gbar .gdesc { order: 0; flex: 1 1 auto; min-width: 0; margin: 0 !important; max-width: 760px; font: 400 clamp(17px, 1.5vw, 21px)/1.45 var(--body); color: var(--text); }
+#wp-photography .gbar .gdesc a { color: inherit; }
+@media (max-width: 640px) { #wp-photography .gbar .gdesc { width: 100%; font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -1862,10 +1868,10 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   </div></div></div>
   <div class="wrap">
     <div id="wp-photography" role="tabpanel" aria-labelledby="wt-photography" hidden>
-    <div class="gbar"><div class="gtabs" id="gtabs" role="tablist" aria-label="Photo galleries"></div>
-      <div class="gctl"><span class="mono gcount" id="gCount" aria-hidden="true"></span><div class="gview" role="group" aria-label="Gallery layout"><button type="button" id="vStrip" aria-pressed="true" title="Filmstrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="5" height="12" rx="1"/><rect x="9.5" y="6" width="5" height="12" rx="1"/><rect x="16.5" y="6" width="5" height="12" rx="1"/></svg><span class="sr">Filmstrip</span></button><button type="button" id="vGrid" aria-pressed="false" title="Tiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="sr">Tiles</span></button></div>
+    <div class="gtop"><div class="gtabs" id="gtabs" role="tablist" aria-label="Photo galleries"></div></div>
+    <div class="gbar"><p class="gdesc" id="gdesc"></p><div class="gctl"><span class="mono gcount" id="gCount" aria-hidden="true"></span><div class="gview" role="group" aria-label="Gallery layout"><button type="button" id="vStrip" aria-pressed="true" title="Filmstrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="5" height="12" rx="1"/><rect x="9.5" y="6" width="5" height="12" rx="1"/><rect x="16.5" y="6" width="5" height="12" rx="1"/></svg><span class="sr">Filmstrip</span></button><button type="button" id="vGrid" aria-pressed="false" title="Tiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="sr">Tiles</span></button></div>
         <div class="gnav" id="gnav"><button type="button" id="gP" aria-label="Scroll photographs back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="gN" aria-label="Scroll photographs forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
-    <p class="gdesc" id="gdesc"></p>
+    
     <div class="rows strip" id="rows" role="tabpanel" aria-labelledby="photoH"></div>
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
@@ -4394,7 +4400,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function gMove(d) { var n = rows.children.length; if (!n) return; var base = gGo > -1 ? gGo : (gOn < 0 ? 0 : gOn), i = Math.min(n - 1, Math.max(0, base + d)); gGo = i; gKeep = i; rows.classList.add("moving"); gFocus(); gCentre(i, true); }
   function gLayout() { gPad(); if (rows.classList.contains("strip")) { gGo = gKeep; gCentre(gKeep, false); gFocus(); } gSync(); }
   gP.addEventListener("click", function () { gMove(-1); }); gN.addEventListener("click", function () { gMove(1); });
-  rows.addEventListener("scroll", gSync, { passive: true }); window.addEventListener("resize", gLayout);
+  rows.addEventListener("scroll", gSync, { passive: true }); window.addEventListener("resize", gLayout); if (window.ResizeObserver) { var gRW = 0; new ResizeObserver(function () { var w = rows.clientWidth; if (w && w !== gRW) { gRW = w; gLayout(); } }).observe(rows); }
   function setView(v) { var strip = v !== "grid"; rows.classList.toggle("strip", strip); $("vStrip").setAttribute("aria-pressed", String(strip)); $("vGrid").setAttribute("aria-pressed", String(!strip)); $("gnav").hidden = !strip; store("rd-proto-gview", strip ? "strip" : "grid"); rows.scrollLeft = 0; gOn = -1; gGo = -1; gKeep = 0; gLayout(); }
   $("vStrip").addEventListener("click", function () { setView("strip"); }); $("vGrid").addEventListener("click", function () { setView("grid"); });
   function showGal(G) { cur = G; gOn = -1; gKeep = 0; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d; if (G.l) { var gl = document.createElement("a"); gl.href = G.l[1]; gl.textContent = G.l[0]; gdesc.appendChild(document.createTextNode(" ")); gdesc.appendChild(gl); }
