@@ -69,3 +69,4 @@ body.sf a { color: inherit; }
 .sf-ask:hover img, .sf-ask:focus-visible img { box-shadow: 0 0 0 2px #f2f1ec; }
 .sf-ask .badge { position: absolute; right: 2px; bottom: 2px; width: 15px; height: 15px; border-radius: 50%; background: #f2f1ec; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg, #0b0c0e); }
 .sf-ask .badge svg { width: 9px; height: 9px; fill: #0b0c0e; }
+.sf-name { display: inline-flex; align-items: center; min-height: 44px; }

@@ -78,3 +78,7 @@ body.sf.msp { background: #f5f5f7; color: #1d1d1f; }
 
 /* Phones: the panorama sits behind the whole text column, so darken it more */
 @media (max-width: 760px) { .msp .ms-hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,20,15,.45) 0%, rgba(22,20,15,.78) 30%, rgba(22,20,15,.9) 60%, #16140f 100%); } }
+
+/* Credit line on light sections: darker red and gold so both reach 4.5:1 */
+.msp .hu { color: #b3341a; } .msp .ai { color: #7d5c12; }
+.msp .ms .dark .hu, .msp .ms [data-theme="dark"] .hu { color: #ff7a5c; } .msp .ms .dark .ai { color: #e0b85a; }
