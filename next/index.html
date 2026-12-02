@@ -1796,6 +1796,22 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .rows.story figcaption { width: calc((var(--h) - 2 * var(--pb)) * var(--r) + 2 * var(--pb)); }
 #work.light .rows.story .sp button { box-shadow: 0 4px 14px rgba(20,22,28,.14); }
 @media (max-width: 640px) { .rows.story { --pb: 6px; } }
+
+
+/* gallery tabs as a third menu: on wide screens they hang from the Work header, right-aligned under its tabs,
+   and travel with it when it sticks. Phones keep them above the photos. */
+#work .sechead .in { position: relative; }
+#work .gsub { display: none; }
+@media (min-width: 761px) {
+  #work:has(#wt-photography[aria-selected="true"]) .gsub { display: flex; }
+  #work .gsub { position: absolute; top: 100%; right: 0; left: 0; justify-content: flex-end; padding: 6px max(calc(var(--pad) - 12px), calc((100vw - 1320px) / 2 + var(--pad) - 12px)) 8px; pointer-events: auto; background: var(--sbg, #18191c); }
+  #work .sechead.stuck .gsub { border-bottom: 1px solid var(--line); padding-top: 4px; padding-bottom: 6px; }
+  #work .sechead.gone .gsub { opacity: 0; pointer-events: none; }
+  #work .gsub .gtabs { margin: 0; flex-wrap: nowrap; }
+  #work .gsub #gtabs button { font-size: 16px !important; min-height: 34px !important; }
+  #work .sechead.stuck .gsub #gtabs button { font-size: 14.5px !important; min-height: 30px !important; }
+  #wp-photography .gtop { height: 46px; margin-top: 0; }
+}
 </style>
 </head>
 <body>
@@ -1924,7 +1940,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <button type="button" role="tab" id="wt-photography" aria-controls="wp-photography" aria-selected="false">Photography</button>
       <button type="button" role="tab" id="wt-motion" aria-controls="wp-motion" aria-selected="false">Motion</button>
       <button type="button" role="tab" id="wt-writing" aria-controls="wp-writing" aria-selected="false">Writing</button>
-  </div></div></div>
+  </div><div class="gsub" id="gsub"></div></div></div>
   <div class="wrap">
     <div id="wp-photography" role="tabpanel" aria-labelledby="wt-photography" hidden>
     <div class="gtop"><div class="gtabs" id="gtabs" role="tablist" aria-label="Photo galleries"></div></div>
@@ -4615,6 +4631,11 @@ new MutationObserver(function(){requestAnimationFrame(head);setTimeout(head,500)
 if(!("IntersectionObserver" in window)){bar.classList.add("up");return;}
 new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle("up",e.isIntersecting);});},{rootMargin:"0px 0px -8% 0px",threshold:0.15}).observe(rows);
 document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.classList.add("up");});})();
+</script>
+<script>
+(function(){var t=document.getElementById("gtabs"),sub=document.getElementById("gsub"),top=document.querySelector("#wp-photography .gtop");if(!t||!sub||!top)return;
+var mq=matchMedia("(min-width: 761px)");function place(){var dst=mq.matches?sub:top;if(t.parentNode!==dst)dst.appendChild(t);}
+place();if(mq.addEventListener)mq.addEventListener("change",place);else mq.addListener(place);})();
 </script>
 </body>
 </html>
