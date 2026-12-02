@@ -1798,20 +1798,20 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (max-width: 640px) { .rows.story { --pb: 6px; } }
 
 
-/* gallery tabs as a third menu: on wide screens they hang from the Work header, right-aligned under its tabs,
-   and travel with it when it sticks. Phones keep them above the photos. */
-#work .sechead .in { position: relative; }
-#work .gsub { display: none; }
-@media (min-width: 761px) {
-  #work:has(#wt-photography[aria-selected="true"]) .gsub { display: flex; }
-  #work .gsub { position: absolute; top: 100%; right: 0; left: 0; justify-content: flex-end; padding: 6px max(calc(var(--pad) - 12px), calc((100vw - 1320px) / 2 + var(--pad) - 12px)) 8px; pointer-events: auto; background: var(--sbg, #18191c); }
-  #work .sechead.stuck .gsub { border-bottom: 1px solid var(--line); padding-top: 4px; padding-bottom: 6px; }
-  #work .sechead.gone .gsub { opacity: 0; pointer-events: none; }
-  #work .gsub .gtabs { margin: 0; flex-wrap: nowrap; }
-  #work .gsub #gtabs button { font-size: 16px !important; min-height: 34px !important; }
-  #work .sechead.stuck .gsub #gtabs button { font-size: 14.5px !important; min-height: 30px !important; }
-  #wp-photography .gtop { height: 46px; margin-top: 0; }
-}
+
+/* gallery tabs as folder tabs on top of the viewer: the selected tab is the colour of the panel it opens */
+#wp-photography .gtop { position: sticky; top: 112px; z-index: 6; margin: 26px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%); background: var(--sbg, #18191c); }
+#gtabs { gap: 2px !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin: 0 0 0 -2px; align-items: flex-end !important; }
+#gtabs::-webkit-scrollbar { display: none; }
+#gtabs button { flex: none; min-height: 46px !important; padding: 0 20px !important; border-radius: 10px 10px 0 0 !important; background: transparent !important; color: #9aa0a8 !important; font-size: 16px !important; }
+#gtabs button:hover { color: #d8dade !important; }
+#gtabs button[aria-selected="true"] { background: #0e0f11 !important; color: #f2f1ec !important; }
+#gtabs button[aria-selected="true"] sup { color: #8a9099; opacity: 1; }
+#wp-photography .gstage { margin: 0 calc(50% - 50vw) !important; padding: clamp(22px, 2.4vw, 34px) 0 18px; background: #0e0f11; }
+#wp-photography .gstage .rows.story { margin: 0 !important; }
+#wp-photography .gstage .gprog { margin: 18px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 0; }
+#wp-photography .gstage .rows:not(.story) { margin: 0 max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) !important; }
+@media (max-width: 760px) { #wp-photography .gtop { position: relative; top: auto; margin-top: 46px; } #gtabs button { padding: 0 14px !important; font-size: 15px !important; min-height: 42px !important; } }
 </style>
 </head>
 <body>
@@ -1940,7 +1940,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <button type="button" role="tab" id="wt-photography" aria-controls="wp-photography" aria-selected="false">Photography</button>
       <button type="button" role="tab" id="wt-motion" aria-controls="wp-motion" aria-selected="false">Motion</button>
       <button type="button" role="tab" id="wt-writing" aria-controls="wp-writing" aria-selected="false">Writing</button>
-  </div><div class="gsub" id="gsub"></div></div></div>
+  </div></div></div>
   <div class="wrap">
     <div id="wp-photography" role="tabpanel" aria-labelledby="wt-photography" hidden>
     <div class="gtop"><div class="gtabs" id="gtabs" role="tablist" aria-label="Photo galleries"></div></div>
@@ -4483,26 +4483,34 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       gU[i].el.style.transform = "translate3d(" + sh[i].toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + sc[i].toFixed(4) + ")";
       gU[i].el.style.opacity = (1 - .28 * Math.min(1, Math.abs(gU[i].d))).toFixed(3); } }
   function gFxReq() { if (!gFxOn) { gFxOn = true; requestAnimationFrame(gFx); } }
-  function gPad() { var kids = rows.children, n = kids.length; if (!isStory() || !n) { rows.style.removeProperty("padding-left"); rows.style.removeProperty("padding-right"); return; }
+  function gLoopW() { var n = rows._n, k = rows.children; return n && k[2 * n] ? k[n].offsetLeft - k[0].offsetLeft : 0; }
+  function gWrap() { var n = rows._n; if (!n || !isStory()) return; var W = gLoopW(); if (!W) return; var o = gOn < 0 ? n : gOn;
+    if (o < n || o >= 2 * n) { var sl = rows.scrollLeft; requestAnimationFrame(function () { requestAnimationFrame(function () { if (Math.abs(rows.scrollLeft - sl) > .5) return;
+      var sh = o < n ? W : -W, nb = o < n ? o + n : o - n; rows.style.scrollSnapType = "none"; rows.style.scrollBehavior = "auto"; rows.scrollLeft = sl + sh; void rows.offsetWidth; gOn = nb; gKeep = nb; gUnits(); gFx(); gProg();
+      requestAnimationFrame(function () { rows.style.scrollSnapType = ""; rows.style.scrollBehavior = ""; }); }); }); } }
+  function gPad() { var kids = rows.children, n = kids.length; if (rows._n) { rows.style.setProperty("padding-left", "0px", "important"); rows.style.setProperty("padding-right", "0px", "important"); return; } if (!isStory() || !n) { rows.style.removeProperty("padding-left"); rows.style.removeProperty("padding-right"); return; }
     var cw = rows.clientWidth, mob = matchMedia("(max-width: 640px)").matches, ps = mob ? rows.querySelectorAll(".sp") : null, f = mob && ps.length ? ps[0].offsetWidth : kids[0].offsetWidth, z = mob && ps.length ? ps[ps.length - 1].offsetWidth : kids[n - 1].offsetWidth;
     rows.style.setProperty("padding-left", Math.max(0, (cw - f) / 2) + "px", "important"); rows.style.setProperty("padding-right", Math.max(0, (cw - z) / 2) + "px", "important"); }
-  function gProg() { var g = $("gprog"); if (!g) return; var max = rows.scrollWidth - rows.clientWidth, f = max > 0 ? rows.scrollLeft / max : 0, v = rows.clientWidth / Math.max(1, rows.scrollWidth);
-    g.firstChild.style.width = (v * 100).toFixed(2) + "%"; g.firstChild.style.transform = "translateX(" + (f * (1 / Math.max(v, .0001) - 1) * 100).toFixed(2) + "%)"; }
+  function gProg() { var g = $("gprog"); if (!g) return; var n = rows._n, W = n ? gLoopW() : 0;
+    if (W) { var x0 = rows.children[n].offsetLeft + rows.children[n].offsetWidth / 2 - rows.clientWidth / 2, f = (((rows.scrollLeft - x0) % W) + W) % W / W, v = Math.min(1, rows.clientWidth / W);
+      g.firstChild.style.width = (v * 100).toFixed(2) + "%"; g.firstChild.style.transform = "translateX(" + (f / Math.max(v, .0001) * 100).toFixed(2) + "%)"; return; }
+    var max = rows.scrollWidth - rows.clientWidth, f2 = max > 0 ? rows.scrollLeft / max : 0, v2 = rows.clientWidth / Math.max(1, rows.scrollWidth);
+    g.firstChild.style.width = (v2 * 100).toFixed(2) + "%"; g.firstChild.style.transform = "translateX(" + (f2 * (1 / Math.max(v2, .0001) - 1) * 100).toFixed(2) + "%)"; }
   function gFocus() { gTick = false; var kids = rows.children, n = kids.length; if (!n) return;
     if (!isStory()) { gOn = -1; gCount.textContent = n + " photographs"; return; }
     var mid = rows.scrollLeft + rows.clientWidth / 2, best = 0, bd = 1e9;
     for (var i = 0; i < n; i++) { var d = Math.abs(kids[i].offsetLeft + kids[i].offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
     if (gGo > -1) best = gGo; gOn = best;
-    var cnt = 0; for (var k = 0; k <= best; k++) cnt += kids[k].querySelectorAll("button").length;
+    var nb = rows._n || 0, base = nb ? nb : 0, mb = nb ? ((best - base) % nb + nb) % nb : best, cnt = 0; for (var k = 0; k <= mb; k++) cnt += kids[base + k].querySelectorAll("button").length;
     gCount.textContent = pad2(Math.max(1, cnt)) + " / " + pad2(cur.p.length);
-    gP.disabled = best <= 0; gN.disabled = best >= n - 1; gProg(); }
-  function gSync() { gProg(); gFxReq(); clearTimeout(gEnd); gEnd = setTimeout(function () { gGo = -1; rows.classList.remove("moving"); if (gUser) { gUser = false; gTick = false; gFocus(); gKeep = gOn < 0 ? 0 : gOn; } if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }, 140); if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }
+    gP.disabled = !nb && best <= 0; gN.disabled = !nb && best >= n - 1; gProg(); }
+  function gSync() { gProg(); gFxReq(); clearTimeout(gEnd); gEnd = setTimeout(function () { gGo = -1; rows.classList.remove("moving"); if (gUser) { gUser = false; gTick = false; gFocus(); gKeep = gOn < 0 ? 0 : gOn; } gTick = false; gFocus(); gWrap(); if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }, 220); if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }
   function gCentre(i, smooth) { var k = rows.children[i]; if (!k) return; var x = k.offsetLeft + k.offsetWidth / 2 - rows.clientWidth / 2;
     rows.scrollTo({ left: Math.max(0, Math.min(x, rows.scrollWidth - rows.clientWidth)), behavior: smooth && !reduce ? "smooth" : "auto" }); }
   function gMove(d) { var n = rows.children.length; if (!n) return; var base = gGo > -1 ? gGo : (gOn < 0 ? 0 : gOn), i = base + d;
     while (i > 0 && i < n - 1 && rows.children[i].classList.contains("sb-note")) i += d;
-    i = Math.min(n - 1, Math.max(0, i)); gGo = i; gKeep = i; rows.classList.add("moving"); gCentre(i, true); gFocus(); }
-  function gLayout() { Array.prototype.forEach.call(rows.querySelectorAll(".sb, .sp"), function (el) { el.style.transform = ""; el.style.opacity = ""; }); gPad(); gUnits(); if (isStory()) { if (!gKeep && rows.children[0] && rows.children[0].classList.contains("sb-note")) gKeep = 1; gGo = gKeep; gCentre(gKeep, false); gFocus(); } gSync(); gFx(); }
+    if (!rows._n) i = Math.min(n - 1, Math.max(0, i)); else { i = Math.min(n - 1, Math.max(0, i)); } gGo = i; gKeep = i; rows.classList.add("moving"); gCentre(i, true); gFocus(); }
+  function gLayout() { Array.prototype.forEach.call(rows.querySelectorAll(".sb, .sp"), function (el) { el.style.transform = ""; el.style.opacity = ""; }); gPad(); gUnits(); if (isStory()) { gGo = gKeep; gCentre(gKeep, false); gFocus(); } gSync(); gFx(); }
   (function () { var nav = $("gnav"), st = $("gstage"); if (nav && st) st.insertBefore(nav, $("gprog")); })();
   rows.addEventListener("keydown", function (e) { if (!isStory()) return; if (e.key === "ArrowRight") { e.preventDefault(); gMove(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); gMove(-1); } });
   gP.addEventListener("click", function () { gMove(-1); }); gN.addEventListener("click", function () { gMove(1); });
@@ -4515,19 +4523,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (!withCap) return b;
     var f = document.createElement("figure"); f.className = "sp"; f.style.setProperty("--r", (p[1] / p[2]).toFixed(3)); f.appendChild(b);
     var c = document.createElement("figcaption"); c.textContent = p[3] || ""; f.appendChild(c); return f; }
-  function showGal(G) { cur = G; gOn = -1; gKeep = 0; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d; if (G.l) { var gl = document.createElement("a"); gl.href = G.l[1]; gl.textContent = G.l[0]; gdesc.appendChild(document.createTextNode(" ")); gdesc.appendChild(gl); }
+  function showGal(G) { cur = G; gOn = -1; gKeep = 0; rows._n = 0; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d; if (G.l) { var gl = document.createElement("a"); gl.href = G.l[1]; gl.textContent = G.l[0]; gdesc.appendChild(document.createTextNode(" ")); gdesc.appendChild(gl); }
     Array.prototype.forEach.call(gtabs.children, function (b) { b.setAttribute("aria-selected", String(b._g === G)); });
     var lay = LAY[G.id], used = {};
     if (isStory() && lay) {
-      lay.forEach(function (L) { var d = document.createElement("div"); d.className = "sb sb-" + L[0];
+      var seq = lay.slice(); G.p.forEach(function (p, n) { var hit = lay.some(function (L) { return L.indexOf(n, 1) > 0; }); if (!hit) seq.push(["full", n]); });
+      var nb = seq.length; rows._n = nb;
+      [0, 1, 2].forEach(function (copy) { seq.forEach(function (L) { var d = document.createElement("div"); d.className = "sb sb-" + L[0]; d._main = copy === 1; if (copy !== 1) d.setAttribute("aria-hidden", "true");
         if (L[0] === "note") { var k = document.createElement("span"); k.className = "mono"; k.textContent = L[1]; d.appendChild(k); }
-        else { L.slice(1).forEach(function (n) { if (typeof n === "number" && G.p[n]) { used[n] = 1; d.appendChild(gPhoto(G.p[n], n, true)); } }); if (L[0] === "off") d.classList.add(L[2] === "t" ? "at-top" : "at-bottom"); }
-        rows.appendChild(d); });
-      G.p.forEach(function (p, n) { if (!used[n]) { var d = document.createElement("div"); d.className = "sb sb-full"; d.appendChild(gPhoto(p, n, true)); rows.appendChild(d); } });
+        else { L.slice(1).forEach(function (n) { if (typeof n === "number" && G.p[n]) { var ph = gPhoto(G.p[n], n, true); if (copy !== 1) ph.querySelector("button").tabIndex = -1; d.appendChild(ph); } }); if (L[0] === "off") d.classList.add(L[2] === "t" ? "at-top" : "at-bottom"); }
+        rows.appendChild(d); }); });
+      gKeep = nb + (seq[0] && seq[0][0] === "note" ? 1 : 0);
     } else {
       G.p.forEach(function (p, n) { rows.appendChild(gPhoto(p, n, false)); });
     }
-    G._ord = Array.prototype.map.call(rows.querySelectorAll("button"), function (b) { return b._n; });
+    rows._n = isStory() && lay ? rows._n : 0;
+    G._ord = Array.prototype.filter.call(rows.querySelectorAll("button"), function (b) { var sb = b.closest(".sb"); return !sb || sb._main; }).map(function (b) { return b._n; });
     Array.prototype.forEach.call(rows.querySelectorAll("img"), function (im) { im.addEventListener("load", gSync); });
     gLayout(); }
   GAL.forEach(function (G) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = G.t; b._g = G; var c = document.createElement("sup"); c.textContent = G.p.length; b.appendChild(c); b.addEventListener("click", function () { showGal(G); }); gtabs.appendChild(b); });
@@ -4631,11 +4642,6 @@ new MutationObserver(function(){requestAnimationFrame(head);setTimeout(head,500)
 if(!("IntersectionObserver" in window)){bar.classList.add("up");return;}
 new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle("up",e.isIntersecting);});},{rootMargin:"0px 0px -8% 0px",threshold:0.15}).observe(rows);
 document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.classList.add("up");});})();
-</script>
-<script>
-(function(){var t=document.getElementById("gtabs"),sub=document.getElementById("gsub"),top=document.querySelector("#wp-photography .gtop");if(!t||!sub||!top)return;
-var mq=matchMedia("(min-width: 761px)");function place(){var dst=mq.matches?sub:top;if(t.parentNode!==dst)dst.appendChild(t);}
-place();if(mq.addEventListener)mq.addEventListener("change",place);else mq.addListener(place);})();
 </script>
 </body>
 </html>
