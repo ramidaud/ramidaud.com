@@ -1681,6 +1681,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .sechead .st { transition: font-size .28s cubic-bezier(.2, .8, .2, 1), color .2s !important; }
 #proof.split .pl { padding: clamp(28px, 2.6vw, 40px) clamp(22px, 2.2vw, 34px); }
 #proof.split .pl .line { max-width: none; }
+/* Opening slideshow (Rami, Dec 2): his most technical frames behind a dark screen */
+.intro.typefirst { position: relative; isolation: isolate; } .intro.typefirst .pin { background: transparent !important; }
+.oslides { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #0b0c0e; }
+.oslides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 2.2s ease, transform 9s linear; }
+.oslides img.on { opacity: 1; transform: scale(1); }
+.oslides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,.8) 45%, rgba(11,12,14,.7) 100%), linear-gradient(0deg, #0b0c0e 0%, rgba(11,12,14,0) 30%); }
+@media (max-width: 760px) { .oslides::after { background: linear-gradient(0deg, rgba(11,12,14,.92), rgba(11,12,14,.74)); } }
+@media (prefers-reduced-motion: reduce) { .oslides img { transition: none; transform: none; } }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1711,6 +1719,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </nav>
 
 <header class="intro typefirst" id="top" tabindex="-1">
+  <div class="oslides" aria-hidden="true"><img src="next/ph/nasa-03.jpg" alt="" class="on"><img data-src="next/ph/nasa-00.jpg" alt=""><img data-src="next/ph/nasa-04.jpg" alt=""><img data-src="next/ph/nasa-06.jpg" alt=""><img data-src="next/ph/nasa-05.jpg" alt=""><img data-src="next/ph/nasa-08.jpg" alt=""></div>
   <div class="pin">
     <div class="photo m31" id="photo" aria-hidden="true"><canvas class="lcv" id="lcv" width="1120" height="700"></canvas><div class="stg" id="stg"><img id="photoImg" src="next/img/m31-base.jpg" alt=""></div><img class="sl" id="slFar" src="next/img/m31-far.jpg" alt=""><img class="sl" id="slNear" src="next/img/m31-near.jpg" alt=""></div>
     <div class="copy">
@@ -4304,6 +4313,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("load", function () { if (!done) go(); }, { once: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) go(); });
     setTimeout(stop, 2500); }
   window.addEventListener("hashchange", fromHash);
+  (function () { var box = document.querySelector(".oslides"); if (!box) return; var im = box.querySelectorAll("img"), i = 0, rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    addEventListener("load", function () { Array.prototype.forEach.call(im, function (el) { var d = el.getAttribute("data-src"); if (d) { el.src = d; el.removeAttribute("data-src"); } }); });
+    if (rm || im.length < 2) return;
+    setInterval(function () { if (document.hidden || scrollY > innerHeight) return; var n = (i + 1) % im.length; if (!im[n].complete || !im[n].naturalWidth) return; im[i].classList.remove("on"); im[n].classList.add("on"); i = n; }, 6000); })();
   (function () { var pg = document.querySelector("#proof .pgrid"); if (!pg) return; if (!("IntersectionObserver" in window)) { pg.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pg.classList.add("inview"); io.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }); io.observe(pg); setTimeout(function () { if (pg.getBoundingClientRect().top < innerHeight) pg.classList.add("inview"); }, 1200); })();
   $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
   /* remember where a story was opened from, so its back link, Escape and Back return there */
