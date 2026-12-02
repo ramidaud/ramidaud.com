@@ -1685,20 +1685,22 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #story.fx .ftx-media .btn.ghost:hover { border-color: #f2f1ec !important; }
 .chat { max-height: calc(100svh - 88px); }
 
-/* About: T-34C photo bleeds from the top of the card down to where the inline photo ends */
+/* About: T-34C photo bleeds from the top of the card down to where the inline photo ends.
+   The header shows the same photo at the same spot, so text scrolling under it is hidden, not overlapped. */
 #about { position: relative; isolation: isolate; }
-#about .ab-bg { position: absolute; left: 0; right: 0; top: 0; height: var(--abh, 0px); z-index: -1; overflow: hidden; border-radius: 28px 28px 0 0; pointer-events: none; }
-#about .ab-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; display: block; }
-#about .ab-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,18,21,.72) 0%, rgba(17,18,21,.5) 45%, rgba(17,18,21,.38) 100%); }
-#about.has-bg .sechead:not(.stuck) .in { background: transparent; }
+#about .ab-bg { position: absolute; left: 0; right: 0; top: 0; height: var(--abh, 0px); z-index: -1; border-radius: 28px 28px 0 0; pointer-events: none; }
+#about.has-bg .ab-bg, #about.has-bg .sechead .in { background-color: #111215 !important; background-image: var(--abg), var(--aimg) !important; background-repeat: no-repeat !important; }
+#about.has-bg .ab-bg { background-size: var(--abW) var(--abH), var(--aiW) var(--aiH) !important; background-position: 0 0, var(--aiX) var(--aiY) !important; }
+#about.has-bg .sechead .in { background-size: var(--abW) var(--abH), var(--aiW) var(--aiH) !important; background-position: var(--hgX) var(--hgY), var(--hiX) var(--hiY) !important; }
+#about { --abg: linear-gradient(180deg, rgba(17,18,21,.72) 0%, rgba(17,18,21,.5) 45%, rgba(17,18,21,.38) 100%); }
 #about.has-bg .ab-fly img { visibility: hidden; }
-@media (max-width: 760px) { #about .ab-bg img { object-position: 64% 60%; } #about .ab-bg::after { background: linear-gradient(180deg, rgba(17,18,21,.8) 0%, rgba(17,18,21,.6) 55%, rgba(17,18,21,.42) 100%); } }
+@media (max-width: 760px) { #about { --abg: linear-gradient(180deg, rgba(17,18,21,.8) 0%, rgba(17,18,21,.6) 55%, rgba(17,18,21,.42) 100%); } }
 
 /* gallery strip: main photo centred and lifted */
-.rows.strip { scroll-snap-type: x proximity; padding-top: 28px !important; padding-bottom: 36px !important; margin-top: 0; gap: clamp(14px, 2vw, 28px); }
-.rows.strip button { scroll-snap-align: center; transform: scale(.94); transition: transform .6s var(--ease), box-shadow .6s var(--ease); overflow: hidden; }
-.rows.strip button.on { transform: scale(1); box-shadow: 0 22px 60px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.25); z-index: 1; }
-#work.light .rows.strip button.on { box-shadow: 0 22px 50px rgba(20,22,28,.22), 0 4px 12px rgba(20,22,28,.12); }
+.rows.strip { scroll-snap-type: x proximity; padding-top: 18px !important; padding-bottom: 26px !important; margin-top: 0; gap: 8px; }
+.rows.strip button { scroll-snap-align: center; transform: scale(.97); transition: transform .6s var(--ease), box-shadow .6s var(--ease); overflow: hidden; }
+.rows.strip button.on { transform: scale(1); box-shadow: 0 10px 26px rgba(0,0,0,.28); z-index: 1; }
+#work.light .rows.strip button.on { box-shadow: 0 8px 22px rgba(20,22,28,.14); }
 .rows.strip > :first-child { margin-left: 0 !important; }
 @media (max-width: 760px) { .rows.strip { scroll-snap-type: x mandatory; } }
 @media (prefers-reduced-motion: reduce) { .rows.strip button { transition: none; } }
@@ -1863,14 +1865,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </section>
 
 <section class="sect dark" id="about" aria-labelledby="aboutH">
-  <div class="ab-bg" aria-hidden="true"><img src="ph/nasa-14.jpg" alt="" loading="lazy"></div>
+  <div class="ab-bg" aria-hidden="true"></div>
   <div class="sechead" data-spy><div class="in"><h2 class="st" id="aboutH">About</h2><nav class="subs" aria-label="In About"><a href="#bio">Bio</a><a href="#glance">At a glance</a><a href="#story-record">Full record</a><a href="#people">People</a><a href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></nav></div></div>
   <div class="wrap">
     <p class="ab-lead" data-r>Much of my work is driven by <span class="se">curiosity.</span></p>
     <p class="ab-sub" data-r style="--i:1">About how people learn, how discoveries happen, and how images shape the way we understand the world.</p>
     <div class="about">
       <div class="bio" id="bio" data-r style="--i:1">
-        <figure class="ab-fly"><img src="ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="lazy"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor, where I flew several photo missions for Glenn, Oct. 3, 2018</figcaption></figure>
+        <figure class="ab-fly"><img src="ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="eager"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor, where I flew several photo missions for Glenn, Oct. 3, 2018</figcaption></figure>
         <p class="first">I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it.</p>
         <p>At Kent State's University Communications and Marketing, I'm the senior photographer and the person colleagues trust to test AI first. Leadership gave me room to try tools on our real work, so that's where every recommendation starts. When something holds up, I write down how to use it, where a person has to check it, and when to leave it alone. Then I share it one colleague at a time, beginning with the tools that save the most effort. The meeting transcription tool I tested first is now part of a colleague's routine too.</p>
         <p>That work includes an <a href="#story-proof">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="#story-prompt-to-publish">field guide</a> and a <a href="#story-quote-kit">workshop kit</a> on checking AI-generated quotes. In June 2026 I spoke on a panel at the UPAA symposium about how AI is changing the role of photographers and communications teams.</p>
@@ -4456,9 +4458,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </script>
 <script src="../assets/js/contact.js" defer></script>
 <script>
-(function(){var sec=document.getElementById("about"),fig=sec&&sec.querySelector(".ab-fly img");if(!sec||!fig)return;
-function fit(){var h=fig.getBoundingClientRect().bottom-sec.getBoundingClientRect().top;if(h>0){sec.style.setProperty("--abh",Math.round(h)+"px");sec.classList.add("has-bg");}}
-fit();addEventListener("load",fit);addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(sec);})();
+(function(){var sec=document.getElementById("about"),fig=sec&&sec.querySelector(".ab-fly img"),bg=sec&&sec.querySelector(".ab-bg"),hin=sec&&sec.querySelector(".sechead .in");if(!sec||!fig||!bg||!hin)return;
+var IW=1600,IH=1067,H=0,W=0,tick=false;function px(v){return Math.round(v)+"px";}
+function head(){tick=false;if(!H)return;var sr=sec.getBoundingClientRect(),hr=hin.getBoundingClientRect(),dx=sr.left-hr.left,dy=sr.top-hr.top,st=sec.style;
+st.setProperty("--hgX",px(dx));st.setProperty("--hgY",px(dy));st.setProperty("--hiX",px(dx+parseFloat(st.getPropertyValue("--aiX"))));st.setProperty("--hiY",px(dy+parseFloat(st.getPropertyValue("--aiY"))));}
+function fit(){var sr=sec.getBoundingClientRect(),h=fig.getBoundingClientRect().bottom-sr.top;if(!(h>0))return;H=h;W=sr.width;
+var k=Math.max(W/IW,H/IH),iw=IW*k,ih=IH*k,m=matchMedia("(max-width: 760px)").matches,ox=m?.64:.6,oy=m?.6:.62,st=sec.style;
+st.setProperty("--abh",px(H));st.setProperty("--abW",px(W));st.setProperty("--abH",px(H));st.setProperty("--aiW",px(iw));st.setProperty("--aiH",px(ih));st.setProperty("--aiX",px((W-iw)*ox));st.setProperty("--aiY",px((H-ih)*oy));
+st.setProperty("--aimg","url(\""+(fig.currentSrc||fig.src)+"\")");sec.classList.add("has-bg");head();}
+fit();addEventListener("load",fit);addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(sec);
+addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(head);}},{passive:true});
+new MutationObserver(function(){requestAnimationFrame(head);setTimeout(head,500);}).observe(sec.querySelector(".sechead"),{attributes:true,attributeFilter:["class"]});})();
 </script>
 </body>
 </html>
