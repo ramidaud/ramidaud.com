@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Rami Daud (redesign preview)</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root { --col: calc(1320px - 2 * var(--pad)); --bg: #0b0c0e; --surface: #131518; --line: #24272c; --text: #f2f1ec; --muted: #a3a7ae; --soft: #c9ccd1; --accent: #ff5b3a; --gold: #e0b85a;
+:root { color-scheme: only light; --col: calc(1320px - 2 * var(--pad)); --bg: #0b0c0e; --surface: #131518; --line: #24272c; --text: #f2f1ec; --muted: #a3a7ae; --soft: #c9ccd1; --accent: #ff5b3a; --gold: #e0b85a;
   --paper: #f5f5f7; --white: #ffffff; --ink: #1d1d1f; --ink-2: #5d5d63; --hair: #d6d6d9; --accent-ink: #c43a1c; --gold-ink: #7d5c12;
   --display: "Manrope", system-ui, sans-serif; --dw: 600; --dt: -.045em; --dlh: 1; --body: "Manrope", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, "Times New Roman", serif; --read: "Source Serif 4", Charter, Georgia, serif;
   --edge: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; --pad: clamp(20px, 5vw, 72px); --ease: cubic-bezier(.19, 1, .22, 1); }
@@ -1555,8 +1556,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .mark:hover .tip, .mark:focus-visible .tip, .mark.hello .tip { pointer-events: auto; cursor: pointer; }
 .mark { z-index: 2; }
 #proof, #more, #approach { scroll-margin-top: 120px; }
-.sect.light .sechead .subs a, .sect.light .sechead .subs button, #work .sechead .subs button { color: #6b6b70; }
-.sect.light .sechead .subs [aria-current="true"], #work .sechead .subs [aria-selected="true"] { color: var(--ink); }
+.sect.light .sechead .subs a, .sect.light .sechead .subs button { color: #6b6b70; }
+.sect.light .sechead .subs [aria-current="true"], .sect.light .sechead .subs [aria-selected="true"] { color: var(--ink); }
+#work.dark .sechead .subs button { color: #9aa0a8; } #work.dark .sechead .subs [aria-selected="true"] { color: #f2f1ec; }
 .st[tabindex="-1"]:focus { outline: none; }
 .mark .askw { display: none; }
 @media (max-width: 600px) { .mark { width: auto; padding-right: 4px; gap: 7px; grid-auto-flow: column; } .mark .badge { display: none; } .mark .askw { display: inline; font: 600 13px/1 var(--body); color: #c9ccd1; } .nav.onlight .mark .askw { color: #5d5d63; } }
@@ -4048,7 +4050,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   /* work hub: Projects, Photography, Writing (opens on Projects) */
   var WT = ["projects", "photography", "writing"];
   function setTab(id, push) { if (WT.indexOf(id) < 0) return; WT.forEach(function (k) { $("wt-" + k).setAttribute("aria-selected", String(k === id)); $("wp-" + k).hidden = k !== id; });
-    var lt = true; /* Work keeps one light tone across tabs (Dec 1 review) */ $("work").classList.toggle("light", lt); $("work").classList.toggle("dark", !lt); onScroll();
+    var lt = id !== "photography"; /* Projects and Writing light, Photography dark (Rami, Dec 1) */ $("work").classList.toggle("light", lt); $("work").classList.toggle("dark", !lt); onScroll();
     if (id === "photography" && typeof gSync === "function") gSync(); if (push) { try { history.replaceState(null, "", "#work-" + id); } catch (e) {} } }
   WT.forEach(function (k) { $("wt-" + k).addEventListener("click", function () { setTab(k, true); var w = $("work"); if (w.getBoundingClientRect().top < 0) w.scrollIntoView(); }); });
   (function () { var d = $("develop"); if (d) d.addEventListener("click", function () { var on = d.getAttribute("aria-pressed") !== "true"; d.setAttribute("aria-pressed", String(on)); d.setAttribute("aria-label", on ? "Show the photograph" : "Show the drawing"); }); })();
