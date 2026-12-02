@@ -1753,7 +1753,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 /* photo galleries, filmstrip view: a sequenced story across the full width */
 #wp-photography .gstage { order: 2; position: relative; margin-top: 22px; }
 #wp-photography .gcap { display: none !important; }
-.rows.story { --H: clamp(340px, calc(100vh - 360px), 640px); --cap: 46px; --g: 14px; display: flex; flex-wrap: nowrap; align-items: stretch; gap: clamp(36px, 4.5vw, 72px); overflow-x: auto; overflow-y: hidden; margin: 0 calc(50% - 50vw) !important; height: var(--H); scrollbar-width: none; scroll-snap-type: none; }
+.rows.story { --H: clamp(340px, calc(100vh - 360px), 640px); --cap: 46px; --g: 14px; display: flex; flex-wrap: nowrap; align-items: stretch; gap: var(--g); overflow-x: auto; overflow-y: hidden; margin: 0 calc(50% - 50vw) !important; height: var(--H); scrollbar-width: none; scroll-snap-type: none; }
 .rows.story::-webkit-scrollbar { display: none; } .rows.story::after { display: none; }
 .rows.story .sb { flex: none; display: flex; gap: var(--g); height: var(--H); }
 .rows.story .sp { margin: 0; display: flex; flex-direction: column; flex: none; }
@@ -1763,10 +1763,10 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .rows.story figcaption { width: calc(var(--h) * var(--r)); height: var(--cap); padding-top: 10px; box-sizing: border-box; font: 400 12.5px/1.4 var(--body); color: #8a9099; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rows.story .sb-full .sp, .rows.story .sb-pair .sp { --h: calc(var(--H) - var(--cap)); }
 .rows.story .sb-off { flex-direction: column; } .rows.story .sb-off.at-bottom { justify-content: flex-end; } .rows.story .sb-off.at-top { justify-content: flex-start; }
-.rows.story .sb-off .sp { --h: calc((var(--H) - var(--cap)) * .6); }
+.rows.story .sb-off .sp { --h: calc((var(--H) - var(--cap)) * .68); }
 .rows.story .sb-stack { flex-direction: column; justify-content: space-between; }
 .rows.story .sb-stack .sp { --h: calc((var(--H) - 2 * var(--cap) - var(--g)) / 2); }
-.rows.story .sb-note { width: clamp(120px, 12vw, 180px); align-items: flex-end; padding-bottom: var(--cap); box-sizing: border-box; border-left: 1px solid #2a2d33; padding-left: 16px; }
+.rows.story .sb-note { width: clamp(96px, 8vw, 130px); align-items: flex-end; padding: 0 0 var(--cap) 14px; margin-left: 18px; box-sizing: border-box; border-left: 1px solid #2a2d33; }
 .rows.story .sb-note span { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #c9ccd1; }
 #work.light .rows.story .sb-note { border-left-color: var(--hair); } #work.light .rows.story .sb-note span { color: var(--ink); } #work.light .rows.story figcaption { color: #6b6b70; }
 .rows.story.moving { scroll-behavior: auto; }
@@ -1781,7 +1781,16 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-photography .rows:not(.story) ~ .gprog, #wp-photography .rows:not(.story) ~ .gnav { display: none; }
 #wp-photography .gprog i { position: absolute; left: 0; top: 0; bottom: 0; background: #f2f1ec; border-radius: 2px; width: 20%; }
 #work.light #wp-photography .gprog { background: var(--hair); } #work.light #wp-photography .gprog i { background: var(--ink); }
-@media (max-width: 640px) { .rows.story { --H: clamp(300px, 46vh, 420px); --cap: 40px; --g: 10px; gap: 28px; } .rows.story .sb-note { width: 96px; padding-left: 12px; } .rows.story figcaption { font-size: 11.5px; } }
+@media (max-width: 640px) {
+  /* phones: every photo as large as the screen allows, one after another, snapping photo by photo */
+  .rows.story { --H: clamp(380px, 58vh, 540px); --cap: 58px; --g: 8px; --fit: calc(100vw - 40px); align-items: center; scroll-snap-type: x mandatory; scroll-padding-left: 20px; }
+  .rows.story .sb { height: auto; align-self: stretch; align-items: center; }
+  .rows.story .sb-stack, .rows.story .sb-off { flex-direction: row; justify-content: flex-start; }
+  .rows.story .sb .sp { --h: min(calc(var(--H) - var(--cap)), calc(var(--fit) / var(--r))) !important; scroll-snap-align: start; }
+  .rows.story .sb-note { width: 74px; margin-left: 10px; padding-left: 10px; align-self: stretch; align-items: center; }
+  .rows.story .sb-note span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .rows.story figcaption { font-size: 12px; -webkit-line-clamp: 3; }
+}
 @media (prefers-reduced-motion: reduce) { .rows.story .sp img { transition: none; } }
 .proto { display: none !important; }
 </style>
