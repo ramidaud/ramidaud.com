@@ -70,3 +70,5 @@ body.sf a { color: inherit; }
 .sf-ask .badge { position: absolute; right: 2px; bottom: 2px; width: 15px; height: 15px; border-radius: 50%; background: #f2f1ec; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg, #0b0c0e); }
 .sf-ask .badge svg { width: 9px; height: 9px; fill: #0b0c0e; }
 .sf-name { display: inline-flex; align-items: center; min-height: 44px; }
+.sf-ask .askw { display: none; }
+@media (max-width: 600px) { .sf-ask { width: auto; grid-auto-flow: column; gap: 6px; padding-right: 2px; } .sf-ask { text-decoration: none; } .sf-ask .badge { display: none; } .sf-ask .askw { display: inline; font: 600 13px/1 var(--sans, inherit); color: #c9ccd1; } }
