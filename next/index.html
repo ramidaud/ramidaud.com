@@ -1775,7 +1775,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   .rows.story { --H: clamp(380px, 58vh, 540px); --cap: 58px; --g: 8px; --fit: calc(100vw - 40px); align-items: center; scroll-snap-type: x mandatory; scroll-padding-left: 20px; }
   .rows.story .sb { height: auto; align-self: stretch; align-items: center; }
   .rows.story .sb-stack, .rows.story .sb-off { flex-direction: row; justify-content: flex-start; }
-  .rows.story .sb .sp { --h: min(calc(var(--H) - var(--cap)), calc(var(--fit) / var(--r))) !important; scroll-snap-align: start; }
+  .rows.story .sb .sp { --h: min(calc(var(--H) - var(--cap)), calc((var(--fit) - 12px) / var(--r) + 12px)) !important; scroll-snap-align: start; }
   .rows.story .sb-note { width: 74px; margin-left: 10px; padding-left: 10px; align-self: stretch; align-items: center; }
   .rows.story .sb-note span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
   .rows.story figcaption { font-size: 12px; -webkit-line-clamp: 3; }
@@ -1788,6 +1788,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .rows.story .sb-note span { display: block; }
 @media (max-width: 640px) { .rows.story { scroll-snap-type: x mandatory; scroll-padding-left: 0; } .rows.story .sb .sp { scroll-snap-align: center !important; } }
 @media (prefers-reduced-motion: reduce) { .rows.story .sb, .rows.story .sp { transform: none !important; opacity: 1 !important; } }
+
+/* story photos as prints: a white border around each photo, the photo itself never cropped */
+.rows.story { --pb: clamp(6px, .65vw, 11px); }
+.rows.story .sp button { box-sizing: border-box; border: var(--pb) solid #f4f3ee !important; border-radius: 2px !important; background: #f4f3ee !important; width: calc((var(--h) - 2 * var(--pb)) * var(--r) + 2 * var(--pb)) !important; aspect-ratio: auto !important; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+.rows.story .sp img { border-radius: 0; }
+.rows.story figcaption { width: calc((var(--h) - 2 * var(--pb)) * var(--r) + 2 * var(--pb)); }
+#work.light .rows.story .sp button { box-shadow: 0 4px 14px rgba(20,22,28,.14); }
+@media (max-width: 640px) { .rows.story { --pb: 6px; } }
 </style>
 </head>
 <body>
