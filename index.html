@@ -1659,11 +1659,24 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #proof.split .pl .row { justify-content: flex-start; margin: 0; }
 #proof.split .pl .gate { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 6px 0 0; }
 #proof.split #pfd { margin: 0; }
-#proof.split .pgrid { grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); }
+#proof.split .pgrid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 #proof.split .pf-main { grid-template-columns: minmax(0, 1fr); }
 #proof.split .pf-side { border-left: 0; border-top: 1px solid var(--pl); }
-@media (max-width: 900px) { #proof.split .pgrid { grid-template-columns: 1fr; gap: 28px; } #proof.split .pl { display: contents; } #proof.split .pl > * { order: -1; } #proof.split .pl > .gate { order: 1; grid-template-columns: 1fr 1fr; } }
+#proof.split { padding-top: clamp(64px, 7vw, 112px); }
+#proof.split .pl { top: calc(64px + clamp(104px, 12vw, 164px) + 24px); padding: clamp(28px, 3vw, 44px); border-radius: 22px; background: #ececef; }
+#proof.split .pl .gate > div { background: #f7f7f9; }
+/* both halves slide in */
+#proof.split .pgrid > #pfd, #proof.split .pgrid > .pl { transition: transform 1s var(--ease), opacity .9s var(--ease); }
+#proof.split .pgrid:not(.inview) > #pfd { opacity: 0; transform: translateX(-56px); }
+#proof.split .pgrid:not(.inview) > .pl { opacity: 0; transform: translateX(56px); }
+#proof.split .pgrid > .pl { transition-delay: .12s; }
+#proof.split .pl [data-r] { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { #proof.split .pgrid > #pfd, #proof.split .pgrid > .pl { transition: none; opacity: 1 !important; transform: none !important; } }
+@media (max-width: 900px) { #proof.split .pgrid { grid-template-columns: 1fr; gap: 24px; } #proof.split .pl { position: static; order: -1; } #proof.split .pl .gate { grid-template-columns: 1fr 1fr; }
+  #proof.split .pgrid:not(.inview) > #pfd { transform: translateY(32px); } #proof.split .pgrid:not(.inview) > .pl { transform: translateY(32px); } }
 @media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
+.sechead .in { position: relative; } .sechead:not(.stuck) .in::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 36px; background: linear-gradient(var(--sbg, transparent), transparent); pointer-events: none; }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -4287,6 +4300,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("load", function () { if (!done) go(); }, { once: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) go(); });
     setTimeout(stop, 2500); }
   window.addEventListener("hashchange", fromHash);
+  (function () { var pg = document.querySelector("#proof .pgrid"); if (!pg) return; if (!("IntersectionObserver" in window)) { pg.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pg.classList.add("inview"); io.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }); io.observe(pg); setTimeout(function () { if (pg.getBoundingClientRect().top < innerHeight) pg.classList.add("inview"); }, 1200); })();
   $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
   /* remember where a story was opened from, so its back link, Escape and Back return there */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#story-"]'); if (!a || storyOn || !mainEl.contains(a)) return;
