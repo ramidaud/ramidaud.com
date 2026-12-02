@@ -1833,6 +1833,24 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-photography .gstage .gprog { margin: 18px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 0; }
 #wp-photography .gstage .rows:not(.story) { margin: 0 max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) !important; }
 @media (max-width: 760px) { #wp-photography .gtop { position: relative; top: auto; margin-top: 46px; } #gtabs button { padding: 0 14px !important; font-size: 15px !important; min-height: 42px !important; } }
+
+/* Motion follows Photography: folder tabs on top of a dark panel, the description in a bar underneath.
+   The reel runs the full width of the window, 16:9, capped at the visible height (black bars at the sides on very wide screens, never cropped). */
+#wp-motion:not([hidden]) { display: flex; flex-direction: column; }
+#wp-motion .gtop { position: sticky; top: 112px; z-index: 6; margin: 26px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%); background: var(--sbg, #18191c); }
+#mtabs { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 0 0 -2px; align-items: flex-end; border: 0; }
+#mtabs button { flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 10px 10px 0 0; background: transparent; color: #9aa0a8; font: 500 16px/1 var(--body); cursor: pointer; box-shadow: none; }
+#mtabs button sup { margin-left: 6px; font: 500 11px/1 var(--mono); color: #8a9099; }
+#mtabs button[aria-selected="true"] { background: #0e0f11; color: #f2f1ec; }
+#wp-motion .mstage { margin: 0 calc(50% - 50vw); padding: 0; background: #0e0f11; }
+#wp-motion .mstrip { display: block; overflow: visible; margin: 0; padding: 0; }
+#wp-motion .mreel { width: 100%; height: min(56.25vw, calc(100vh - 210px)); height: min(56.25vw, calc(100svh - 210px)); min-height: 220px; aspect-ratio: auto; border-radius: 0; background: #000; }
+#wp-motion .mreel video { object-fit: contain; }
+#wp-motion .mreel .mcap { left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 26px; }
+#wp-motion .mreel .mrc { right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 20px; }
+#wp-motion .gbar { margin-top: 0; border-bottom: 0; padding-top: 16px; }
+#wp-motion .gbar .gdesc { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 760px; font: 400 clamp(17px, 1.5vw, 21px)/1.45 var(--body); color: var(--text); }
+@media (max-width: 760px) { #wp-motion .gtop { position: relative; top: auto; margin-top: 46px; } #mtabs button { padding: 0 14px; font-size: 15px; min-height: 42px; } #wp-motion .mreel { height: calc(100vw * 9 / 16); } #wp-motion .gbar .gdesc { width: 100%; font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -1972,9 +1990,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
-      <div class="gbar"><div class="gtabs"><span class="gl">Video and motion</span></div><div class="gctl"><span class="mono gcount">1 film</span></div></div>
-      <p class="gdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p>
-      <div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" poster="../assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div>
+      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Films"><button type="button" role="tab" aria-selected="true" aria-controls="reel">Reel<sup>0:38</sup></button></div></div>
+      <div class="gstage mstage"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" poster="../assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
+      <div class="gbar"><p class="gdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p><div class="gctl"><span class="mono gcount">1 film</span></div></div>
     </div>
     <div id="wp-writing" role="tabpanel" aria-labelledby="wt-writing" hidden>
       <div class="gbar"><div class="gtabs" id="wsets" role="group" aria-label="Writing series"></div><div class="gctl"><span class="mono gcount" id="wCount"></span></div></div>
