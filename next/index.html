@@ -1781,6 +1781,13 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   .rows.story figcaption { font-size: 12px; -webkit-line-clamp: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .rows.story .sp img { transition: none; } }
+
+/* story arc */
+.rows.story { position: relative; align-items: center; }
+.rows.story .sb, .rows.story .sp { transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
+.rows.story .sb-note span { display: block; }
+@media (max-width: 640px) { .rows.story { scroll-snap-type: x mandatory; scroll-padding-left: 0; } .rows.story .sb .sp { scroll-snap-align: center !important; } }
+@media (prefers-reduced-motion: reduce) { .rows.story .sb, .rows.story .sp { transform: none !important; opacity: 1 !important; } }
 </style>
 </head>
 <body>
@@ -4436,28 +4443,42 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function isStory() { return rows.classList.contains("story"); }
   ["pointerdown","wheel","touchstart","keydown"].forEach(function (t) { rows.addEventListener(t, function () { gUser = true; }, { passive: true }); });
   function gEdge() { var t = $("gtabs"); return t ? Math.max(0, t.getBoundingClientRect().left - rows.getBoundingClientRect().left) : 24; }
+  /* story view: spreads ride a shallow arc. The one nearest the middle of the window is full size and level;
+     the others shrink, drop and tilt as they move away, and close up so they still touch their neighbours. */
+  var gU = [], gFxOn = false;
+  function gUnits() { var mob = matchMedia("(max-width: 640px)").matches;
+    gU = Array.prototype.map.call(mob ? rows.querySelectorAll(".sp, .sb-note") : rows.children, function (el) { var x = 0; for (var e = el; e && e !== rows; e = e.offsetParent) x += e.offsetLeft; return { el: el, x: x, w: el.offsetWidth }; }); }
+  function gFx() { gFxOn = false; if (!isStory() || reduce || !gU.length) return;
+    var cw = rows.clientWidth, mid = rows.scrollLeft + cw / 2, n = gU.length, sc = [], c = 0, cd = 1e9, i;
+    for (i = 0; i < n; i++) { var u = gU[i], d = (u.x + u.w / 2 - mid) / (cw * .62); u.d = d; var a = Math.min(1, Math.abs(d)); sc[i] = 1 - .2 * Math.pow(a, 1.15); var ad = Math.abs(u.x + u.w / 2 - mid); if (ad < cd) { cd = ad; c = i; } }
+    var sh = []; sh[c] = 0;
+    for (i = c + 1; i < n; i++) sh[i] = sh[i - 1] - ((1 - sc[i - 1]) * gU[i - 1].w / 2 + (1 - sc[i]) * gU[i].w / 2);
+    for (i = c - 1; i >= 0; i--) sh[i] = sh[i + 1] + ((1 - sc[i + 1]) * gU[i + 1].w / 2 + (1 - sc[i]) * gU[i].w / 2);
+    var H = rows.clientHeight;
+    for (i = 0; i < n; i++) { var dd = Math.max(-1.6, Math.min(1.6, gU[i].d)), th = dd * .42, y = H * .5 * (1 - Math.cos(th)), r = dd * (gU.length && gU[0].el.classList.contains("sp") ? 1.6 : 2);
+      gU[i].el.style.transform = "translate3d(" + sh[i].toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + sc[i].toFixed(4) + ")";
+      gU[i].el.style.opacity = (1 - .28 * Math.min(1, Math.abs(gU[i].d))).toFixed(3); } }
+  function gFxReq() { if (!gFxOn) { gFxOn = true; requestAnimationFrame(gFx); } }
   function gPad() { var kids = rows.children, n = kids.length; if (!isStory() || !n) { rows.style.removeProperty("padding-left"); rows.style.removeProperty("padding-right"); return; }
-    var e = gEdge(), last = kids[n - 1].getBoundingClientRect().width;
-    rows.style.setProperty("padding-left", e + "px", "important"); rows.style.setProperty("padding-right", Math.max(e, rows.clientWidth - last - e) + "px", "important"); }
+    var cw = rows.clientWidth, mob = matchMedia("(max-width: 640px)").matches, ps = mob ? rows.querySelectorAll(".sp") : null, f = mob && ps.length ? ps[0].offsetWidth : kids[0].offsetWidth, z = mob && ps.length ? ps[ps.length - 1].offsetWidth : kids[n - 1].offsetWidth;
+    rows.style.setProperty("padding-left", Math.max(0, (cw - f) / 2) + "px", "important"); rows.style.setProperty("padding-right", Math.max(0, (cw - z) / 2) + "px", "important"); }
   function gProg() { var g = $("gprog"); if (!g) return; var max = rows.scrollWidth - rows.clientWidth, f = max > 0 ? rows.scrollLeft / max : 0, v = rows.clientWidth / Math.max(1, rows.scrollWidth);
     g.firstChild.style.width = (v * 100).toFixed(2) + "%"; g.firstChild.style.transform = "translateX(" + (f * (1 / Math.max(v, .0001) - 1) * 100).toFixed(2) + "%)"; }
   function gFocus() { gTick = false; var kids = rows.children, n = kids.length; if (!n) return;
     if (!isStory()) { gOn = -1; gCount.textContent = n + " photographs"; return; }
-    var x = rows.getBoundingClientRect().left + gEdge(), best = 0, bd = 1e9;
-    for (var i = 0; i < n; i++) { var d = Math.abs(kids[i].getBoundingClientRect().left - x); if (d < bd) { bd = d; best = i; } }
+    var mid = rows.scrollLeft + rows.clientWidth / 2, best = 0, bd = 1e9;
+    for (var i = 0; i < n; i++) { var d = Math.abs(kids[i].offsetLeft + kids[i].offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
     if (gGo > -1) best = gGo; gOn = best;
-    var ns = []; for (var k = 0; k <= best; k++) Array.prototype.forEach.call(kids[k].querySelectorAll("button"), function (b) { ns.push(b._n); });
-    var shown = Array.prototype.map.call(kids[best].querySelectorAll("button"), function (b) { return b._n + 1; });
-    var hi = shown.length ? Math.max.apply(null, shown) : (ns.length ? Math.max.apply(null, ns) + 1 : 0);
-    gCount.textContent = pad2(Math.max(1, ns.length)) + " / " + pad2(cur.p.length);
-    gP.disabled = rows.scrollLeft < 4; gN.disabled = rows.scrollLeft > rows.scrollWidth - rows.clientWidth - 4; gProg(); }
-  function gSync() { gProg(); clearTimeout(gEnd); gEnd = setTimeout(function () { gGo = -1; rows.classList.remove("moving"); if (gUser) { gUser = false; gTick = false; gFocus(); gKeep = gOn < 0 ? 0 : gOn; } if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }, 140); if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }
-  function gCentre(i, smooth) { var k = rows.children[i]; if (!k) return; var x = rows.scrollLeft + k.getBoundingClientRect().left - rows.getBoundingClientRect().left - gEdge();
+    var cnt = 0; for (var k = 0; k <= best; k++) cnt += kids[k].querySelectorAll("button").length;
+    gCount.textContent = pad2(Math.max(1, cnt)) + " / " + pad2(cur.p.length);
+    gP.disabled = best <= 0; gN.disabled = best >= n - 1; gProg(); }
+  function gSync() { gProg(); gFxReq(); clearTimeout(gEnd); gEnd = setTimeout(function () { gGo = -1; rows.classList.remove("moving"); if (gUser) { gUser = false; gTick = false; gFocus(); gKeep = gOn < 0 ? 0 : gOn; } if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }, 140); if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }
+  function gCentre(i, smooth) { var k = rows.children[i]; if (!k) return; var x = k.offsetLeft + k.offsetWidth / 2 - rows.clientWidth / 2;
     rows.scrollTo({ left: Math.max(0, Math.min(x, rows.scrollWidth - rows.clientWidth)), behavior: smooth && !reduce ? "smooth" : "auto" }); }
   function gMove(d) { var n = rows.children.length; if (!n) return; var base = gGo > -1 ? gGo : (gOn < 0 ? 0 : gOn), i = base + d;
-    while (i > 0 && i < n - 1 && rows.children[i].classList.contains("sb-note") && d < 0) i += d;
+    while (i > 0 && i < n - 1 && rows.children[i].classList.contains("sb-note")) i += d;
     i = Math.min(n - 1, Math.max(0, i)); gGo = i; gKeep = i; rows.classList.add("moving"); gCentre(i, true); gFocus(); }
-  function gLayout() { gPad(); if (isStory()) { gGo = gKeep; gCentre(gKeep, false); gFocus(); } gSync(); }
+  function gLayout() { Array.prototype.forEach.call(rows.querySelectorAll(".sb, .sp"), function (el) { el.style.transform = ""; el.style.opacity = ""; }); gPad(); gUnits(); if (isStory()) { if (!gKeep && rows.children[0] && rows.children[0].classList.contains("sb-note")) gKeep = 1; gGo = gKeep; gCentre(gKeep, false); gFocus(); } gSync(); gFx(); }
   (function () { var nav = $("gnav"), st = $("gstage"); if (nav && st) st.insertBefore(nav, $("gprog")); })();
   rows.addEventListener("keydown", function (e) { if (!isStory()) return; if (e.key === "ArrowRight") { e.preventDefault(); gMove(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); gMove(-1); } });
   gP.addEventListener("click", function () { gMove(-1); }); gN.addEventListener("click", function () { gMove(1); });
