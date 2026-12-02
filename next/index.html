@@ -1704,6 +1704,16 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .rows.strip > :first-child { margin-left: 0 !important; }
 @media (max-width: 760px) { .rows.strip { scroll-snap-type: x mandatory; } }
 @media (prefers-reduced-motion: reduce) { .rows.strip button { transition: none; } }
+
+/* photo galleries: controls live in a bar under the photos that rises from the bottom of the window and settles at the bottom of the card */
+#wp-photography:not([hidden]) { display: flex; flex-direction: column; }
+#wp-photography .gdesc { order: 1; } #wp-photography .rows { order: 2; } #wp-photography .gcap { order: 3; }
+#wp-photography .gbar { order: 4; position: sticky !important; top: auto !important; bottom: 0; z-index: 15; margin: 14px calc(50% - 50vw) 0 !important; padding: 10px calc(50vw - 50%) calc(10px + env(safe-area-inset-bottom)) !important; border-bottom: 0 !important; background: var(--sbg, #18191c) !important; box-shadow: 0 -1px 0 var(--line) !important; transform: translateY(110%); opacity: 0; transition: transform .5s var(--ease), opacity .35s; }
+#work.light #wp-photography .gbar { box-shadow: 0 -1px 0 var(--hair) !important; }
+#wp-photography .gbar.up { transform: none; opacity: 1; }
+#wp-photography .gbar .gtabs { border-bottom: 0 !important; }
+@media (max-width: 640px) { #wp-photography .gbar { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { #wp-photography .gbar { transition: none; } }
 </style>
 </head>
 <body>
@@ -4469,6 +4479,12 @@ st.setProperty("--aimg","url(\""+(fig.currentSrc||fig.src)+"\")");sec.classList.
 fit();addEventListener("load",fit);addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(sec);
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(head);}},{passive:true});
 new MutationObserver(function(){requestAnimationFrame(head);setTimeout(head,500);}).observe(sec.querySelector(".sechead"),{attributes:true,attributeFilter:["class"]});})();
+</script>
+<script>
+(function(){var bar=document.querySelector("#wp-photography .gbar"),rows=document.getElementById("rows");if(!bar||!rows)return;
+if(!("IntersectionObserver" in window)){bar.classList.add("up");return;}
+new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle("up",e.isIntersecting);});},{rootMargin:"0px 0px -8% 0px",threshold:0.15}).observe(rows);
+document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.classList.add("up");});})();
 </script>
 </body>
 </html>
