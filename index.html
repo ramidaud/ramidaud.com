@@ -1579,6 +1579,18 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .mph { flex: none; width: min(84vw, calc(min(62vh, 580px) * 16 / 9)); aspect-ratio: 16 / 9; scroll-snap-align: start; border: 1px dashed #3a3f46; border-radius: 14px; background: #131518; display: grid; place-content: center; justify-items: center; gap: 14px; color: #9aa0a8; }
 .mph svg { width: 44px; height: 44px; fill: #3a3f46; } .mph .mono { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .mph:first-child { border-style: solid; border-color: #2c3036; }
+.mreel { flex: none; position: relative; width: min(84vw, calc(min(62vh, 580px) * 16 / 9)); aspect-ratio: 16 / 9; scroll-snap-align: start; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #131518; cursor: pointer; color: #f2f1ec; text-align: left; }
+.mreel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.19, 1, .22, 1); }
+.mreel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 6, 7, 0) 45%, rgba(5, 6, 7, .72)); }
+.mreel .mplay { position: absolute; left: 50%; top: 50%; z-index: 1; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(12, 13, 15, .62); border: 1px solid rgba(242, 241, 236, .55); display: grid; place-items: center; backdrop-filter: blur(6px); transition: transform .3s, background .3s; }
+.mreel .mplay svg { width: 30px; height: 30px; fill: #f2f1ec; margin-left: 4px; }
+.mreel .mcap { position: absolute; left: 22px; right: 22px; bottom: 18px; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mreel .mcap b { font: 600 clamp(17px, 1.6vw, 21px)/1.2 var(--body); } .mreel .mcap .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #c9ccd2; }
+.mreel:hover .mplay, .mreel:focus-visible .mplay { transform: scale(1.08); background: rgba(12, 13, 15, .8); } .mreel:focus-visible { outline: 2px solid #f2f1ec; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .mreel img, .mreel .mplay { transition: none; } }
+.box video { max-width: 100%; max-height: 100%; display: block; border-radius: 6px; background: #000; }
+.box figure video { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.box[data-mode="video"] #boxP, .box[data-mode="video"] #boxN2 { visibility: hidden; } .box .cl { z-index: 3; }
 /* Opening, type first (Rami, Dec 1): no image, one headline, one button */
 .intro.typefirst { height: auto; }
 .intro.typefirst .pin { position: relative; height: auto; min-height: 92vh; min-height: 92svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: center; padding-top: 96px; padding-bottom: 8vh; overflow: visible; }
@@ -1966,9 +1978,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
-      <div class="gbar"><div class="gtabs"><span class="gl">Video and motion</span></div><div class="gctl"><span class="mono gcount">In the edit</span></div></div>
-      <p class="gdesc">Twenty years of photo and video, being cut into one reel. It will play here soon.</p>
-      <div class="mstrip"><div class="mph" role="img" aria-label="Placeholder for a video still to come"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="mono">Sizzle reel · in the edit</span></div><div class="mph" role="img" aria-label="Placeholder for a video still to come"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="mono">Clip · to come</span></div><div class="mph" role="img" aria-label="Placeholder for a video still to come"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="mono">Clip · to come</span></div></div>
+      <div class="gbar"><div class="gtabs"><span class="gl">Video and motion</span></div><div class="gctl"><span class="mono gcount">1 film</span></div></div>
+      <p class="gdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.</p>
+      <div class="mstrip"><button type="button" class="mreel" id="reelOpen" aria-label="Play the reel: work since 2015, NASA Glenn, the night sky and Kent State, 38 seconds"><img src="assets/motion/sizzle-2026-poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"><span class="mplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38 · sound on</span></span></button></div>
     </div>
     <div id="wp-writing" role="tabpanel" aria-labelledby="wt-writing" hidden>
       <div class="gbar"><div class="gtabs" id="wsets" role="group" aria-label="Writing series"></div><div class="gctl"><span class="mono gcount" id="wCount"></span></div></div>
@@ -4174,7 +4186,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
 <div class="box" id="box" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
   <button class="cl" id="boxX" type="button" aria-label="Close">×</button>
-  <figure><img id="boxI" alt=""></figure>
+  <figure><img id="boxI" alt=""><video id="boxV" controls playsinline preload="none" hidden></video></figure>
   <div class="bar"><button id="boxP" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><p id="boxC"></p><span class="mono" id="boxN"></span><button id="boxN2" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
 
@@ -4568,11 +4580,23 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function openBox(n) { setBox(n); if (box.hidden) try { history.pushState({ box: 1 }, "", location.href); } catch (e) {} box.hidden = false; document.documentElement.style.overflow = "hidden"; $("boxX").focus(); }
   box.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var f = Array.prototype.filter.call(box.querySelectorAll("button, a[href]"), function (el) { return el.offsetParent && !el.disabled; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
   addEventListener("popstate", function () { if (!box.hidden) closeBox(true); });
-  function closeBox(fromPop) { if (box.hidden) return; if (fromPop !== true && history.state && history.state.box) { history.back(); return; } box.hidden = true; document.documentElement.style.overflow = ""; if (from) from.focus(); }
+  function closeBox(fromPop) { if (box.hidden) return; if (fromPop !== true && history.state && history.state.box) { history.back(); return; } endReel(); box.hidden = true; document.documentElement.style.overflow = ""; if (from) from.focus(); }
+
+  /* Motion: the reel plays in the same full-screen viewer as the photographs. Nothing loads until someone presses play. */
+  var boxV = $("boxV");
+  function endReel() { if (box.dataset.mode !== "video") return; try { boxV.pause(); } catch (e) {} boxV.removeAttribute("src"); boxV.load(); boxV.hidden = true; boxI.hidden = false; delete box.dataset.mode; box.setAttribute("aria-label", "Photograph"); }
+  function openReel(btn) { from = btn; box.dataset.mode = "video"; box.setAttribute("aria-label", "Video"); boxI.hidden = true; boxI.removeAttribute("src");
+    var small = Math.min(screen.width, screen.height) < 760 || (navigator.connection && navigator.connection.saveData);
+    boxV.poster = "assets/motion/sizzle-2026-poster.jpg"; boxV.src = small ? "assets/motion/sizzle-2026-720.mp4" : "assets/motion/sizzle-2026-1080.mp4";
+    boxV.setAttribute("aria-label", "Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI.");
+    boxV.hidden = false; boxC.textContent = "Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI."; boxN.textContent = "0:38";
+    if (box.hidden) try { history.pushState({ box: 1 }, "", location.href); } catch (e) {} box.hidden = false; document.documentElement.style.overflow = "hidden";
+    var pl = boxV.play(); if (pl && pl.catch) pl.catch(function () {}); boxV.focus(); }
+  if ($("reelOpen")) $("reelOpen").addEventListener("click", function () { openReel(this); });
   $("boxX").addEventListener("click", closeBox); function gStep(d) { var o = isStory() && cur._ord; if (!o || o.indexOf(at) < 0) return at + d; return o[(o.indexOf(at) + d + o.length) % o.length]; }
   $("boxP").addEventListener("click", function () { setBox(gStep(-1), -1); }); $("boxN2").addEventListener("click", function () { setBox(gStep(1), 1); });
   box.addEventListener("click", function (e) { if (e.target === box || e.target.tagName === "FIGURE") closeBox(); });
-  document.addEventListener("keydown", function (e) { if (box.hidden) return; if (e.key === "Escape") closeBox(); else if (e.key === "ArrowRight") setBox(gStep(1), 1); else if (e.key === "ArrowLeft") setBox(gStep(-1), -1); });
+  document.addEventListener("keydown", function (e) { if (box.hidden) return; if (e.key === "Escape") closeBox(); else if (box.dataset.mode === "video") return; else if (e.key === "ArrowRight") setBox(gStep(1), 1); else if (e.key === "ArrowLeft") setBox(gStep(-1), -1); });
 
   /* Pixel: scripted answers only, in a small window */
   var S = "https://ramidaud.com/";
