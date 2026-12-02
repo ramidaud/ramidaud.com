@@ -1393,7 +1393,8 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)
 .ftx-parts a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .ftx-media { background: #16140f; padding: clamp(28px, 4vw, 56px) 0; }
 .ftx-media figure { margin: 0; }
-.ftx-reel { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #000; }
+.ftx-reel { display: block; width: min(100%, calc(78svh * 4 / 5), 620px); aspect-ratio: 4 / 5; height: auto; object-fit: contain; margin: 0 auto; border-radius: 14px; background: #000; }
+.ftx-media figure:has(.ftx-reel) figcaption { text-align: center; } .ftx-media .ftx-col:has(.ftx-reel) .ftx-media-row { justify-content: center; }
 .ftx-media figcaption { margin-top: 10px; font: 400 11.5px/1.5 var(--mono); letter-spacing: .04em; color: #b9b09d; }
 .ftx-media-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .ftx-light { --ink: #1d1d1f; --ink-2: #5d5d63; --rule: #d6d6d9; background: var(--paper); color: var(--ink); padding: clamp(64px, 8vw, 112px) 0 0; }
