@@ -1924,6 +1924,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #mp-splat.lite .xc-full { display: none; }
 #mp-splat.lite .xc-lite { display: inline; }
 .xc-more { font: inherit; color: var(--text); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+
+/* Proof mark in the text card, in place of the word (Rami, Dec 2) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#proofH.pfh-logo { line-height: 0; margin: 0; }
+.logo.inl { display: block; margin: 0; width: clamp(170px, 15vw, 230px); aspect-ratio: 270 / 124; background: none; border-radius: 0; overflow: visible; }
+.logo.inl svg { width: 100%; height: 100%; overflow: visible; }
+.logo.inl .pl-b:not(.k), .logo.inl .word { fill: #1d1d1f; }
+@media (prefers-reduced-motion: reduce) { .logo.inl .pl { animation: none; } }
 </style>
 </head>
 <body>
@@ -1983,7 +1991,13 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
             <div class="act"><button type="button" id="pfAccept">Accept</button></div>
             <div class="wx" id="pfWrite"></div>
           </div>
-          <div class="logo rev" id="logo" aria-hidden="true"><svg viewBox="0 0 640 300" aria-hidden="true">
+          
+        </div>
+        <figcaption class="mono">A working stand-in for the Proof app, with sample captions. It drafts on its own. Nothing is written until you press Accept.</figcaption>
+      </figure>
+    <div class="pl">
+      <span class="mono k" data-r>AI in practice · Case study · Team test</span>
+      <h2 id="proofH" class="pfh pfh-logo" data-r><span class="sr-only">Proof</span><span class="logo inl" id="logo" aria-hidden="true"><svg viewBox="124 44 270 124" aria-hidden="true" focusable="false">
           <g transform="translate(129.5 84) scale(1.6)">
             <g class="pl lock">
               <g transform="translate(0 -3.692) scale(3.6923)">
@@ -2004,14 +2018,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
               </g>
             </g>
           </g>
-          <text class="pl t" x="320" y="232">You approve every word.</text>
-        </svg></div>
-        </div>
-        <figcaption class="mono">A working stand-in for the Proof app, with sample captions. It drafts on its own. Nothing is written until you press Accept.</figcaption>
-      </figure>
-    <div class="pl">
-      <span class="mono k" data-r>AI in practice · Case study · Team test</span>
-      <h2 id="proofH" class="pfh" data-r>Proof</h2>
+        </svg></span></h2>
       <p class="line" data-r style="--i:2">A Mac app that drafts captions, alt text and keywords. It writes nothing until a person accepts.</p>
       <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
       <div class="gate">
@@ -4460,12 +4467,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     acc.addEventListener("click", function () { accept(false); });
     $("pfNext").addEventListener("click", function () { show((at + 1) % P.length, running); }); $("pfPrev").addEventListener("click", function () { show((at + P.length - 1) % P.length, running); });
     tally(); show(0, false);
-    if (reduce || !("IntersectionObserver" in window)) { intro.classList.add("out"); return; }
+    if (reduce || !("IntersectionObserver" in window)) { intro.classList.add("go"); show(0, false); return; }
     new IntersectionObserver(function (es) { es.forEach(function (e) { running = e.isIntersecting;
       if (!running) { stop(); return; }
-      if (!seen) { seen = true; intro.classList.add("go"); later(function () { intro.classList.add("out"); show(0, running); }, 3900); }
-      else if (!intro.classList.contains("out")) { intro.classList.add("out"); show(at, true); }
+      if (!seen) { seen = true; show(0, running); }
       else if (done[at]) later(next, 900); else show(at, true); }); }, { threshold: 0.35 }).observe($("pfd"));
+    /* The Proof mark animates in its own card, beside the demo, once it comes into view (Rami, Dec 2) */
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { intro.classList.add("go"); o.disconnect(); } }, { threshold: 0.6 }).observe(intro);
   })();
 
   /* work hub: Projects, Photography, Writing (opens on Projects) */
