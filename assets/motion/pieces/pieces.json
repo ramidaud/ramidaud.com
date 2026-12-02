@@ -1,8 +1,68 @@
 [
- {"id":"5-ways","title":"5 Ways We're Getting Back to the Moon","src":"assets/motion/pieces/5-ways-igtv-vertical-720.mp4","poster":"assets/motion/pieces/5-ways-igtv-vertical-poster.jpg","w":720,"h":1280,"duration":"6:03","caption":"5 Ways We're Getting Back to the Moon. I made this for NASA's Instagram as a beta tester for IGTV. I shot the original footage, then wove in archival footage and 3D renders by my Glenn colleagues to tell why we're going back, and why it mattered to me.","caption_status":"approved"},
- {"id":"makers-tokars","title":"Makers: Roger Tokars","src":"assets/motion/pieces/makers-tokars-1080.mp4","poster":"assets/motion/pieces/makers-tokars-poster.jpg","w":1920,"h":1080,"duration":"0:59","caption":"DRAFT","caption_status":"needs Rami"},
- {"id":"tank6","title":"Tank 6","src":"assets/motion/pieces/tank6-1080.mp4","poster":"assets/motion/pieces/tank6-poster.jpg","w":1920,"h":1080,"duration":"0:50","caption":"DRAFT","caption_status":"needs Rami"},
- {"id":"orion-aa2","title":"Orion AA-2 arrival, time-lapse","src":"assets/motion/pieces/orion-aa2-timelapse-1080.mp4","poster":"assets/motion/pieces/orion-aa2-timelapse-poster.jpg","w":1920,"h":1080,"duration":"2:17","caption":"DRAFT","caption_status":"needs Rami"},
- {"id":"thank-a-teacher","title":"Thank a Teacher","src":"assets/motion/pieces/thank-a-teacher-1080.mp4","poster":"assets/motion/pieces/thank-a-teacher-poster.jpg","w":1920,"h":1080,"duration":"2:12","caption":"DRAFT","caption_status":"needs Rami"},
- {"id":"greenbank","title":"Supermoon over Green Bank","src":"assets/motion/pieces/greenbank-supermoon-1080.mp4","poster":"assets/motion/pieces/greenbank-supermoon-poster.jpg","w":1920,"h":1080,"duration":"0:57","caption":"DRAFT","caption_status":"needs Rami"}
+  {
+    "id": "5-ways",
+    "title": "5 Ways We're Getting Back to the Moon",
+    "src": "assets/motion/pieces/5-ways-igtv-vertical-720.mp4",
+    "poster": "assets/motion/pieces/5-ways-igtv-vertical-poster.jpg",
+    "w": 720,
+    "h": 1280,
+    "duration": "6:03",
+    "caption": "5 Ways We're Getting Back to the Moon. I made this for NASA's Instagram as a beta tester for IGTV. I shot the original footage, then wove in archival footage and 3D renders by my Glenn colleagues to tell why we're going back, and why it mattered to me.",
+    "caption_status": "approved"
+  },
+  {
+    "id": "makers-tokars",
+    "title": "Makers: Roger Tokars",
+    "src": "assets/motion/pieces/makers-tokars-1080.mp4",
+    "poster": "assets/motion/pieces/makers-tokars-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "0:59",
+    "caption": "An episode of Makers, NASA Glenn's series on the people behind the work. This one follows Roger Tokars.",
+    "caption_status": "approved"
+  },
+  {
+    "id": "tank6",
+    "title": "Tank 6",
+    "src": "assets/motion/pieces/tank6-1080.mp4",
+    "poster": "assets/motion/pieces/tank6-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "0:50",
+    "caption": "Getting a NASA Glenn vacuum chamber ready to test the HERMeS Hall thruster, an electric propulsion system for deep space.",
+    "caption_status": "approved"
+  },
+  {
+    "id": "orion-aa2",
+    "title": "Orion AA-2 arrival, time-lapse",
+    "src": "assets/motion/pieces/orion-aa2-timelapse-1080.mp4",
+    "poster": "assets/motion/pieces/orion-aa2-timelapse-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "2:17",
+    "caption": "Orion's Ascent Abort-2 test article arriving for testing, as a time-lapse.",
+    "caption_status": "approved"
+  },
+  {
+    "id": "thank-a-teacher",
+    "title": "Thank a Teacher",
+    "src": "assets/motion/pieces/thank-a-teacher-1080.mp4",
+    "poster": "assets/motion/pieces/thank-a-teacher-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "2:12",
+    "caption": "NASA Glenn people on the teachers who set them on their way.",
+    "caption_status": "approved"
+  },
+  {
+    "id": "greenbank",
+    "title": "Supermoon over Green Bank",
+    "src": "assets/motion/pieces/greenbank-supermoon-1080.mp4",
+    "poster": "assets/motion/pieces/greenbank-supermoon-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "0:57",
+    "caption": "The November 2016 supermoon over the Green Bank Observatory in West Virginia.",
+    "caption_status": "approved"
+  }
 ]
