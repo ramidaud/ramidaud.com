@@ -1725,6 +1725,19 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-photography .gbar .gtabs { border-bottom: 0 !important; }
 @media (max-width: 640px) { #wp-photography .gbar { gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { #wp-photography .gbar { transition: none; } }
+
+.intro .orow { flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.intro .omore { margin: 0; font: 500 15px/1.5 var(--body); color: #b9bcc2; max-width: none; }
+.intro .omore a { color: #f2f1ec; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.intro .omore a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 640px) { .intro .omore { font-size: 14px; } }
+
+/* photo galleries: the selected gallery is a white box with the text knocked out to the card colour */
+#gtabs { gap: 6px !important; align-items: center; }
+#gtabs button { min-height: 38px !important; padding: 0 12px !important; border-radius: 8px !important; box-shadow: none !important; transition: background .2s, color .2s; }
+#gtabs button[aria-selected="true"] { background: #f2f1ec !important; color: var(--sbg, #18191c) !important; }
+#gtabs button[aria-selected="true"] sup { color: inherit; opacity: .6; }
+#work.light #gtabs button[aria-selected="true"] { background: var(--ink) !important; color: var(--sbg, #f5f5f7) !important; }
 .proto { display: none !important; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -1756,7 +1769,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <span class="mono kick">Senior Photographer · Kent State University</span>
       <h1>Twenty years behind a camera taught me to check every frame. <span class="se">I check AI the same way.</span></h1>
       <p>Four years at NASA Glenn, seven at Kent State. I test AI tools on real work first, then set the checks that keep a person in charge and help colleagues adopt what holds up.</p>
-      <div class="row"><a class="btn accent" href="#practice">See how I test AI</a></div>
+      <div class="row orow"><a class="btn accent" href="#practice">See how I test AI</a><p class="omore">Or see my <a href="#work-photography">photography</a>, play my video game <a href="https://ramidaud.com/midlife-survivors/">Midlife Survivors</a> or read what I’m thinking about at <a href="#story-cosmos">Framing the Cosmos</a></p></div>
     </div>
     <div class="cam" id="cam"><canvas id="cv" width="1000" height="696" role="img" aria-label="A wireframe drawing of a medium-format camera. As the page scrolls, it turns and its eight parts separate."></canvas><span class="mono cparts" id="parts">Eight parts · one person behind it</span></div>
     <span class="mono cue" id="cue" aria-hidden="true"><i></i>Scroll</span>
