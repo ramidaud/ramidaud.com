@@ -1546,6 +1546,18 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #story h1[tabindex="-1"]:focus, .intro[tabindex="-1"]:focus { outline: none; }
 .gcap { margin: 12px 0 0; min-height: 1.4em; font-size: 14px; color: var(--ink-2); }
 @media (min-width: 761px) { .gcap { display: none; } }
+/* phone: Contents button on long guides, Work tabs in the menu, wrapping photo tabs */
+.ctoc, .ctocl { display: none; }
+@media (max-width: 900px) {
+  .ctoc { display: inline-flex; align-items: center; position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 25; min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font: 600 15px/1 var(--body); box-shadow: 0 0 0 1px rgba(255,255,255,.15); cursor: pointer; }
+  .ctocl:not([hidden]) { display: grid; position: fixed; left: 16px; right: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 60px); z-index: 25; max-height: 60vh; overflow-y: auto; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--hair); }
+  .ctocl a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; color: var(--ink); text-decoration: none; font-size: 16px; border-radius: 8px; } .ctocl a:first-child { color: var(--ink-2); border-bottom: 1px solid var(--hair); border-radius: 0; }
+}
+.nav li.msub { display: none; }
+@media (max-width: 600px) { .nav.open li.msub { display: block; } .nav.open li.msub a { min-height: 44px; padding-left: 18px; font-size: 17px; } }
+@media (max-width: 640px) { #wp-photography .gtabs { flex-wrap: wrap; overflow: visible; gap: 0 18px; } }
+#work.light .gtabs button[aria-selected="true"] { color: var(--ink); }
+.ctocl a { gap: 12px; } .ctocl a span, .ctocl a b, .ctocl a i { font: 500 12px var(--mono); color: var(--ink-2); font-style: normal; min-width: 1.6em; }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1566,6 +1578,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
     <li><a href="#work">Work</a></li>
+    <li class="msub"><a href="#work-projects">Projects</a></li>
+    <li class="msub"><a href="#work-photography">Photography</a></li>
+    <li class="msub"><a href="#work-writing">Writing</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -4055,6 +4070,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       b.addEventListener("click", function () { navigator.clipboard.writeText(pre.textContent.trim()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Select and copy"; }); setTimeout(function () { b.textContent = "Copy"; }, 1600); });
       block.appendChild(b); });
     var toc = storyBody.querySelectorAll('.toc a[href^="#"]');
+    if (toc.length) { var cb = document.createElement("button"); cb.type = "button"; cb.className = "ctoc"; cb.setAttribute("aria-expanded", "false"); cb.setAttribute("aria-controls", "ctocList"); cb.textContent = "Contents";
+      var cl = document.createElement("nav"); cl.className = "ctocl"; cl.id = "ctocList"; cl.setAttribute("aria-label", "Contents"); cl.hidden = true;
+      var top = document.createElement("a"); top.href = "#"; top.textContent = "Back to top"; top.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo(0, 0); var h1 = storyBody.querySelector("h1"); if (h1) h1.focus({ preventScroll: true }); });
+      cl.appendChild(top); Array.prototype.forEach.call(toc, function (a) { var c = a.cloneNode(true); c.removeAttribute("aria-current"); cl.appendChild(c); });
+      var setC = function (o) { cl.hidden = !o; cb.setAttribute("aria-expanded", String(o)); };
+      cb.addEventListener("click", function () { setC(cl.hidden); }); cl.addEventListener("click", function (e) { if (e.target.closest("a")) setC(false); });
+      cl.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setC(false); cb.focus(); } });
+      storyBody.appendChild(cb); storyBody.appendChild(cl); }
     if (toc.length && "IntersectionObserver" in window) { var map = {}; Array.prototype.forEach.call(toc, function (a) { map[a.getAttribute("href").slice(1)] = a; });
       guideIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; Array.prototype.forEach.call(toc, function (a) { a.removeAttribute("aria-current"); }); var a = map[e.target.id]; if (a) a.setAttribute("aria-current", "true"); }); }, { rootMargin: "-20% 0px -70% 0px" });
       Object.keys(map).forEach(function (id) { var el = storyBody.querySelector("[id='" + id + "']"); if (el) guideIO.observe(el); }); }
@@ -4069,7 +4092,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       if (!(im && im.complete && im.naturalWidth)) im = ims[0]; if (!(im.complete && im.naturalWidth) || k === cur) return; cur = k; cx.drawImage(im, 0, 0, cv.width, cv.height); }
     window.addEventListener("scroll", draw, { passive: true }); draw(); }
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
-    storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) el.id = "s-" + el.id; }); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
+    storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
+      Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
+      Array.prototype.forEach.call(storyBody.querySelectorAll('[aria-labelledby="' + o + '"], [aria-controls="' + o + '"], label[for="' + o + '"]'), function (x) { ["aria-labelledby", "aria-controls", "for"].forEach(function (at) { if (x.getAttribute(at) === o) x.setAttribute(at, n); }); }); } }); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
     var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); if (origin && !storyOn) bk = [origin.href, origin.label]; $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
     var dark = /ftc-dark/.test(t.getAttribute("data-cls") || ""); storyEl.classList.toggle("light", !dark);
     Array.prototype.forEach.call(storyBody.querySelectorAll("img"), function (im) { if (im.closest("[data-shot]")) return; im.addEventListener("error", function () { var d = document.createElement("div"); d.className = "imgph"; d.setAttribute("role", "img"); d.setAttribute("aria-label", im.alt); d.textContent = "This image could not load here. " + im.alt; im.replaceWith(d); }); });
