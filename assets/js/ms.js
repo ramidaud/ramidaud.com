@@ -135,7 +135,7 @@
     var lp = $("#lastpush");
     if (lp) lp.textContent = st.lastPush ? "Last push to the game " + ago(st.lastPush) : "Last update " + g.lastUpdated;
     var chip = $("#hero-chip");
-    if (chip) { chip.querySelector(".v").textContent = g.display + " · build " + n(g.build); chip.classList.toggle("is-live", st.src.repo === "live"); }
+    if (chip) { chip.classList.toggle("is-live", st.src.repo === "live"); }
     var line = $("#live-line");
     if (line) {
       var anyLive = st.src.repo === "live" || st.src.board === "live" || st.src.report === "live";

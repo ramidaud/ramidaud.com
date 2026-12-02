@@ -1557,6 +1557,8 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .sect.light .sechead .subs a, .sect.light .sechead .subs button, #work .sechead .subs button { color: #6b6b70; }
 .sect.light .sechead .subs [aria-current="true"], #work .sechead .subs [aria-selected="true"] { color: var(--ink); }
 .st[tabindex="-1"]:focus { outline: none; }
+.mark .askw { display: none; }
+@media (max-width: 600px) { .mark { width: auto; padding-right: 4px; gap: 7px; grid-auto-flow: column; } .mark .badge { display: none; } .mark .askw { display: inline; font: 600 13px/1 var(--body); color: #c9ccd1; } .nav.onlight .mark .askw { color: #5d5d63; } }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1568,7 +1570,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <body>
 <a class="skip" href="#top" id="skipLink">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
-  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="img/rami-avatar.jpg" alt="" width="28" height="28"><span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5z"/></svg></span><span class="tip" aria-hidden="true">Ask about my work</span></button><a class="name" href="#top">Rami Daud</a></span>
+  <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="img/rami-avatar.jpg" alt="" width="28" height="28"><span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5z"/></svg></span><span class="tip" aria-hidden="true">Ask about Rami’s work</span><span class="askw" aria-hidden="true">Ask</span></button><a class="name" href="#top">Rami Daud</a></span>
   <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
   <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
@@ -1806,7 +1808,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li aria-current="page"><span class="code">Part 1</span><span><span class="t">The Photograph That Changed Nothing (And Everything)</span><span class="where">You are here</span></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-002"><b>Part 2: The Accidental Masterpiece: How Earthrise Happened</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-002"><b>Part 2: The Accidental Masterpiece: How Earthrise Happened</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -1922,7 +1924,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li aria-current="page"><span class="code">Part 2</span><span><span class="t">The Accidental Masterpiece: How Earthrise Happened</span><span class="where">You are here</span></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-003"><b>Part 3: From Space Photo to Environmental Movement in 16 Months</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-003"><b>Part 3: From Space Photo to Environmental Movement in 16 Months</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -2023,7 +2025,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li aria-current="page"><span class="code">Part 3</span><span><span class="t">From Space Photo to Environmental Movement in 16 Months</span><span class="where">You are here</span></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-004"><b>Part 4: The Loneliest Photograph Ever Taken</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-004"><b>Part 4: The Loneliest Photograph Ever Taken</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -2147,7 +2149,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li aria-current="page"><span class="code">Part 4</span><span><span class="t">The Loneliest Photograph Ever Taken</span><span class="where">You are here</span></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -2252,7 +2254,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   </nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-006"><b>Part 6: Super or Not, Go Look</b><span>Six nights later, we went back for the supermoon.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-006"><b>Part 6: Super or Not, Go Look</b><span>Six nights later, we went back for the supermoon.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -2394,7 +2396,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   </nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>Six nights earlier, the same dome, no camera.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>Six nights earlier, the same dome, no camera.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -2405,7 +2407,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
 <article class="pf legacy" id="main">
 
           <header>
-            <p class="label kicker">Case file 02 · Proof</p>
+            <p class="label kicker">Case file · Proof</p>
             <h1>The caption was <i>ridiculous.</i></h1>
             <p class="dek">I tested AI on my own photo workflow, watched where it went wrong, and turned each mistake into a rule. Proof is the tool that came out of it, and the rules are the part I'd bring to any team.</p>
             <dl class="facts" aria-label="The case in numbers">
@@ -2654,7 +2656,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
           </section>
 
         </article>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file 03: Eclipse Across America</b><span>Explaining complex work to the public, from NASA Glenn.</span></a></li><li><a href="https://ramidaud.com/guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="https://ramidaud.com/guides/checking-ai-quotes/"><b>Checking AI-generated quotes</b><span>The same human gate, taught to a team in 90 minutes.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>Explaining complex work to the public, from NASA Glenn.</span></a></li><li><a href="https://ramidaud.com/guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="https://ramidaud.com/guides/checking-ai-quotes/"><b>Checking AI-generated quotes</b><span>The same human gate, taught to a team in 90 minutes.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts and critique from Rami.</span> <span class="ai">Proof was built with Claude Code, and this page was drafted with Claude from Rami's build notes</span> <span class="hu">and edited by Rami.</span> Screens and recordings are from the real app; the two concept screens are marked as sample data. The Lightroom example photo is real: its before state and approved metadata were read from and written to Lightroom on Nov. 24, 2026.</p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#practice">Back to: AI in practice</a>
@@ -2665,7 +2667,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
 <article class="pf legacy" id="main">
 
           <header>
-            <p class="label kicker">Case file 04 · ACE</p>
+            <p class="label kicker">Case file · ACE</p>
             <h1>One morning brief for a student's scattered systems</h1>
             <p class="dek">ACE is a class prototype that turns a student's scattered systems into one morning brief inside FlashLine, Kent State's student portal. One conversation about security and accessibility reviews reshaped it more than any feature we brainstormed.</p>
             <dl class="facts" aria-label="The case in numbers">
@@ -2755,7 +2757,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
             <p class="ace-team"><b>Team:</b> built with Sam, Allan and Abisola for EMAT 60010 at Kent State University. A class prototype, not an official Kent State product.</p>
           </section>
         </article>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file 02: Proof</b><span>The same rule on my own photo workflow: the tool drafts, a person approves.</span></a></li><li><a href="https://ramidaud.com/guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file: Proof</b><span>The same rule on my own photo workflow: the tool drafts, a person approves.</span></a></li><li><a href="https://ramidaud.com/guides/prompt-to-publish/"><b>Prompt to Publish</b><span>The field guide: direct the tool, verify the output.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts, decisions and edits from Rami.</span> <span class="ai">Drafted with Claude from the team's notes and the project site.</span> Screens are from the working prototype, which uses made-up student data. The architecture diagram is Allan's.</p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#practice">Back to: AI in practice</a>
@@ -3199,7 +3201,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   
         </div>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file 01: a real university archive, with a human gate on every suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#story-contact"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file: a real university archive, with a human gate on every suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#story-contact"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Written by Rami as Kent State graduate coursework.</span> <span class="ai">Portions drafted with AI,</span> <span class="hu">then verified, restructured and rewritten by Rami.</span> Kent State internal details generalized for a public audience. <span class="ai">Web layout built with Claude.</span></p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#practice">Back to: AI in practice</a>
@@ -3433,7 +3435,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   
         </div>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file 01: how a photographer reviews every AI suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#story-contact"><b>Run this workshop with your team</b><span>Get in touch about the 90-minute session.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>See it applied</b><span>Case file: how a photographer reviews every AI suggestion.</span></a></li><li><a href="https://ramidaud.com/guides/"><b>All guides</b><span>Both guides on one page, ready to share with a team.</span></a></li><li><a href="#story-contact"><b>Run this workshop with your team</b><span>Get in touch about the 90-minute session.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Designed by Rami in fall 2026 for ENGR 61095 and revised after three peer reviews.</span> Course-only material removed for the web. <span class="ai">Layout built with Claude.</span></p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#practice">Back to: AI in practice</a>
@@ -3444,7 +3446,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <div class="legacy" id="main">
 
     <div class="wrap page-hero">
-      <p class="label kicker">Case file 03 · Explain</p>
+      <p class="label kicker">Case file · Explain</p>
       <h1>Eclipse <i>Across America</i></h1>
       <p class="lede">NASA, Aug. 21, 2017. Six cameras, one photographer, about two and a half minutes of totality, and no second take.</p>
     </div>
@@ -3491,7 +3493,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   
         </div>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file 02: Proof</b><span>How I explain AI work now: Claude suggests, a photographer decides.</span></a></li><li><a href="#work-photography"><b>More photography</b><span>NASA, the night sky and a university, in Photography.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file: Proof</b><span>How I explain AI work now: Claude suggests, a photographer decides.</span></a></li><li><a href="#work-photography"><b>More photography</b><span>NASA, the night sky and a university, in Photography.</span></a></li></ul></nav>
         <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p>Facts from NASA's Group Achievement Award citation, the NASA.gov Image of the Day page, NASA's Scientific Visualization Studio gallery 12704, Rami's CV and the photo's own file. <span class="hu">Day-of details are Rami's own account.</span> Reuse found by web search: University of Chicago Arts and Humanities. <span class="ai">Copy drafted with Claude</span> <span class="hu">and checked by Rami.</span></p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-photography">Back to: Photography</a>
@@ -3698,7 +3700,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="ftx-col">
       <span class="ftx-kick ftx-next-k">Where to next</span>
       <ul class="ftx-next">
-        <li><a href="#story-proof"><b>Proof</b><span>Case file 02: the captioning tool, with a human gate on every suggestion.</span></a></li>
+        <li><a href="#story-proof"><b>Proof</b><span>Case file: the captioning tool, with a human gate on every suggestion.</span></a></li>
         <li><a href="#story-cosmos"><b>Framing the Cosmos</b><span>Essays on space photographs, and the night sky from 1,100 miles away.</span></a></li>
         <li><a href="https://ramidaud.com/midlife-survivors/"><b>Midlife Survivors</b><span>A free browser game about getting from 40 to 65 in one piece.</span></a></li>
       </ul>
@@ -3846,7 +3848,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
 <button class="launch" id="launch" type="button" aria-expanded="false" aria-controls="chat"><span class="l">Ask Pixel</span><span class="pxl" id="px" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> about Rami's work</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Ask about Rami's work" hidden>
-  <header><span class="mkslot" aria-hidden="true"><img class="av" src="img/rami-avatar.jpg" alt="" width="28" height="28"></span><span class="pxl" id="px2" style="--s:.62;display:none" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b>Rami Daud</b><span>Ask about my work</span></div><button class="x" id="chatX" type="button" aria-label="Close">×</button></header>
+  <header><span class="mkslot" aria-hidden="true"><img class="av" src="img/rami-avatar.jpg" alt="" width="28" height="28"></span><span class="pxl" id="px2" style="--s:.62;display:none" aria-hidden="true"><span class="jelly"><span class="eyes"><i></i><i></i></span></span></span><div><b>Rami Daud</b><span>Ask about Rami’s work</span></div><button class="x" id="chatX" type="button" aria-label="Close">×</button></header>
   <div class="body">
     <div class="a" aria-live="polite"><span class="mono q" id="aq"></span><p id="ap"></p><div class="ev" id="ae"></div></div>
     <div class="qs" id="qs" role="group" aria-label="Questions for Pixel"></div>
