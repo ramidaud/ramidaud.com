@@ -1595,6 +1595,15 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 /* About without the studio portrait (Rami, Dec 1): bio on the column, text kept to a readable width */
 .about { grid-template-columns: minmax(0, 1fr); } .about .bio { max-width: 820px; }
 .intro.typefirst .cue { color: var(--muted); opacity: .9; } .intro.typefirst h1, .intro.typefirst p { text-wrap: pretty; }
+/* About: friends and people Rami admires */
+.kin { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 64px); margin-top: clamp(56px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 136px; }
+.kin h3 { margin: 0 0 14px; font: 500 12.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.kin ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; }
+.kin > div:last-child ul { grid-template-columns: 1fr; }
+.kin a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.kin a b { font-weight: 500; font-size: 17px; } .kin a span:not(.sr) { font: 400 12px var(--mono); color: var(--muted); letter-spacing: .02em; }
+.kin a:hover b, .kin a:focus-visible b { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) { .kin { grid-template-columns: 1fr; } }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1761,7 +1770,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </section>
 
 <section class="sect dark" id="about" aria-labelledby="aboutH">
-  <div class="sechead" data-spy><div class="in"><h2 class="st" id="aboutH">About</h2><nav class="subs" aria-label="In About"><a href="#bio">Bio</a><a href="#glance">At a glance</a><a href="#story-record">Full record</a><a href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></nav></div></div>
+  <div class="sechead" data-spy><div class="in"><h2 class="st" id="aboutH">About</h2><nav class="subs" aria-label="In About"><a href="#bio">Bio</a><a href="#glance">At a glance</a><a href="#story-record">Full record</a><a href="#people">People</a><a href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé</a></nav></div></div>
   <div class="wrap">
     <p class="ab-lead" data-r>Much of my work is driven by <span class="se">curiosity.</span></p>
     <p class="ab-sub" data-r style="--i:1">About how people learn, how discoveries happen, and how images shape the way we understand the world.</p>
@@ -1776,6 +1785,10 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         <dl class="glance" id="glance"><div><dt>Now</dt><dd>Senior Photographer, Kent State UCM</dd></div><div><dt>Role</dt><dd>The team’s go-to for AI</dd></div><div><dt>Before</dt><dd>Digital Imaging Specialist, NASA Glenn</dd></div><div><dt>Camera</dt><dd>20+ years</dd></div><div><dt>NASA</dt><dd>7 Images of the Day</dd></div><div><dt>Studying</dt><dd>MS, Emerging Media and Technology</dd></div></dl>
         <div class="row"><a class="btn solid" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Download résumé</a><a class="btn ghost" href="#story-record">See the full record</a></div>
       </div>
+    </div>
+    <div class="kin" id="people" data-r>
+      <div><h3>Friends and people I admire</h3><ul><li><a href="https://ingallsimages.com/" target="_blank" rel="noopener"><b>Bill Ingalls</b><span>ingallsimages.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.zacpopik.com/" target="_blank" rel="noopener"><b>Zac Popik</b><span>zacpopik.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://tywrightphotography.com/" target="_blank" rel="noopener"><b>Ty Wright</b><span>tywrightphotography.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://jasonlindsey.com/" target="_blank" rel="noopener"><b>Jason Lindsey</b><span>jasonlindsey.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://davidalanfoster.myportfolio.com/" target="_blank" rel="noopener"><b>David Alan Foster</b><span>davidalanfoster.myportfolio.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.laryeamedia.com/" target="_blank" rel="noopener"><b>T.J. Laryea</b><span>laryeamedia.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.galperinphoto.com/" target="_blank" rel="noopener"><b>Derek Galperin</b><span>galperinphoto.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.chrisgunn.com/" target="_blank" rel="noopener"><b>Chris Gunn</b><span>chrisgunn.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://jordansalkinphotography.com/" target="_blank" rel="noopener"><b>Jordan Salkin</b><span>jordansalkinphotography.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.joshvalphoto.com/" target="_blank" rel="noopener"><b>Josh Valcarcel</b><span>joshvalphoto.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.johnkrausphotos.com/" target="_blank" rel="noopener"><b>John Kraus</b><span>johnkrausphotos.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://theness.com/neurologicablog/" target="_blank" rel="noopener"><b>Stephen Novella</b><span>theness.com/neurologicablog</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.theartofnathan.com/" target="_blank" rel="noopener"><b>Nathan Matrunick</b><span>theartofnathan.com</span><span class="sr"> (opens in a new window)</span></a></li></ul></div>
+      <div><h3>Where I go for inspiration and information</h3><ul><li><a href="https://supercluster.com/" target="_blank" rel="noopener"><b>Supercluster</b><span>supercluster.com</span><span class="sr"> (opens in a new window)</span></a></li><li><a href="https://www.theskepticsguide.org/" target="_blank" rel="noopener"><b>The Skeptics’ Guide to the Universe</b><span>theskepticsguide.org</span><span class="sr"> (opens in a new window)</span></a></li></ul></div>
     </div>
   </div>
 </section>
