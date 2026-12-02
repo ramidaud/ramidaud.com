@@ -1570,6 +1570,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .st[tabindex="-1"]:focus { outline: none; }
 .mark .askw { display: none; }
 @media (max-width: 600px) { .mark { width: auto; padding-right: 4px; gap: 7px; grid-auto-flow: column; } .mark .badge { display: none; } .mark .askw { display: inline; font: 600 13px/1 var(--body); color: #c9ccd1; } .nav.onlight .mark .askw { color: #5d5d63; } }
+@media (max-width: 760px) { .rows.strip { scroll-snap-type: x mandatory; } }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -4170,7 +4171,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     for (var i = 0; i < n; i++) { var b = kids[i].getBoundingClientRect(), d = x < b.left ? b.left - x : x > b.right ? x - b.right : 0; if (d < bd) { bd = d; best = i; } }
     if (best !== gOn) { if (gOn > -1 && kids[gOn]) kids[gOn].classList.remove("on"); kids[best].classList.add("on"); gOn = best; } gCount.textContent = pad2(best + 1) + " / " + pad2(n); var gc = $("gCap"); if (gc && cur && cur.p[best]) gc.textContent = cur.p[best][3] || ""; }
   function gSync() { var max = rows.scrollWidth - rows.clientWidth; gP.disabled = rows.scrollLeft < 4; gN.disabled = rows.scrollLeft > max - 4; if (!gTick) { gTick = true; requestAnimationFrame(gFocus); } }
-  function gMove(d) { var kids = rows.children, k = kids[Math.max(0, gOn)], w = k ? k.getBoundingClientRect().width + 10 : rows.clientWidth * 0.8; rows.scrollBy({ left: d * Math.max(w, rows.clientWidth * 0.34), behavior: reduce ? "auto" : "smooth" }); }
+  /* step to an exact photo, so Safari's snapping can't leave the strip between two frames */
+  function gMove(d) { var kids = rows.children, n = kids.length; if (!n) return; var i = Math.min(n - 1, Math.max(0, (gOn < 0 ? 0 : gOn) + d)), k = kids[i];
+    var pl = parseFloat(getComputedStyle(rows).paddingLeft) || 0, x = rows.scrollLeft + k.getBoundingClientRect().left - rows.getBoundingClientRect().left - pl;
+    rows.scrollTo({ left: Math.max(0, Math.min(x, rows.scrollWidth - rows.clientWidth)), behavior: reduce ? "auto" : "smooth" }); }
   gP.addEventListener("click", function () { gMove(-1); }); gN.addEventListener("click", function () { gMove(1); });
   rows.addEventListener("scroll", gSync, { passive: true }); window.addEventListener("resize", gSync);
   function setView(v) { var strip = v !== "grid"; rows.classList.toggle("strip", strip); $("vStrip").setAttribute("aria-pressed", String(strip)); $("vGrid").setAttribute("aria-pressed", String(!strip)); $("gnav").hidden = !strip; store("rd-proto-gview", strip ? "strip" : "grid"); rows.scrollLeft = 0; gSync(); }
