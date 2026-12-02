@@ -11,6 +11,18 @@
     "caption_status": "approved"
   },
   {
+    "id": "night-sky",
+    "title": "Night sky, an obsession.",
+    "src": "assets/motion/pieces/night-sky-1080.mp4",
+    "src_small": "assets/motion/pieces/night-sky-720.mp4",
+    "poster": "assets/motion/pieces/night-sky-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "1:08",
+    "caption": "Ten years of chasing the night sky, from the 2017 eclipse to star trails, aurora and moonrises from Michigan to West Virginia. The score was generated with AI.",
+    "caption_status": "DRAFT"
+  },
+  {
     "id": "makers-tokars",
     "title": "Makers: Roger Tokars",
     "src": "assets/motion/pieces/makers-tokars-1080.mp4",
