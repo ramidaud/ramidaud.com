@@ -1593,6 +1593,83 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .kin a b { font-weight: 500; font-size: 17px; } .kin a span:not(.sr) { font: 400 12px var(--mono); color: var(--muted); letter-spacing: .02em; }
 .kin a:hover b, .kin a:focus-visible b { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 760px) { .kin { grid-template-columns: 1fr; } }
+/* Dec 2: section cards, longer headers, edge-to-edge photos, inline contact */
+:root { --s1: #f5f5f7; --s2: #e9e9ec; --s3: #18191c; --s4: #111215; --s5: #0b0c0e; }
+#practice { --sbg: var(--s1); } #practice > .light { background: var(--s1); }
+#work { --sbg: var(--s2); background: var(--s2); } #work.dark { --sbg: var(--s3); background: var(--s3); }
+#about { --sbg: var(--s4); background: var(--s4); } #contact { --sbg: var(--s5); background: var(--s5); }
+#practice, #work, #about, #contact { position: relative; border-radius: 28px 28px 0 0; margin-top: -28px; box-shadow: 0 -1px 0 rgba(255,255,255,.06); }
+#practice { background: var(--s1); overflow: clip; } #work, #about, #contact { overflow: clip; }
+#work.light { box-shadow: 0 -1px 0 rgba(0,0,0,.06); }
+.sechead:not(.stuck) .in { background: var(--sbg, transparent); }
+.sechead.stuck .in { background: var(--sbg, #0b0c0e) !important; }
+.sechead { top: 64px; }
+/* photos run from one edge of the screen to the other */
+.rows.strip { padding-left: 0 !important; padding-right: 0 !important; scroll-padding-left: 0 !important; }
+.rows.strip > :first-child { margin-left: 0; }
+/* contact */
+#contact .reach { max-width: 1320px; }
+#contact .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; max-width: 880px; margin-top: 36px; }
+#contact .contact-form .form-label, #contact .contact-form .form-errors, #contact .contact-form .topics, #contact .contact-form .field:has(textarea), #contact .contact-form .form-foot { grid-column: 1 / -1; }
+#contact .contact-form .form-label { margin: 0; color: var(--muted); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; }
+#contact .field { display: grid; gap: 8px; margin: 0; } #contact fieldset.field { border: 0; padding: 0; }
+#contact .field label, #contact .field legend { font-size: 15px; color: var(--soft); padding: 0; } #contact .opt { color: var(--muted); }
+#contact input[type=text], #contact input[type=email], #contact textarea { width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 14px; border: 1px solid #3a3f46; border-radius: 10px; background: #131518; color: var(--text); font: inherit; font-size: 17px; }
+#contact textarea { min-height: 170px; resize: vertical; }
+#contact input:focus-visible, #contact textarea:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-color: var(--text); }
+#contact .hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+#contact .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#contact .chips label { position: relative; } #contact .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+#contact .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #3a3f46; border-radius: 10px; font-size: 15px; color: var(--soft); }
+#contact .chips input:checked + span { border-color: var(--text); color: var(--text); background: #1a1c20; } #contact .chips input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+#contact .form-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; } #contact .form-status { margin: 0; color: var(--soft); }
+#contact .err { margin: 0; color: #ff7a5c; font-size: 14px; } #contact .form-errors { color: #ff7a5c; }
+#contact .hp { position: absolute; left: -9999px; }
+#contact .reach-alt { margin: 56px 0 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; } #contact .reach-alt a { color: var(--text); }
+@media (max-width: 640px) { #contact .contact-form { grid-template-columns: 1fr; } #practice, #work, #about, #contact { border-radius: 20px 20px 0 0; margin-top: -20px; } }
+#work #wp-photography .gbar { background: var(--sbg) !important; box-shadow: 0 1px 0 var(--line), 0 -12px 0 var(--sbg) !important; }
+#work.light #wp-photography .gbar { box-shadow: 0 1px 0 var(--hair), 0 -12px 0 var(--sbg) !important; }
+/* section header text follows its own section, not what scrolls under it */
+#practice .sechead .st, #work.light .sechead .st { color: var(--ink) !important; }
+#practice .sechead .subs a, #work.light .sechead .subs button { color: #6b6b70 !important; }
+#practice .sechead .subs [aria-current="true"], #work.light .sechead .subs [aria-selected="true"] { color: var(--ink) !important; }
+#work.dark .sechead .st, #about .sechead .st, #contact .sechead .st { color: var(--text) !important; }
+#about .sechead .subs a, #contact .sechead .subs a { color: #9aa0a8 !important; } #about .sechead .subs [aria-current="true"] { color: var(--text) !important; }
+#practice .sechead.stuck .in, #work.light .sechead.stuck .in { border-bottom-color: var(--hair) !important; }
+#contact .contact-form { margin-left: auto; margin-right: auto; text-align: left; }
+#contact .reach-alt { text-align: center; }
+/* Proof block, split (Rami, Dec 2): live demo left, the story on the right and in view while you scroll */
+#proof.split .wrap { text-align: left; }
+#proof.split .pgrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr); gap: clamp(32px, 4.5vw, 64px); align-items: start; }
+#proof.split .pl { position: sticky; top: 140px; display: grid; gap: 22px; }
+#proof.split .pl .k { justify-self: start; margin: 0; }
+#proof.split .pfh { position: static; width: auto; height: auto; overflow: visible; clip: auto; margin: 0; font: var(--dw) clamp(56px, 6.6vw, 108px)/.95 var(--display); letter-spacing: var(--dt); color: var(--ink); }
+#proof.split .pl .line { margin: 0; max-width: 24ch; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.35; text-align: left; }
+#proof.split .pl .row { justify-content: flex-start; margin: 0; }
+#proof.split .pl .gate { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 6px 0 0; }
+#proof.split #pfd { margin: 0; }
+#proof.split .pgrid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+#proof.split .pf-main { grid-template-columns: minmax(0, 1fr); }
+#proof.split .pf-side { border-left: 0; border-top: 1px solid var(--pl); }
+#proof.split { padding-top: clamp(64px, 7vw, 112px); }
+#proof.split .pl { top: 136px; padding: clamp(28px, 3vw, 44px); border-radius: 22px; background: #ececef; }
+#proof.split .pl .gate > div { background: #f7f7f9; }
+/* both halves slide in */
+#proof.split .pgrid > #pfd, #proof.split .pgrid > .pl { transition: transform 1s var(--ease), opacity .9s var(--ease); }
+#proof.split .pgrid:not(.inview) > #pfd { opacity: 0; transform: translateX(-56px); }
+#proof.split .pgrid:not(.inview) > .pl { opacity: 0; transform: translateX(56px); }
+#proof.split .pgrid > .pl { transition-delay: .12s; }
+#proof.split .pl [data-r] { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { #proof.split .pgrid > #pfd, #proof.split .pgrid > .pl { transition: none; opacity: 1 !important; transform: none !important; } }
+@media (max-width: 900px) { #proof.split .pgrid { grid-template-columns: 1fr; gap: 24px; } #proof.split .pl { position: static; order: -1; } #proof.split .pl .gate { grid-template-columns: 1fr 1fr; }
+  #proof.split .pgrid:not(.inview) > #pfd { transform: translateY(32px); } #proof.split .pgrid:not(.inview) > .pl { transform: translateY(32px); } }
+@media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { #proof.split .pl .gate { grid-template-columns: 1fr; } }
+/* section titles lock on the grid, then snap to the compact bar */
+.sechead .in { transition: height .28s cubic-bezier(.2, .8, .2, 1), padding .28s cubic-bezier(.2, .8, .2, 1), background .2s, border-color .2s !important; }
+.sechead .st { transition: font-size .28s cubic-bezier(.2, .8, .2, 1), color .2s !important; }
+#proof.split .pl { padding: clamp(28px, 2.6vw, 40px) clamp(22px, 2.2vw, 34px); }
+#proof.split .pl .line { max-width: none; }
 /* jury 2 quick fixes */
 #story[data-k="record"].fx .credit { left: auto !important; transform: none !important; white-space: normal !important; }
 .nav.onlight .mtog { color: var(--ink); }
@@ -1637,12 +1714,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <div class="sect light" id="practice">
 <div class="sechead" data-spy><div class="in"><h2 class="st">AI in practice</h2><nav class="subs" aria-label="In AI in practice"><a href="#proof">Proof</a><a href="#more">More AI work</a><a href="#approach">How I lead change</a></nav></div></div>
 <div class="light">
-  <section class="plead" id="proof" aria-labelledby="proofH">
+  <section class="plead split" id="proof" aria-labelledby="proofH">
     <div class="wrap">
-      <span class="mono k" data-r>AI in practice · Case study · Team test</span>
-      <h2 id="proofH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Proof</h2>
-      <p class="line" data-r style="--i:2"><b>Proof</b> is a Mac app that drafts captions, alt text and keywords, and writes nothing until a person accepts.</p>
-      <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
+    <div class="pgrid">
       <figure class="shot pfd" id="pfd" data-r style="--i:2">
         <div class="pf-bar"><span class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Proof</span><span class="pill"><b>Observatory night</b><span id="pfCount" aria-live="polite"></span></span><span class="r"></span></div>
         <div class="pf-main">
@@ -1685,10 +1759,17 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         </div>
         <figcaption class="mono">A coded stand-in for the Proof app, with sample captions. Press Accept yourself, or let it run.</figcaption>
       </figure>
+    <div class="pl">
+      <span class="mono k" data-r>AI in practice · Case study · Team test</span>
+      <h2 id="proofH" class="pfh" data-r>Proof</h2>
+      <p class="line" data-r style="--i:2">A Mac app that drafts captions, alt text and keywords. It writes nothing until a person accepts.</p>
+      <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
       <div class="gate">
         <div data-r><span class="mono t">What the tool did</span><span>Drafts captions, alt text and keywords.</span></div>
         <div data-r style="--i:1"><span class="mono p">Where a person decided</span><span>Nothing is written before someone accepts.</span></div>
       </div>
+    </div>
+    </div>
     </div>
   </section>
   <section class="more" id="more" aria-labelledby="moreH">
@@ -1761,11 +1842,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="ab-sub" data-r style="--i:1">About how people learn, how discoveries happen, and how images shape the way we understand the world.</p>
     <div class="about">
       <div class="bio" id="bio" data-r style="--i:1">
+        <figure class="ab-fly"><img src="ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="lazy"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor, where I flew several photo missions for Glenn, Oct. 3, 2018</figcaption></figure>
         <p class="first">I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it.</p>
         <p>At Kent State's University Communications and Marketing, I'm the senior photographer and the person colleagues trust to test AI first. Leadership gave me room to try tools on our real work, so that's where every recommendation starts. When something holds up, I write down how to use it, where a person has to check it, and when to leave it alone. Then I share it one colleague at a time, beginning with the tools that save the most effort. The meeting transcription tool I tested first is now part of a colleague's routine too.</p>
         <p>That work includes an <a href="#story-proof">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="#story-prompt-to-publish">field guide</a> and a <a href="#story-quote-kit">workshop kit</a> on checking AI-generated quotes. In June 2026 I spoke on a panel at the UPAA symposium about how AI is changing the role of photographers and communications teams.</p>
         <p>The foundation is twenty years of photography and video: four years as a digital imaging specialist at NASA Glenn Research Center on the Artemis and Commercial Crew programs, freelance work for the Associated Press, AFP and Cleveland Magazine, and <a href="#work-writing">Framing the Cosmos</a>, my writing on how space images shape what the public believes. That background is why I approach AI the way I do. I know how long it takes to earn an audience's trust in an image, and how fast it can go.</p>
-        <figure class="ab-fly"><img src="ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="lazy"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor, where I flew several photo missions for Glenn, Oct. 3, 2018</figcaption></figure>
         <p>I'm working on an MS in Emerging Media and Technology at Kent State.</p>
         <dl class="glance" id="glance"><div><dt>Now</dt><dd>Senior Photographer, Kent State UCM</dd></div><div><dt>Role</dt><dd>The team’s go-to for AI</dd></div><div><dt>Before</dt><dd>Digital Imaging Specialist, NASA Glenn</dd></div><div><dt>Camera</dt><dd>20+ years</dd></div><div><dt>NASA</dt><dd>7 Images of the Day</dd></div><div><dt>Studying</dt><dd>MS, Emerging Media and Technology</dd></div></dl>
         <div class="row"><a class="btn solid" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Download résumé</a><a class="btn ghost" href="#story-record">See the full record</a></div>
@@ -1785,7 +1866,45 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </div>
   <div class="wrap reach">
     <p class="ab-sub">Write to me about AI adoption and training for communications teams, photography or science communication.</p>
-    <div class="row"><a class="btn accent" href="#story-contact">Send a message</a><a class="btn ghost" href="mailto:ramidaud@me.com">ramidaud@me.com</a><a class="btn ghost" href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé (PDF)</a></div>
+    <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-mailto="ramidaud@me.com" novalidate>
+        <p class="mono form-label">Send a message · all fields required unless marked</p>
+        <div class="form-errors" id="form-errors" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-hint">
+          <p class="hint" id="cf-email-hint">So I can write back. It isn't shared or added to a list.</p>
+        </div>
+        <div class="field">
+          <label for="cf-org">Organization <span class="opt">(optional)</span></label>
+          <input id="cf-org" name="organization" type="text" autocomplete="organization">
+        </div>
+        <fieldset class="field topics">
+          <legend>What's this about?</legend>
+          <div class="chips">
+            <label><input type="radio" name="topic" value="AI adoption or workshop" checked><span>AI adoption or workshop</span></label>
+            <label><input type="radio" name="topic" value="Photography or video"><span>Photography or video</span></label>
+            <label><input type="radio" name="topic" value="Writing or speaking"><span>Writing or speaking</span></label>
+            <label><input type="radio" name="topic" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" rows="7" required></textarea>
+        </div>
+        <input type="hidden" name="access_key" value="4e05a166-ec0e-4854-a4ac-dbd35c51631a">
+        <input type="hidden" name="subject" value="New message from ramidaud.com">
+        <input type="hidden" name="from_name" value="ramidaud.com contact form">
+        <div class="hp" aria-hidden="true"><label for="cf-honey">Leave this empty</label><input id="cf-honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        <div class="form-foot">
+          <button type="submit" class="btn accent">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    <p class="reach-alt">Or email me at <a href="mailto:ramidaud@me.com">ramidaud@me.com</a> · <a href="https://ramidaud.com/downloads/Rami-Daud-Resume.pdf">Résumé (PDF)</a></p>
   </div>
 </section>
 </main>
@@ -3951,7 +4070,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
     var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); nav.classList.toggle("onlight", toneAt(innerWidth / 2, below + 2));
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
-      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= 8); h.classList.toggle("gone", pb.bottom < 64 + h.offsetHeight + 60); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
+      Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -Math.min(innerHeight * 0.16, 150)); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (!cur) cur = h.querySelector('.subs a[href^="#"]'); if (cur) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.25) here = id; });
@@ -4144,7 +4263,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(storyBody.querySelectorAll("img"), function (im) { if (im.closest("[data-shot]")) return; im.addEventListener("error", function () { var d = document.createElement("div"); d.className = "imgph"; d.setAttribute("role", "img"); d.setAttribute("aria-label", im.alt); d.textContent = "This image could not load here. " + im.alt; im.replaceWith(d); }); });
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
-    if (storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
+    if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
@@ -4152,7 +4271,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); storyBody.innerHTML = ""; }
   /* links into the old home page's sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
   var LEGACY = { camera: "#top", panel: "#top", cosmos: "#story-cosmos", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
-  function legacy() { var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
+  function legacy() { if (location.hash === "#story-contact") { history.replaceState(null, "", "#contact"); setTimeout(function () { var c = document.getElementById("contact"); if (c) c.scrollIntoView(); }, 0); return true; } var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
     if (LEGACY[lm[1]]) { history.replaceState(null, "", LEGACY[lm[1]]); return false; }
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
   function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
@@ -4170,6 +4289,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("load", function () { if (!done) go(); }, { once: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) go(); });
     setTimeout(stop, 2500); }
   window.addEventListener("hashchange", fromHash);
+  (function () { var pg = document.querySelector("#proof .pgrid"); if (!pg) return; if (!("IntersectionObserver" in window)) { pg.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pg.classList.add("inview"); io.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }); io.observe(pg); setTimeout(function () { if (pg.getBoundingClientRect().top < innerHeight) pg.classList.add("inview"); }, 1200); })();
   $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
   /* remember where a story was opened from, so its back link, Escape and Back return there */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#story-"]'); if (!a || storyOn || !mainEl.contains(a)) return;
@@ -4293,5 +4413,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   pb.addEventListener("click", function () { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
 })();
 </script>
+<script src="../assets/js/contact.js" defer></script>
 </body>
 </html>
