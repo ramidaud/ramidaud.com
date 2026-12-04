@@ -1957,7 +1957,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   <button class="mtog" type="button" id="mtog" aria-expanded="false" aria-controls="navList">Menu <i aria-hidden="true"></i></button>
   <ul id="navList">
     <li><a href="#practice">AI in practice</a></li>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#work">Portfolio</a></li>
     <li class="msub"><a href="#work-projects">Projects</a></li>
     <li class="msub"><a href="#work-photography">Photography</a></li>
     <li class="msub"><a href="#work-motion">Motion &amp; XR</a></li>
@@ -2073,7 +2073,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </div>
 
 <section class="sec light sect" id="work" aria-labelledby="workH" style="padding-top:0">
-  <div class="sechead"><div class="in"><h2 class="st" id="workH">Work</h2><div class="subs" id="wtabs" role="tablist" aria-label="Work">
+  <div class="sechead"><div class="in"><h2 class="st" id="workH">Portfolio</h2><div class="subs" id="wtabs" role="tablist" aria-label="Portfolio">
       <button type="button" role="tab" id="wt-projects" aria-controls="wp-projects" aria-selected="true">Projects</button>
       <button type="button" role="tab" id="wt-photography" aria-controls="wp-photography" aria-selected="false">Photography</button>
       <button type="button" role="tab" id="wt-motion" aria-controls="wp-motion" aria-selected="false">Motion &amp; XR</button>
@@ -4597,7 +4597,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   /* remember where a story was opened from, so its back link, Escape and Back return there */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#story-"]'); if (!a || storyOn || !mainEl.contains(a)) return;
     var sec = a.closest(".sect, section[id], [id='work'], [id='about'], [id='contact']"), sid = sec ? sec.id : "", label = "", href = "";
-    if (a.closest("#work")) { var tb = document.querySelector('#wtabs [aria-selected="true"]'); var k = tb ? tb.id.slice(3) : "projects"; href = "#work-" + k; label = tb ? tb.textContent.trim() : "Work"; }
+    if (a.closest("#work")) { var tb = document.querySelector('#wtabs [aria-selected="true"]'); var k = tb ? tb.id.slice(3) : "projects"; href = "#work-" + k; label = tb ? tb.textContent.trim() : "Portfolio"; }
     else if (sid) { href = "#" + sid; var st = sec.querySelector(".st"); label = sec.getAttribute("data-label") || (st ? st.textContent.trim() : sid); }
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
