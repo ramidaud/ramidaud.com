@@ -1702,6 +1702,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .sechead .st { transition: font-size .28s cubic-bezier(.2, .8, .2, 1), color .2s !important; }
 #proof.split .pl { padding: clamp(28px, 2.6vw, 40px) clamp(22px, 2.2vw, 34px); }
 #proof.split .pl .line { max-width: none; }
+/* Trial status beside the demo (Rami, Dec 4): his own shoots first, three colleagues now */
+#proof .trial { margin: 0; padding: 14px 16px; border-radius: 12px; border: 1px solid #d6d7dc; background: #f7f7f9; font: 500 16px/1.45 var(--body); color: var(--ink); }
+#proof .trial .mono { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #5d6168; }
 /* Opening slideshow (Rami, Dec 2): his most technical frames behind a dark screen */
 .intro.typefirst { position: relative; isolation: isolate; } .intro.typefirst .pin { background: transparent !important; }
 .oslides { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #0b0c0e; }
@@ -1755,6 +1758,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .intro .omore { margin: 0; font: 500 15px/1.5 var(--body); color: #b9bcc2; max-width: none; }
 .intro .omore a { color: #f2f1ec; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .intro .omore a:hover { text-decoration-thickness: 2px; }
+.intro .omore .o2 { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/1.3 var(--body); } .intro .omore .o2 span { margin-left: 7px; }
 @media (max-width: 640px) { .intro .omore { font-size: 14px; } }
 
 /* photo galleries: the selected gallery is a white box with the text knocked out to the card colour */
@@ -1859,6 +1863,18 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-motion .mreel video { object-fit: contain; }
 #wp-motion .mreel .mcap { left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 26px; }
 #wp-motion .mreel .mrc { right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 20px; }
+/* 5 Ways (Rami, Dec 4): the vertical film whole, never cropped, with its credits beside it */
+#wp-motion .fw { display: flex; gap: clamp(28px, 4vw, 64px); align-items: center; justify-content: center; padding: clamp(20px, 3vw, 40px) var(--pad); }
+#wp-motion .fwv { flex: none; height: min(calc(100svh - 230px), 820px); min-height: 420px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
+#wp-motion .fwv video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+#wp-motion .fwv video::cue { font: 500 15px/1.35 var(--body); background: rgba(0, 0, 0, .72); }
+#wp-motion .fwt { max-width: 400px; color: #f2f1ec; }
+#wp-motion .fwt .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9aa0a8; }
+#wp-motion .fwt h3 { margin: 12px 0 16px; font: var(--dw) clamp(28px, 2.6vw, 40px)/1.08 var(--display); letter-spacing: var(--dt); }
+#wp-motion .fwt p { margin: 0 0 14px; font: 400 18px/1.5 var(--body); }
+#wp-motion .fwt .fwn { font-size: 15px; color: #b9bcc2; }
+#wp-motion .fwt .fwl { display: inline-flex; align-items: center; min-height: 44px; color: #f2f1ec; text-underline-offset: 4px; }
+@media (max-width: 760px) { #wp-motion .fw { flex-direction: column; align-items: stretch; padding: 18px var(--pad) 8px; } #wp-motion .fwv { height: auto; width: min(100%, calc((100svh - 200px) * 9 / 16)); min-height: 0; margin: 0 auto; } #wp-motion .fwt p { font-size: 17px; } }
 #wp-motion .gbar { margin-top: 0; border-bottom: 0; padding-top: 16px; }
 #wp-motion .gbar .gdesc { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 760px; font: 400 clamp(17px, 1.5vw, 21px)/1.45 var(--body); color: var(--text); }
 @media (max-width: 760px) { #wp-motion .gtop { position: relative; top: auto; margin-top: 46px; } #mtabs button { padding: 0 14px; font-size: 15px; min-height: 42px; } #wp-motion .mreel { height: calc(100vw * 9 / 16); } #wp-motion .gbar .gdesc { width: 100%; font-size: 17px; } }
@@ -1975,7 +1991,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <span class="mono kick">Senior Photographer · Kent State University</span>
       <h1>Twenty years behind a camera taught me to check every frame. <span class="se">I check AI the same way.</span></h1>
       <p>Four years at NASA Glenn, seven at Kent State. I test AI tools on real work first, then set the checks that keep a person in charge and help colleagues adopt what holds up.</p>
-      <div class="row orow"><a class="btn accent" href="#practice">See how I test AI</a><p class="omore">Or see my <a href="#work-photography">photography</a>, play my video game <a href="https://ramidaud.com/midlife-survivors/">Midlife Survivors</a> or read what I’m thinking about at <a href="#story-cosmos">Framing the Cosmos</a></p></div>
+      <div class="row orow"><a class="btn accent" href="#practice">See how I test AI</a><p class="omore"><a class="o2" href="#story-cosmos">See my science storytelling<span aria-hidden="true"> →</span></a></p></div>
     </div>
     <div class="cam" id="cam"><canvas id="cv" width="1000" height="696" role="img" aria-label="A wireframe drawing of a medium-format camera. As the page scrolls, it turns and its eight parts separate."></canvas><span class="mono cparts" id="parts">Eight parts · one person behind it</span></div>
     <span class="mono cue" id="cue" aria-hidden="true"><i></i>Scroll</span>
@@ -2036,6 +2052,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         </svg></span></h2>
       <p class="line" data-r style="--i:2">A Mac app that drafts captions, alt text and keywords. It writes nothing until a person accepts.</p>
       <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
+      <p class="trial" data-r style="--i:3"><span class="mono">Trial</span>Tested on seven shoots and more than 2,000 images. Now being tested by three colleagues.</p>
       <div class="gate">
         <div data-r><span class="mono t">What the tool did</span><span>Drafts captions, alt text and keywords.</span></div>
         <div data-r style="--i:1"><span class="mono p">Where a person decided</span><span>Nothing is written before someone accepts.</span></div>
@@ -2047,10 +2064,10 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   <section class="more" id="more" aria-labelledby="moreH">
     <div class="wrap head"><h3 id="moreH">More AI in practice</h3><div class="arrows" data-for="rail"><span class="mono count" aria-hidden="true"></span><button type="button" class="pv" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="nx" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     <div class="rail" id="rail" tabindex="0" aria-label="More work, scrolls sideways">
+      <a class="card" href="#story-quote-kit"><div class="im"><img src="next/img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
+      <a class="card" href="#story-prompt-to-publish"><div class="im"><img src="next/img/p2p.jpg" alt="Cover of Prompt to Publish, a field guide to AI for university communicators." loading="lazy"></div><div class="tx"><span class="mono k">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">How to direct these tools, verify them, and know when to put them down.</span><span class="go">Read the guide</span></div></a>
       <a class="card" href="#story-ace"><div class="im"><img src="next/img/ace.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard." style="object-position:0 0" loading="lazy"></div><div class="tx"><span class="mono k">Case study · User testing</span><b>ACE: one morning brief</b><span class="d">A student morning brief inside FlashLine.</span><span class="go">Read the case study</span></div></a>
       <a class="card" href="#story-splat"><div class="im"><img src="next/img/splat.jpg" alt="A 3D scene of TJ and Derek standing back to back on a campus sidewalk." loading="lazy"></div><div class="tx"><span class="mono k">Case study · In progress</span><b>369 photographs to 1.8 million splats</b><span class="d">How a new tool earns a place in the workflow.</span><span class="go">See the capture</span></div></a>
-      <a class="card" href="#story-prompt-to-publish"><div class="im"><img src="next/img/p2p.jpg" alt="Cover of Prompt to Publish, a field guide to AI for university communicators." loading="lazy"></div><div class="tx"><span class="mono k">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">How to direct these tools, verify them, and know when to put them down.</span><span class="go">Read the guide</span></div></a>
-      <a class="card" href="#story-quote-kit"><div class="im"><img src="next/img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
     </div>
   </section>
 </div>
@@ -2087,8 +2104,20 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
-      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-360" aria-selected="false" aria-controls="mp-360">360</button><button type="button" role="tab" id="mt-splat" aria-selected="false" aria-controls="mp-splat">Gaussian splat</button></div></div>
+      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-5-ways" aria-selected="false" aria-controls="mp-5-ways">Moon explainer<sup>6:03</sup></button><button type="button" role="tab" id="mt-360" aria-selected="false" aria-controls="mp-360">360</button><button type="button" role="tab" id="mt-splat" aria-selected="false" aria-controls="mp-splat">Gaussian splat</button></div></div>
       <div class="gstage mstage" id="mp-reel" role="tabpanel" aria-labelledby="mt-reel"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" poster="assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
+      <div class="gstage mstage xstage" id="mp-5-ways" role="tabpanel" aria-labelledby="mt-5-ways" hidden>
+        <div class="fw">
+          <div class="fwv"><video id="fwV" controls playsinline preload="none" poster="assets/motion/pieces/5-ways-igtv-vertical-poster.jpg" aria-label="5 Ways We’re Getting Back to the Moon, a vertical video with captions"><source src="assets/motion/pieces/5-ways-igtv-vertical-720.mp4" type="video/mp4"><track kind="captions" src="assets/motion/pieces/5-ways.vtt" srclang="en" label="English" default></video></div>
+          <div class="fwt">
+            <span class="mono">NASA Glenn · Instagram · July 2018 · 6:03</span>
+            <h3>5 Ways We’re Getting Back to the Moon</h3>
+            <p>I shot the original footage and combined it with archival footage and 3D renders by NASA Glenn colleagues.</p>
+            <p class="fwn">Made for NASA’s Instagram while it tested IGTV, its new format for long vertical video. Captions are on by default.</p>
+            <a class="fwl" href="#work-motion-5-ways">Link to this film</a>
+          </div>
+        </div>
+      </div>
       <div class="gstage mstage xstage" id="mp-360" role="tabpanel" aria-labelledby="mt-360" hidden>
         <figure class="pano" id="pano" tabindex="0" role="img" aria-label="A 360-degree photograph of QuynhGiao Nguyen in her NASA Glenn lab. Drag or use the arrow keys to look around, and scroll or pinch to zoom."><span class="phint mono" aria-hidden="true">Drag to look around</span></figure>
         <p class="xcap">QuynhGiao Nguyen, then a materials researcher, in her lab at NASA Glenn. A 360 photograph for NASA&#8217;s Modern Figures tour on Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871</p>
@@ -2514,7 +2543,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
 <p>According to <a href="https://science.nasa.gov/earth/10-things-you-might-not-know-about-voyagers-famous-pale-blue-dot-photo/" target="_blank" rel="noopener">NASA’s own account of the photograph<span class="sr"> (opens in a new window)</span></a>, Sagan first proposed the idea in 1980, following Voyager’s Saturn encounter. It took eight years of repeated requests to get approval. The main objection: pointing the cameras toward the Sun risked irreparable damage to instruments on a mission that had cost $865 million. Only after Voyager 2 completed its Neptune encounter, when there were no more planets to photograph, did NASA Administrator Richard Truly greenlight the picture.</p>
 <p>On Valentine’s Day 1990, Voyager 1 began turning its cameras back toward the inner solar system.</p>
 <p>The spacecraft captured sixty frames, what became known as the Family Portrait of the Solar System. From that distance, the planets appeared as small points of light scattered across darkness.</p>
-<p>Mercury. Venus. Earth. Mars. Jupiter. Saturn. Uranus. Neptune. Each one suspended in black space.</p>
+<p>Venus. Earth. Jupiter. Saturn. Uranus. Neptune. Six points of light in black space. <a href="https://science.nasa.gov/resource/solar-system-family-portrait/" target="_blank" rel="noopener">Mercury was too close to the Sun, and scattered sunlight hid Mars<span class="sr"> (opens in a new window)</span></a>.</p>
 <p>But one frame became something different.</p>
 <p>In that image, Earth appears not as a world, but as a faint blue speck embedded in a band of scattered sunlight.</p>
 <p>A pale blue dot.</p>
@@ -4563,7 +4592,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); }
     if (!id && !leaving) origin = null;
     if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
-    var w = /^#work-(\w+)$/.exec(h); if (w) { setTab(w[1]); settleTo($("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
+    var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
   /* keep a deep-linked section in place while images and fonts above it finish layout */
   var settleOff = null;
   function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el) el.scrollIntoView(); else window.scrollTo(0, y); }, done = false, ro = null;
@@ -4809,13 +4838,15 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 </script>
 <script>
 (function(){ var tabs = document.querySelectorAll("#mtabs [role=tab]"); if (!tabs.length) return;
-  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.", "1 film"], "mp-360": ["A room you can look around: 360 photography made at NASA Glenn for Google Expeditions.", "1 scene"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
+  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.", "1 film"], "mp-5-ways": ["A complete work sample: a six-minute explainer I filmed and edited for NASA’s Instagram in 2018.", "1 film"], "mp-360": ["A room you can look around: 360 photography made at NASA Glenn for Google Expeditions.", "1 scene"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
   function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
     var id = t.getAttribute("aria-controls"), d = desc[id]; document.getElementById("mdesc").textContent = d[0]; document.getElementById("mcount").textContent = d[1];
-    var v = document.getElementById("reelV"); if (id !== "mp-reel" && v && !v.paused) v.pause();
+    Array.prototype.forEach.call(document.querySelectorAll("#wp-motion video"), function (v) { if (!v.paused && !document.getElementById(id).contains(v)) v.pause(); });
     /* The splat viewer is heavy; let it go when you leave its tab so the 360 keeps its graphics memory on phones */
     var sb = document.getElementById("splatbox"); if (id !== "mp-splat" && sb && sb.firstChild) sb.innerHTML = "";
     var pn = document.getElementById("pano"); if (id === "mp-360" && pn && pn.revive) requestAnimationFrame(pn.revive); }
+  window.mPick = function (k) { var b = document.getElementById("mt-" + k); if (b) pick(b); };
+  (function () { var mh = /^#work-motion-([\w-]+)$/.exec(location.hash); if (mh) window.mPick(mh[1]); })();
   tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(b); }); b.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n); }); });
   /* 360: a real spherical view. WebGL projects the equirectangular photo onto a sphere you look around from the inside.
      Drag to turn (mouse and keys can also tilt), scroll or pinch to zoom. Falls back to the flat strip if WebGL is missing. */
