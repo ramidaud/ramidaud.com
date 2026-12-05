@@ -1014,8 +1014,14 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="snowflake"] .yt{position: relative; aspect-ratio: 16 / 9; background: #000;}
 #story[data-e="snowflake"] .yt iframe{position: absolute; inset: 0; width: 100%; height: 100%; border: 0;}
 #story[data-e="snowflake"] .draft-note{font: 500 12px/1.5 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); padding: 8px 12px; margin: 0 0 2em;}
-#story[data-e="snowflake"] ol.lessons{padding-left: 1.4em; margin: 0 0 1.4em;}
-#story[data-e="snowflake"] ol.lessons li{margin: 0 0 .45em;}
+#story[data-e="snowflake"] .sidebar{background: #fff; border: 1px solid var(--hair, #d6d6d9); border-top: 3px solid #1d1d1f; border-radius: 14px; padding: 22px 24px 8px; margin: .4em 0 1.8em;}
+#story[data-e="snowflake"] .sidebar .sb-k{font: 500 11.5px/1 var(--mono) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px;}
+#story[data-e="snowflake"] .sidebar h3{font: 400 26px/1.12 var(--serif); letter-spacing: -.01em; margin: 0 0 14px;}
+#story[data-e="snowflake"] .sidebar ol.lessons{padding-left: 1.5em; margin: 0 0 14px;}
+#story[data-e="snowflake"] .sidebar ol.lessons li{font: 400 16px/1.45 var(--body) !important; margin: 0 0 .55em;}
+#story[data-e="snowflake"] .sidebar ol.lessons li::marker{font: 500 13px var(--mono); color: var(--ink-2);}
+#story[data-e="snowflake"] .col::after{content: ""; display: block; clear: both;}
+@media (min-width: 1280px){#story[data-e="snowflake"] .sidebar{float: right; clear: right; width: 300px; margin: .2em calc(-300px - 56px) 1.5em 0;}}
 #story[data-e="snowflake"] .zoom{position: relative; overflow: hidden; cursor: zoom-in; touch-action: pan-y; background: #000; outline-offset: 3px;}
 #story[data-e="snowflake"] .zoom.on{cursor: grab; touch-action: none;}
 #story[data-e="snowflake"] .zoom.drag{cursor: grabbing;}
@@ -4476,19 +4482,23 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <p>A show needs a spine, and his is a wonderful one. A single sentence would have been enough. Who gets left out of the origin story is a science communication choice too.</p>
 
 <h2>What I am taking back to my own work</h2>
+<aside class="sidebar" aria-labelledby="sb-h">
+  <p class="sb-k">Sidebar</p>
+  <h3 id="sb-h">The to-do list</h3>
+  <ol class="lessons">
+    <li><b>Open with an object and a small question.</b></li>
+    <li><b>Give every big number a comparison</b> that a twelve-year-old could repeat at dinner.</li>
+    <li><b>Say what is unknown, and label the guesses.</b></li>
+    <li><b>Give each image one job,</b> and say whether it is data, a simulation or an illustration.</li>
+    <li><b>Bring yourself.</b></li>
+    <li><b>Let the room laugh after the heavy part.</b></li>
+    <li><b>Plant a question early and pay it off late.</b></li>
+    <li><b>Stay astonished out loud.</b></li>
+    <li><b>End where you began.</b></li>
+    <li><b>Ask who is missing from the origin story.</b></li>
+  </ol>
+</aside>
 <p>I have spent twenty years making pictures of other people’s science, and I still walked out with a to-do list.</p>
-<ol class="lessons">
-  <li><b>Open with an object and a small question.</b></li>
-  <li><b>Give every big number a comparison</b> that a twelve-year-old could repeat at dinner.</li>
-  <li><b>Say what is unknown, and label the guesses.</b></li>
-  <li><b>Give each image one job,</b> and say whether it is data, a simulation or an illustration.</li>
-  <li><b>Bring yourself.</b></li>
-  <li><b>Let the room laugh after the heavy part.</b></li>
-  <li><b>Plant a question early and pay it off late.</b></li>
-  <li><b>Stay astonished out loud.</b></li>
-  <li><b>End where you began.</b></li>
-  <li><b>Ask who is missing from the origin story.</b></li>
-</ol>
 <p>None of this is new. I am grateful I got to watch someone do it this well, and a little nervous about how much homework it gave me.</p>
 
 <h2>If you want to see it</h2>
