@@ -2044,6 +2044,12 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .logo.inl .pl-b:not(.k), .logo.inl .word { fill: #1d1d1f; }
 @media (prefers-reduced-motion: reduce) { .logo.inl .pl { animation: none; } }
 .proto { display: none !important; }
+
+/* folder tabs follow the section bar as it changes size, and line up with the column (Rami, Dec 5) */
+#wp-photography .gtop, #wp-motion .gtop { position: sticky !important; top: var(--tabtop, 112px) !important; transition: top .28s var(--ease); }
+#mtabs, #gtabs { margin-left: -20px !important; }
+@media (max-width: 760px) { #mtabs { margin-left: -14px !important; } #gtabs { margin-left: -20px !important; } }
+@media (prefers-reduced-motion: reduce) { #wp-photography .gtop, #wp-motion .gtop { transition: none; } }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -4662,12 +4668,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     return false; }
   var heads = document.querySelectorAll(".sechead"), mainEl = document.querySelector("main"), SECTS = ["practice", "work", "about", "contact"];
   var stg = $("stg"), slFar = $("slFar"), slNear = $("slNear"), S0 = 1.35, SC = S0;
+  var lastTabTop = -1;
   function update() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset; if (typeof starLoop === "function" && y < intro.offsetHeight) starLoop();
     nav.classList.toggle("solid", y > 40); document.body.classList.toggle("past", y > innerHeight * 0.6);
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
     var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); var navLight = toneAt(innerWidth / 2, below + 2); nav.classList.toggle("onlight", navLight); document.documentElement.classList.toggle("navlight", !!navLight);
+    /* the folder tabs (Photography, Motion & XR) sit right under whatever section bar is showing, big or compact, so they never slide behind it */
+    var tabTop = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead .in"), function (el) { var b = el.getBoundingClientRect(); if (b.height && b.top <= tabTop + 4 && b.bottom > tabTop) tabTop = b.bottom; }); if (tabTop !== lastTabTop) { lastTabTop = tabTop; document.documentElement.style.setProperty("--tabtop", Math.round(tabTop) + "px"); }
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
       Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -(innerWidth <= 640 ? 0 : Math.min(innerHeight * 0.16, 150))); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
