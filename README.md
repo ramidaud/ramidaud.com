@@ -10,12 +10,9 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 
 ## Framing the Cosmos
 
-- Series hub: Sheet 03A on the home page. `framing-the-cosmos/` forwards there.
-- Each story is its own page at `framing-the-cosmos/ftc-00N-slug/`, wearing the Version 7 sheet:
-  - `assets/css/v7-shell.css`: the frame, menu, Detail A and sheet list, copied from `index.html`. If the home page's tokens or frame change, change them here too.
-  - `assets/css/ftc.css` and `assets/js/ftc.js`: what every story shares (sheet head, reading column, figures, title block, series list, theme toggle).
-  - One small stylesheet next to each story for its own art direction.
-  - Media in `assets/ftc/`.
+- The series hub and essays live in story templates in `index.html`. The `framing-the-cosmos/` index forwards to `/#story-cosmos`.
+- Share the stable `framing-the-cosmos/ftc-00N-slug/` URLs. These pages carry the preview metadata and forward to the corresponding home-page stories.
+- Media lives in `assets/ftc/`.
 
 ## Proof demo
 
