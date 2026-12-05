@@ -41,3 +41,5 @@ html.t360-lock,html.t360-lock body{overflow:hidden}
 .t360-card:hover span{color:#fff}.t360-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .t360-cards-h{margin:26px 0 0;font:400 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae}
 .t360 [hidden],.t360-ov [hidden]{display:none!important}
+.t360-go{white-space:nowrap}
+@media (max-width:520px){.t360-go{padding:11px 16px;font-size:14px;gap:8px}}
