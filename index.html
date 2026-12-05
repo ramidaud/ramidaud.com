@@ -5618,6 +5618,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   function when(d) { var m = /^(\w{3}) (\d+), (\d{4})$/.exec(d); return m ? new Date(+m[3], M[m[1]], +m[2]).getTime() : 0; }
   var all = [], seq = 0; RD_WR.forEach(function (g) { g.p.forEach(function (p) { var t = when(p[2]); if (t) all.push({ g: g, p: p, t: t, s: seq++ }); }); });
   all.sort(function (a, b) { return b.t - a.t || a.s - b.s; });
+  var top = all.slice(0, 5), pi = top.findIndex(function (x) { return x.p[4] === "prologue"; }); if (pi > -1) top.push(top.splice(pi, 1)[0]); all = top; /* prologue shows last on purpose */
   var items = all.slice(0, 5).map(function (x, i) { var p = x.p, S = SERIES[x.g.t] || SERIES["Essays and research"], L = LX[p[1]] || {}, dt = p[2].replace(/, \d{4}$/, "");
     var href = L.href || (p[4] ? "#story-" + p[4] : p[3]); return { title: p[1], k: (i === 0 ? "<i>New</i> · " : "") + S.k(p) + " · " + dt, line: L.line || S.line || "", img: L.img || S.img, cr: L.cr || "", href: href, ext: !/^#/.test(href), go: S.go }; });
   if (items.length < 2) return;
