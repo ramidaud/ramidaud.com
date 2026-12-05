@@ -23,6 +23,18 @@
     "caption_status": "approved"
   },
   {
+    "id": "nasa-glenn",
+    "title": "NASA Glenn, 2015 to 2019.",
+    "src": "assets/motion/pieces/nasa-glenn-1080.mp4",
+    "src_small": "assets/motion/pieces/nasa-glenn-720.mp4",
+    "poster": "assets/motion/pieces/nasa-glenn-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "0:55",
+    "caption": "Four years at NASA Glenn Research Center in under a minute: wind tunnels and test chambers, Orion hardware coming together, the people behind the work, and moonrises over Lake Erie. The score was generated with AI.",
+    "caption_status": "DRAFT"
+  },
+  {
     "id": "makers-tokars",
     "title": "Makers: Roger Tokars",
     "src": "assets/motion/pieces/makers-tokars-1080.mp4",
