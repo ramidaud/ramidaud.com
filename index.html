@@ -2091,9 +2091,16 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 
 /* prologue: section breaks and the quoted emails */
 #story[data-e="prologue"] .sheet-head .dek{font: 400 clamp(20px,2vw,26px)/1.3 var(--serif); color: var(--ink-2); margin: 10px 0 0; max-width: 34ch;}
-#story[data-e="prologue"] figure.wall{margin: var(--s7) auto; width: 100%; max-width: 1180px;}
-#story[data-e="prologue"] figure.wall img{border-radius: 4px;}
-#story[data-e="prologue"] figure.wall img{display: block; width: 100%; height: auto;}
+#story[data-e="prologue"] figure.wall{position: relative; width: 100vw; max-width: none; margin: var(--s7) 0 var(--s7) calc(50% - 50vw); aspect-ratio: 1916 / 821; overflow: hidden;}
+#story[data-e="prologue"] figure.wall img{position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; display: block; translate: 0 var(--py, 0px); will-change: translate;}
+#story[data-e="prologue"] figure.wall.cut{overflow: visible;}
+#story[data-e="prologue"] figure.wall.cut img{top: 0; height: 100%; object-fit: contain;}
+html.rv #story[data-e="prologue"] figure.wall img{transition: opacity 1.2s var(--ease), scale 1.6s var(--ease);}
+html.rv #story[data-e="prologue"] figure.wall:not(.in) img{opacity: 0; scale: 1.06;}
+html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
+@media (max-width: 640px){ #story[data-e="prologue"] figure.wall{aspect-ratio: 1916 / 1396;}
+  #story[data-e="prologue"] figure.wall img, #story[data-e="prologue"] figure.wall.cut img{top: 0; height: 100%; width: 170%; max-width: none; translate: var(--px, 0px) 0;} }
+@media (prefers-reduced-motion: reduce){ #story[data-e="prologue"] figure.wall img{translate: none; transition: none !important; opacity: 1 !important; scale: none !important; top: 0; height: 100%;} }
 #story[data-e="prologue"] hr.orn{border: 0; height: 1px; width: 72px; background: var(--rule); margin: var(--s7) 0;}
 #story[data-e="prologue"] blockquote.letter{margin: var(--s5) 0 var(--s6); padding: var(--s4) var(--s5); border-left: 2px solid var(--ink); background: var(--card); border-radius: 0 10px 10px 0;}
 #story[data-e="prologue"] blockquote.letter p{font-size: 16.5px; line-height: 1.6; margin: 0 0 .8em;}
@@ -2430,7 +2437,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <p>Eventually it was a combination of burnout, running out of money, and not really understanding what good the degree would do for me. I didn’t plan to leave. I just stopped going back. I moved to Pittsburgh to help with the family business, and somewhere in the back of my mind, coming back felt impossible.</p>
 <p>I didn’t tell many people I’d left or why. I was too ashamed.</p>
 </div>
-<figure class="wall"><img src="assets/img/prologue/wall-2.jpg" width="1916" height="821" loading="lazy" alt="Polaroids filled with photographs from my Pittsburgh years: the corner store, neighborhood portraits and my son Abdel as a baby."></figure>
+<figure class="wall cut"><img src="assets/img/prologue/wall-2.webp" width="1916" height="821" loading="lazy" alt="Polaroids filled with photographs from my Pittsburgh years: the corner store, neighborhood portraits and my son Abdel as a baby."></figure>
 <div class="col">
 <p>Pittsburgh is where I did a lot of growing up.</p>
 <p>My family had moved there for a job opportunity while I was still in school. Reconnecting with them was a major part of the move, even though I didn’t recognize it as such at the time. What I did recognize was the feeling of failure. I couldn’t finish school. The industry I was trying to get into was falling apart. This was the time of financial crisis, the Great Recession, Occupy Wall Street, the Tea Party. The world turned upside down, all the promises of adulthood hard to hold on to.</p>
@@ -2465,7 +2472,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <p>And quietly, in the background, I signed up for the Bachelor of Integrative Studies program under Dr. Odell-Scott. I had two classes left. An Intro to Computer Science course and my Senior Project, a writing-intensive capstone. I got a B+ in computer science. One paper left to write.</p>
 <p>Then COVID happened.</p>
 </div>
-<figure class="wall"><img src="assets/img/prologue/wall-5.jpg" width="1916" height="821" loading="lazy" alt="Polaroids filled with photographs from 2020 through graduation: a lightning storm, comet NEOWISE, the aurora over campus, a video call portrait and commencement."></figure>
+<figure class="wall cut"><img src="assets/img/prologue/wall-5.webp" width="1916" height="821" loading="lazy" alt="Polaroids filled with photographs from 2020 through graduation: a lightning storm, comet NEOWISE, the aurora over campus, a video call portrait and commencement."></figure>
 <div class="col">
 <p>Less than six months after I started, we all went home. Bob Christy and I were often the only ones on campus during that period. It was strange, isolating, and really harshed the vibe of being on a college campus. I kept pushing the paper off. I couldn’t figure out my topic, and in my head I couldn’t separate the paper from what I wanted to do next. Not knowing where I wanted to go added pressure, and the pressure made the avoidance easier.</p>
 <p>I was still commuting to the Apple Store in Westlake through most of this, 52 miles round trip, on top of everything else. Honestly, I loved that job. The people, the gear talk, the energy of it. I still keep in touch with a lot of the people I met there. But eventually something had to give. I finally quit in April of 2021. I don’t think I fully understood how much I’d been running on empty until I stopped.</p>
@@ -5113,6 +5120,20 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       else if (s > 1.001 && /^Arrow/.test(k)) { if (k === "ArrowLeft") x += st; if (k === "ArrowRight") x -= st; if (k === "ArrowUp") y += st; if (k === "ArrowDown") y -= st; draw(true); } else return; e.preventDefault(); });
     window.addEventListener("resize", function () { if (box.isConnected) { setMax(); draw(false); } });
     setMax(); draw(false); };
+  FEAT.prologue = function () {
+    var figs = Array.prototype.slice.call(storyBody.querySelectorAll("figure.wall")); if (!figs.length) return;
+    if (reduce || !("IntersectionObserver" in window)) { figs.forEach(function (f) { f.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._vis = e.isIntersecting; if (e.isIntersecting) e.target.classList.add("in"); }); }, { rootMargin: "120px 0px -8% 0px" });
+    figs.forEach(function (f) { io.observe(f); });
+    var tick = false, narrow = window.matchMedia("(max-width: 640px)");
+    function draw() { tick = false; if (!figs[0].isConnected) { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); io.disconnect(); return; }
+      var vh = window.innerHeight;
+      figs.forEach(function (f) { if (!f._vis) return; var r = f.getBoundingClientRect(), p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); p = Math.max(-1, Math.min(1, p));
+        if (narrow.matches) { var t = (1 - p) / 2; f.style.setProperty("--px", (-t * .7 / 1.7 * f.querySelector("img").offsetWidth).toFixed(1) + "px"); return; }
+        var amp = f.classList.contains("cut") ? .09 : .06; f.style.setProperty("--py", (p * amp * r.height).toFixed(1) + "px"); }); }
+    function on() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+    window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on); on();
+  };
   FEAT.proof = function () {
     var mark = function (el) { var w = el.closest("[data-shot]"); if (w) w.classList.add("missing"); };
     Array.prototype.forEach.call(storyBody.querySelectorAll("[data-shot] img"), function (img) { if (img.complete && img.naturalWidth === 0) mark(img); img.addEventListener("error", function () { mark(img); }); });
