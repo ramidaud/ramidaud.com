@@ -1066,9 +1066,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="snowflake"] .zoom-ui button:disabled{opacity: .35; cursor: default;}
 #story[data-e="snowflake"] .zoom-hint{font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: #a3a7ae; margin-left: 6px;}
 @media (prefers-reduced-motion: reduce){#story[data-e="snowflake"] .zoom.anim img, #story[data-e="snowflake"] .zoom .zt.anim, #story[data-e="snowflake"] .zoom .zl img{transition: none;}}
-#story[data-e="snowflake"] .sheet-head .ticket{margin:28px 0 0;max-width:520px}
-#story[data-e="snowflake"] .sheet-head .ticket img{display:block;width:100%;height:auto;transform:rotate(-2.2deg);box-shadow:0 18px 40px rgba(0,0,0,.55);border-radius:4px}
-#story[data-e="snowflake"] .sheet-head .ticket figcaption{margin-top:14px;font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.7}
+#story[data-e="snowflake"] .night.ticketband{background:linear-gradient(rgba(11,12,14,.84),rgba(11,12,14,.93)),url("assets/ftc/snowflake-draft/ticket.jpg") center/cover no-repeat,#0b0c0e}
 /*END-STORIES-CSS*/
 #story.fx { --pad: clamp(20px, 5vw, 72px); overflow-x: clip; }
 #story.fx .back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 var(--pad); color: var(--ink-2); text-decoration: none; font-size: 15.5px; } #story.fx .back:hover { color: var(--ink); }
@@ -2096,7 +2094,6 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
             <div class="act"><button type="button" id="pfAccept">Accept</button></div>
             <div class="wx" id="pfWrite"></div>
           </div>
-          
         </div>
         <figcaption class="mono">A working stand-in for the Proof app, with sample captions. It drafts on its own. Nothing is written until you press Accept.</figcaption>
       </figure>
@@ -4405,10 +4402,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="sheet-no"><span class="label">Framing the Cosmos · Part 7</span></div>
           <h1>A Universe in a Snowflake: <em>On the Art of Science Communication</em></h1>
           <p class="byline">Rami Daud<br>KeyBank State Theatre, Playhouse Square, Cleveland<br>First published Dec 5, 2026</p>
-          <figure class="ticket"><img src="assets/ftc/snowflake-draft/ticket.jpg" width="1400" height="511" alt="A Playhouse Square ticket for Professor Brian Cox, Emergence, at the KeyBank State Theatre, Friday, Dec. 4, 2026, 7:30 PM. Upstairs, Loge R, row C, seat 704. The ticket holder's name and the barcode are covered."><figcaption>Friday night, upstairs, seat 704. The name and barcode are covered.</figcaption></figure>
         </div>
 
-        <div class="night">
+        <div class="night ticketband">
           <figure class="zoomfig">
             <div class="zoom" tabindex="0" role="group" aria-roledescription="zoomable image" aria-label="The Cosmic Treasure Chest. Use plus and minus to zoom and the arrow keys to move around.">
               <img src="assets/ftc/snowflake-draft/rubin-treasure-chest.jpg" width="2576" height="1355" draggable="false" alt="A dark field crowded with galaxies, some large and glowing gold, most of them tiny points and smudges of light.">

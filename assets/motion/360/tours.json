@@ -100,15 +100,15 @@
         "src": "assets/motion/360/grc-08696.jpg",
         "w": 4096,
         "h": 2048,
-        "label": "Test area",
-        "note": "Another test area in the complex, with a test table ringed in yellow rails."
+        "label": "MVF",
+        "note": "The Mechanical Vibration Facility, which shakes spacecraft the way a launch will. The yellow rails ring its round mounting table."
       },
       {
         "src": "assets/motion/360/grc-08697.jpg",
         "w": 4096,
         "h": 2048,
-        "label": "Looking back",
-        "note": "A second test area, looking back toward the chamber doors."
+        "label": "RATF",
+        "note": "The Reverberant Acoustic Test Facility can reach 163 decibels, as loud as the thrust of 20 jet engines, to test hardware against the noise of a launch."
       },
       {
         "src": "assets/motion/360/grc-08698.jpg",
