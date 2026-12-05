@@ -78,32 +78,44 @@
       {
         "src": "assets/motion/360/grc-08693.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Inside the chamber",
+        "note": "On the chamber’s aluminum floor, with test hardware wrapped in silver insulation. Drag up to see the ceiling."
       },
       {
         "src": "assets/motion/360/grc-08694.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "The high bay",
+        "note": "A high bay outside the chamber. The open doors are at the far end."
       },
       {
         "src": "assets/motion/360/grc-08695.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "At the doors",
+        "note": "Standing at the chamber’s open doors. The hardware inside gives you a sense of the scale."
       },
       {
         "src": "assets/motion/360/grc-08696.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Test area",
+        "note": "Another test area in the complex, with a test table ringed in yellow rails."
       },
       {
         "src": "assets/motion/360/grc-08697.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Looking back",
+        "note": "A second test area, looking back toward the chamber doors."
       },
       {
         "src": "assets/motion/360/grc-08698.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Control room",
+        "note": "Where engineers run the tests and watch the data come in."
       }
     ],
     "caption": "Space Environments Complex, NASA Glenn's home of the world's largest vacuum chamber. Six 360 panoramas I shot in 2018 for its interactive tour.",
