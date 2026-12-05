@@ -2082,7 +2082,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (prefers-reduced-motion: reduce) { #latest .lc .im img, #latest .lc .tx > * { transition: none; } }
 /* one height for every piece, so the page never jumps when it rotates */
 @media (min-width: 761px) { #latest .lc { height: clamp(330px, 30vw, 420px); min-height: 0; } #latest .lc b { font-size: clamp(30px, 3vw, 46px); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
-@media (max-width: 760px) { #latest .lc .tx { min-height: 340px; justify-content: flex-start; } #latest .lc b { font-size: 30px; } }
+@media (max-width: 760px) { #latest .lc .tx { min-height: 300px; justify-content: flex-start; } #latest .lc b { font-size: 30px; } #latest .lc .im { aspect-ratio: 40 / 21; } }
+/* swipe: the card follows a finger sideways, then moves to the next or previous piece */
+#latest .lc { touch-action: pan-y; } html.rv #latest .lc.drag .im, html.rv #latest .lc.drag .tx, #latest .lc.drag .im, #latest .lc.drag .tx { transition: none; } #latest .lc .im, #latest .lc .tx { will-change: transform; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5470,6 +5472,18 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
     if (!running()) { t0 = now - held; return; } held = now - t0; fill.style.transform = "scaleX(" + Math.min(1, held / DUR) + ")"; if (held >= DUR) { held = 0; t0 = now; show((cur + 1) % items.length); } }
   function setPaused(p) { userPaused = p; pb.textContent = p ? "Play" : "Pause"; pb.setAttribute("aria-pressed", String(p)); pb.setAttribute("aria-label", p ? "Play the latest writing" : "Pause the latest writing"); }
   pb.addEventListener("click", function () { setPaused(!userPaused); });
+  /* swipe left for the next piece, right for the previous one; arrow keys do the same while the card has focus */
+  var sx = 0, sy = 0, dx = 0, swiping = false, swiped = false, parts = [lc.querySelector(".im"), lc.querySelector(".tx")];
+  function drag(x) { parts.forEach(function (p) { if (p) p.style.transform = x ? "translateX(" + x + "px)" : ""; }); }
+  lc.addEventListener("touchstart", function (e) { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = false; swiped = false; hover = true; }, { passive: true });
+  lc.addEventListener("touchmove", function (e) { var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (!swiping && Math.abs(x) > 10 && Math.abs(x) > Math.abs(y) * 1.2) { swiping = true; lc.classList.add("drag"); }
+    if (swiping) { dx = x; drag(x * .35); } }, { passive: true });
+  lc.addEventListener("touchend", function () { hover = false; if (!swiping) return; lc.classList.remove("drag"); drag(0);
+    if (Math.abs(dx) > 50) { swiped = true; show((cur + (dx < 0 ? 1 : items.length - 1)) % items.length, true); } swiping = false; });
+  lc.addEventListener("touchcancel", function () { hover = false; swiping = false; lc.classList.remove("drag"); drag(0); });
+  lc.addEventListener("click", function (e) { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+  box.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); show((cur + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length, true); });
   lc.addEventListener("mouseenter", function () { hover = true; }); lc.addEventListener("mouseleave", function () { hover = false; });
   box.addEventListener("focusin", function () { hover = true; }); box.addEventListener("focusout", function () { hover = false; });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; }, { threshold: .4 }).observe(lc); else onscreen = true;
