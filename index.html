@@ -2088,6 +2088,14 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 @media (max-width: 760px) { #latest .lc .tx { min-height: 300px; justify-content: flex-start; } #latest .lc b { font-size: 30px; } #latest .lc .im { aspect-ratio: 40 / 21; } }
 /* swipe: the card follows a finger sideways, then moves to the next or previous piece */
 #latest .lc { touch-action: pan-y; } html.rv #latest .lc.drag .im, html.rv #latest .lc.drag .tx, #latest .lc.drag .im, #latest .lc.drag .tx { transition: none; } #latest .lc .im, #latest .lc .tx { will-change: transform; }
+
+/* prologue: section breaks and the quoted emails */
+#story[data-e="prologue"] .sheet-head .dek{font: 400 clamp(20px,2vw,26px)/1.3 var(--serif); color: var(--ink-2); margin: 10px 0 0; max-width: 34ch;}
+#story[data-e="prologue"] hr.orn{border: 0; height: 1px; width: 72px; background: var(--rule); margin: var(--s7) 0;}
+#story[data-e="prologue"] blockquote.letter{margin: var(--s5) 0 var(--s6); padding: var(--s4) var(--s5); border-left: 2px solid var(--ink); background: var(--card); border-radius: 0 10px 10px 0;}
+#story[data-e="prologue"] blockquote.letter p{font-size: 16.5px; line-height: 1.6; margin: 0 0 .8em;}
+#story[data-e="prologue"] blockquote.letter p:last-child{margin-bottom: 0;}
+#story[data-e="prologue"] .dedic .for{font: 400 italic clamp(24px,2.4vw,30px)/1.2 var(--serif); margin-bottom: .6em;}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -2302,7 +2310,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <div class="gbar"><div class="gtabs"><span class="gl">Nights and weekends</span></div><div class="gctl"><span class="mono gcount">2 projects</span></div></div>
       <p class="gdesc">Nobody assigned these. I make them on nights and weekends because I can’t leave them alone, and I write down everything, mistakes included.</p>
       <div class="duo">
-        <a class="tile" href="#story-cosmos"><div class="im"><img src="next/img/heart.jpg" alt="The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars." loading="lazy"></div><div class="tx"><span class="mono k">Essays · 7 parts</span><b>Framing the Cosmos</b><span class="d">How iconic space photographs shape what we believe, from someone who spent four years making them at NASA.</span></div></a>
+        <a class="tile" href="#story-cosmos"><div class="im"><img src="next/img/heart.jpg" alt="The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars." loading="lazy"></div><div class="tx"><span class="mono k">Essays · 7 parts and a prologue</span><b>Framing the Cosmos</b><span class="d">How iconic space photographs shape what we believe, from someone who spent four years making them at NASA.</span></div></a>
         <a class="tile" href="https://ramidaud.com/midlife-survivors/"><div class="im"><img src="next/img/ms.jpg" alt="Pixel-art scene from Midlife Survivors: an office and a clinic crowded with small characters." loading="lazy"></div><div class="tx"><span class="mono k">Browser game · Devlog, 14 memos</span><b>Midlife Survivors</b><span class="d">A free browser game about getting from 40 to 65 in one piece, built with AI tools and credited version by version.</span></div></a>
       </div>
     </div>
@@ -2385,6 +2393,141 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 </main>
 <div class="fx light" id="story" hidden><div class="bar darkband"><a class="back" id="storyBack" href="#work-writing">← Writing</a><button type="button" class="shbtn" id="storyShare" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span></button></div><div id="storyBody"></div></div>
 <!--STORIES-->
+<template id="tpl-prologue" data-cls="" data-back="#story-cosmos|Framing the Cosmos">
+<article class="story">
+        <div class="sheet-head">
+          <div class="sheet-no"><span class="label">Framing the Cosmos · Prologue</span></div>
+          <h1>Framing My <em>Cosmos</em></h1>
+          <p class="dek">The twenty-year story behind Framing the Cosmos</p>
+          <p class="byline">Rami Daud<br>Kent State University<br>Published Dec 6, 2026</p>
+        </div>
+
+        <div class="night">
+          <figure>
+            <img src="https://substackcdn.com/image/fetch/w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc8d8afb1-cc99-435a-9366-02fbde54f044_4800x3200.jpeg" width="4800" height="3200" alt="Rami Daud on the commencement stage at Kent State, arms raised as gold and white confetti falls, his name on the giant screen behind him.">
+            <figcaption class="fig-cap">Fig. 1 · Commencement, Kent State University M.A.C. Center, May 8, 2026. Photo: Bob Christy.</figcaption>
+          </figure>
+        </div>
+
+<div class="col">
+<p>Here’s a photograph of me from May 8th, 2026. I’m standing on the stage at the Kent State MAC Center, arms raised, confetti falling around me in gold and white. My name is on the giant screen behind me. Todd Diacon, the university president’s hands are in the air. Provost Melody Tankersley has just pulled me in for a hug.</p>
+<p>This degree took me over twenty years.</p>
+<p>There were stretches where I wasn’t sure it would ever happen. There were years I didn’t talk about it at all, too ashamed to admit it was still unfinished, too stubborn to let it go. There was a job change, a global pandemic, political instability, a car accident, a back brace, a camera I wasn’t sure I could hold steady anymore. There was a brain I’d been trying to understand my whole life, and getting a little better at, one year at a time.</p>
+<p>But we’ll get there.</p>
+<p>The fall of my senior year of high school, I was in the school newsroom when the first plane hit.</p>
+<p>We huddled around the television with our journalism advisor, John Bowen, the person who had introduced me to photography, to design, to writing, and eventually to Kent State itself. That newsroom, considered one of the best high school news magazines in the country, was where I fell in love with all of it at once. Which, in retrospect, should have told me something about how my brain works. We watched in silence as the second plane hit. And then the towers came down.</p>
+<p>In the days that followed, someone threw a rock at me from a moving car. People threatened to pull the hijab from my mother’s head at the grocery store. A man walked into my father’s restaurant and immediately tried to punch him.</p>
+<p>I wanted to understand how any of this was happening.</p>
+<hr class="orn" aria-hidden="true">
+<p>I first came to Kent State in the fall of 2002, a first-generation college student, son of Palestinian refugees, born and raised in Cleveland. I came with the hope of becoming a graphic designer.</p>
+<p>A year in, I changed to photojournalism. My advisor was Bill Gentile, a very accomplished war photographer and the first person who ever told me I had the talent to make it. That same summer, he left for American University where he started a documentary institute. I didn’t know it then, but losing that anchor would cost me more than I realized. I drifted. From photojournalism to photo-illustration, from one program to the next, picking up jobs and internships at local newspapers while that entire industry was collapsing on itself. I had no focus but I had a lot of interests.</p>
+<p>Around this time I started to suspect I had ADHD. I tried to get help, but without medical insurance, I saw a school psychologist who dismissed my concerns and sent me on my way. So I kept going the only way I knew how: working multiple jobs, freelancing, trying to hold it all together without fully understanding why holding it together felt so much harder for me than it seemed to for everyone else.</p>
+<p>Eventually it was a combination of burnout, running out of money, and not really understanding what good the degree would do for me. I didn’t plan to leave. I just stopped going back. I moved to Pittsburgh to help with the family business, and somewhere in the back of my mind, coming back felt impossible.</p>
+<p>I didn’t tell many people I’d left or why. I was too ashamed.</p>
+<hr class="orn" aria-hidden="true">
+<p>Pittsburgh is where I did a lot of growing up.</p>
+<p>My family had moved there for a job opportunity while I was still in school. Reconnecting with them was a major part of the move, even though I didn’t recognize it as such at the time. What I did recognize was the feeling of failure. I couldn’t finish school. The industry I was trying to get into was falling apart. This was the time of financial crisis, the Great Recession, Occupy Wall Street, the Tea Party. The world turned upside down, all the promises of adulthood hard to hold on to.</p>
+<p>So I did what I knew how to do. I worked. I helped my father and brothers run the family business: a corner store, fried chicken, cell phones, eventually one larger store that combined all of those threads. Often 13-hour days, seven days a week, sometimes months at a time. Saturdays were usually mine, so I spent them shooting weddings, upwards of 20 a year during that period.</p>
+<p>Through all of it, I just couldn’t put my camera down. I didn’t want to do anything else.</p>
+<p>Reconnecting with my family, my nine siblings, my hardworking and deeply faithful mother and father, helped make me feel whole again. But I was still searching for something through the work. Eventually I was fortunate enough to meet my future wife Tahanee, and we settled down in Squirrel Hill, Mr. Rogers’ neighborhood, and had our first child, Abdel.</p>
+<p>I was 30 years old. I had never had health insurance, savings, or a single benefit. And I had just become a father. I wasn’t panicked about it, but it sat on me. A quiet pressure that never fully went away.</p>
+<p>Then one day I got a phone call from Bridget, a fellow photographer I’d worked with during an internship at the Medina County Gazette. She was calling to let me know about a job opening at the NASA Glenn Research Center.</p>
+<p>I didn’t think I would get it. After all, I didn’t have a degree or any relevant job experience on paper. But I gave it everything I had and I nailed that interview.</p>
+<p>I found myself moving back to where it all started. Cleveland.</p>
+<hr class="orn" aria-hidden="true">
+<p>Walking into NASA Glenn Research Center for the first time was one of the most incredible experiences of my life. As a lifelong fan of the organization, the work, the rockets, the astronauts, everything about it, it felt like I was living in a dream.</p>
+<p>It was also the first time in my adult life I had employer health insurance.</p>
+<p>There were still issues I needed to address, my focus, motivation, interests moved so fast it was hard to keep up. I felt like I was failing all over again.</p>
+<p>So, I went to see a therapist, hoping they could help me through this well worn roadblock I’ve come to recognize throughout my life.</p>
+<p>And then it came, a formal ADHD diagnosis. An idea I had long put out of my head. I started treatment. For the first time I had language for so much of what I’d been living with, the drifting, the burnout, the jobs that couldn’t satisfy my hunger, the degree I couldn’t finish. It didn’t erase any of it. But it reframed it. I wasn’t lazy or unfocused. I was someone who had been navigating a neurological reality without a map, without support, and without anyone telling me that was even a possibility.</p>
+<p>That reframe changed things.</p>
+<p>At NASA I met Marv Smith, the lead photographer at Glenn. He taught me a lot, not just about photography but about being a creative professional inside a large institution. He helped me fit my round peg into the square hole of government work and I’m very thankful for it. I learned lighting, client relationships, working toward a singular mission. I documented research, worked alongside scientists, engineers, astronauts and political movers and shakers. I got to meet and work with one of my photographic heroes, Bill Ingalls, whom I still like to bother from time to time these days. I created social media content and was one of the first people to work on a secret project from a platform then known as Instagram TV, which eventually became Instagram Reels. In 2017 I documented the solar eclipse in Jefferson City, Missouri, one of the highlights of my career.</p>
+<p>But the realities of government contracting were getting to me. The revolving door of contractors I technically worked for kept shifting the experience from mission-driven to one of survival. Government shutdowns. Uncertainty about pay. To keep the household going I took a second job at the Apple Store in 2017. I was back to 15 to 18-hour days.</p>
+<p>Eventually I had enough and started looking for something else. It broke my heart, and I think my brain a little bit.</p>
+<p>There was an opening at Kent State University. A photographer position. But I wasn’t sure I wanted to go back there. My feelings about Kent had shifted over the years. What I’d been calling resentment was really just embarrassment. Shame. Complicated.</p>
+<p>I applied anyway. And got hired.</p>
+<hr class="orn" aria-hidden="true">
+<p>Coming back to Kent State in 2019 was surreal. I’d left feeling like I’d failed. I came back knowing what I’d built in the years between. NASA, the work, the life. But honestly, the tuition waiver wasn’t even about me. It was about Abe. The idea that my son could go to college without the weight of debt I’d never fully understood how to carry. That was the thing that made Kent feel worth it.</p>
+<p>My closest friend of the last 20-plus years, Dave Foster, was now a photography professor in the School of Media and Journalism. Watching him thrive there encouraged me to believe I could find my footing too. He introduced me to Cathy Zingrone, who helped me schedule my final two classes.</p>
+<p>Cathy has since passed away. I hope she knew what that introduction meant.</p>
+<p>Being on campus felt like stepping back in time, into a place where I barely understood what had been going on inside my own head. But people were excited I was there, maybe because of the NASA background, maybe just because the team needed energy. It didn’t matter. I was ready for the new challenge.</p>
+<p>And quietly, in the background, I signed up for the Bachelor of Integrative Studies program under Dr. Odell-Scott. I had two classes left. An Intro to Computer Science course and my Senior Project, a writing-intensive capstone. I got a B+ in computer science. One paper left to write.</p>
+<p>Then COVID happened.</p>
+<hr class="orn" aria-hidden="true">
+<p>Less than six months after I started, we all went home. Bob Christy and I were often the only ones on campus during that period. It was strange, isolating, and really harshed the vibe of being on a college campus. I kept pushing the paper off. I couldn’t figure out my topic, and in my head I couldn’t separate the paper from what I wanted to do next. Not knowing where I wanted to go added pressure, and the pressure made the avoidance easier.</p>
+<p>I was still commuting to the Apple Store in Westlake through most of this, 52 miles round trip, on top of everything else. Honestly, I loved that job. The people, the gear talk, the energy of it. I still keep in touch with a lot of the people I met there. But eventually something had to give. I finally quit in April of 2021. I don’t think I fully understood how much I’d been running on empty until I stopped.</p>
+<p>Then on July 29th, 2021, driving home to Cleveland, I was in a major car accident. I spent months in a back brace. When I eventually picked the camera back up, my hands had gotten so shaky I could no longer handhold exposures I’d done a thousand times before. There were moments I genuinely doubted whether I could do this anymore.</p>
+<p>What followed was a period of depression that took years of active work, therapy and growth to pull out of. ADHD doesn’t disappear with treatment. Trauma has a way of overwhelming even the best systems.</p>
+<p>What got me through it, more than anything, was the people around me. Bob, who I had been working alongside since I arrived, became a constant. We supported each other on shoots, not just with setup and teardown but with a second pair of eyes on every project. We still work like this today. Mike Rich joined the team. Our little crew inside UCM was solidifying into something I could count on, and that counted on me. It pushed me to do better, even when I wasn’t feeling it. There was a saying we used a lot during that time: flashes take care of flashes. Initially it felt like some decent marketing speak, but I soon came to realize how much it meant to me.</p>
+<p>Outside of work there was Darvin. We met playing games online during COVID, introduced by my old college roommate Damian. What started as a way to pass the time in lockdown turned into nightly games before bed, and more than that, the talking. He’s been a rock from those nights through the accident, all the way to proofreading the paper itself.</p>
+<p>The paper kept waiting...For five more years.</p>
+<p>Bob eventually set up a meeting with Dr. Odell-Scott that I had been avoiding for longer than I care to admit. But sitting down with him took so much of the pressure off. He was kind, thoughtful, with a wonderful southern accent. The wheels started turning again.</p>
+<p>In 2024 I sat down with him again and walked him through my concept. I wanted to write about photography and science. About how images shape the public’s understanding of the universe. About Carl Sagan on the Tonight Show with Johnny Carson, and what it meant that a scientist could make millions of people feel something about the cosmos just by talking about it plainly and with wonder. About my own time at NASA, and what I witnessed there about what it means for a photograph to bring science down to earth.</p>
+<p>He loved it.</p>
+<p>I started slowly. Reading everything I could get my hands on, watching old interviews, reflecting. Then last winter something clicked. I just started writing, and writing, and writing. Still not confident enough to share it at first, but once I had a rough draft I started passing it to coworkers and friends, getting feedback on style and content. Making it better.</p>
+<p>On March 13th, 2026, I sent it to Dr. Odell-Scott. Here’s what I wrote:</p>
+<blockquote class="letter"><p>Dr. Odell-Scott,</p><p>I’ve been sitting on this longer than I should have... wrapped it up in January but kept revising as feedback came in from friends and colleagues. I think it’s in a good place now.</p><p>Once you’ve had a chance to look it over, I’d love to find a time to meet and talk about next steps. The project has developed further than I expected -- I’ve spun the micro paper into an eight-part series on the intersection of science communication and photography, and my VP at UCM has taken an interest and is helping me develop it into a potential podcast series.</p><p>I wasn’t sure if any of that would be of interest to you, but if it is, I’d genuinely love to talk it through.</p><p>On my end, I think I’d benefit from setting some firm(ish) deadlines for the final paper -- something we could discuss when we meet.</p><p>This project has been sitting in my head for over a decade. This is the first time it actually feels attainable. Thank you for giving me the time and space to get here.</p><p>Rami</p></blockquote>
+<p>Seven days later, on March 20th, he wrote back:</p>
+<blockquote class="letter"><p>Rami,</p><p>Your paper is wonderful. And as I was reading it, I thought, this reads like an article for a public readership.</p><p>So, next week, we need to talk. And the reason is as follows. In terms of the qualities of this work, academically, as a clear, coherent, and cohesive written work that addresses an interesting intellectual consideration for a public readership, your micro is a standalone piece.</p><p>Further, it fulfills all the goals for the senior project, and especially the writing-intensive requirement that you fulfill in spades.</p><p>I want to address two questions. One, do I judge that this paper fulfill the course? If so, then I will submit a grade, and if this is the last course requirement to graduate, you will have completed the degree. Second, what is the future of this line of thought? What will you do next? Is this a potential large scale public scholarship project?</p><p>Talk with you soon.</p><p>David Odell-Scott</p></blockquote>
+<p>He didn’t ask for revisions. The rough draft was the final paper. And technically, it was only supposed to be one section of something much bigger. The other three quarters still live in rough outlines, slowly becoming the articles I publish here.</p>
+<p>I got an A. I had completed the degree. But none of it felt real. Was I really done?</p>
+<p>Everyone expected me to walk during commencement. I refused. I said I would walk when I got my masters...probably.</p>
+<p>Finally I asked Tahanee what I should do. You know what she said. So I did it. Filled out the paperwork, tried to track down a spare robe, cap and tassel.</p>
+<p>On May 8th, 2026, my family came to Kent. My family that hadn’t even known I was going back to school because of the shame I let consume me.</p>
+<p>When I asked my father if he wanted to come, he said, “Of course, I wouldn’t miss it.”</p>
+<p>Tahanee. Abdel. My mom and dad. Three of my sisters, one of my brothers, (all of whom are younger and have done marvelously well in school and career choices) two nieces. Ten tickets in reserved seating, arranged by Lisa O’Connell, the person at Kent State who makes commencement happen for every single student that walks across that stage...and somehow made it happen for me too.</p>
+<p>Bob was there with a camera. So was Mike, Jon, TJ, Derek. And Jason, the guy who runs AV for the university, the same Jason I met on my first day at Kent, way back when. All of them there, covering the moment from every angle, the way we do.</p>
+<p>I walked up to the stage with Joey, a former student who had his own struggles finding his way to that same stage. Walking up together felt right.</p>
+<p>Lisa had arranged something else too. A tassel plus a special surprise for my family. When my name was called, I was introduced as the last graduate of the ceremony. “Last on the stage, but first in our hearts.” The confetti flung over me by the president’s stage party. The president raised his hands. Right before, Provost Melody Tankersley pulled me into one of the best hugs I’ve ever gotten in my life.</p>
+<p>My whole family was watching. My son saw me cross that stage. There were tears in my mother’s eyes, there were tears in mine too.</p>
+<p>It was beautiful. Overwhelming. The kind of moment you spend years not letting yourself imagine because it feels too far away.</p>
+<p>I wouldn’t change a thing about the experiences that got me here. It still feels like a dream.</p>
+<p>Dr. Odell-Scott asked me two questions in that email.</p>
+<p>The first was whether the paper fulfilled the course. It did.</p>
+<p>The second was: what is the future of this line of thought?</p>
+<p>I’m still answering that.</p>
+<p>Part of the answer is the articles still coming, the three quarters of that paper that never got written. Part of it is finally understanding what the 18-year-old in that newsroom was going through, even though he had no idea.</p>
+<p>The degree was proof that the thing I’d been building toward my whole life was real and worth finishing. From a high school newsroom to a corner store in Pittsburgh to a NASA clean room to a college campus I had complicated feelings about. The degree didn’t make me a photographer or a science communicator or a storyteller. I already was those things. It just made it official.</p>
+<p>Ten days after graduation I started a master’s in Emerging Media and Technology at Kent State. Apparently I wasn’t done. The paper that almost didn’t get written became the Substack you’re reading right now. The Substack will become a podcast...eventually.</p>
+<p>I had no focus but I had a lot of interests.</p>
+<p>Turns out that was enough.</p>
+<hr class="orn" aria-hidden="true">
+<div class="dedic">
+<p class="for">For Intesar Taye.</p>
+<p>You were the first person I knew who graduated from college, and you never stopped believing in me regardless of where I was in life. You worked hard because you cared deeply about the work and your family. I learned that from watching you. We lost you too fast, in less than a year from when we found out, and you left us while I was still writing the paper you didn’t even know about.</p>
+<p>But, You pushed me over the finish line.</p>
+<p>Life is too short to be ruled by guilt and shame. I’m writing this because I know there are people out there like me, like us, and maybe someone who’s struggling will find some comfort in the story of a 42-year-old college graduate who almost didn’t make it.</p>
+<p>This one’s for you.</p>
+</div>
+
+  <div class="tb" role="group" aria-label="Title block">
+    <span class="row">Photo: Bob Christy</span>
+    <span class="row">Kent State University · Commencement May 8 2026 · Published Dec 6 2026</span>
+    <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
+  </div>
+
+  <nav class="series" aria-labelledby="series-h">
+    <h2 id="series-h">The series</h2>
+    <ol>
+      <li aria-current="page"><span class="code">Prologue</span><span><span class="t">Framing My Cosmos</span><span class="where">You are here</span></span></li>
+      <li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a><span class="where">Mar 8, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a><span class="where">Mar 15, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a><span class="where">Apr 7, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a><span class="where">Apr 10, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a><span class="where">Nov 20, 2026 · This site</span></span></li>
+      <li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a><span class="where">Nov 25, 2026 · This site</span></span></li>
+      <li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a><span class="where">Dec 5, 2026 · This site</span></span></li>
+    </ol>
+  </nav>
+</div>
+
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-001"><b>Part 1: The Photograph That Changed Nothing (And Everything)</b><span>Where the paper started: Earthrise, and what one picture can and can’t do.</span></a></li><li><a href="#story-snowflake"><b>Part 7: A Universe in a Snowflake</b><span>The newest part: Brian Cox live, and the art of science communication.</span></a></li></ul></nav>
+        <nav class="next" aria-label="Keep going">
+          <a class="btn" href="#story-cosmos">Back to: Framing the Cosmos</a>
+          <a class="btn solid" href="#work-writing">All writing</a>
+        </nav>
+      </article>
+</template>
 <template id="tpl-ftc-001" data-cls="ftc-premise" data-back="#story-cosmos|Framing the Cosmos">
 <article class="story">
         <div class="sheet-head">
@@ -2443,6 +2586,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li aria-current="page"><span class="code">Part 1</span><span><span class="t">The Photograph That Changed Nothing (And Everything)</span><span class="where">You are here</span></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
@@ -2559,6 +2703,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li aria-current="page"><span class="code">Part 2</span><span><span class="t">The Accidental Masterpiece: How Earthrise Happened</span><span class="where">You are here</span></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
@@ -2660,6 +2805,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li aria-current="page"><span class="code">Part 3</span><span><span class="t">From Space Photo to Environmental Movement in 16 Months</span><span class="where">You are here</span></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
@@ -2784,6 +2930,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
   <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li aria-current="page"><span class="code">Part 4</span><span><span class="t">The Loneliest Photograph Ever Taken</span><span class="where">You are here</span></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
@@ -2882,6 +3029,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
     <ol>
+      <li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
       <li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a><span class="where">Mar 8, 2026 · Substack</span></span></li>
       <li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a><span class="where">Mar 15, 2026 · Substack</span></span></li>
       <li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a><span class="where">Apr 7, 2026 · Substack</span></span></li>
@@ -3025,6 +3173,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
     <ol>
+      <li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
       <li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a><span class="where">Mar 8, 2026 · Substack</span></span></li>
       <li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a><span class="where">Mar 15, 2026 · Substack</span></span></li>
       <li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a><span class="where">Apr 7, 2026 · Substack</span></span></li>
@@ -4364,7 +4513,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <div><dt>Longest stack</dt><dd>8 h 26 min</dd><span>Andromeda</span></div>
       </dl>
       <nav class="ftx-parts" aria-label="On this page">
-        <a href="#ftxEssays"><span>Part 1</span><b>The essays</b><i>Seven essays, newest first</i></a>
+        <a href="#ftxEssays"><span>Part 1</span><b>The essays</b><i>Seven essays and a prologue</i></a>
         <a href="#ftxSky"><span>Part 2</span><b>The night sky</b><i>From 1,100 miles away</i></a>
         <a href="#ftxNight"><span>Part 3</span><b>How a night works</b><i>Plan to publish</i></a>
         <a href="#ftxWho"><span>Part 4</span><b>Who did what</b><i>The person and the tools</i></a>
@@ -4392,7 +4541,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
   <section class="ftx-light" id="ftxEssays" aria-labelledby="ftxEssaysH">
     <div class="ftx-col">
-      <span class="ftx-kick">Part 1 · Seven essays</span>
+      <span class="ftx-kick">Part 1 · Seven essays and a prologue</span>
       <h2 id="ftxEssaysH">The essays</h2>
       <a class="ftx-lead" href="#story-snowflake">
         <span class="art"><img src="assets/ftc/snowflake-draft/stage-planck.jpg" width="2000" height="1500" loading="lazy" alt="Brian Cox stands small on the stage of an ornate theater, under a giant screen with the formula for the Planck length."></span>
@@ -4404,6 +4553,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </span>
       </a>
       <ol class="ftx-covers">
+        <li><a href="#story-prologue"><span class="art"><img src="https://substackcdn.com/image/fetch/w_1200,h_1200,c_fill,g_auto,f_auto,q_auto:good/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc8d8afb1-cc99-435a-9366-02fbde54f044_4800x3200.jpeg" width="1200" height="1200" loading="lazy" alt="Rami Daud on the commencement stage at Kent State, arms raised as confetti falls."></span><span class="ftx-kick">Prologue · Dec 2026</span><b>Framing My Cosmos</b></a></li>
         <li><a href="#story-ftc-001"><span class="art"><img src="assets/ftc/covers/ftc-001-earthrise.jpg" width="1200" height="1200" loading="lazy" alt="Earthrise: Earth, half lit, rising above the gray horizon of the Moon against black space."></span><span class="ftx-kick">FTC-001 · Mar 8, 2026</span><b>The Photograph That Changed Nothing (And Everything)</b></a></li>
         <li><a href="#story-ftc-002"><span class="art"><img src="assets/ftc/covers/ftc-002-as08-12-2059.jpg" width="1200" height="1200" loading="lazy" alt="Gray lunar surface crowded with craters, photographed from orbit by Apollo 8."></span><span class="ftx-kick">FTC-002 · Mar 15, 2026</span><b>The Accidental Masterpiece: How Earthrise Happened</b></a></li>
         <li><a href="#story-ftc-003"><span class="art"><img src="assets/ftc/covers/ftc-003-earthrise-print.jpg" width="1200" height="961" loading="lazy" alt="A period print of Earthrise, its colors warmed with age."></span><span class="ftx-kick">FTC-003 · Apr 7, 2026</span><b>From Space Photo to Environmental Movement in 16 Months</b></a></li>
@@ -4656,6 +4806,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
     <ol>
+      <li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li>
       <li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a><span class="where">Mar 8, 2026 · Substack</span></span></li>
       <li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a><span class="where">Mar 15, 2026 · Substack</span></span></li>
       <li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a><span class="where">Apr 7, 2026 · Substack</span></span></li>
@@ -5107,7 +5258,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
   document.addEventListener("keydown", function (e) { if (e.defaultPrevented || e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
-  var WR = window.RD_WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Part 7","A Universe in a Snowflake","Dec 5, 2026","https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/","snowflake"],["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
+  var WR = window.RD_WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Prologue","Framing My Cosmos","Dec 6, 2026","https://ramidaud.com/framing-the-cosmos/ftc-000-framing-my-cosmos/","prologue"],["Part 7","A Universe in a Snowflake","Dec 5, 2026","https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/","snowflake"],["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
   var wsets = $("wsets"), wlist = $("wlist"), wdesc = $("wdesc"), wall = $("wall");
   function showSet(G) { wlist.innerHTML = ""; wdesc.textContent = G.d; $("wCount").textContent = G.p.length + (G.p.length === 1 ? " piece" : " pieces"); wall.href = G.all[0]; wall.textContent = G.all[1];
     Array.prototype.forEach.call(wsets.children, function (b) { b.setAttribute("aria-pressed", String(b._g === G)); b.setAttribute("aria-selected", String(b._g === G)); });
@@ -5395,7 +5546,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   var SITE = "https://ramidaud.com/";
   var SHARE = { "cosmos": "framing-the-cosmos/", "ftc-001": "framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/", "ftc-002": "framing-the-cosmos/ftc-002-the-accidental-masterpiece/",
     "ftc-003": "framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/", "ftc-004": "framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/", "ftc-005": "framing-the-cosmos/ftc-005-you-probably-wont-get-it/",
-    "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "proof": "work/proof/", "ace": "work/ace/", "eclipse": "work/eclipse-2017/",
+    "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "prologue": "framing-the-cosmos/ftc-000-framing-my-cosmos/", "proof": "work/proof/", "ace": "work/ace/", "eclipse": "work/eclipse-2017/",
     "splat": "work/splat/", "prompt-to-publish": "guides/prompt-to-publish/", "quote-kit": "guides/checking-ai-quotes/", "record": "cv/",
     "practice": "ai-in-practice/", "work-projects": "work/", "work-photography": "work/photography/", "work-motion": "work/motion/", "work-writing": "writing/", "about": "about/", "contact": "contact/" };
   var NAMES = { "practice": "AI in practice", "work-projects": "Work", "work-photography": "Photography", "work-motion": "Motion & XR", "work-writing": "Writing", "about": "About Rami Daud", "contact": "Contact" };
@@ -5454,6 +5605,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
 (function () {
   var box = document.getElementById("latest"), lc = box && box.querySelector(".lc"); if (!lc || !window.RD_WR) return;
   var LX = { // image, line, credit and in-site link for each piece; anything missing falls back by series
+    "Framing My Cosmos": { img: "https://substackcdn.com/image/fetch/w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc8d8afb1-cc99-435a-9366-02fbde54f044_4800x3200.jpeg", line: "The twenty-year story behind Framing the Cosmos.", cr: "Photo: Bob Christy", href: "#story-prologue" },
     "A Universe in a Snowflake": { img: "assets/ftc/snowflake-draft/latest-card.jpg", line: "Notes from seeing Brian Cox live, on the art of science communication.", cr: "Image: NSF–DOE Vera C. Rubin Observatory", href: "#story-snowflake" },
     "Super or Not, Go Look": { img: "assets/ftc/ftc-006/og.jpg", line: "A supermoon seen by eye at the Kent State University Observatory, then built from 1,515 frames.", href: "#story-ftc-006" },
     "You Probably Won’t Get It Until You See It": { img: "assets/ftc/ftc-005/og.jpg", line: "A night at the Kent State University Observatory, a telescope with no camera, and a friend who didn’t get it until he looked.", href: "#story-ftc-005" },
