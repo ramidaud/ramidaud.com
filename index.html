@@ -216,6 +216,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .sn-ref:hover,.sn-ref[aria-expanded="true"]{opacity:1;background:color-mix(in srgb,currentColor 14%,transparent)}
 .sn-ref:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 .sn-card{position:absolute;top:1.7em;z-index:40;display:block;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:14px 40px 14px 16px;background:var(--white);color:var(--ink);border:1px solid var(--ink);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.14);font:400 15px/1.5 var(--body);text-align:left;white-space:normal}
+.sn-card .sn-img{display:block;width:100%;height:auto;border-radius:4px;margin:2px 0 6px}.sn-card .sn-ic{display:block;font:400 10.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--ink-2);margin-bottom:8px}
 .sn-card .sn-n{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--ink-2);margin-bottom:6px}
 .sn-x{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:24px;height:24px;display:grid;place-items:center;border-radius:4px;font:400 18px/1 var(--body);color:var(--ink-2)}
 .sn-x:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}.sn-x:focus-visible{outline:2px solid var(--ink)}
@@ -2049,7 +2050,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <div class="copy">
       <span class="mono kick">Senior Photographer · Kent State University</span>
       <h1>Twenty years behind a camera taught me to check every frame. <span class="se">I check AI the same way.</span></h1>
-      <p>Four years at NASA Glenn, seven at Kent State.<span class="sn">My first assignment here was the Block K: the whole incoming class, the Class of 2023, standing on Manchester Field in the shape of the K from our logo.</span> I test AI tools on real work first, then set the checks that keep a person in charge and help colleagues adopt what holds up.<span class="sn">Checking every frame includes this page. The ion thruster in the slideshow is flipped left to right so these words can sit over its dark side.</span></p>
+      <p>Four years at NASA Glenn, seven at Kent State.<span class="sn" data-img="assets/img/sidenotes/block-k-2019.jpg" data-w="800" data-h="641" data-alt="Kent State cheerleaders, the golden eagle mascot and a crowd of incoming students wave toward the sky on a lawn, one cheerleader holding a sign that reads BLUE." data-cap="Block K, Aug. 20, 2019. Photo: Rami Daud/Kent State University.">My first assignment here was the Block K: the whole incoming class, the Class of 2023, standing on Manchester Field in the shape of the K from our logo.</span> I test AI tools on real work first, then set the checks that keep a person in charge and help colleagues adopt what holds up.</p>
       <div class="row orow"><a class="btn accent" href="#practice">See how I test AI</a><p class="omore"><a class="o2" href="#story-cosmos">See my science storytelling<span aria-hidden="true"> →</span></a></p></div>
     </div>
     <div class="cam" id="cam"><canvas id="cv" width="1000" height="696" role="img" aria-label="A wireframe drawing of a medium-format camera. As the page scrolls, it turns and its eight parts separate."></canvas><span class="mono cparts" id="parts">Eight parts · one person behind it</span></div>
@@ -4838,16 +4839,20 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     window.addEventListener("scroll", draw, { passive: true }); draw(); }
   /* sidenotes: <span class="sn">text</span> after the word it belongs to becomes a numbered button and a card */
   var snOpen = null;
-  function snClose(f) { if (!snOpen) return; var b = snOpen; snOpen = null; b.setAttribute("aria-expanded", "false"); b.nextSibling.classList.remove("open"); if (f) b.focus(); }
-  function snPlace(b) { var c = b.nextSibling, w = c.offsetWidth, r = b.parentNode.getBoundingClientRect(), vw = document.documentElement.clientWidth, x = Math.max(16, Math.min(r.left - 24, vw - w - 16)); c.style.left = (x - r.left) + "px"; }
+  var snLift = null;
+  function snRaise(b) { var el = b; while (el.parentElement && el.parentElement !== document.body && el.parentElement.id !== "main" && el.parentElement.tagName !== "MAIN") el = el.parentElement; if (el === document.body) return; snLift = { el: el, z: el.style.zIndex, p: el.style.position }; if (getComputedStyle(el).position === "static") el.style.position = "relative"; el.style.zIndex = "60"; }
+  function snLower() { if (!snLift) return; snLift.el.style.zIndex = snLift.z; snLift.el.style.position = snLift.p; snLift = null; }
+  function snClose(f) { if (!snOpen) return; snLower(); var b = snOpen; snOpen = null; b.setAttribute("aria-expanded", "false"); b.nextSibling.classList.remove("open"); if (f) b.focus(); }
+  function snPlace(b) { var c = b.nextSibling, w = c.offsetWidth, r = b.parentNode.getBoundingClientRect(), vw = document.documentElement.clientWidth, x = Math.max(16, Math.min(r.left - 24, vw - w - 16)); c.style.left = (x - r.left) + "px"; c.style.top = ""; c.style.bottom = ""; var h = c.offsetHeight, br = b.getBoundingClientRect(); if (br.bottom + h + 16 > innerHeight && br.top - h - 16 > 56) { c.style.top = "auto"; c.style.bottom = "1.5em"; } }
   function sidenotes(root) { Array.prototype.forEach.call(root.querySelectorAll(".sn:not(.sn-on)"), function (sn) { var sb = sn.closest("#storyBody"), all = Array.prototype.filter.call((sb || document).querySelectorAll(".sn"), function (x) { return sb || !x.closest("#storyBody"); }), n = all.indexOf(sn) + 1; var id = "sn-" + n + "-" + Math.random().toString(36).slice(2, 7);
       var c = document.createElement("span"); c.className = "sn-card"; c.id = id; c.setAttribute("role", "note");
       var lab = document.createElement("span"); lab.className = "sn-n"; lab.textContent = "Sidenote " + n; c.appendChild(lab);
+      if (sn.dataset.img) { var im = document.createElement("img"); im.className = "sn-img"; im.src = sn.dataset.img; im.alt = sn.dataset.alt || ""; im.loading = "lazy"; if (sn.dataset.w) { im.width = sn.dataset.w; im.height = sn.dataset.h; } c.appendChild(im); if (sn.dataset.cap) { var ic = document.createElement("span"); ic.className = "sn-ic"; ic.textContent = sn.dataset.cap; c.appendChild(ic); } }
       while (sn.firstChild) c.appendChild(sn.firstChild);
       var x = document.createElement("button"); x.type = "button"; x.className = "sn-x"; x.setAttribute("aria-label", "Close sidenote " + n); x.textContent = "\u00d7"; c.appendChild(x);
       var b = document.createElement("button"); b.type = "button"; b.className = "sn-ref"; b.textContent = n; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id); b.setAttribute("aria-label", "Sidenote " + n);
       sn.classList.add("sn-on"); sn.appendChild(b); sn.appendChild(c);
-      b.addEventListener("click", function (e) { e.stopPropagation(); if (snOpen === b) { snClose(); return; } snClose(); snOpen = b; b.setAttribute("aria-expanded", "true"); c.classList.add("open"); snPlace(b); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (snOpen === b) { snClose(); return; } snClose(); snOpen = b; b.setAttribute("aria-expanded", "true"); c.classList.add("open"); snRaise(b); snPlace(b); var cr = c.getBoundingClientRect(); if (cr.bottom > innerHeight - 8) window.scrollBy({ top: cr.bottom - innerHeight + 16, behavior: reduce ? "auto" : "smooth" }); });
       x.addEventListener("click", function (e) { e.stopPropagation(); snClose(true); });
       c.addEventListener("click", function (e) { e.stopPropagation(); }); }); }
   document.addEventListener("click", function () { snClose(); });
