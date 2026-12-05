@@ -2075,7 +2075,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #story:not(.light) .shrow a:hover, #story:not(.light) .shrow button:hover { border-color: var(--text); }
 
 /* Latest rotates through the five newest pieces anywhere Rami writes, built from the Writing list (WR) by date. Add a piece to WR and it joins; give it an image and line in LX. */
-#latest .lc .im img, #latest .lc .tx > * { transition: opacity .35s ease; } #latest .lc.swap .im img, #latest .lc.swap .tx > * { opacity: 0; }
+#latest .lc .im img { will-change: transform; } #latest .lc .im img.ghost { visibility: hidden; transition: none; } #latest .lc:hover .im img.ghost { transform: none; }
 #latest .lnav { display: flex; align-items: center; gap: 16px; margin-top: 16px; } #latest .lnav[hidden] { display: none; }
 #latest .lseg { flex: 1; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 8px; }
 #latest .lseg button { all: unset; cursor: pointer; position: relative; height: 24px; display: block; } #latest .lseg button::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 3px; border-radius: 2px; background: #33373e; }
@@ -5474,28 +5474,50 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   var nav = box.querySelector(".lnav"), seg = box.querySelector(".lseg"), pb = box.querySelector(".lpause"); nav.hidden = false; seg.style.setProperty("--n", items.length);
   var DUR = 7000, cur = 0, t0 = 0, held = 0, userPaused = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), hover = false, onscreen = false, raf = 0;
   var btns = items.map(function (it, i) { var x = document.createElement("button"); x.type = "button"; x.innerHTML = "<i></i>"; x.setAttribute("aria-label", (i + 1) + " of " + items.length + ": " + it.title); x.addEventListener("click", function () { show(i, true); }); seg.appendChild(x); return x; });
-  function paint(i) { var it = items[i]; img.src = it.img; k.innerHTML = it.k; b.textContent = it.title; d.textContent = it.line; d.hidden = !it.line; go.textContent = it.go; cr.textContent = it.cr; cr.hidden = !it.cr;
+  function paint(i) { var it = items[i]; if (!busy) img.src = it.img; k.innerHTML = it.k; b.textContent = it.title; d.textContent = it.line; d.hidden = !it.line; go.textContent = it.go; cr.textContent = it.cr; cr.hidden = !it.cr;
     lc.href = it.href; if (it.ext) { lc.target = "_blank"; lc.rel = "noopener"; } else { lc.removeAttribute("target"); lc.removeAttribute("rel"); } }
   function marks() { btns.forEach(function (x, j) { x.classList.toggle("done", j < cur); x.setAttribute("aria-current", j === cur ? "true" : "false"); x.firstChild.style.transform = j < cur ? "" : "scaleX(0)"; }); }
-  function show(i, user) { if (i === cur && !user) return; var go2 = function () { cur = i; paint(i); marks(); held = 0; t0 = performance.now(); lc.classList.remove("swap"); };
-    if (userPaused) { go2(); return; } lc.classList.add("swap"); setTimeout(go2, 350); }
+  /* moving between pieces: the photos move as one strip, so the next photo slides in right behind the current one, and the words step out and settle in after it */
+  var still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), busy = false, imgEl = lc.querySelector(".im img"), txEl = lc.querySelector(".tx");
+  var ghost = document.createElement("img"); ghost.alt = ""; ghost.setAttribute("aria-hidden", "true"); ghost.className = "ghost"; if (imgEl) imgEl.parentNode.appendChild(ghost);
+  var OUT = "cubic-bezier(.55,0,.75,.2)", IN = "cubic-bezier(.19,1,.22,1)", SLIDE = "cubic-bezier(.25,.85,.25,1)";
+  function set(el, tf, op, ms, ease, delay) { if (!el) return; el.style.transition = ms ? "transform " + ms + "ms " + ease + " " + (delay || 0) + "ms, opacity " + ms + "ms " + ease + " " + (delay || 0) + "ms" : "none"; el.style.transform = tf; if (op != null) el.style.opacity = op; }
+  function clear(el) { if (!el) return; el.style.transition = "none"; el.style.transform = ""; el.style.opacity = ""; void el.offsetWidth; requestAnimationFrame(function () { el.style.transition = ""; }); }
+  function show(i, user, dir, from) { if (i === cur && !user) return; if (busy) return; if (dir == null) dir = (i - cur + items.length) % items.length <= items.length / 2 ? 1 : -1;
+    var done = function () { cur = i; paint(i); marks(); held = 0; t0 = performance.now(); };
+    if (still) { done(); return; }
+    busy = true; var W = lc.querySelector(".im").clientWidth || lc.clientWidth || 400, f = from || 0;
+    if (ghost.getAttribute("src") !== items[i].img) ghost.src = items[i].img;
+    if (!f) { set(ghost, "translateX(" + dir * W + "px)", 1, 0); void ghost.offsetWidth; }
+    ghost.style.visibility = "visible";
+    set(imgEl, "translateX(" + -dir * W + "px)", null, 620, SLIDE); set(ghost, "translateX(0)", 1, 620, SLIDE);
+    set(txEl, "translateX(" + (f * .4 - dir * 36) + "px)", 0, 200, OUT);
+    setTimeout(function () { done(); set(txEl, "translateX(" + dir * 48 + "px)", 0, 0); void txEl.offsetWidth; set(txEl, "translateX(0)", 1, 700, IN); }, 210);
+    setTimeout(function () { imgEl.src = items[cur].img; set(imgEl, "none", 1, 0); clear(imgEl); var fin = function () { ghost.style.visibility = "hidden"; set(ghost, "none", null, 0); busy = false; }; if (imgEl.decode) imgEl.decode().then(fin, fin); else requestAnimationFrame(function () { requestAnimationFrame(fin); }); }, 640);
+    setTimeout(function () { if (!busy) clear(txEl); }, 960); }
   function running() { return !userPaused && !hover && onscreen && !document.hidden; }
   function tick(now) { raf = requestAnimationFrame(tick); var fill = btns[cur].firstChild;
-    if (!running()) { t0 = now - held; return; } held = now - t0; fill.style.transform = "scaleX(" + Math.min(1, held / DUR) + ")"; if (held >= DUR) { held = 0; t0 = now; show((cur + 1) % items.length); } }
+    if (!running()) { t0 = now - held; return; } held = now - t0; fill.style.transform = "scaleX(" + Math.min(1, held / DUR) + ")"; if (held >= DUR) { held = 0; t0 = now; show((cur + 1) % items.length, false, 1); } }
   function setPaused(p) { userPaused = p; pb.textContent = p ? "Play" : "Pause"; pb.setAttribute("aria-pressed", String(p)); pb.setAttribute("aria-label", p ? "Play the latest writing" : "Pause the latest writing"); }
   pb.addEventListener("click", function () { setPaused(!userPaused); });
   /* swipe left for the next piece, right for the previous one; arrow keys do the same while the card has focus */
-  var sx = 0, sy = 0, dx = 0, swiping = false, swiped = false, parts = [lc.querySelector(".im"), lc.querySelector(".tx")];
-  function drag(x) { parts.forEach(function (p) { if (p) p.style.transform = x ? "translateX(" + x + "px)" : ""; }); }
-  lc.addEventListener("touchstart", function (e) { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = false; swiped = false; hover = true; }, { passive: true });
-  lc.addEventListener("touchmove", function (e) { var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+  var sx = 0, sy = 0, dx = 0, swiping = false, swiped = false;
+  function follow(x) { var W = lc.querySelector(".im").clientWidth || 400, d = x < 0 ? 1 : -1, n = (cur + d + items.length) % items.length;
+    if (ghost.getAttribute("src") !== items[n].img) ghost.src = items[n].img; ghost.style.visibility = "visible";
+    set(imgEl, "translateX(" + x + "px)", null, 0); set(ghost, "translateX(" + (x + d * W) + "px)", 1, 0);
+    set(txEl, "translateX(" + x * .4 + "px)", Math.max(0, 1 - Math.abs(x) / (W * .7)), 0); }
+  function settle() { var W = lc.querySelector(".im").clientWidth || 400, d = dx < 0 ? 1 : -1;
+    set(imgEl, "translateX(0)", null, 480, IN); set(ghost, "translateX(" + d * W + "px)", 1, 480, IN); set(txEl, "translateX(0)", 1, 480, IN);
+    setTimeout(function () { if (busy) return; ghost.style.visibility = "hidden"; clear(imgEl); clear(txEl); set(ghost, "none", null, 0); }, 520); }
+  lc.addEventListener("touchstart", function (e) { if (e.touches.length !== 1 || busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = false; swiped = false; hover = true; }, { passive: true });
+  lc.addEventListener("touchmove", function (e) { if (busy) return; var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
     if (!swiping && Math.abs(x) > 10 && Math.abs(x) > Math.abs(y) * 1.2) { swiping = true; lc.classList.add("drag"); }
-    if (swiping) { dx = x; drag(x * .35); } }, { passive: true });
-  lc.addEventListener("touchend", function () { hover = false; if (!swiping) return; lc.classList.remove("drag"); drag(0);
-    if (Math.abs(dx) > 50) { swiped = true; show((cur + (dx < 0 ? 1 : items.length - 1)) % items.length, true); } swiping = false; });
-  lc.addEventListener("touchcancel", function () { hover = false; swiping = false; lc.classList.remove("drag"); drag(0); });
+    if (swiping && !still) { dx = x; follow(x); } else if (swiping) dx = x; }, { passive: true });
+  lc.addEventListener("touchend", function () { hover = false; if (!swiping) return; lc.classList.remove("drag"); swiping = false;
+    var W = lc.clientWidth || 400; if (Math.abs(dx) > Math.min(60, W * .18)) { swiped = true; var d = dx < 0 ? 1 : -1; show((cur + d + items.length) % items.length, true, d, dx); } else if (!still) settle(); });
+  lc.addEventListener("touchcancel", function () { hover = false; swiping = false; lc.classList.remove("drag"); if (!still) settle(); });
   lc.addEventListener("click", function (e) { if (swiped) { e.preventDefault(); swiped = false; } }, true);
-  box.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); show((cur + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length, true); });
+  box.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); var d = e.key === "ArrowRight" ? 1 : -1; show((cur + d + items.length) % items.length, true, d); });
   lc.addEventListener("mouseenter", function () { hover = true; }); lc.addEventListener("mouseleave", function () { hover = false; });
   box.addEventListener("focusin", function () { hover = true; }); box.addEventListener("focusout", function () { hover = false; });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; }, { threshold: .4 }).observe(lc); else onscreen = true;
