@@ -2048,10 +2048,15 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .shbtn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; font: 500 15px/1 var(--body); color: var(--muted); transition: color .2s; }
 .shbtn:hover, .shbtn[aria-expanded="true"] { color: var(--text); } .shbtn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 @media (min-width: 641px) { .sechead .in .subs { margin-left: auto; } }
-.sechead .shbtn { flex: none; align-self: flex-end; color: #8a9099; font-size: clamp(15px, 1.4vw, 18px); }
-.sechead .shbtn:hover { color: #c9ccd1; }
-#practice .sechead .shbtn, #work.light .sechead .shbtn { color: #6b6b70; } #practice .sechead .shbtn:hover, #work.light .sechead .shbtn:hover { color: var(--ink); }
-.sechead.stuck .shbtn { font-size: 15px; align-self: center; }
+/* section Share stays quiet: a small icon after a hairline, its name only in a tooltip */
+.sechead .shbtn { flex: none; align-self: flex-end; position: relative; justify-content: center; width: 44px; margin-left: calc(-1 * clamp(4px, 1vw, 14px)); padding-left: clamp(12px, 1.4vw, 18px); color: #8a9099; opacity: .85; }
+.sechead .shbtn::before { content: ""; position: absolute; left: 0; top: 50%; height: 18px; margin-top: -9px; border-left: 1px solid currentColor; opacity: .35; }
+.sechead .shbtn svg { width: 16px; height: 16px; } .sechead .shbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sechead .shbtn:hover, .sechead .shbtn[aria-expanded="true"] { color: #c9ccd1; opacity: 1; }
+#practice .sechead .shbtn, #work.light .sechead .shbtn { color: #8b8b91; } #practice .sechead .shbtn:hover, #work.light .sechead .shbtn:hover, #practice .sechead .shbtn[aria-expanded="true"], #work.light .sechead .shbtn[aria-expanded="true"] { color: var(--ink); }
+.sechead .shbtn::after { content: "Share"; position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-30%); padding: 5px 8px; border-radius: 6px; background: #1d1d1f; color: #f2f1ec; font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .15s; white-space: nowrap; }
+.sechead .shbtn:hover::after, .sechead .shbtn:focus-visible::after { opacity: 1; } .sechead .shbtn[aria-expanded="true"]::after { opacity: 0; }
+.sechead.stuck .shbtn { align-self: center; } .sechead.stuck .shbtn svg { width: 15px; height: 15px; }
 @media (max-width: 640px) { .sechead .shbtn { display: none; } }
 .shmenu { position: fixed; z-index: 60; min-width: 220px; padding: 8px; background: var(--white); color: var(--ink); border: 1px solid var(--ink); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.28); }
 .shmenu[hidden] { display: none; }
