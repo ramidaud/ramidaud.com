@@ -8,27 +8,37 @@
       {
         "src": "assets/motion/360/grc-08683.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Inside Tank 6",
+        "note": "Follow the grated walkway to the gold-wrapped stand where NASA tests thrusters under vacuum."
       },
       {
         "src": "assets/motion/360/grc-08684.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Lab floor",
+        "note": "Those round white doors belong to vacuum chambers NASA uses to test spacecraft hardware."
       },
       {
         "src": "assets/motion/360/grc-08685.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Inside Tank 5",
+        "note": "Look down at the round openings in the floor, where pumps draw air out of the chamber."
       },
       {
         "src": "assets/motion/360/grc-08686.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Tank 5 controls",
+        "note": "The blue door leads to the control room, and the small round windows let researchers see inside Tank 5."
       },
       {
         "src": "assets/motion/360/grc-08687.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Tank 5 entrance",
+        "note": "The striped steps lead through the open chamber door, with test hardware lit up at the far end."
       }
     ],
     "caption": "Five 360 panoramas I shot at NASA Glenn in 2018 for the lab's interactive tour, from the open high bay to inside the vacuum chambers. Created alongside Jordan Salkin and Eric Mindek.",
@@ -43,27 +53,37 @@
       {
         "src": "assets/motion/360/grc-08688.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Front of the fan",
+        "note": "The mesh screen catches large pieces of ice before they can reach the fan blades."
       },
       {
         "src": "assets/motion/360/grc-08689.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Behind the fan",
+        "note": "The housing at the center of the blades holds the electric motor that drives the fan."
       },
       {
         "src": "assets/motion/360/grc-08690.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Tunnel stairwell",
+        "note": "Look for the tunnel’s name above the stairs and the round gauge on the heavy door below."
       },
       {
         "src": "assets/motion/360/grc-08691.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Test section",
+        "note": "This stretch of tunnel is six feet high, with a turntable in the floor for mounting aircraft parts."
       },
       {
         "src": "assets/motion/360/grc-08692.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Control room",
+        "note": "The crew can watch ice build up through the window and follow the test on the monitors."
       }
     ],
     "caption": "Five 360 panoramas I shot at NASA Glenn in 2018 for the tunnel's interactive tour, including the fan and the control room. Created alongside Jordan Salkin and Eric Mindek.",
@@ -131,47 +151,65 @@
       {
         "src": "assets/motion/360/grc-08723.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Control room",
+        "note": "The screens above the consoles give the crew a view inside the test cell while an experiment runs."
       },
       {
         "src": "assets/motion/360/grc-08724.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "PSL-3 test cell",
+        "note": "You’re looking down the round exhaust passage in the cell NASA uses for icing research."
       },
       {
         "src": "assets/motion/360/grc-08725.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "PSL-4 test cell",
+        "note": "Beyond the blue frame is the open cell where NASA measures how engines perform under simulated flight conditions."
       },
       {
         "src": "assets/motion/360/grc-08726.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Test cell shop",
+        "note": "The test cell opens right onto the shop floor, among tool carts, workbenches, and crates."
       },
       {
         "src": "assets/motion/360/grc-08727.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Icing spray bars",
+        "note": "Those rows of nozzles spray water into the airflow to make an icing cloud inside PSL-3."
       },
       {
         "src": "assets/motion/360/grc-08728.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Air plant controls",
+        "note": "A wall of gauges faces the desks, and the windows look out onto the machinery."
       },
       {
         "src": "assets/motion/360/grc-08729.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Above the air plant",
+        "note": "From the yellow-railed walkway, you can see how much machinery it takes to move air through the test cells."
       },
       {
         "src": "assets/motion/360/grc-08730.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Air plant floor",
+        "note": "At floor level, the blue housings and silver ducts give you a sense of the size of the air system."
       },
       {
         "src": "assets/motion/360/grc-08734.jpg",
         "w": 4096,
-        "h": 2048
+        "h": 2048,
+        "label": "Outside pipework",
+        "note": "Follow the silver ducts across the yard, then look down at the pipe sections laid out on the pavement."
       }
     ],
     "caption": "Where NASA Glenn tests jet engines at altitude. Nine 360 panoramas I shot in 2018 for its interactive tour, from the control room to the test cells and the central air plant. Created alongside Jordan Salkin and Eric Mindek.",
