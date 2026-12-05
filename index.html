@@ -55,6 +55,11 @@ section, .light { scroll-margin-top: 64px; }
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
 /* iPhone and iPad Safari show the page behind the status bar; the bar now paints upward to cover it (Rami, Dec 4) */
 .nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: inherit; pointer-events: none; }
+/* Safari 26 on iPad and iPhone tints its see-through top bar from a solid fixed strip touching the top of the window,
+   and otherwise shows the page scrolling behind it. This strip is always there and always opaque (Rami, Dec 5) */
+html { background: #0b0c0e; }
+.topcap { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: #0b0c0e; z-index: 31; pointer-events: none; }
+html.navlight { background: #f5f5f7; } html.navlight .topcap { background: #f5f5f7; }
 .nav.solid { background: rgba(11, 12, 14, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav .name { font: 600 18px/1 var(--body); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 460px) { .nav { gap: 10px; padding-left: 16px; padding-right: 16px; } .nav .name { font-size: 16px; } .nav ul { gap: 11px; font-size: 14px; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; } }
@@ -2047,6 +2052,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <script src="assets/js/tour360.js" defer></script>
 </head>
 <body>
+<div class="topcap" aria-hidden="true"></div>
 <a class="skip" href="#top" id="skipLink">Skip to content</a>
 <nav class="nav" id="nav" aria-label="Main">
   <span class="brand"><button class="mark" id="mark" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask about Rami’s work"><img class="av" src="next/img/rami-avatar.jpg" alt="" width="28" height="28"><span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5z"/></svg></span><span class="tip" aria-hidden="true">Ask about Rami’s work</span><span class="askw" aria-hidden="true">Ask</span></button><a class="name" href="#top">Rami Daud</a></span>
@@ -4661,7 +4667,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var y = window.scrollY || window.pageYOffset; if (typeof starLoop === "function" && y < intro.offsetHeight) starLoop();
     nav.classList.toggle("solid", y > 40); document.body.classList.toggle("past", y > innerHeight * 0.6);
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
-    var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); nav.classList.toggle("onlight", toneAt(innerWidth / 2, below + 2));
+    var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); var navLight = toneAt(innerWidth / 2, below + 2); nav.classList.toggle("onlight", navLight); document.documentElement.classList.toggle("navlight", !!navLight);
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
       Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -(innerWidth <= 640 ? 0 : Math.min(innerHeight * 0.16, 150))); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
