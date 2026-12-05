@@ -53,6 +53,8 @@ section, .light { scroll-margin-top: 64px; }
 
 /* nav */
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+/* iPhone and iPad Safari show the page behind the status bar; the bar now paints upward to cover it (Rami, Dec 4) */
+.nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: inherit; pointer-events: none; }
 .nav.solid { background: rgba(11, 12, 14, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav .name { font: 600 18px/1 var(--body); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 460px) { .nav { gap: 10px; padding-left: 16px; padding-right: 16px; } .nav .name { font-size: 16px; } .nav ul { gap: 11px; font-size: 14px; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; } }
