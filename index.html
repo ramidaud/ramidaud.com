@@ -1067,6 +1067,15 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="snowflake"] .zoom-hint{font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: #a3a7ae; margin-left: 6px;}
 @media (prefers-reduced-motion: reduce){#story[data-e="snowflake"] .zoom.anim img, #story[data-e="snowflake"] .zoom .zt.anim, #story[data-e="snowflake"] .zoom .zl img{transition: none;}}
 #story[data-e="snowflake"] .night.ticketband{background:linear-gradient(rgba(11,12,14,.84),rgba(11,12,14,.93)),url("assets/ftc/snowflake-draft/ticket.jpg") center/cover no-repeat,#0b0c0e}
+#story[data-e="snowflake"] .eu-zoom{position:relative;overflow:hidden;max-width:620px;margin:0 auto;aspect-ratio:1;background:#000}
+#story[data-e="snowflake"] .eu-zoom img{max-width:none;width:100%;height:100%;transform-origin:50% 49.8%;animation:euZoom 16s ease-in-out infinite}
+#story[data-e="snowflake"] .eu-ring{position:absolute;left:50%;top:49.8%;width:22%;aspect-ratio:1;border:1.5px solid rgba(242,241,236,.85);border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:euRing 16s ease-in-out infinite;pointer-events:none}
+#story[data-e="snowflake"] .eu-zoom.paused img,#story[data-e="snowflake"] .eu-zoom.paused .eu-ring{animation-play-state:paused}
+#story[data-e="snowflake"] .eu-btn{position:absolute;right:10px;bottom:10px;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:rgba(0,0,0,.6);color:#f2f1ec;font:500 12px/1 var(--mono);letter-spacing:.06em;cursor:pointer}
+#story[data-e="snowflake"] .eu-btn:focus-visible{outline:2px solid #f2f1ec;outline-offset:2px}
+@keyframes euZoom{0%,12%{transform:scale(1)}42%,62%{transform:scale(3.6)}92%,100%{transform:scale(1)}}
+@keyframes euRing{0%,38%{opacity:0}46%,58%{opacity:1}64%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#story[data-e="snowflake"] .eu-zoom img,#story[data-e="snowflake"] .eu-ring{animation:none}#story[data-e="snowflake"] .eu-btn{display:none}}
 /*END-STORIES-CSS*/
 #story.fx { --pad: clamp(20px, 5vw, 72px); overflow-x: clip; }
 #story.fx .back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 var(--pad); color: var(--ink-2); text-decoration: none; font-size: 15.5px; } #story.fx .back:hover { color: var(--ink); }
@@ -4470,7 +4479,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
 <div class="night">
   <figure class="tall">
-    <img src="assets/ftc/snowflake-draft/euclid-quasar.jpg" width="1200" height="1200" loading="lazy" alt="A dark patch of sky scattered with faint galaxies, with a small red dot near the center.">
+    <div class="eu-zoom">
+      <img src="assets/ftc/snowflake-draft/euclid-quasar.jpg" width="1200" height="1200" loading="lazy" alt="A dark patch of sky scattered with faint galaxies, with a small red dot near the center. The picture slowly zooms in on the dot and back out.">
+      <span class="eu-ring" aria-hidden="true"></span>
+      <button type="button" class="eu-btn" aria-pressed="false">Pause zoom</button>
+    </div>
     <figcaption class="fig-cap">Fig. 5 · Euclid’s view of the quasar Dún Aonghasa, the red dot at the center. Image: ESA/Euclid/Euclid Consortium/NASA, Wolf et al. 2026 (<a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO<span class="sr"> (opens in a new window)</span></a>).</figcaption>
   </figure>
 </div>
@@ -4794,7 +4807,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   var storyEl = $("story"), storyBody = $("storyBody"), storyOn = "", lastStory = "", origin = null, baseTitle = document.title;
   var FEAT = { "ftc-005": function () { var r = document.getElementById("ep-focus"), img = document.getElementById("ep-img"); if (!r || !img) return; document.querySelector(".eyepiece").classList.add("live");
     function set() { var d = Math.abs(r.value - 62), px = Math.min(9, d / 5.5); img.style.filter = "blur(" + px.toFixed(1) + "px)"; r.setAttribute("aria-valuetext", d < 4 ? "Sharp" : d < 18 ? "Nearly sharp" : "Soft"); } r.addEventListener("input", set); set(); } };
-  FEAT.snowflake = function () { var box = document.querySelector("#storyBody .zoom"); if (!box) return; var img = box.querySelector("img"), fig = box.parentNode,
+  FEAT.snowflake = function () {
+    var ez = storyBody.querySelector(".eu-zoom");
+    if (ez) { var eb = ez.querySelector(".eu-btn"), mine = false, seen = true;
+      var sync = function () { ez.classList.toggle("paused", mine || !seen); };
+      eb.addEventListener("click", function () { mine = !mine; eb.setAttribute("aria-pressed", String(mine)); eb.textContent = mine ? "Play zoom" : "Pause zoom"; sync(); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; sync(); }).observe(ez); }
+ var box = document.querySelector("#storyBody .zoom"); if (!box) return; var img = box.querySelector("img"), fig = box.parentNode,
       bIn = fig.querySelector('[data-z="in"]'), bOut = fig.querySelector('[data-z="out"]'), bRe = fig.querySelector('[data-z="reset"]'),
       s = 1, x = 0, y = 0, MAX = 6, pts = {}, start = null, moved = false, lastTap = 0,
       FW = 10000, FH = 5262, TS = 512, LV = [5000, 10000], TDIR = "assets/ftc/snowflake-draft/rubin-tiles/", layers = {}, made = {}, tq = 0,
