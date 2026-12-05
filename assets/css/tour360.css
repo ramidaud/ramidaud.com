@@ -64,10 +64,14 @@ html.t360-lock,html.t360-lock body{overflow:hidden}
 .fpk-v{position:absolute;inset:0}
 .fpk-v video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .fpk-v video::cue{font:500 15px/1.35 Manrope,system-ui,sans-serif;background:rgba(0,0,0,.72)}
-.fpk-caps{margin-top:16px;max-width:760px;color:#c9cbd0;font:400 15px/1.5 Manrope,system-ui,sans-serif}
+.fpk-caps{display:grid;margin:0 0 18px;max-width:760px;color:#c9cbd0;font:400 15px/1.5 Manrope,system-ui,sans-serif}
 .fpk-c .mono{display:block;font:400 11px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9aa0a8}
 .fpk-c b{display:block;margin:6px 0 4px;font:600 19px/1.25 Manrope,system-ui,sans-serif;color:#f2f1ec}
 .fpk-c p{margin:0}
 .fpk [hidden]{display:none!important}
 .xrow.fpk{display:block;min-width:0}
 @media (max-width:640px){.fpk-stage{aspect-ratio:auto;height:auto}.fpk-v{position:static}.fpk-v video{aspect-ratio:16/9;height:auto}.fpk-v.vert video{aspect-ratio:9/16;max-height:72svh;width:auto;margin:0 auto}}
+
+/* every caption shares one cell, so the stage never jumps when the film changes */
+.fpk-caps .fpk-c{grid-area:1/1}
+.fpk-caps .fpk-c[hidden]{display:block!important;visibility:hidden}
