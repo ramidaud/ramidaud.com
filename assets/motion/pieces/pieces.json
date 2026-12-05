@@ -76,5 +76,29 @@
     "duration": "0:57",
     "caption": "The November 2016 supermoon over the Green Bank Observatory in West Virginia.",
     "caption_status": "approved"
+  },
+  {
+    "id": "epl-tour-phone",
+    "group": "360",
+    "title": "Electric Propulsion and Power Laboratory tour, on a phone",
+    "src": "assets/motion/pieces/epl-tour-phone.mp4",
+    "poster": "assets/motion/pieces/epl-tour-phone-poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "duration": "0:43",
+    "caption": "The interactive 360 tour of NASA Glenn's Electric Propulsion and Power Laboratory, recorded on a phone. I shot the panoramas; the tour steps from the high bay into Chamber 5.",
+    "caption_status": "DRAFT"
+  },
+  {
+    "id": "grc-explore-ipad",
+    "group": "360",
+    "title": "GRC Explore, on an iPad",
+    "src": "assets/motion/pieces/grc-explore-ipad.mp4",
+    "poster": "assets/motion/pieces/grc-explore-ipad-poster.jpg",
+    "w": 1440,
+    "h": 1080,
+    "duration": "1:08",
+    "caption": "GRC Explore, an iPad app for touring NASA Glenn's test facilities, shown here moving through the Space Environments Complex and then an augmented reality view on a tabletop. I shot the 360 panoramas it uses.",
+    "caption_status": "DRAFT"
   }
 ]

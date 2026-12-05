@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>360 test: NASA Glenn tours</title>
+<style>
+body{margin:0;background:#111;color:#eee;font:16px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}p.sub{color:#aaa;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{all:unset;cursor:pointer;display:block;position:relative;border-radius:6px;overflow:hidden;background:#222}
+.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .t{padding:10px 12px;font-size:15px}.card .n{color:#999;font-size:13px}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:4px;font-size:12px;letter-spacing:.06em}
+.ov{position:fixed;inset:0;background:#000;display:none;z-index:9}.ov.on{display:block}
+.ov .stage{position:absolute;inset:0}
+.ov.pano-loading .stage::after{content:"Loading";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#999}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.bar .cap{flex:1;font-size:14px;color:#ddd}
+.bar button,.x{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:4px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px}
+.hint{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font-size:13px;color:#bbb}
+</style></head><body>
+<main><h1>360 test: NASA Glenn interactive tours</h1>
+<p class="sub">Test page for the 360 viewer, not linked from the site. Captions are drafts.</p>
+<div class="grid" id="grid"></div></main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="360 viewer">
+  <div class="stage" id="stage"></div>
+  <span class="hint">Drag to look around</span>
+  <button class="x" id="x" aria-label="Close">Close</button>
+  <div class="bar"><button id="prev" aria-label="Previous panorama">Prev</button><span class="cap" id="cap"></span><button id="gy" hidden>Use motion</button><button id="next" aria-label="Next panorama">Next</button></div>
+</div>
+<script src="../assets/js/pano.js"></script>
+<script>
+(function(){
+  var R="../", tours=[], cur=null, i=0, v=null, ov=document.getElementById("ov"), stage=document.getElementById("stage");
+  fetch(R+"assets/motion/360/tours.json").then(function(r){return r.json()}).then(function(t){
+    tours=t; var g=document.getElementById("grid");
+    t.forEach(function(x,k){
+      var b=document.createElement("button"); b.className="card";
+      b.innerHTML='<img loading="lazy" alt="" src="'+R+x.poster+'"><span class="badge">360</span><div class="t">'+x.title+'<div class="n">'+x.panos.length+' panoramas</div></div>';
+      b.onclick=function(){open(k)}; g.appendChild(b);
+    });
+  });
+  function show(){ var p=cur.panos[i]; document.getElementById("cap").textContent=cur.title+"  ("+(i+1)+" of "+cur.panos.length+")"; v.load(R+p.src,0,0); }
+  function open(k){ cur=tours[k]; i=0; ov.classList.add("on"); document.body.style.overflow="hidden";
+    v=RDPano.mount(stage,{label:cur.title,poster:R+cur.poster}); show(); v.canvas&&v.canvas.focus(); }
+  function close(){ ov.classList.remove("on"); document.body.style.overflow=""; if(v){v.destroy();v=null} }
+  document.getElementById("x").onclick=close;
+  document.getElementById("prev").onclick=function(){ i=(i-1+cur.panos.length)%cur.panos.length; show(); };
+  document.getElementById("next").onclick=function(){ i=(i+1)%cur.panos.length; show(); };
+  var gy=document.getElementById("gy");
+  if(window.DeviceOrientationEvent && matchMedia("(pointer:coarse)").matches){ gy.hidden=false;
+    gy.onclick=function(){ v.gyro().then(function(on){ gy.textContent=on?"Stop motion":"Use motion"; }); }; }
+  addEventListener("keydown",function(e){ if(e.key==="Escape"&&ov.classList.contains("on")) close(); });
+})();
+</script>
+</body></html>
