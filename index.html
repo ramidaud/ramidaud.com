@@ -1076,7 +1076,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="snowflake"] .eu-zoom img{max-width:none;width:100%;height:100%;transform-origin:50% 49.8%;animation:euZoom 16s ease-in-out infinite}
 #story[data-e="snowflake"] .eu-ring{position:absolute;left:50%;top:49.8%;width:22%;aspect-ratio:1;border:1.5px solid rgba(242,241,236,.85);border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:euRing 16s ease-in-out infinite;pointer-events:none}
 #story[data-e="snowflake"] .eu-zoom.paused img,#story[data-e="snowflake"] .eu-zoom.paused .eu-ring{animation-play-state:paused}
-#story[data-e="snowflake"] .eu-btn{position:absolute;right:10px;bottom:10px;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:rgba(0,0,0,.6);color:#f2f1ec;font:500 12px/1 var(--mono);letter-spacing:.06em;cursor:pointer}
+#story[data-e="snowflake"] .eu-btn{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:rgba(0,0,0,.6);color:#f2f1ec;font:500 12px/1 var(--mono);letter-spacing:.06em;cursor:pointer}
 #story[data-e="snowflake"] .eu-btn:focus-visible{outline:2px solid #f2f1ec;outline-offset:2px}
 @keyframes euZoom{0%,12%{transform:scale(1)}42%,62%{transform:scale(3.6)}92%,100%{transform:scale(1)}}
 @keyframes euRing{0%,38%{opacity:0}46%,58%{opacity:1}64%,100%{opacity:0}}
@@ -2198,6 +2198,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <div class="gstage mstage xstage" id="mp-nasa-films" role="tabpanel" aria-labelledby="mt-nasa-films" hidden>
         <div class="xrow fpk">
           <div class="fpk-caps">
+            <span class="sr" aria-live="polite" aria-atomic="true"></span>
             <div class="fpk-c" data-film="5-ways"><span class="mono">NASA Glenn · Instagram · July 2018 · 6:03 · Captions on</span><b>5 Ways We’re Getting Back to the Moon</b><p>A complete work sample. I shot the original footage and combined it with archival footage and 3D renders by NASA Glenn colleagues. Made for NASA’s Instagram while it tested IGTV, its new format for long vertical video.</p></div>
             <div class="fpk-c" data-film="makers" hidden><span class="mono">NASA Glenn · 0:59 · Shot and edited by me · Captions on</span><b>Makers: Roger Tokars</b><p>An episode of Makers, NASA Glenn’s series on the people behind the work. This one follows Roger Tokars.</p></div>
             <div class="fpk-c" data-film="teacher" hidden><span class="mono">NASA Glenn · 1:57 · Shot and edited by me · Captions on</span><b>Thank a Teacher</b><p>NASA Glenn people on the teachers who set them on their way.</p></div>
@@ -4501,7 +4502,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="eu-zoom">
       <img src="assets/ftc/snowflake-draft/euclid-quasar.jpg" width="1200" height="1200" loading="lazy" alt="A dark patch of sky scattered with faint galaxies, with a small red dot near the center. The picture slowly zooms in on the dot and back out.">
       <span class="eu-ring" aria-hidden="true"></span>
-      <button type="button" class="eu-btn" aria-pressed="false">Pause zoom</button>
+      <button type="button" class="eu-btn">Pause zoom</button>
     </div>
     <figcaption class="fig-cap">Fig. 5 · Euclid’s view of the quasar Dún Aonghasa, the red dot at the center. Image: ESA/Euclid/Euclid Consortium/NASA, Wolf et al. 2026 (<a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-SA 3.0 IGO<span class="sr"> (opens in a new window)</span></a>).</figcaption>
   </figure>
@@ -4841,7 +4842,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var ez = storyBody.querySelector(".eu-zoom");
     if (ez) { var eb = ez.querySelector(".eu-btn"), mine = false, seen = true;
       var sync = function () { ez.classList.toggle("paused", mine || !seen); };
-      eb.addEventListener("click", function () { mine = !mine; eb.setAttribute("aria-pressed", String(mine)); eb.textContent = mine ? "Play zoom" : "Pause zoom"; sync(); });
+      eb.addEventListener("click", function () { mine = !mine; eb.textContent = mine ? "Play zoom" : "Pause zoom"; sync(); });
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; sync(); }).observe(ez); }
  var box = document.querySelector("#storyBody .zoom"); if (!box) return; var img = box.querySelector("img"), fig = box.parentNode,
       bIn = fig.querySelector('[data-z="in"]'), bOut = fig.querySelector('[data-z="out"]'), bRe = fig.querySelector('[data-z="reset"]'),
@@ -4928,7 +4929,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   var snLift = null;
   function snRaise(b) { var el = b; while (el.parentElement && el.parentElement !== document.body && el.parentElement.id !== "main" && el.parentElement.tagName !== "MAIN") el = el.parentElement; if (el === document.body) return; snLift = { el: el, z: el.style.zIndex, p: el.style.position }; if (getComputedStyle(el).position === "static") el.style.position = "relative"; el.style.zIndex = "60"; }
   function snLower() { if (!snLift) return; snLift.el.style.zIndex = snLift.z; snLift.el.style.position = snLift.p; snLift = null; }
-  function snClose(f) { if (!snOpen) return; snLower(); var b = snOpen; snOpen = null; b.setAttribute("aria-expanded", "false"); b.nextSibling.classList.remove("open"); if (f) b.focus(); }
+  function snSetOpen(b, open) {
+    var card = b.nextSibling;
+    b.setAttribute("aria-expanded", String(open)); card.classList.toggle("open", open);
+    Array.prototype.forEach.call(card.querySelectorAll("a[href],button"), function (control) { control.tabIndex = open ? 0 : -1; });
+    card.querySelector(".sn-x").setAttribute("aria-hidden", String(!open));
+  }
+  function snClose(f) { if (!snOpen) return; snLower(); var b = snOpen; snOpen = null; snSetOpen(b, false); if (f) b.focus(); }
   function snPlace(b) { var c = b.nextSibling, w = c.offsetWidth, r = b.parentNode.getBoundingClientRect(), vw = document.documentElement.clientWidth, x = Math.max(16, Math.min(r.left - 24, vw - w - 16)); c.style.left = (x - r.left) + "px"; c.style.top = ""; c.style.bottom = ""; var h = c.offsetHeight, br = b.getBoundingClientRect(); if (br.bottom + h + 16 > innerHeight && br.top - h - 16 > 56) { c.style.top = "auto"; c.style.bottom = "1.5em"; } }
   function sidenotes(root) { Array.prototype.forEach.call(root.querySelectorAll(".sn:not(.sn-on)"), function (sn) { var sb = sn.closest("#storyBody"), all = Array.prototype.filter.call((sb || document).querySelectorAll(".sn"), function (x) { return sb || !x.closest("#storyBody"); }), n = all.indexOf(sn) + 1; var id = "sn-" + n + "-" + Math.random().toString(36).slice(2, 7);
       var c = document.createElement("span"); c.className = "sn-card"; c.id = id; c.setAttribute("role", "note");
@@ -4937,9 +4944,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       while (sn.firstChild) c.appendChild(sn.firstChild);
       var x = document.createElement("button"); x.type = "button"; x.className = "sn-x"; x.setAttribute("aria-label", "Close sidenote " + n); x.textContent = "\u00d7"; c.appendChild(x);
       var b = document.createElement("button"); b.type = "button"; b.className = "sn-ref"; b.textContent = n; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id); b.setAttribute("aria-label", "Sidenote " + n);
-      sn.classList.add("sn-on"); sn.appendChild(b); sn.appendChild(c);
-      b.addEventListener("click", function (e) { e.stopPropagation(); if (snOpen === b) { snClose(); return; } snClose(); snOpen = b; b.setAttribute("aria-expanded", "true"); c.classList.add("open"); snRaise(b); snPlace(b); var cr = c.getBoundingClientRect(); if (cr.bottom > innerHeight - 8) window.scrollBy({ top: cr.bottom - innerHeight + 16, behavior: reduce ? "auto" : "smooth" }); });
+      sn.classList.add("sn-on"); sn.appendChild(b); sn.appendChild(c); snSetOpen(b, false);
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (snOpen === b) { snClose(); return; } snClose(); snOpen = b; snSetOpen(b, true); snRaise(b); snPlace(b); var cr = c.getBoundingClientRect(); if (cr.bottom > innerHeight - 8) window.scrollBy({ top: cr.bottom - innerHeight + 16, behavior: reduce ? "auto" : "smooth" }); });
       x.addEventListener("click", function (e) { e.stopPropagation(); snClose(true); });
+      c.addEventListener("focusin", function (e) {
+        var bar = document.querySelector(".snow.on") || document.getElementById("nav"), r = e.target.getBoundingClientRect();
+        if (r.top < bar.getBoundingClientRect().bottom || r.bottom > innerHeight) e.target.scrollIntoView({ block: "center", behavior: "instant" });
+      });
       c.addEventListener("click", function (e) { e.stopPropagation(); }); }); }
   document.addEventListener("click", function () { snClose(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && snOpen) { e.preventDefault(); snClose(true); } });
@@ -5020,7 +5031,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("load", function () { fetchSlide(im[1]); });
     setInterval(function () { if (document.hidden || scrollY > innerHeight) return; var n = (i + 1) % im.length; fetchSlide(im[n]); if (!im[n].complete || !im[n].naturalWidth) return; im[i].classList.remove("on"); im[n].classList.add("on"); i = n; capTo(im[n]); fetchSlide(im[(n + 1) % im.length]); }, 6000); })();
   /* video posters load when their player nears the screen, not on first visit (Dec 4 jury) */
-  (function () { var vs = document.querySelectorAll("video[data-poster]"); function set(v) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); }
+  (function () { var vs = document.querySelectorAll("video[data-poster]"); function set(v) { var poster = v.getAttribute("data-poster"); if (!poster) return; v.poster = poster; v.removeAttribute("data-poster"); }
     if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(vs, set); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } }); }, { rootMargin: "800px 0px" });
     Array.prototype.forEach.call(vs, function (v) { io.observe(v); }); })();
@@ -5277,10 +5288,12 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
     var pn = document.getElementById("pano"); if (id === "mp-360" && pn && pn.revive) requestAnimationFrame(pn.revive); }
   window.mPick = function (k) { var b = document.getElementById("mt-" + k); if (!b) { var fb = document.querySelector('#mp-nasa-films .p360-chip[data-film="' + k + '"]'); if (fb) { pick(document.getElementById("mt-nasa-films")); fb.click(); } return; } pick(b); };
   /* NASA films: one film on stage, a row to choose; switching pauses the one that was playing */
-  (function () { var box = document.querySelector("#mp-nasa-films .fpk"); if (!box) return; var chips = box.querySelectorAll(".p360-chip");
-    Array.prototype.forEach.call(chips, function (c) { c.addEventListener("click", function () { var k = c.getAttribute("data-film");
+  (function () { var box = document.querySelector("#mp-nasa-films .fpk"); if (!box) return; var chips = box.querySelectorAll(".p360-chip"), status = box.querySelector(".fpk-caps [aria-live]");
+    Array.prototype.forEach.call(chips, function (c) { c.addEventListener("click", function () { var k = c.getAttribute("data-film"), changed = c.getAttribute("aria-pressed") !== "true";
       Array.prototype.forEach.call(chips, function (x) { x.setAttribute("aria-pressed", String(x === c)); });
-      Array.prototype.forEach.call(box.querySelectorAll(".fpk-v, .fpk-c"), function (el) { var on = el.getAttribute("data-film") === k; el.hidden = !on; var v = el.querySelector("video"); if (v && !on && !v.paused) v.pause(); if (v && on && v.hasAttribute("data-poster")) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); } }); }); }); })();
+      Array.prototype.forEach.call(box.querySelectorAll(".fpk-v, .fpk-c"), function (el) { var on = el.getAttribute("data-film") === k; el.hidden = !on; var v = el.querySelector("video"); if (v && !on && !v.paused) v.pause(); if (v && on && v.hasAttribute("data-poster")) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); } });
+      if (changed) status.textContent = box.querySelector(".fpk-c:not([hidden]) b").textContent;
+    }); }); })();
   (function () { var mh = /^#work-motion-([\w-]+)$/.exec(location.hash); if (mh) window.mPick(mh[1]); })();
   tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(b); }); b.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n); }); });
   /* 360: a real spherical view. WebGL projects the equirectangular photo onto a sphere you look around from the inside.
