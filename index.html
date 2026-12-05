@@ -2046,10 +2046,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .proto { display: none !important; }
 
 /* folder tabs follow the section bar as it changes size, and line up with the column (Rami, Dec 5) */
-#wp-photography .gtop, #wp-motion .gtop { position: sticky !important; top: var(--tabtop, 112px) !important; transition: top .28s var(--ease); }
+#work > .sechead { top: var(--work-nav-bottom, 64px); }
+#wp-photography .gtop, #wp-motion .gtop { position: sticky !important; top: var(--tabtop, 112px) !important; }
 #mtabs, #gtabs { margin-left: -20px !important; }
 @media (max-width: 760px) { #mtabs { margin-left: -14px !important; } #gtabs { margin-left: -20px !important; } }
-@media (prefers-reduced-motion: reduce) { #wp-photography .gtop, #wp-motion .gtop { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #work .sechead .in { transition: none !important; } }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -4668,21 +4669,27 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     return false; }
   var heads = document.querySelectorAll(".sechead"), mainEl = document.querySelector("main"), SECTS = ["practice", "work", "about", "contact"];
   var stg = $("stg"), slFar = $("slFar"), slNear = $("slNear"), S0 = 1.35, SC = S0;
-  var lastTabTop = -1;
+  var work = $("work"), workHead = work.querySelector(".sechead .in"), lastNavBottom = -1, lastTabTop = -1;
+  function placeFolderTabs() {
+    var navBottom = nav.offsetHeight;
+    if (navBottom !== lastNavBottom) { lastNavBottom = navBottom; work.style.setProperty("--work-nav-bottom", navBottom + "px"); }
+    var r = workHead.getBoundingClientRect();
+    var tabTop = Math.round(r.height && r.top <= navBottom + 1 && r.bottom > navBottom ? r.bottom : navBottom);
+    if (tabTop !== lastTabTop) { lastTabTop = tabTop; work.style.setProperty("--tabtop", tabTop + "px"); }
+  }
   function update() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset; if (typeof starLoop === "function" && y < intro.offsetHeight) starLoop();
     nav.classList.toggle("solid", y > 40); document.body.classList.toggle("past", y > innerHeight * 0.6);
     var under = function (l) { if (l.offsetParent === null) return false; var r = l.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; };
     var below = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead.stuck:not(.gone) .in"), function (el) { var b = el.getBoundingClientRect(); if (b.top < below + 4 && b.bottom > below) below = b.bottom; }); var navLight = toneAt(innerWidth / 2, below + 2); nav.classList.toggle("onlight", navLight); document.documentElement.classList.toggle("navlight", !!navLight);
-    /* the folder tabs (Photography, Motion & XR) sit right under whatever section bar is showing, big or compact, so they never slide behind it */
-    var tabTop = nav.offsetHeight; Array.prototype.forEach.call(document.querySelectorAll(".sechead .in"), function (el) { var b = el.getBoundingClientRect(); if (b.height && b.top <= tabTop + 4 && b.bottom > tabTop) tabTop = b.bottom; }); if (tabTop !== lastTabTop) { lastTabTop = tabTop; document.documentElement.style.setProperty("--tabtop", Math.round(tabTop) + "px"); }
     if (!mainEl.hidden) { var lights = document.querySelectorAll("main .light");
       Array.prototype.forEach.call(heads, function (h) { var r = h.getBoundingClientRect(); var pb = h.parentElement.getBoundingClientRect(); h.classList.toggle("stuck", y > 40 && pb.top <= -(innerWidth <= 640 ? 0 : Math.min(innerHeight * 0.16, 150))); h.classList.toggle("gone", pb.bottom < 64 + 48); if (r.bottom < 0 || r.top > innerHeight) return; var py = r.top + 24;
         h.classList.toggle("lt", toneAt(innerWidth / 2, h.querySelector(".in").getBoundingClientRect().bottom + 2));
         if (h.hasAttribute("data-spy")) { var cur = null; Array.prototype.forEach.call(h.querySelectorAll('.subs a[href^="#"]'), function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top <= 200) cur = a; a.removeAttribute("aria-current"); }); if (!cur) cur = h.querySelector('.subs a[href^="#"]'); if (cur) cur.setAttribute("aria-current", "true"); } });
       var here = ""; SECTS.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= innerHeight * 0.25) here = id; });
       Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { if (a.getAttribute("href") === "#" + here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); } else Array.prototype.forEach.call(nav.querySelectorAll("li a"), function (a) { a.removeAttribute("aria-current"); });
+    placeFolderTabs();
     if (reduce) return;
     var span = intro.offsetHeight - window.innerHeight, p = span > 0 ? clamp(y / span) : 1;
     if (intro.classList.contains("still")) { SC = S0; stg.style.transform = "none"; photo.style.clipPath = "none"; photo.style.opacity = "1"; cue.style.opacity = String(1 - clamp(y / 160)); return; }
@@ -4746,6 +4753,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   window.addEventListener("pointermove", function (e) { if (reduce || e.pointerType === "touch") return; var l = Math.round((e.clientX / innerWidth - 0.5) * 6); if (l !== lean) { lean = l; if (base > F0) { want = Math.max(F0, Math.min(N - 1, base + lean)); draw(want); } } }, { passive: true });
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll); update();
+  /* The Work header keeps resizing for a few frames after scrolling stops. */
+  if ("ResizeObserver" in window) { var workSize = new ResizeObserver(placeFolderTabs); workSize.observe(nav); workSize.observe(workHead); }
 
   /* reveals: content is visible unless the observer is there to show it */
   var logo = $("logo"), say = $("say"), sayG = $("sayG"), sayText = sayG.textContent;
@@ -4898,7 +4907,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       var setC = function (o, fromPop) { if (o === !cl.hidden) return; cl.hidden = !o; cb.setAttribute("aria-expanded", String(o)); if (o) { try { history.pushState({ toc: 1 }, "", location.href); } catch (x) {} } else if (fromPop !== true && history.state && history.state.toc) history.back(); };
       var pendingGo = null; addEventListener("popstate", function () { if (!cl.hidden) setC(false, true); if (pendingGo) { var g = pendingGo; pendingGo = null; setTimeout(g, 30); } });
       var pageToc = storyBody.querySelector(".toc"); if (pageToc && "IntersectionObserver" in window) { var tio = new IntersectionObserver(function (es) { cb.classList.toggle("hide", es[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }); tio.observe(pageToc); }
-      cb.addEventListener("click", function () { setC(cl.hidden); }); cl.addEventListener("click", function (e) { var la = e.target.closest("a"); if (!la) return; e.preventDefault(); var hr = la.getAttribute("href"); var go = function () { if (hr === "#") { window.scrollTo(0, 0); return; } var tg = storyBody.querySelector("[id='" + hr.slice(1) + "']"); if (tg) { tg.scrollIntoView(); tg.setAttribute("tabindex", "-1"); try { tg.focus({ preventScroll: true }); } catch (x) {} } }; if (history.state && history.state.toc) { pendingGo = go; setC(false); } else { setC(false, true); go(); } });
+      cb.addEventListener("click", function () { setC(cl.hidden); }); cl.addEventListener("click", function (e) { var la = e.target.closest("a"); if (!la) return; e.preventDefault(); var hr = la.getAttribute("href"); var go = function () { if (hr === "#") { window.scrollTo(0, 0); return; } var tg = storyBody.querySelector("[id='" + hr.slice(1) + "']"); if (tg) { scrollToStorySection(tg); tg.setAttribute("tabindex", "-1"); try { tg.focus({ preventScroll: true }); } catch (x) {} } }; if (history.state && history.state.toc) { pendingGo = go; setC(false); } else { setC(false, true); go(); } });
       cl.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setC(false); cb.focus(); } });
       storyBody.appendChild(cb); storyBody.appendChild(cl); }
     if (toc.length && "IntersectionObserver" in window) { var map = {}; Array.prototype.forEach.call(toc, function (a) { map[a.getAttribute("href").slice(1)] = a; });
@@ -4933,7 +4942,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       x.addEventListener("click", function (e) { e.stopPropagation(); snClose(true); });
       c.addEventListener("click", function (e) { e.stopPropagation(); }); }); }
   document.addEventListener("click", function () { snClose(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && snOpen) snClose(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && snOpen) { e.preventDefault(); snClose(true); } });
   addEventListener("resize", function () { if (snOpen) snPlace(snOpen); });
   sidenotes(document); window.sidenotes = sidenotes;
   /* stories: the section you are in shows under the menu, with a progress line; tap it to jump to that heading */
@@ -4945,13 +4954,29 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var top = navEl ? navEl.getBoundingClientRect().bottom : 56, h1 = storyBody.querySelector("h1"), r = storyBody.getBoundingClientRect();
     snowEl.style.top = top + "px";
     var line = top + Math.min(160, innerHeight * .25), k = -1; snowHs.forEach(function (h, j) { if (h.getBoundingClientRect().top < line) k = j; });
-    var past = h1 ? h1.getBoundingClientRect().bottom < top : true, end = r.bottom < top + 80;
+    var past = h1 ? h1.getBoundingClientRect().bottom < top : true;
+    var end = r.bottom < top + 80 || scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
     snowEl.classList.toggle("on", past && !end);
     var span = r.height - innerHeight, done = span > 0 ? Math.min(1, Math.max(0, (top - r.top) / span)) : 1; snowP.style.transform = "scaleX(" + done.toFixed(4) + ")";
     if (k !== snowCur) { snowCur = k; var t = k < 0 ? (h1 ? h1.textContent : "") : snowHs[k].textContent; snowH.textContent = t.replace(/\s+/g, " ").trim(); snowH.setAttribute("aria-label", "Back to the start of this section: " + snowH.textContent); snowN.textContent = k < 0 ? "Start" : (k + 1) + " of " + snowHs.length; } }
   addEventListener("scroll", function () { if (!snowTick && storyOn) { snowTick = true; requestAnimationFrame(snowUpdate); } }, { passive: true });
   addEventListener("resize", function () { if (storyOn) snowUpdate(); });
-  snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; var top = navEl ? navEl.getBoundingClientRect().bottom : 56; scrollTo({ top: scrollY + h.getBoundingClientRect().top - top - 56, behavior: reduce ? "auto" : "smooth" }); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
+  function scrollToStorySection(target) {
+    var subnav = storyBody.querySelector(".rec-body > .subnav");
+    var bar = snowHs.length >= 2 ? snowEl : subnav;
+    var stack = navEl.getBoundingClientRect().bottom + (bar ? bar.offsetHeight : 0);
+    var margin = Math.max(stack + 12, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+    scrollTo({ top: scrollY + target.getBoundingClientRect().top - margin, behavior: reduce ? "auto" : "smooth" });
+  }
+  storyBody.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href^="#"]'), target = a && document.getElementById(a.hash.slice(1));
+    if (!target || !storyBody.contains(target)) return;
+    e.preventDefault();
+    if (location.hash !== a.hash) history.pushState(null, "", a.hash);
+    scrollToStorySection(target);
+  });
+  snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; scrollToStorySection(h); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
       Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
@@ -4969,11 +4994,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); snClose(); storyBody.innerHTML = ""; }
   /* links into the old home page’s sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
   var LEGACY = { camera: "#top", panel: "#top", cosmos: "#story-cosmos", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
-  function legacy() { if (location.hash === "#story-contact") { history.replaceState(null, "", "#contact"); setTimeout(function () { var c = document.getElementById("contact"); if (c) c.scrollIntoView(); }, 0); return true; } var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
+  function legacy() { if (location.hash === "#story-contact") { history.replaceState(null, "", "#contact"); return false; } var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
     if (LEGACY[lm[1]]) { history.replaceState(null, "", LEGACY[lm[1]]); return false; }
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
   function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
-    if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { inside.scrollIntoView(); return; } }
+    if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { scrollToStorySection(inside); return; } }
     if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); }
     if (!id && !leaving) origin = null;
     if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
@@ -5008,7 +5033,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     else if (sid) { href = "#" + sid; var st = sec.querySelector(".st"); label = sec.getAttribute("data-label") || (st ? st.textContent.trim() : sid); }
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
-  document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
+  document.addEventListener("keydown", function (e) { if (e.defaultPrevented || e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
   var WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Part 7","A Universe in a Snowflake","Dec 5, 2026","https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/","snowflake"],["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
   var wsets = $("wsets"), wlist = $("wlist"), wdesc = $("wdesc"), wall = $("wall");
   function showSet(G) { wlist.innerHTML = ""; wdesc.textContent = G.d; $("wCount").textContent = G.p.length + (G.p.length === 1 ? " piece" : " pieces"); wall.href = G.all[0]; wall.textContent = G.all[1];
@@ -5231,11 +5256,24 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 <script>
 (function(){ var tabs = document.querySelectorAll("#mtabs [role=tab]"); if (!tabs.length) return;
   var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.<span class=\"sn\">The zoom from NASA Glenn into the Moon, and the move from the night sky to a snowy campus. A gold tag marks each one while it plays.</span>", "1 film"], "mp-nasa-films": ["Five films I shot and edited at NASA Glenn: a six-minute Moon explainer for Instagram, a profile, a feature on teachers, a test chamber and a time-lapse.", "5 films"], "mp-360": ["Rooms you can look around: 360 photography I made at NASA Glenn, one scene for Google Expeditions and four facility tours.", "1 scene, 4 tours"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
+  var splatBox = document.getElementById("splatbox"), splatPanel = document.getElementById("mp-splat"), splatMore = document.getElementById("splatFull");
+  /* Phones start with the 1.5 MB subject-only scene and can ask for the 11.5 MB full one. */
+  var splatFull = !matchMedia("(max-width: 760px)").matches;
+  function loadSplat() {
+    var f = document.createElement("iframe");
+    f.src = splatFull ? "/work/splat/tj-derek-full/" : "/work/splat/tj-derek/";
+    f.title = splatFull ? "TJ and Derek on a campus sidewalk as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom." : "TJ and Derek as a lighter Gaussian splat for phones, interactive 3D viewer. Drag to turn, pinch to zoom.";
+    f.allow = "fullscreen";
+    splatBox.replaceChildren(f);
+    splatPanel.classList.toggle("lite", !splatFull);
+  }
+  if (splatMore) splatMore.addEventListener("click", function () { splatFull = true; loadSplat(); });
   function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
     var id = t.getAttribute("aria-controls"), d = desc[id]; var md = document.getElementById("mdesc"); md.innerHTML = d[0]; if (window.sidenotes) window.sidenotes(md); document.getElementById("mcount").textContent = d[1];
     Array.prototype.forEach.call(document.querySelectorAll("#wp-motion video"), function (v) { if (!v.paused && !document.getElementById(id).contains(v)) v.pause(); });
     /* The splat viewer is heavy; let it go when you leave its tab so the 360 keeps its graphics memory on phones */
-    var sb = document.getElementById("splatbox"); if (id !== "mp-splat" && sb && sb.firstChild) sb.innerHTML = "";
+    if (id === "mp-splat") { if (!splatBox.firstChild) loadSplat(); }
+    else if (splatBox.firstChild) splatBox.replaceChildren();
     var pn = document.getElementById("pano"); if (id === "mp-360" && pn && pn.revive) requestAnimationFrame(pn.revive); }
   window.mPick = function (k) { var b = document.getElementById("mt-" + k); if (!b) { var fb = document.querySelector('#mp-nasa-films .p360-chip[data-film="' + k + '"]'); if (fb) { pick(document.getElementById("mt-nasa-films")); fb.click(); } return; } pick(b); };
   /* NASA films: one film on stage, a row to choose; switching pauses the one that was playing */
@@ -5298,14 +5336,6 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
   function go() { if (!running) { running = true; requestAnimationFrame(tick); } }
   go();
 })();
-</script>
-<script>
-(function(){ var t = document.getElementById("mt-splat"), box = document.getElementById("splatbox"), panel = document.getElementById("mp-splat"), more = document.getElementById("splatFull"); if (!t || !box) return;
-  /* Phones start with the 1.5 MB subject-only scene and can ask for the 11.5 MB full one (jury, Dec 2) */
-  var full = !matchMedia("(max-width: 760px)").matches;
-  function load() { box.innerHTML = ""; var f = document.createElement("iframe"); f.src = full ? "/work/splat/tj-derek-full/" : "/work/splat/tj-derek/"; f.title = full ? "TJ and Derek on a campus sidewalk as a Gaussian splat, interactive 3D viewer. Drag to turn, pinch to zoom." : "TJ and Derek as a lighter Gaussian splat for phones, interactive 3D viewer. Drag to turn, pinch to zoom."; f.allow = "fullscreen"; box.appendChild(f); panel.classList.toggle("lite", !full); }
-  t.addEventListener("click", function () { if (!box.firstChild) load(); });
-  if (more) more.addEventListener("click", function () { full = true; load(); }); })();
 </script>
 <script>
 (function(){ ["gtabs", "mtabs"].forEach(function (id) { var t = document.getElementById(id); if (!t) return;
