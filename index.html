@@ -1996,11 +1996,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 
 /* Keep the full caption and its gallery controls in the phone's normal scroll flow. */
 @media (max-width: 640px) {
-  #wp-photography.nasa-story .rows.story { height: auto; min-height: var(--H); }
-  #wp-photography.nasa-story .rows.story figcaption { display: block; height: auto; min-height: var(--cap); overflow: visible; font-size: 14px; }
-  #wp-photography.nasa-story .rows.story .sb-note { width: 34px; margin-left: 0; padding-left: 8px; }
-  #wp-photography.nasa-story .gbar { position: static !important; transform: none; opacity: 1; }
-  #wp-photography.nasa-story .gbar .gctl { order: -1; }
+  #wp-photography.story-view .rows.story { height: auto; min-height: var(--H); }
+  #wp-photography.story-view .rows.story figcaption { display: block; height: auto; min-height: var(--cap); overflow: visible; font-size: 14px; }
+  #wp-photography.story-view .rows.story .sb-note { width: 34px; margin-left: 0; padding-left: 8px; }
+  #wp-photography.story-view .gbar { position: static !important; transform: none; opacity: 1; }
+  #wp-photography.story-view .gbar .gctl { order: -1; }
 }
 
 /* Jury fixes (Dec 2) */
@@ -5157,7 +5157,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     for (var i = 0; i < n; i++) { var d = Math.abs(kids[i].offsetLeft + kids[i].offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
     if (gGo > -1) best = gGo; gOn = best;
     var nb = rows._n || 0, cnt = 0;
-    if (cur.id === "nasa" && gPhone.matches) {
+    if (gPhone.matches) {
       var photo = null, distance = Infinity;
       gU.forEach(function (unit) {
         if (!unit.el.classList.contains("sp")) return;
@@ -5182,7 +5182,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   rows.addEventListener("keydown", function (e) { if (!isStory()) return; if (e.key === "ArrowRight") { e.preventDefault(); gMove(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); gMove(-1); } });
   gP.addEventListener("click", function () { gMove(-1); }); gN.addEventListener("click", function () { gMove(1); });
   rows.addEventListener("scroll", gSync, { passive: true }); window.addEventListener("resize", gLayout); if (window.ResizeObserver) { var gRW = 0; new ResizeObserver(function () { var w = rows.clientWidth; if (w && w !== gRW) { gRW = w; gLayout(); } }).observe(rows); }
-  function setView(v) { var story = v !== "grid"; rows.classList.remove("strip"); rows.classList.toggle("story", story); $("vStrip").setAttribute("aria-pressed", String(story)); $("vGrid").setAttribute("aria-pressed", String(!story)); $("gnav").hidden = !story; store("rd-proto-gview", story ? "strip" : "grid"); if (cur) showGal(cur); }
+  function setView(v) { var story = v !== "grid"; rows.classList.remove("strip"); rows.classList.toggle("story", story); photography.classList.toggle("story-view", story); $("vStrip").setAttribute("aria-pressed", String(story)); $("vGrid").setAttribute("aria-pressed", String(!story)); $("gnav").hidden = !story; store("rd-proto-gview", story ? "strip" : "grid"); if (cur) showGal(cur); }
   $("vStrip").addEventListener("click", function () { setView("strip"); }); $("vGrid").addEventListener("click", function () { setView("grid"); });
   function gPhoto(p, n, withCap) { var b = document.createElement("button"); b.type = "button"; b._n = n; b.style.setProperty("--n", n); b.style.setProperty("--r", (p[1] / p[2]).toFixed(3)); b.setAttribute("aria-label", "Open photograph" + (p[3] ? ": " + p[3] : " " + (n + 1)));
     var im = document.createElement("img"); im.src = "next/ph/" + p[0]; im.alt = p[4] || ""; im.loading = "lazy"; im.width = p[1]; im.height = p[2]; im.decoding = "async"; b.appendChild(im);
@@ -5192,7 +5192,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var c = document.createElement("figcaption"); c.textContent = p[3] || ""; f.appendChild(c); return f; }
   function showGal(G) { cur = G; gOn = -1; gKeep = 0; rows._n = 0; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d; if (G.l) { var gl = document.createElement("a"); gl.href = G.l[1]; gl.textContent = G.l[0]; gdesc.appendChild(document.createTextNode(" ")); gdesc.appendChild(gl); }
     Array.prototype.forEach.call(gtabs.children, function (b) { b.setAttribute("aria-selected", String(b._g === G)); });
-    photography.classList.toggle("nasa-story", G.id === "nasa" && isStory());
     var lay = LAY[G.id], used = {};
     if (isStory() && lay) {
       var seq = lay.slice(); G.p.forEach(function (p, n) { var hit = lay.some(function (L) { return L.indexOf(n, 1) > 0; }); if (!hit) seq.push(["full", n]); });
