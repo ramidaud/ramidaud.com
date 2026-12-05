@@ -1479,7 +1479,7 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)
 .ftx-lead-dek { color: var(--ink-2); max-width: 40ch; }
 .ftx-go { font-weight: 600; font-size: 15.5px; }
 .ftx-lead:hover .ftx-go { text-decoration: underline; text-underline-offset: 4px; }
-.ftx-covers { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+.ftx-covers { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 .ftx-covers a { display: grid; align-content: start; gap: 10px; text-decoration: none; color: inherit; }
 .ftx-covers .art { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #111; }
 .ftx-covers img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s var(--ease); }
@@ -4326,7 +4326,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <li><a href="#story-ftc-005"><span class="art"><img src="assets/ftc/covers/ftc-005-telescope.jpg" width="1200" height="799" loading="lazy" alt="The Kent State observatory telescope under the open dome, lit red, pointed at the stars."></span><span class="ftx-kick">FTC-005 · Nov 2026</span><b>You Probably Won’t Get It Until You See It</b></a></li>
         <li><a href="#story-ftc-006"><span class="art"><img src="assets/ftc/ftc-006/moon-in-slit.jpg" width="2400" height="1600" loading="lazy" alt="The supermoon shining through the open slit of the Kent State observatory dome, the telescope lit red below."></span><span class="ftx-kick">FTC-006 · Nov 2026</span><b>Super or Not, Go Look</b></a></li>
       </ol>
-      <p class="ftx-src">Covers: Earthrise, AS08-14-2383, NASA/Bill Anders · Apollo 8 frame AS08-12-2059, NASA · Earthrise from a print, NASA · Pale Blue Dot Revisited, PIA23645, NASA/JPL-Caltech · Kent State observatory and supermoon, Rami Daud.</p>
+      <p class="ftx-src">Covers: Earthrise, AS08-14-2383, NASA/Bill Anders · Apollo 8 frame AS08-12-2059, NASA · Earthrise from a print, NASA · Pale Blue Dot Revisited, PIA23645, NASA/JPL-Caltech · Kent State observatory and supermoon, Rami Daud · Brian Cox at the KeyBank State Theatre, Rami Daud.</p>
     </div>
   </section>
 
@@ -4885,7 +4885,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (!storyOn || snowHs.length < 2) { snowEl.classList.remove("on"); return; }
     var top = navEl ? navEl.getBoundingClientRect().bottom : 56, h1 = storyBody.querySelector("h1"), r = storyBody.getBoundingClientRect();
     snowEl.style.top = top + "px";
-    var line = top + 60, k = -1; snowHs.forEach(function (h, j) { if (h.getBoundingClientRect().top < line) k = j; });
+    var line = top + Math.min(160, innerHeight * .25), k = -1; snowHs.forEach(function (h, j) { if (h.getBoundingClientRect().top < line) k = j; });
     var past = h1 ? h1.getBoundingClientRect().bottom < top : true, end = r.bottom < top + 80;
     snowEl.classList.toggle("on", past && !end);
     var span = r.height - innerHeight, done = span > 0 ? Math.min(1, Math.max(0, (top - r.top) / span)) : 1; snowP.style.transform = "scaleX(" + done.toFixed(4) + ")";
