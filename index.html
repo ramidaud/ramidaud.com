@@ -1050,7 +1050,6 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="snowflake"] .night figure.tall img{max-width: 620px; margin: 0 auto;}
 #story[data-e="snowflake"] .yt{position: relative; aspect-ratio: 16 / 9; background: #000;}
 #story[data-e="snowflake"] .yt iframe{position: absolute; inset: 0; width: 100%; height: 100%; border: 0;}
-#story[data-e="snowflake"] .draft-note{font: 500 12px/1.5 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); padding: 8px 12px; margin: 0 0 2em;}
 #story[data-e="snowflake"] .sidebar{background: #fff; border: 1px solid var(--hair, #d6d6d9); border-top: 3px solid #1d1d1f; border-radius: 14px; padding: 22px 24px 8px; margin: .4em 0 1.8em;}
 #story[data-e="snowflake"] .sidebar .sb-k{font: 500 11.5px/1 var(--mono) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px;}
 #story[data-e="snowflake"] .sidebar h3{font: 400 26px/1.12 var(--serif); letter-spacing: -.01em; margin: 0 0 14px;}
@@ -1946,41 +1945,12 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-motion .mreel video { object-fit: contain; }
 #wp-motion .mreel .mcap { left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 26px; }
 #wp-motion .mreel .mrc { right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 20px; }
-/* 5 Ways (Rami, Dec 4): the vertical film whole, never cropped, with its credits beside it */
-#wp-motion .fw { display: flex; gap: clamp(28px, 4vw, 64px); align-items: center; justify-content: center; padding: clamp(20px, 3vw, 40px) var(--pad); }
-#wp-motion .fwv { flex: none; height: min(calc(100svh - 230px), 820px); min-height: 420px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
-#wp-motion .fwv video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
-#wp-motion .fwv video::cue { font: 500 15px/1.35 var(--body); background: rgba(0, 0, 0, .72); }
-#wp-motion .fwt { max-width: 400px; color: #f2f1ec; }
-#wp-motion .fwt .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9aa0a8; }
-#wp-motion .fwt h3 { margin: 12px 0 16px; font: var(--dw) clamp(28px, 2.6vw, 40px)/1.08 var(--display); letter-spacing: var(--dt); }
-#wp-motion .fwt p { margin: 0 0 14px; font: 400 18px/1.5 var(--body); }
-#wp-motion .fwt .fwn { font-size: 15px; color: #b9bcc2; }
-#wp-motion .fwt .fwl { display: inline-flex; align-items: center; min-height: 44px; color: #f2f1ec; text-underline-offset: 4px; }
-@media (max-width: 760px) { #wp-motion .fw { flex-direction: column; align-items: stretch; padding: 18px var(--pad) 8px; } #wp-motion .fwv { height: auto; width: min(100%, calc((100svh - 200px) * 9 / 16)); min-height: 0; margin: 0 auto; } #wp-motion .fwt p { font-size: 17px; } }
-/* NASA films (Rami, Dec 4): four more Glenn pieces, each whole at 16:9 */
-#wp-motion .nfg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 40px); max-width: 1180px; margin: 0 auto; padding: clamp(20px, 3vw, 40px) var(--pad); }
-#wp-motion .nf { margin: 0; color: #f2f1ec; }
-#wp-motion .nfv { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
-#wp-motion .nfv video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
-#wp-motion .nfv video::cue { font: 500 15px/1.35 var(--body); background: rgba(0, 0, 0, .72); }
-#wp-motion .nf figcaption { padding-top: 12px; font: 400 16px/1.5 var(--body); color: #c9cbd0; }
-#wp-motion .nf figcaption .mono { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9aa0a8; }
-#wp-motion .nf figcaption b { display: block; margin: 6px 0 4px; font: 600 19px/1.3 var(--body); color: #f2f1ec; }
-@media (max-width: 760px) { #wp-motion .nfg { grid-template-columns: 1fr; padding: 18px var(--pad) 8px; } }
 #wp-motion .gbar { margin-top: 0; border-bottom: 0; padding-top: 16px; }
 #wp-motion .gbar .gdesc { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 760px; font: 400 clamp(17px, 1.5vw, 21px)/1.45 var(--body); color: var(--text); }
 @media (max-width: 760px) { #wp-motion .gtop { position: relative; top: auto; margin-top: 46px; } #mtabs button { padding: 0 14px; font-size: 15px; min-height: 42px; } #wp-motion .mreel { height: calc(100vw * 9 / 16); } #wp-motion .gbar .gdesc { width: 100%; font-size: 17px; } }
 
 /* Motion & XR: XR tab with a 360 photograph you can drag around, and the Gaussian splat */
 .xstage { padding: clamp(18px, 2vw, 28px) 0 26px !important; }
-.pano { position: relative; margin: 0; height: min(56.25vw, calc(100vh - 230px)); min-height: 280px; background: #000 url("next/ph/xr-360-lab.jpg") repeat-x 0 50% / auto 150%; cursor: grab; touch-action: pan-y; outline: none; user-select: none; }
-.pano canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.pano.gl { background-image: none !important; }
-.pano.gl:not(.on) { background: #0b0c0e; }
-.pano:active { cursor: grabbing; } .pano:focus-visible { box-shadow: inset 0 0 0 2px #f2f1ec; }
-.pano .phint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(12, 13, 15, .62); color: #f2f1ec; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; transition: opacity .5s; backdrop-filter: blur(6px); }
-.pano.moved .phint { opacity: 0; }
 .xcap, .xrow { margin-left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); margin-right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); }
 .xcap { margin-top: 12px; margin-bottom: 0; font: 400 13px/1.45 var(--body); color: #8a9099; max-width: 760px; }
 .xrow { display: flex; gap: 14px; margin-top: 26px; }
@@ -1988,7 +1958,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .xcard:hover { background: #1d2024; } .xcard:focus-visible { outline: 2px solid #f2f1ec; outline-offset: 3px; }
 .xcard .xim { flex: none; width: 168px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; } .xcard .xim img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .xcard .xtx { display: grid; gap: 6px; } .xcard .xtx .mono { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #9aa0a8; } .xcard .xtx b { font: 600 18px/1.25 var(--body); } .xcard .xtx span:last-child { color: #c9ccd1; font-size: 15px; line-height: 1.45; }
-@media (max-width: 640px) { .pano { height: 62vw; min-height: 240px; } .xcard { flex-direction: column; align-items: stretch; } .xcard .xim { width: 100%; } }
+@media (max-width: 640px) { .xcard { flex-direction: column; align-items: stretch; } .xcard .xim { width: 100%; } }
 
 @media (max-width: 420px) { #work .sechead .subs { gap: 0 14px; } #work .sechead .subs button { font-size: 15px; } }
 /* Phones: every section bar fits on one line without scrolling (About has five links) */
@@ -2000,8 +1970,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .splatbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0c0e; }
 .splatbox .mbig { position: absolute; left: 50%; top: 50%; z-index: 1; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 1px solid rgba(242, 241, 236, .55); border-radius: 50%; background: rgba(12, 13, 15, .62); color: #f2f1ec; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); }
 .splatbox .mbig svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
-.splatbox .phint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(12, 13, 15, .62); color: #f2f1ec; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
-.splatbox.live .mbig, .splatbox.live .phint, .splatbox.live img { display: none; }
+.splatbox.live .mbig, .splatbox.live img { display: none; }
 .xcap a { color: #c9ccd1; }
 @media (max-width: 640px) { .splatbox { height: auto; aspect-ratio: 4 / 5; max-height: 72vh; } }
 
@@ -5294,8 +5263,7 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
     Array.prototype.forEach.call(document.querySelectorAll("#wp-motion video"), function (v) { if (!v.paused && !document.getElementById(id).contains(v)) v.pause(); });
     /* The splat viewer is heavy; let it go when you leave its tab so the 360 keeps its graphics memory on phones */
     if (id === "mp-splat") { if (!splatBox.firstChild) loadSplat(); }
-    else if (splatBox.firstChild) splatBox.replaceChildren();
-    var pn = document.getElementById("pano"); if (id === "mp-360" && pn && pn.revive) requestAnimationFrame(pn.revive); }
+    else if (splatBox.firstChild) splatBox.replaceChildren(); }
   window.mPick = function (k) { var b = document.getElementById("mt-" + k); if (!b) { var fb = document.querySelector('#mp-nasa-films .p360-chip[data-film="' + k + '"]'); if (fb) { pick(document.getElementById("mt-nasa-films")); fb.click(); } return; } pick(b); };
   /* NASA films: one film on stage, a row to choose; switching pauses the one that was playing */
   (function () { var box = document.querySelector("#mp-nasa-films .fpk"); if (!box) return; var chips = box.querySelectorAll(".p360-chip"), status = box.querySelector(".fpk-caps [aria-live]");
@@ -5306,58 +5274,6 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
     }); }); })();
   (function () { var mh = /^#work-motion-([\w-]+)$/.exec(location.hash); if (mh) window.mPick(mh[1]); })();
   tabs.forEach(function (b, i) { b.addEventListener("click", function () { pick(b); }); b.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); pick(n); }); });
-  /* 360: a real spherical view. WebGL projects the equirectangular photo onto a sphere you look around from the inside.
-     Drag to turn (mouse and keys can also tilt), scroll or pinch to zoom. Falls back to the flat strip if WebGL is missing. */
-  var P = document.getElementById("pano"); if (!P) return;
-  var red = matchMedia("(prefers-reduced-motion: reduce)").matches, vis = false, touched = false, drag = false, lx = 0, ly = 0, vx = 0, vy = 0;
-  var yaw = 0, pitch = 0, fov = 75, dirty = true, cv, gl, U, tx, ready = false, img = new Image();
-  var SRC = (getComputedStyle(P).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1];
-  var probe = document.createElement("canvas").getContext("webgl");
-  if (!probe) { var x = 0; P.addEventListener("pointerdown", function (e) { drag = true; lx = e.clientX; P.setPointerCapture(e.pointerId); P.classList.add("moved"); }); P.addEventListener("pointermove", function (e) { if (drag) { x += e.clientX - lx; lx = e.clientX; P.style.backgroundPositionX = x + "px"; } }); P.addEventListener("pointerup", function () { drag = false; }); return; }
-  var pl = probe.getExtension("WEBGL_lose_context"); if (pl) pl.loseContext(); probe = null;
-  P.classList.add("gl");
-  function sh(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-  function upload() { if (!gl || !img.complete || !img.naturalWidth) return; gl.bindTexture(gl.TEXTURE_2D, tx); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); ready = true; dirty = true; P.classList.add("on"); }
-  /* Build (or rebuild) the canvas and GL state. Phones drop WebGL contexts when another 3D view (the splat tab) needs the memory, so this runs again whenever the context is lost. */
-  function setup() {
-    if (cv) cv.remove(); ready = false; P.classList.remove("on");
-    cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); P.insertBefore(cv, P.firstChild);
-    gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false }); if (!gl) return;
-    cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); ready = false; P.classList.remove("on"); });
-    cv.addEventListener("webglcontextrestored", function () { setup(); });
-    var pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}"));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision highp float;varying vec2 q;uniform sampler2D t;uniform float yw,pt,f,a;void main(){vec3 d=normalize(vec3(q.x*f*a,q.y*f,-1.));float c=cos(pt),s=sin(pt);d=vec3(d.x,c*d.y-s*d.z,s*d.y+c*d.z);c=cos(yw);s=sin(yw);d=vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);float u=atan(d.x,-d.z)/6.2831853+.5;float v=.5-asin(clamp(d.y,-1.,1.))/3.1415927;gl_FragColor=texture2D(t,vec2(fract(u),v));}"));
-    gl.linkProgram(pr); gl.useProgram(pr);
-    var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var lp = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-    U = { yw: gl.getUniformLocation(pr, "yw"), pt: gl.getUniformLocation(pr, "pt"), f: gl.getUniformLocation(pr, "f"), a: gl.getUniformLocation(pr, "a") };
-    tx = gl.createTexture(); upload(); dirty = true;
-  }
-  function revive() { if (!gl || gl.isContextLost()) setup(); else dirty = true; }
-  P.revive = revive;
-  img.onload = upload;
-  function load() { if (!img.src && SRC) img.src = SRC; }
-  setup();
-  function size() { var r = Math.min(devicePixelRatio || 1, 2), w = Math.round(P.clientWidth * r), h = Math.round(P.clientHeight * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = true; } }
-  function render() { if (!gl || gl.isContextLost()) return; size(); if (!ready || !cv.width) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(U.yw, yaw); gl.uniform1f(U.pt, pitch); gl.uniform1f(U.f, Math.tan(fov * Math.PI / 360)); gl.uniform1f(U.a, cv.width / cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); dirty = false; }
-  function turn(dx, dy) { var k = fov / P.clientHeight * Math.PI / 180; yaw -= dx * k; pitch = Math.max(-1.35, Math.min(1.35, pitch + dy * k)); dirty = true; }
-  function hit() { touched = true; P.classList.add("moved"); }
-  var pts = {}, pinch = 0;
-  P.addEventListener("pointerdown", function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; drag = true; lx = e.clientX; ly = e.clientY; vx = vy = 0; P.setPointerCapture(e.pointerId); hit(); });
-  P.addEventListener("pointermove", function (e) { if (!pts[e.pointerId]) return; pts[e.pointerId] = [e.clientX, e.clientY]; var ids = Object.keys(pts);
-    if (ids.length === 2) { var A = pts[ids[0]], B = pts[ids[1]], dd = Math.hypot(A[0] - B[0], A[1] - B[1]); if (pinch) { fov = Math.max(35, Math.min(100, fov * pinch / dd)); dirty = true; } pinch = dd; return; }
-    var dx = e.clientX - lx, dy = e.pointerType === "touch" ? 0 : e.clientY - ly; lx = e.clientX; ly = e.clientY; vx = dx; vy = dy; turn(dx, dy); });
-  ["pointerup", "pointercancel"].forEach(function (t) { P.addEventListener(t, function (e) { delete pts[e.pointerId]; pinch = 0; if (!Object.keys(pts).length) drag = false; }); });
-  P.addEventListener("wheel", function (e) { if (!e.ctrlKey && Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; e.preventDefault(); fov = Math.max(35, Math.min(100, fov + e.deltaY * .05)); hit(); dirty = true; }, { passive: false });
-  P.addEventListener("keydown", function (e) { var m = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key]; if (e.key === "+" || e.key === "=") { fov = Math.max(35, fov - 8); } else if (e.key === "-") { fov = Math.min(100, fov + 8); } else if (m) { turn(m[0], m[1]); } else return; e.preventDefault(); hit(); dirty = true; });
-  if ("ResizeObserver" in window) new ResizeObserver(function () { dirty = true; }).observe(P);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { load(); go(); } }, { rootMargin: "200px" }).observe(P); else { vis = true; load(); }
-  /* the loop runs only while the 360 is on screen (Dec 4 jury: it ran every frame everywhere) */
-  var running = false;
-  function tick() { if (!vis) { running = false; return; } if (!drag && (Math.abs(vx) > .2 || Math.abs(vy) > .2)) { turn(vx, vy); vx *= .93; vy *= .93; } else if (!drag && !touched && !red) { yaw += .0009; dirty = true; } if (dirty) render(); requestAnimationFrame(tick); }
-  function go() { if (!running) { running = true; requestAnimationFrame(tick); } }
-  go();
 })();
 </script>
 <script>
