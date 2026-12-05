@@ -119,7 +119,8 @@
       }
     ],
     "caption": "Space Environments Complex, NASA Glenn's home of the world's largest vacuum chamber. Six 360 panoramas I shot in 2018 for its interactive tour.",
-    "caption_status": "DRAFT"
+    "caption_status": "DRAFT",
+    "short": "the vacuum chamber"
   },
   {
     "id": "tour-psl",
@@ -175,5 +176,22 @@
     ],
     "caption": "Propulsion Systems Laboratory, NASA Glenn, where jet engines are tested at altitude. Nine 360 panoramas I shot in 2018 for its interactive tour, from the control room to the test cells and the central air plant.",
     "caption_status": "DRAFT"
+  },
+  {
+    "id": "tour-lab",
+    "type": "pano",
+    "title": "QuynhGiao Nguyen’s lab",
+    "poster": "assets/motion/360/tour-lab-poster.jpg",
+    "panos": [
+      {
+        "src": "next/ph/xr-360-lab.jpg",
+        "w": 3200,
+        "h": 1600,
+        "label": "The lab"
+      }
+    ],
+    "caption": "QuynhGiao Nguyen, then a materials researcher, in her lab at NASA Glenn. A 360 photograph for NASA’s Modern Figures tour on Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871",
+    "caption_html": "QuynhGiao Nguyen, then a materials researcher, in her lab at NASA Glenn. A 360 photograph for NASA’s Modern Figures tour<span class=\"sn\">Modern Figures was NASA’s education project after Hidden Figures, introducing students to women working at NASA today.</span> on Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871",
+    "short": "the lab"
   }
 ]
