@@ -1,0 +1,167 @@
+[
+  {
+    "id": "tour-epl",
+    "type": "pano",
+    "title": "Electric Propulsion Laboratory",
+    "poster": "assets/motion/360/tour-epl-poster.jpg",
+    "panos": [
+      {
+        "src": "assets/motion/360/grc-08683.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08684.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08685.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08686.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08687.jpg",
+        "w": 4096,
+        "h": 2048
+      }
+    ],
+    "caption": "Electric Propulsion Laboratory, NASA Glenn. Five 360 panoramas I shot in 2018 for the lab's interactive tour, from the open high bay to inside the vacuum chambers.",
+    "caption_status": "DRAFT"
+  },
+  {
+    "id": "tour-irt",
+    "type": "pano",
+    "title": "Icing Research Tunnel",
+    "poster": "assets/motion/360/tour-irt-poster.jpg",
+    "panos": [
+      {
+        "src": "assets/motion/360/grc-08688.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08689.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08690.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08691.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08692.jpg",
+        "w": 4096,
+        "h": 2048
+      }
+    ],
+    "caption": "Icing Research Tunnel, NASA Glenn. Five 360 panoramas I shot in 2018 for the tunnel's interactive tour, including the fan and the control room.",
+    "caption_status": "DRAFT"
+  },
+  {
+    "id": "tour-sec",
+    "type": "pano",
+    "title": "Space Environments Complex",
+    "poster": "assets/motion/360/tour-sec-poster.jpg",
+    "panos": [
+      {
+        "src": "assets/motion/360/grc-08693.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08694.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08695.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08696.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08697.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08698.jpg",
+        "w": 4096,
+        "h": 2048
+      }
+    ],
+    "caption": "Space Environments Complex, NASA Glenn's home of the world's largest vacuum chamber. Six 360 panoramas I shot in 2018 for its interactive tour.",
+    "caption_status": "DRAFT"
+  },
+  {
+    "id": "tour-psl",
+    "type": "pano",
+    "title": "Propulsion Systems Laboratory",
+    "poster": "assets/motion/360/tour-psl-poster.jpg",
+    "panos": [
+      {
+        "src": "assets/motion/360/grc-08723.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08724.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08725.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08726.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08727.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08728.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08729.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08730.jpg",
+        "w": 4096,
+        "h": 2048
+      },
+      {
+        "src": "assets/motion/360/grc-08734.jpg",
+        "w": 4096,
+        "h": 2048
+      }
+    ],
+    "caption": "Propulsion Systems Laboratory, NASA Glenn, where jet engines are tested at altitude. Nine 360 panoramas I shot in 2018 for its interactive tour, from the control room to the test cells and the central air plant.",
+    "caption_status": "DRAFT"
+  }
+]
