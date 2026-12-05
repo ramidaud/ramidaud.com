@@ -1009,6 +1009,25 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="ace"] .pf .try a.plain{display: inline; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--dk-ink); font: inherit; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px;}
 #story[data-e="ace"] .pf .try a.plain:hover{background: none; color: #ff7a5f;}
 @media (max-width: 760px){#story[data-e="ace"] .pf .ace-list{grid-template-columns: 1fr;}}
+#story[data-e="snowflake"] .night img{display: block; width: 100%; height: auto;}
+#story[data-e="snowflake"] .night figure.tall img{max-width: 620px; margin: 0 auto;}
+#story[data-e="snowflake"] .yt{position: relative; aspect-ratio: 16 / 9; background: #000;}
+#story[data-e="snowflake"] .yt iframe{position: absolute; inset: 0; width: 100%; height: 100%; border: 0;}
+#story[data-e="snowflake"] .draft-note{font: 500 12px/1.5 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); padding: 8px 12px; margin: 0 0 2em;}
+#story[data-e="snowflake"] ol.lessons{padding-left: 1.4em; margin: 0 0 1.4em;}
+#story[data-e="snowflake"] ol.lessons li{margin: 0 0 .45em;}
+#story[data-e="snowflake"] .zoom{position: relative; overflow: hidden; cursor: zoom-in; touch-action: pan-y; background: #000; outline-offset: 3px;}
+#story[data-e="snowflake"] .zoom.on{cursor: grab; touch-action: none;}
+#story[data-e="snowflake"] .zoom.drag{cursor: grabbing;}
+#story[data-e="snowflake"] .zoom img{transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-drag: none;}
+#story[data-e="snowflake"] .zoom.anim img{transition: transform .35s cubic-bezier(.19, 1, .22, 1);}
+#story[data-e="snowflake"] .zoom-ui{display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px;}
+#story[data-e="snowflake"] .zoom-ui button{min-width: 44px; height: 44px; padding: 0 14px; border: 1px solid #4a4d52; border-radius: 10px; background: transparent; color: #efebe2; font: 500 18px var(--mono); cursor: pointer;}
+#story[data-e="snowflake"] .zoom-ui button[data-z="reset"]{font-size: 12px; letter-spacing: .1em; text-transform: uppercase;}
+#story[data-e="snowflake"] .zoom-ui button:hover{border-color: #efebe2;}
+#story[data-e="snowflake"] .zoom-ui button:disabled{opacity: .35; cursor: default;}
+#story[data-e="snowflake"] .zoom-hint{font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: #a3a7ae; margin-left: 6px;}
+@media (prefers-reduced-motion: reduce){#story[data-e="snowflake"] .zoom.anim img{transition: none;}}
 /*END-STORIES-CSS*/
 #story.fx { --pad: clamp(20px, 5vw, 72px); overflow-x: clip; }
 #story.fx .back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 var(--pad); color: var(--ink-2); text-decoration: none; font-size: 15.5px; } #story.fx .back:hover { color: var(--ink); }
@@ -4333,6 +4352,147 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <section class="block" id="ab-edu"><h3 class="sub">Education</h3><ol class="record"><li><span class="mono">In progress</span><div><b>MS, Emerging Media and Technology</b><span class="credit">Kent State University</span><p>Completing a research project on photography and the public understanding of science.</p></div></li><li><span class="mono">05/2026</span><div><b>Bachelor of Integrative Studies</b><span class="credit">Kent State University</span></div></li></ol></section>
 </div></div>
 </template>
+<template id="tpl-snowflake" data-cls="" data-back="#story-cosmos|Framing the Cosmos">
+<article class="story">
+        <div class="sheet-head">
+          <div class="sheet-no"><span class="label">Framing the Cosmos · Unpublished draft</span></div>
+          <h1>A Universe in a Snowflake: <em>On the Art of Science Communication</em></h1>
+          <p class="byline">Rami Daud<br>KeyBank State Theatre, Playhouse Square, Cleveland<br>Draft, Dec 5, 2026</p>
+        </div>
+
+        <div class="night">
+          <figure class="zoomfig">
+            <div class="zoom" tabindex="0" role="group" aria-roledescription="zoomable image" aria-label="The Cosmic Treasure Chest. Use plus and minus to zoom and the arrow keys to move around.">
+              <img src="assets/ftc/snowflake-draft/rubin-treasure-chest.jpg" width="2400" height="1263" draggable="false" alt="A dark field crowded with galaxies, some large and glowing gold, most of them tiny points and smudges of light.">
+            </div>
+            <div class="zoom-ui">
+              <button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset">Reset</button>
+              <span class="zoom-hint">Pinch, double-click or press + to zoom. Drag to look around.</span>
+            </div>
+            <figcaption class="fig-cap">Fig. 1 · <a href="https://rubinobservatory.org/news/rubin-first-look/cosmic-treasure-chest" target="_blank" rel="noopener">The Cosmic Treasure Chest<span class="sr"> (opens in a new window)</span></a>, about ten million galaxies. Credit: NSF–DOE Vera C. Rubin Observatory.</figcaption>
+          </figure>
+        </div>
+
+<div class="col">
+<p class="draft-note">Draft · not linked from the site · wording not yet approved</p>
+<p>There are about ten million galaxies in this photograph. It comes from the <a href="https://rubinobservatory.org/" target="_blank" rel="noopener">Vera C. Rubin Observatory<span class="sr"> (opens in a new window)</span></a>, whose camera makes pictures so large that Brian Cox got a laugh describing what happens when you try to open the raw file. That joke was aimed squarely at me. I have downloaded these images and lost hours inside them, and I never did get the raw to load.</p>
+<p>I saw that picture on a screen at the KeyBank State Theatre in Cleveland’s Playhouse Square, a stop on his Emergence tour. I was only there because a spare ticket came my way after someone else’s family could not make it. I tried to find someone to come with me, came up empty, and went alone. It was completely worth it. I arrived as a fan and left thinking about craft, because what I watched was a master class in the thing I try to do with photographs, which is to make something enormous feel like it belongs to you.</p>
+<p>I am going to leave most of the show alone. It is still touring, and you should see it cold. These are my notes on how he does it, written the same night while it is all still loud in my head.</p>
+
+<h2>He starts small</h2>
+<p>The whole evening hangs on a single snowflake and a question about it that a child could ask. Everyone in the room has caught a snowflake, so nobody starts out behind. From there each answer leads to the next question, and you are a long way into particle physics before you notice.</p>
+
+<h2>He makes scale something you can feel</h2>
+<p>A number like ten to the minus thirty-five meters means nothing to me, and I say that as someone who spent four years at NASA Glenn. Cox rarely leaves a number like that on its own. If a proton were six feet across, he told us, the atom around it would have a radius of a hundred miles.</p>
+</div>
+
+<div class="night">
+  <figure>
+    <img src="assets/ftc/snowflake-draft/stage-planck.jpg" width="2000" height="1500" loading="lazy" alt="Brian Cox stands small on the stage of an ornate theater, under a giant screen with the formula for the Planck length and a long handwritten row of zeros.">
+    <figcaption class="fig-cap">Fig. 2 · The Planck length on screen at the KeyBank State Theatre, zeros and all. Photo: Rami Daud.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+<p>In photography I would call that a foreground. You put a person at the bottom of the frame so the viewer can tell how big the mountain is.</p>
+
+<h2>He says “I don’t know” out loud</h2>
+<p>He told us early that he would spend the night on what science has yet to work out, and he kept to it. He marked his guesses as guesses and his opinions as opinions.</p>
+<p>Every one of those admissions made me trust him more. I work in a university communications office, where the pull is always toward the tidy conclusion, and I felt a little called out. Near the end he worried aloud about “the vulgar noise of certainty,” a line I expect to be quoting for a while.</p>
+
+<h2>He lets the pictures argue</h2>
+<p>Every image had a job, and he said what the job was. He told us when we were looking at measured data and when it was a simulation. He warned us when a picture would look unimpressive until we knew what it was, like the small red dot from the Euclid space telescope that turns out to be <a href="https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years" target="_blank" rel="noopener">the most distant quasar yet found<span class="sr"> (opens in a new window)</span></a>.</p>
+</div>
+
+<div class="night">
+  <figure class="tall">
+    <img src="assets/ftc/snowflake-draft/euclid-quasar.jpg" width="1200" height="1200" loading="lazy" alt="A dark patch of sky scattered with faint galaxies, with a small red dot near the center.">
+    <figcaption class="fig-cap">Fig. 3 · Euclid’s view of the quasar Dún Aonghasa, the red dot at the center. Image: ESA.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+<p>The picture that stayed with me most was the hydrogen atom. Most of us carry the school diagram of an electron circling a nucleus like a tiny planet, and I had never seen it visualized the way he showed it.</p>
+<p>Framing the Cosmos exists because I believe a handful of space photographs have shaped what the public thinks the universe is. Here was someone captioning them properly, live.</p>
+</div>
+
+<div class="night">
+  <figure>
+    <img src="assets/ftc/snowflake-draft/stage-black-hole.jpg" width="2000" height="1500" loading="lazy" alt="Brian Cox stands in a pool of light on a dark stage beneath a huge screen showing a black hole bending a field of stars.">
+    <figcaption class="fig-cap">Fig. 4 · A black hole simulation fills the stage. Photo: Rami Daud.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+<h2>He brings himself</h2>
+<p>Partway through he pulled out a keytar and started controlling the stage lights with it, which amused me more than anything else all night. I will let you find out why.</p>
+</div>
+
+<div class="night">
+  <figure class="tall">
+    <img src="assets/ftc/snowflake-draft/stage-keytar.jpg" width="1200" height="1600" loading="lazy" alt="Brian Cox smiles with his arms open on stage, a red keytar hanging from his shoulder, under a glowing blue sphere on the screen.">
+    <figcaption class="fig-cap">Fig. 5 · Cox and the keytar, under the hydrogen atom as I had never seen it drawn. Photo: Rami Daud.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+<p>He has always been willing to go a long way for a demonstration. For his BBC series Human Universe he came to Ohio, to the Space Power Facility near Sandusky, had the air pumped out of the largest vacuum chamber in the world, and dropped a bowling ball and a bunch of feathers side by side. They land together.</p>
+</div>
+
+<div class="night">
+  <figure>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/E43-CfukEgs" title="Brian Cox visits the world’s biggest vacuum chamber, from BBC’s Human Universe" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <figcaption class="fig-cap">Fig. 6 · The bowling ball and the feathers, from <a href="https://youtu.be/E43-CfukEgs" target="_blank" rel="noopener">Human Universe<span class="sr"> (opens in a new window)</span></a>. Video: BBC.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+<p>That chamber is part of NASA Glenn, at what was then Plum Brook Station and is now the Neil Armstrong Test Facility, and during my years there I worked inside it plenty. It never ceased to amaze me, as a feat of human engineering and for the knowledge being gained inside it that makes getting into space a little easier. There is a <a href="next/360.html">360 view of it on ramidaud.com</a> if you want to stand where the bowling ball fell.</p>
+</div>
+
+<div class="night">
+  <figure>
+    <img src="assets/motion/360/tour-sec-poster.jpg" width="1600" height="900" loading="lazy" alt="Silver-wrapped test hardware standing on the aluminum floor inside a huge metal-walled chamber.">
+    <figcaption class="fig-cap">Fig. 7 · Inside the Space Power Facility, home of the world’s largest vacuum chamber, from a 360 panorama I shot in 2018. Today it is the Space Environments Complex. Credit: NASA/Rami Daud.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+<p>He also showed a photograph from Artemis II, Earth hanging over the surface of the Moon, taken by an astronaut through the spacecraft window. I worked on Artemis imagery at NASA Glenn, and that one landed hard.</p>
+
+<h2>He builds it like a show</h2>
+<p>He is funnier than I expected, and the jokes tend to arrive right after the heaviest ideas, when the room needs a second. The line about the raw file crashing your computer came moments after he told us that one photograph held ten million galaxies. Questions he raises before the intermission get answered after it, and the snowflake from the first minutes is still there in the last ones.</p>
+<p>At one point he stopped to say that he has repeated some of these facts thousands of times and still thinks they deserve a pause. I recognized the feeling, because that vacuum chamber never stopped amazing me either. I have photographed a lot of experts over the years, and the ones who still get excited about their subject are the ones I remember.</p>
+
+<h2>One thing I wish he had said</h2>
+<p>I have one gripe, and I think this piece is more honest with it left in.</p>
+<p>The history in the show runs from Aristotle straight to Kepler and Galileo, with a remark that nobody much questioned the old cosmology for two thousand years in between. He was careful to say that many historians place the start of modern science in that corner of Europe. Still, the stretch he skipped is where a great deal of the groundwork was laid, much of it in Arabic.</p>
+<p>Ibn al-Haytham was running careful experiments on light in Cairo around the year 1000, and his Book of Optics shaped how Europe thought about vision for centuries. Kepler’s own work on optics grew out of that tradition. We still call stars by Arabic names: Aldebaran, Altair, Betelgeuse.</p>
+<p>A show needs a spine, and his is a wonderful one. A single sentence would have been enough. Who gets left out of the origin story is a science communication choice too.</p>
+
+<h2>What I am taking back to my own work</h2>
+<p>I have spent twenty years making pictures of other people’s science, and I still walked out with a to-do list.</p>
+<ol class="lessons">
+  <li><b>Open with an object and a small question.</b></li>
+  <li><b>Give every big number a comparison</b> that a twelve-year-old could repeat at dinner.</li>
+  <li><b>Say what is unknown, and label the guesses.</b></li>
+  <li><b>Give each image one job,</b> and say whether it is data, a simulation or an illustration.</li>
+  <li><b>Bring yourself.</b></li>
+  <li><b>Let the room laugh after the heavy part.</b></li>
+  <li><b>Plant a question early and pay it off late.</b></li>
+  <li><b>Stay astonished out loud.</b></li>
+  <li><b>End where you began.</b></li>
+  <li><b>Ask who is missing from the origin story.</b></li>
+</ol>
+<p>None of this is new. I am grateful I got to watch someone do it this well, and a little nervous about how much homework it gave me.</p>
+
+<h2>If you want to see it</h2>
+<p>The Emergence tour is still on the road. The next stops after Cleveland are Cincinnati on December 5 at the Taft Theatre and Detroit on December 6, and the North American run picks up again in 2027, including Seattle on January 15. <a href="https://www.ticketmaster.ca/professor-brian-cox-tickets/artist/1872539" target="_blank" rel="noopener">Current dates and tickets<span class="sr"> (opens in a new window)</span></a>.</p>
+
+<p class="credit-line">I made this with <span class="ai">Claude, which turned my recording of the show and my notes from the drive home into a draft</span>. <span class="hu">I chose what stayed, what went and which photographs to use.</span></p>
+</div>
+</article>
+</template>
 <!--END-STORIES-->
 <footer><div class="wrap mono"><span>Rami Daud · Kent, Ohio</span><span>Built with Claude · checked by a person</span></div></footer>
 
@@ -4547,6 +4707,35 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   var storyEl = $("story"), storyBody = $("storyBody"), storyOn = "", lastStory = "", origin = null, baseTitle = document.title;
   var FEAT = { "ftc-005": function () { var r = document.getElementById("ep-focus"), img = document.getElementById("ep-img"); if (!r || !img) return; document.querySelector(".eyepiece").classList.add("live");
     function set() { var d = Math.abs(r.value - 62), px = Math.min(9, d / 5.5); img.style.filter = "blur(" + px.toFixed(1) + "px)"; r.setAttribute("aria-valuetext", d < 4 ? "Sharp" : d < 18 ? "Nearly sharp" : "Soft"); } r.addEventListener("input", set); set(); } };
+  FEAT.snowflake = function () { var box = document.querySelector("#storyBody .zoom"); if (!box) return; var img = box.querySelector("img"), fig = box.parentNode,
+      bIn = fig.querySelector('[data-z="in"]'), bOut = fig.querySelector('[data-z="out"]'), bRe = fig.querySelector('[data-z="reset"]'),
+      s = 1, x = 0, y = 0, MAX = 6, pts = {}, start = null, moved = false, lastTap = 0;
+    function W() { return box.clientWidth; } function H() { return box.clientHeight; }
+    function clamp() { x = Math.min(0, Math.max(W() - W() * s, x)); y = Math.min(0, Math.max(H() - H() * s, y)); }
+    function draw(anim) { box.classList.toggle("anim", !!anim); clamp(); img.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; box.classList.toggle("on", s > 1.001); bOut.disabled = s <= 1.001; bIn.disabled = s >= MAX - .001; bRe.disabled = s <= 1.001; }
+    function zoomAt(px, py, ns, anim) { ns = Math.min(MAX, Math.max(1, ns)); x = px - (px - x) * (ns / s); y = py - (py - y) * (ns / s); s = ns; draw(anim); }
+    function local(e) { var r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    bIn.addEventListener("click", function () { zoomAt(W() / 2, H() / 2, s * 1.8, true); });
+    bOut.addEventListener("click", function () { zoomAt(W() / 2, H() / 2, s / 1.8, true); });
+    bRe.addEventListener("click", function () { s = 1; x = 0; y = 0; draw(true); });
+    box.addEventListener("dblclick", function (e) { var p = local(e); zoomAt(p[0], p[1], s > 1.001 ? 1 : 2.5, true); });
+    box.addEventListener("wheel", function (e) { if (!(e.ctrlKey || e.metaKey) && s <= 1.001) return; e.preventDefault(); var p = local(e); zoomAt(p[0], p[1], s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0025)), false); }, { passive: false });
+    box.addEventListener("pointerdown", function (e) { pts[e.pointerId] = local(e); moved = false; var k = Object.keys(pts);
+      if (k.length === 1) { start = { p: pts[e.pointerId], x: x, y: y }; if (s > 1.001) { box.setPointerCapture(e.pointerId); box.classList.add("drag"); } }
+      if (k.length === 2) { var a = pts[k[0]], b = pts[k[1]]; start = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: s, c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], x: x, y: y }; box.setPointerCapture(e.pointerId); } });
+    box.addEventListener("pointermove", function (e) { if (!pts[e.pointerId] || !start) return; pts[e.pointerId] = local(e); var k = Object.keys(pts);
+      if (k.length >= 2 && start.d) { var a = pts[k[0]], b = pts[k[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ns = Math.min(MAX, Math.max(1, start.s * d / start.d));
+        x = c[0] - (start.c[0] - start.x) * (ns / start.s); y = c[1] - (start.c[1] - start.y) * (ns / start.s); s = ns; moved = true; draw(false); e.preventDefault(); }
+      else if (k.length === 1 && s > 1.001 && start.p) { var p = pts[e.pointerId]; x = start.x + p[0] - start.p[0]; y = start.y + p[1] - start.p[1]; if (Math.abs(p[0] - start.p[0]) + Math.abs(p[1] - start.p[1]) > 4) moved = true; draw(false); e.preventDefault(); } });
+    function up(e) { if (!pts[e.pointerId]) return; var p = pts[e.pointerId]; delete pts[e.pointerId]; box.classList.remove("drag"); var k = Object.keys(pts);
+      if (e.pointerType === "touch" && !moved && k.length === 0 && e.type === "pointerup") { var t = Date.now(); if (t - lastTap < 320) { zoomAt(p[0], p[1], s > 1.001 ? 1 : 2.5, true); lastTap = 0; } else lastTap = t; }
+      start = k.length === 1 ? { p: pts[k[0]], x: x, y: y } : null; }
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    box.addEventListener("keydown", function (e) { var k = e.key, st = W() * .12;
+      if (k === "+" || k === "=") zoomAt(W() / 2, H() / 2, s * 1.5, true); else if (k === "-" || k === "_") zoomAt(W() / 2, H() / 2, s / 1.5, true); else if (k === "0") { s = 1; x = 0; y = 0; draw(true); }
+      else if (s > 1.001 && /^Arrow/.test(k)) { if (k === "ArrowLeft") x += st; if (k === "ArrowRight") x -= st; if (k === "ArrowUp") y += st; if (k === "ArrowDown") y -= st; draw(true); } else return; e.preventDefault(); });
+    window.addEventListener("resize", function () { if (box.isConnected) draw(false); });
+    draw(false); };
   FEAT.proof = function () {
     var mark = function (el) { var w = el.closest("[data-shot]"); if (w) w.classList.add("missing"); };
     Array.prototype.forEach.call(storyBody.querySelectorAll("[data-shot] img"), function (img) { if (img.complete && img.naturalWidth === 0) mark(img); img.addEventListener("error", function () { mark(img); }); });
