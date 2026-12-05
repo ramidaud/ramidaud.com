@@ -53,6 +53,15 @@ section, .light { scroll-margin-top: 64px; }
 
 /* nav */
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+/* Latest: the newest piece, one slim line under the opening buttons. Update the link, thumb, label and title when something new publishes (Rami, Dec 5) */
+.latest { display: inline-flex; align-self: flex-start; justify-self: start; width: fit-content; max-width: min(520px, 100%); box-sizing: border-box; align-items: center; gap: 14px; margin-top: 30px; padding: 10px 18px 10px 10px; border-radius: 12px; background: rgba(242, 241, 236, .07); border: 1px solid rgba(242, 241, 236, .12); color: var(--text); text-decoration: none; max-width: 100%; transition: background .2s, border-color .2s; }
+.latest:hover { background: rgba(242, 241, 236, .12); border-color: rgba(242, 241, 236, .28); }
+.latest:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.latest img { width: 60px; height: 38px; object-fit: cover; border-radius: 6px; flex: none; }
+.latest > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.latest .mono { font: 400 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.latest b { font: 600 16px/1.25 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .latest { margin-top: 22px; } .latest b { white-space: normal; } }
 /* iPhone and iPad Safari show the page behind the status bar; the bar now paints upward to cover it (Rami, Dec 4) */
 .nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: inherit; pointer-events: none; }
 /* Safari 26 on iPad and iPhone tints its see-through top bar from a solid fixed strip touching the top of the window,
@@ -2086,6 +2095,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <h1>Twenty years behind a camera taught me to check every frame. <span class="se">I check AI the same way.</span></h1>
       <p>Four years at NASA Glenn, seven at Kent State.<span class="sn" data-img="assets/img/sidenotes/block-k-2019.jpg" data-w="800" data-h="641" data-alt="Kent State cheerleaders, the golden eagle mascot and a crowd of incoming students wave toward the sky on a lawn, one cheerleader holding a sign that reads BLUE." data-cap="Block K, Aug. 20, 2019. Photo: Rami Daud/Kent State University.">My first assignment here was the Block K: the whole incoming class, the Class of 2023, standing on Manchester Field in the shape of the K from our logo.</span> I test AI tools on real work first, then set the checks that keep a person in charge and help colleagues adopt what holds up.</p>
       <div class="row orow"><a class="btn accent" href="#practice">See how I test AI</a><p class="omore"><a class="o2" href="#story-cosmos">See my science storytelling<span aria-hidden="true"> →</span></a></p></div>
+      <a class="latest" href="#story-snowflake"><img src="assets/ftc/snowflake-draft/latest-thumb.jpg" width="120" height="75" alt=""><span><span class="mono">New · Framing the Cosmos, Part 7 · Dec 5</span><b>A Universe in a Snowflake</b></span></a>
     </div>
     <div class="cam" id="cam"><canvas id="cv" width="1000" height="696" role="img" aria-label="A wireframe drawing of a medium-format camera. As the page scrolls, it turns and its eight parts separate."></canvas><span class="mono cparts" id="parts">Eight parts · one person behind it</span></div>
     <span class="mono cue" id="cue" aria-hidden="true"><i></i>Scroll</span>
