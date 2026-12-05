@@ -1655,6 +1655,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
   .ctocl a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; color: var(--ink); text-decoration: none; font-size: 16px; border-radius: 8px; } .ctocl a:first-child { color: var(--ink-2); border-bottom: 1px solid var(--hair); border-radius: 0; }
 }
 .nav li.msub { display: none; }
+.nav li.mshare { display: none; }
+@media (max-width: 600px) { .nav.open li.mshare { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); } .nav.onlight.open li.mshare { border-color: var(--hair); }
+  .nav li.mshare button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; width: 100%; min-height: 52px; font: 400 20px/1 var(--body); color: inherit; opacity: .75; } .nav li.mshare button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; } }
 @media (max-width: 600px) { .nav.open li.msub { display: block; } .nav.open li.msub a { min-height: 44px; padding-left: 18px; font-size: 17px; } }
 @media (max-width: 640px) { #wp-photography .gtabs { flex-wrap: wrap; overflow: visible; gap: 0 18px; } }
 #work.light .gtabs button[aria-selected="true"] { color: var(--ink); }
@@ -2107,6 +2110,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <li class="msub"><a href="#work-writing">Writing</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="mshare"><button type="button" id="menuShare">Share this page</button></li>
   </ul>
 </nav>
 
@@ -5433,6 +5437,14 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
     b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span>';
     b.addEventListener("click", function () { var k = sectionKey(sec); b.setAttribute("aria-label", "Share " + NAMES[k]); openMenu(b, SITE + SHARE[k], NAMES[k] + " · Rami Daud"); });
     b.setAttribute("aria-label", "Share this section"); inn.appendChild(b); });
+  /* phone Menu: "Share this page" shares the story that's open, or the section on screen, or the home page, each with its own preview */
+  var ms = document.getElementById("menuShare");
+  if (ms) ms.addEventListener("click", function () { var url = SITE, title = "Rami Daud";
+    if (cur && SHARE[cur] && document.getElementById("story") && !document.getElementById("story").hidden) { var i = storyInfo(cur); url = i.url; title = i.title; }
+    else { var navEl = document.querySelector(".nav"), line = (navEl ? navEl.getBoundingClientRect().bottom : 64) + 2;
+      ["practice", "work", "about", "contact"].forEach(function (sid) { var sec = document.getElementById(sid); if (!sec) return; var r = sec.getBoundingClientRect(); if (r.top <= line + innerHeight * .35 && r.bottom > line) { var k = sectionKey(sec); url = SITE + SHARE[k]; title = NAMES[k] + " · Rami Daud"; } }); }
+    var nv = document.querySelector(".nav"), tg = document.getElementById("mtog"); if (nv && nv.classList.contains("open") && tg) tg.click();
+    if (navigator.share) navigator.share({ title: title, url: url }).catch(function () {}); else openMenu(tg || ms, url, title); });
   /* a story opened from the address before this script ran */
   var m0 = /^#story-([\w-]+)$/.exec(location.hash), body0 = document.getElementById("storyBody"); if (m0 && body0 && body0.firstChild && !body0.querySelector(".shrow")) rdShareStory(m0[1]);
 })();
