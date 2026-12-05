@@ -1,6 +1,19 @@
 /* Visit counting with GoatCounter (ramidaud.goatcounter.com): no cookies, no personal data.
    Load this before //gc.zgo.at/count.js. */
 (function () {
+  /* ?me=1 marks this browser as Rami's, the same as on midlifesurvivors.com: GoatCounter's own "skipgc" flag stops counting it.
+     ?me=0 counts it again. Set it once per browser and device; it lasts until site data is cleared. */
+  try {
+    var me = /[?&]me=([01])\b/.exec(location.search);
+    if (me) {
+      if (me[1] === "1") localStorage.setItem("skipgc", "t"); else localStorage.removeItem("skipgc");
+      history.replaceState(null, "", location.pathname + location.search.replace(/([?&])me=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash);
+      var say = me[1] === "1" ? "This browser won\u2019t be counted in your visits." : "This browser is counted again.";
+      document.addEventListener("DOMContentLoaded", function () { var n = document.createElement("div"); n.setAttribute("role", "status"); n.textContent = say;
+        n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;padding:12px 18px;border-radius:10px;background:#f2f1ec;color:#0b0c0e;font:500 15px/1.3 Manrope,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)";
+        document.body.appendChild(n); setTimeout(function () { n.remove(); }, 4000); });
+    }
+  } catch (e) {}
   var embedded = /[?&]embed=1\b/.test(location.search) || window.self !== window.top;
   window.goatcounter = {
     /* The home page's frame on inner pages is not a visit. */
