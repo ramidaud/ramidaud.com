@@ -208,6 +208,15 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story .credit-line{font-size: 15px; color: var(--ink-2); font-style: italic; border-top: 1px solid var(--rule); padding-top: var(--s4); margin-top: var(--s6);}
 #story figure{margin: var(--s6) 0;}
 #story .fig-cap{font: 400 10.5px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--label); margin-top: var(--s2); overflow-wrap: anywhere;}
+/* stories: where am I. The current section sits in a bar under the menu, with reading progress along its bottom edge */
+.snow{position:fixed;left:0;right:0;z-index:29;background:#0b0c0e;border-bottom:1px solid #24272c;color:#f2f1ec;transform:translateY(-6px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+.snow.on{opacity:1;transform:none;pointer-events:auto}
+.snow .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 max(var(--pad),calc((100vw - var(--col)) / 2))}
+.snow-h{all:unset;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 15px/1.2 var(--body);letter-spacing:-.005em}
+.snow-h:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.snow-n{flex:none;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae}
+.snow-p{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:#f2f1ec;transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.snow{transition:none}}
 /* sidenotes: numbered asides, a card on tap; without JS they read inline */
 .sn{font-size:.82em;opacity:.8}.sn.sn-on{opacity:1}
 .sn:not(.sn-on)::before{content:" ["}.sn:not(.sn-on)::after{content:"]"}
@@ -4862,6 +4871,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && snOpen) snClose(true); });
   addEventListener("resize", function () { if (snOpen) snPlace(snOpen); });
   sidenotes(document); window.sidenotes = sidenotes;
+  /* stories: the section you are in shows under the menu, with a progress line; tap it to jump to that heading */
+  var snowEl = document.createElement("div"); snowEl.className = "snow"; snowEl.innerHTML = '<div class="in"><button type="button" class="snow-h"></button><span class="snow-n" aria-hidden="true"></span></div><i class="snow-p" aria-hidden="true"></i>'; document.body.appendChild(snowEl);
+  var snowH = snowEl.querySelector(".snow-h"), snowN = snowEl.querySelector(".snow-n"), snowP = snowEl.querySelector(".snow-p"), snowHs = [], snowCur = -2, snowTick = false, navEl = document.getElementById("nav");
+  function snowSetup() { snowHs = storyOn ? Array.prototype.slice.call(storyBody.querySelectorAll("h2")).filter(function (h) { return !h.closest("aside, .sources, figure, .t360, nav") && h.offsetParent; }) : []; snowCur = -2; snowUpdate(); }
+  function snowUpdate() { snowTick = false;
+    if (!storyOn || snowHs.length < 2) { snowEl.classList.remove("on"); return; }
+    var top = navEl ? navEl.getBoundingClientRect().bottom : 56, h1 = storyBody.querySelector("h1"), r = storyBody.getBoundingClientRect();
+    snowEl.style.top = top + "px";
+    var line = top + 60, k = -1; snowHs.forEach(function (h, j) { if (h.getBoundingClientRect().top < line) k = j; });
+    var past = h1 ? h1.getBoundingClientRect().bottom < top : true, end = r.bottom < top + 80;
+    snowEl.classList.toggle("on", past && !end);
+    var span = r.height - innerHeight, done = span > 0 ? Math.min(1, Math.max(0, (top - r.top) / span)) : 1; snowP.style.transform = "scaleX(" + done.toFixed(4) + ")";
+    if (k !== snowCur) { snowCur = k; var t = k < 0 ? (h1 ? h1.textContent : "") : snowHs[k].textContent; snowH.textContent = t.replace(/\s+/g, " ").trim(); snowH.setAttribute("aria-label", "Back to the start of this section: " + snowH.textContent); snowN.textContent = k < 0 ? "Start" : (k + 1) + " of " + snowHs.length; } }
+  addEventListener("scroll", function () { if (!snowTick && storyOn) { snowTick = true; requestAnimationFrame(snowUpdate); } }, { passive: true });
+  addEventListener("resize", function () { if (storyOn) snowUpdate(); });
+  snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; var top = navEl ? navEl.getBoundingClientRect().bottom : 56; scrollTo({ top: scrollY + h.getBoundingClientRect().top - top - 56, behavior: reduce ? "auto" : "smooth" }); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
       Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
@@ -4884,7 +4909,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
   function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { inside.scrollIntoView(); return; } }
-    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); }
+    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); }
     if (!id && !leaving) origin = null;
     if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
     var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
