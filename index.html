@@ -1656,8 +1656,6 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .mark .askw { display: none; }
 @media (max-width: 600px) { .mark { width: auto; padding-right: 4px; gap: 7px; grid-auto-flow: column; } .mark .badge { display: none; } .mark .askw { display: inline; font: 600 13px/1 var(--body); color: #c9ccd1; } .nav.onlight .mark .askw { color: #5d5d63; } }
 @media (max-width: 760px) { .rows.strip { scroll-snap-type: x mandatory; } }
-/* Motion tab: placeholders until the reel is cut */
-.mstrip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 24px calc(50% - 50vw) 0; padding: 0 var(--edge); scroll-padding-left: var(--edge); scrollbar-width: none; } .mstrip::-webkit-scrollbar { display: none; }
 .mph { flex: none; width: min(84vw, calc(min(62vh, 580px) * 16 / 9)); aspect-ratio: 16 / 9; scroll-snap-align: start; border: 1px dashed #3a3f46; border-radius: 14px; background: #131518; display: grid; place-content: center; justify-items: center; gap: 14px; color: #9aa0a8; }
 .mph svg { width: 44px; height: 44px; fill: #3a3f46; } .mph .mono { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .mph:first-child { border-style: solid; border-color: #2c3036; }
@@ -1665,13 +1663,10 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .box figure video { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
 .box[data-mode="video"] #boxP, .box[data-mode="video"] #boxN2 { visibility: hidden; } .box .cl { z-index: 3; }
 /* Motion: the reel plays muted inside its card as soon as it is on screen; sound and full screen are buttons on the card */
-.mreel { flex: none; position: relative; width: min(84vw, calc(min(62vh, 580px) * 16 / 9)); aspect-ratio: 16 / 9; scroll-snap-align: start; border-radius: 14px; overflow: hidden; background: #000; color: #f2f1ec; }
-.mreel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; cursor: pointer; }
+.fpk-stage.mreel { aspect-ratio: 16 / 9; max-height: max(220px, calc(100vh - 210px)); max-height: max(220px, calc(100svh - 210px)); color: #f2f1ec; }
+.mreel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #000; cursor: pointer; }
 .mreel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5, 6, 7, 0) 62%, rgba(5, 6, 7, .66)); transition: opacity .4s; }
 .mreel.playing:not(:hover):not(:focus-within)::after { opacity: .35; }
-.mreel .mcap { position: absolute; left: 22px; right: 140px; bottom: 18px; z-index: 1; pointer-events: none; display: flex; align-items: baseline; gap: 12px; transition: opacity .4s; }
-.mreel.playing:not(:hover):not(:focus-within) .mcap { opacity: 0; }
-.mreel .mcap b { font: 600 clamp(17px, 1.6vw, 21px)/1.2 var(--body); } .mreel .mcap .mono { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #c9ccd2; }
 .mreel .mrc { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: flex; gap: 8px; }
 .mreel .mrc button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(12, 13, 15, .62); color: #f2f1ec; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s, transform .15s; }
 .mreel .mrc button:hover { background: rgba(12, 13, 15, .85); transform: scale(1.05); } .mreel .mrc button:focus-visible { outline: 2px solid #f2f1ec; outline-offset: 2px; }
@@ -1679,9 +1674,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .mreel .mrc .on { display: none; } .mreel .mrc [aria-pressed="true"] .on { display: block; } .mreel .mrc [aria-pressed="true"] .off { display: none; }
 .mreel .mbig { position: absolute; left: 50%; top: 50%; z-index: 1; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 1px solid rgba(242, 241, 236, .55); border-radius: 50%; background: rgba(12, 13, 15, .62); color: #f2f1ec; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); }
 .mreel .mbig svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; } .mreel.playing .mbig { display: none; }
-.mreel:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; } .mreel:fullscreen video { object-fit: contain; }
-.mreel:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; } .mreel:-webkit-full-screen video { object-fit: contain; }
-@media (max-width: 640px) { .mreel .mcap { left: 14px; right: 116px; bottom: 14px; } .mreel .mrc { right: 10px; bottom: 10px; } .mreel .mrc button { width: 40px; height: 40px; } }
+.fpk-stage.mreel:fullscreen { width: 100vw; height: 100vh; max-height: none; aspect-ratio: auto; border-radius: 0; } .mreel:fullscreen video { object-fit: contain; }
+.fpk-stage.mreel:-webkit-full-screen { width: 100vw; height: 100vh; max-height: none; aspect-ratio: auto; border-radius: 0; } .mreel:-webkit-full-screen video { object-fit: contain; }
+@media (max-width: 640px) { .mreel .mrc { right: 10px; bottom: 10px; } .mreel .mrc button { width: 40px; height: 40px; } }
 /* Opening, type first (Rami, Dec 1): no image, one headline, one button */
 .intro.typefirst { height: auto; }
 .intro.typefirst .pin { position: relative; height: auto; min-height: 92vh; min-height: 92svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: center; padding-top: 96px; padding-bottom: 8vh; overflow: visible; }
@@ -1931,23 +1926,18 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 #wp-photography .gstage .rows:not(.story) { margin: 0 max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) !important; }
 @media (max-width: 760px) { #wp-photography .gtop { position: relative; top: auto; margin-top: 46px; } #gtabs button { padding: 0 14px !important; font-size: 15px !important; min-height: 42px !important; } }
 
-/* Motion follows Photography: folder tabs on top of a dark panel, the description in a bar underneath.
-   The reel runs the full width of the window, 16:9, capped at the visible height (black bars at the sides on very wide screens, never cropped). */
-#wp-motion:not([hidden]) { display: flex; flex-direction: column; }
+/* Motion & XR: folder tabs on top of a dark panel, with a summary bar for the multi-item and splat tabs. */
+#wp-motion:not([hidden]) { display: flex; flex-direction: column; scroll-margin-top: var(--tabtop, 112px); }
 #wp-motion .gtop { position: sticky; top: 112px; z-index: 6; margin: 26px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%); background: var(--sbg, #18191c); }
 #mtabs { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 0 0 -2px; align-items: flex-end; border: 0; }
 #mtabs button { flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 10px 10px 0 0; background: transparent; color: #9aa0a8; font: 500 16px/1 var(--body); cursor: pointer; box-shadow: none; }
 #mtabs button sup { margin-left: 6px; font: 500 11px/1 var(--mono); color: #8a9099; }
 #mtabs button[aria-selected="true"] { background: #0e0f11; color: #f2f1ec; }
 #wp-motion .mstage { margin: 0 calc(50% - 50vw); padding: 0; background: #0e0f11; }
-#wp-motion .mstrip { display: block; overflow: visible; margin: 0; padding: 0; }
-#wp-motion .mreel { width: 100%; height: min(56.25vw, calc(100vh - 210px)); height: min(56.25vw, calc(100svh - 210px)); min-height: 220px; aspect-ratio: auto; border-radius: 0; background: #000; }
-#wp-motion .mreel video { object-fit: contain; }
-#wp-motion .mreel .mcap { left: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 26px; }
-#wp-motion .mreel .mrc { right: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); bottom: 20px; }
 #wp-motion .gbar { margin-top: 0; border-bottom: 0; padding-top: 16px; }
+#wp-motion .gbar[hidden] { display: none; }
 #wp-motion .gbar .gdesc { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 760px; font: 400 clamp(17px, 1.5vw, 21px)/1.45 var(--body); color: var(--text); }
-@media (max-width: 760px) { #wp-motion .gtop { position: relative; top: auto; margin-top: 46px; } #mtabs button { padding: 0 14px; font-size: 15px; min-height: 42px; } #wp-motion .mreel { height: calc(100vw * 9 / 16); } #wp-motion .gbar .gdesc { width: 100%; font-size: 17px; } }
+@media (max-width: 760px) { #wp-motion .gtop { position: relative; top: auto; margin-top: 46px; } #mtabs button { padding: 0 14px; font-size: 15px; min-height: 42px; } #wp-motion .gbar .gdesc { width: 100%; font-size: 17px; } }
 
 /* Motion & XR: XR tab with a 360 photograph you can drag around, and the Gaussian splat */
 .xstage { padding: clamp(18px, 2vw, 28px) 0 26px !important; }
@@ -2173,7 +2163,25 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
       <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-nasa-films" aria-selected="false" aria-controls="mp-nasa-films">NASA films<sup>5</sup></button><button type="button" role="tab" id="mt-360" aria-selected="false" aria-controls="mp-360">360<sup>5</sup></button><button type="button" role="tab" id="mt-splat" aria-selected="false" aria-controls="mp-splat">Gaussian splat</button></div></div>
-      <div class="gstage mstage" id="mp-reel" role="tabpanel" aria-labelledby="mt-reel"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" data-poster="assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
+      <div class="gstage mstage xstage" id="mp-reel" role="tabpanel" aria-labelledby="mt-reel">
+        <div class="xrow fpk">
+          <div class="fpk-caps">
+            <div class="fpk-c">
+              <span class="mono">0:38</span>
+              <b>Reel, 2015 to now</b>
+              <p>Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.<span class="sn">The zoom from NASA Glenn into the Moon, and the move from the night sky to a snowy campus. A gold tag marks each one while it plays.</span></p>
+            </div>
+          </div>
+          <div class="fpk-stage mreel" id="reel">
+            <video id="reelV" muted loop playsinline preload="none" data-poster="assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video>
+            <button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+            <div class="mrc">
+              <button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+              <button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="gstage mstage xstage" id="mp-nasa-films" role="tabpanel" aria-labelledby="mt-nasa-films" hidden>
         <div class="xrow fpk">
           <div class="fpk-caps">
@@ -2208,7 +2216,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
         <div class="splatbox" id="splatbox"></div>
         <p class="xcap"><span class="xc-full">TJ and Derek on a campus sidewalk: 369 photographs turned into about 1.8 million splats,<span class="sn">A splat is a soft, colored blob in 3D space. Pile up enough of them and you get a scene you can walk around in.</span> thinned to 360,000 so you can move through it in a browser.</span><span class="xc-lite">TJ and Derek as a lighter 3D scene for phones, without the sidewalk around them. <button type="button" class="xc-more" id="splatFull">Load the full scene (11.5 MB)</button></span> <a href="#story-splat">Read how it was made</a></p>
       </div>
-      <div class="gbar"><p class="gdesc" id="mdesc">Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.<span class="sn">The zoom from NASA Glenn into the Moon, and the move from the night sky to a snowy campus. A gold tag marks each one while it plays.</span></p><div class="gctl"><span class="mono gcount" id="mcount">1 film</span></div></div>
+      <div class="gbar" id="motionSummary" hidden><p class="gdesc" id="mdesc"></p><div class="gctl"><span class="mono gcount" id="mcount"></span></div></div>
     </div>
     <div id="wp-writing" role="tabpanel" aria-labelledby="wt-writing" hidden>
       <div class="gbar"><div class="gtabs" id="wsets" role="group" aria-label="Writing series"></div><div class="gctl"><span class="mono gcount" id="wCount"></span></div></div>
@@ -5245,7 +5253,8 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 </script>
 <script>
 (function(){ var tabs = document.querySelectorAll("#mtabs [role=tab]"); if (!tabs.length) return;
-  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.<span class=\"sn\">The zoom from NASA Glenn into the Moon, and the move from the night sky to a snowy campus. A gold tag marks each one while it plays.</span>", "1 film"], "mp-nasa-films": ["Five films I shot and edited at NASA Glenn: a six-minute Moon explainer for Instagram, a profile, a feature on teachers, a test chamber and a time-lapse.", "5 films"], "mp-360": ["Rooms you can look around: 360 photography I made at NASA Glenn, one scene for Google Expeditions and four facility tours.", "1 scene, 4 tours"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
+  var desc = { "mp-nasa-films": ["Five films I shot and edited at NASA Glenn: a six-minute Moon explainer for Instagram, a profile, a feature on teachers, a test chamber and a time-lapse.", "5 films"], "mp-360": ["Rooms you can look around: 360 photography I made at NASA Glenn, one scene for Google Expeditions and four facility tours.", "1 scene, 4 tours"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
+  var summary = document.getElementById("motionSummary");
   var splatBox = document.getElementById("splatbox"), splatPanel = document.getElementById("mp-splat"), splatMore = document.getElementById("splatFull");
   /* Phones start with the 1.5 MB subject-only scene and can ask for the 11.5 MB full one. */
   var splatFull = !matchMedia("(max-width: 760px)").matches;
@@ -5259,7 +5268,9 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
   }
   if (splatMore) splatMore.addEventListener("click", function () { splatFull = true; loadSplat(); });
   function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
-    var id = t.getAttribute("aria-controls"), d = desc[id]; var md = document.getElementById("mdesc"); md.innerHTML = d[0]; if (window.sidenotes) window.sidenotes(md); document.getElementById("mcount").textContent = d[1];
+    var id = t.getAttribute("aria-controls"), d = desc[id];
+    summary.hidden = !d;
+    if (d) { document.getElementById("mdesc").textContent = d[0]; document.getElementById("mcount").textContent = d[1]; }
     Array.prototype.forEach.call(document.querySelectorAll("#wp-motion video"), function (v) { if (!v.paused && !document.getElementById(id).contains(v)) v.pause(); });
     /* The splat viewer is heavy; let it go when you leave its tab so the 360 keeps its graphics memory on phones */
     if (id === "mp-splat") { if (!splatBox.firstChild) loadSplat(); }
