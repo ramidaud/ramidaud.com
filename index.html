@@ -208,6 +208,15 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story .credit-line{font-size: 15px; color: var(--ink-2); font-style: italic; border-top: 1px solid var(--rule); padding-top: var(--s4); margin-top: var(--s6);}
 #story figure{margin: var(--s6) 0;}
 #story .fig-cap{font: 400 10.5px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--label); margin-top: var(--s2); overflow-wrap: anywhere;}
+/* stories: where am I. The current section sits in a bar under the menu, with reading progress along its bottom edge */
+.snow{position:fixed;left:0;right:0;z-index:29;background:#0b0c0e;border-bottom:1px solid #24272c;color:#f2f1ec;transform:translateY(-6px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+.snow.on{opacity:1;transform:none;pointer-events:auto}
+.snow .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 max(var(--pad),calc((100vw - var(--col)) / 2))}
+.snow-h{all:unset;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 15px/1.2 var(--body);letter-spacing:-.005em}
+.snow-h:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.snow-n{flex:none;font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae}
+.snow-p{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:#f2f1ec;transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.snow{transition:none}}
 /* sidenotes: numbered asides, a card on tap; without JS they read inline */
 .sn{font-size:.82em;opacity:.8}.sn.sn-on{opacity:1}
 .sn:not(.sn-on)::before{content:" ["}.sn:not(.sn-on)::after{content:"]"}
@@ -1057,6 +1066,9 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="snowflake"] .zoom-ui button:disabled{opacity: .35; cursor: default;}
 #story[data-e="snowflake"] .zoom-hint{font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: #a3a7ae; margin-left: 6px;}
 @media (prefers-reduced-motion: reduce){#story[data-e="snowflake"] .zoom.anim img, #story[data-e="snowflake"] .zoom .zt.anim, #story[data-e="snowflake"] .zoom .zl img{transition: none;}}
+#story[data-e="snowflake"] .sheet-head .ticket{margin:28px 0 0;max-width:520px}
+#story[data-e="snowflake"] .sheet-head .ticket img{display:block;width:100%;height:auto;transform:rotate(-2.2deg);box-shadow:0 18px 40px rgba(0,0,0,.55);border-radius:4px}
+#story[data-e="snowflake"] .sheet-head .ticket figcaption{margin-top:14px;font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.7}
 /*END-STORIES-CSS*/
 #story.fx { --pad: clamp(20px, 5vw, 72px); overflow-x: clip; }
 #story.fx .back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 var(--pad); color: var(--ink-2); text-decoration: none; font-size: 15.5px; } #story.fx .back:hover { color: var(--ink); }
@@ -1467,7 +1479,7 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)
 .ftx-lead-dek { color: var(--ink-2); max-width: 40ch; }
 .ftx-go { font-weight: 600; font-size: 15.5px; }
 .ftx-lead:hover .ftx-go { text-decoration: underline; text-underline-offset: 4px; }
-.ftx-covers { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+.ftx-covers { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 .ftx-covers a { display: grid; align-content: start; gap: 10px; text-decoration: none; color: inherit; }
 .ftx-covers .art { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #111; }
 .ftx-covers img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s var(--ease); }
@@ -2024,6 +2036,8 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/tour360.css">
+<script src="assets/js/tour360.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#top" id="skipLink">Skip to content</a>
@@ -2160,7 +2174,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <p class="gcap" id="gCap" aria-live="off"></p>
     </div>
     <div id="wp-motion" role="tabpanel" aria-labelledby="wt-motion" hidden>
-      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-5-ways" aria-selected="false" aria-controls="mp-5-ways">Moon explainer<sup>6:03</sup></button><button type="button" role="tab" id="mt-nasa-films" aria-selected="false" aria-controls="mp-nasa-films">NASA films<sup>4</sup></button><button type="button" role="tab" id="mt-360" aria-selected="false" aria-controls="mp-360">360</button><button type="button" role="tab" id="mt-splat" aria-selected="false" aria-controls="mp-splat">Gaussian splat</button></div></div>
+      <div class="gtop"><div class="gtabs" id="mtabs" role="tablist" aria-label="Motion and XR"><button type="button" role="tab" id="mt-reel" aria-selected="true" aria-controls="mp-reel">Reel<sup>0:38</sup></button><button type="button" role="tab" id="mt-5-ways" aria-selected="false" aria-controls="mp-5-ways">Moon explainer<sup>6:03</sup></button><button type="button" role="tab" id="mt-nasa-films" aria-selected="false" aria-controls="mp-nasa-films">NASA films<sup>4</sup></button><button type="button" role="tab" id="mt-360" aria-selected="false" aria-controls="mp-360">360<sup>5</sup></button><button type="button" role="tab" id="mt-splat" aria-selected="false" aria-controls="mp-splat">Gaussian splat</button></div></div>
       <div class="gstage mstage" id="mp-reel" role="tabpanel" aria-labelledby="mt-reel"><div class="mstrip"><div class="mreel" id="reel"><video id="reelV" muted loop playsinline preload="none" data-poster="assets/motion/sizzle-2026-poster.jpg" aria-label="Reel: work since 2015, NASA Glenn, the night sky and Kent State. Two transitions were generated with AI."></video><button type="button" class="mbig" id="reelPlay" aria-label="Play the reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><span class="mcap"><b>Reel, 2015 to now</b><span class="mono">0:38</span></span><div class="mrc"><button type="button" id="reelSnd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button><button type="button" id="reelFs" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div></div></div>
       <div class="gstage mstage xstage" id="mp-5-ways" role="tabpanel" aria-labelledby="mt-5-ways" hidden>
         <div class="fw">
@@ -2185,6 +2199,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <div class="gstage mstage xstage" id="mp-360" role="tabpanel" aria-labelledby="mt-360" hidden>
         <figure class="pano" id="pano" tabindex="0" role="img" aria-label="A 360-degree photograph of QuynhGiao Nguyen in her NASA Glenn lab. Drag or use the arrow keys to look around, and scroll or pinch to zoom."><span class="phint mono" aria-hidden="true">Drag to look around</span></figure>
         <p class="xcap">QuynhGiao Nguyen, then a materials researcher, in her lab at NASA Glenn. A 360 photograph for NASA&#8217;s Modern Figures tour<span class="sn">Modern Figures was NASA’s education project after Hidden Figures, introducing students to women working at NASA today.</span> on Google Expeditions, Feb. 27, 2017 · GRC-2017-C-00871</p>
+        <div class="xrow" data-tour360-cards data-title="Four NASA Glenn facilities, 2018: 360 tours I shot for their interactive guides"></div>
       </div>
       <div class="gstage mstage xstage" id="mp-splat" role="tabpanel" aria-labelledby="mt-splat" hidden>
         <div class="splatbox" id="splatbox"></div>
@@ -2202,7 +2217,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
       <div class="gbar"><div class="gtabs"><span class="gl">Nights and weekends</span></div><div class="gctl"><span class="mono gcount">2 projects</span></div></div>
       <p class="gdesc">Nobody assigned these. I make them on nights and weekends because I can’t leave them alone, and I write down everything, mistakes included.</p>
       <div class="duo">
-        <a class="tile" href="#story-cosmos"><div class="im"><img src="next/img/heart.jpg" alt="The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars." loading="lazy"></div><div class="tx"><span class="mono k">Essays · 6 parts</span><b>Framing the Cosmos</b><span class="d">How iconic space photographs shape what we believe, from someone who spent four years making them at NASA.</span></div></a>
+        <a class="tile" href="#story-cosmos"><div class="im"><img src="next/img/heart.jpg" alt="The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars." loading="lazy"></div><div class="tx"><span class="mono k">Essays · 7 parts</span><b>Framing the Cosmos</b><span class="d">How iconic space photographs shape what we believe, from someone who spent four years making them at NASA.</span></div></a>
         <a class="tile" href="https://ramidaud.com/midlife-survivors/"><div class="im"><img src="next/img/ms.jpg" alt="Pixel-art scene from Midlife Survivors: an office and a clinic crowded with small characters." loading="lazy"></div><div class="tx"><span class="mono k">Browser game · Devlog, 14 memos</span><b>Midlife Survivors</b><span class="d">A free browser game about getting from 40 to 65 in one piece, built with AI tools and credited version by version.</span></div></a>
       </div>
     </div>
@@ -2343,7 +2358,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
-  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li aria-current="page"><span class="code">Part 1</span><span><span class="t">The Photograph That Changed Nothing (And Everything)</span><span class="where">You are here</span></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li aria-current="page"><span class="code">Part 1</span><span><span class="t">The Photograph That Changed Nothing (And Everything)</span><span class="where">You are here</span></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-002"><b>Part 2: The Accidental Masterpiece: How Earthrise Happened</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
@@ -2459,7 +2474,7 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
-  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li aria-current="page"><span class="code">Part 2</span><span><span class="t">The Accidental Masterpiece: How Earthrise Happened</span><span class="where">You are here</span></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li aria-current="page"><span class="code">Part 2</span><span><span class="t">The Accidental Masterpiece: How Earthrise Happened</span><span class="where">You are here</span></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-003"><b>Part 3: From Space Photo to Environmental Movement in 16 Months</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
@@ -2560,7 +2575,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
-  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li aria-current="page"><span class="code">Part 3</span><span><span class="t">From Space Photo to Environmental Movement in 16 Months</span><span class="where">You are here</span></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li aria-current="page"><span class="code">Part 3</span><span><span class="t">From Space Photo to Environmental Movement in 16 Months</span><span class="where">You are here</span></span></li><li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-004"><b>Part 4: The Loneliest Photograph Ever Taken</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
@@ -2684,7 +2699,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
     <span class="row"><a class="btn" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Subscribe on Substack<span class="sr"> (opens in a new window)</span></a></span>
   </div>
 
-  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li aria-current="page"><span class="code">Part 4</span><span><span class="t">The Loneliest Photograph Ever Taken</span><span class="where">You are here</span></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li></ol></nav>
+  <nav class="series" aria-labelledby="series-h"><h2 id="series-h">The series</h2><ol><li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a></span></li><li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a></span></li><li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a></span></li><li aria-current="page"><span class="code">Part 4</span><span><span class="t">The Loneliest Photograph Ever Taken</span><span class="where">You are here</span></span></li><li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a></span></li><li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a></span></li><li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a></span></li></ol></nav>
 </div>
 
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>The next story in the series.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
@@ -2788,6 +2803,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
       <li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a><span class="where">Apr 10, 2026 · Substack</span></span></li>
       <li aria-current="page"><span class="code">Part 5</span><span><span class="t">You Probably Won’t Get It Until You See It</span><span class="where">You are here</span></span></li>
       <li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a><span class="where">Nov 25, 2026 · This site</span></span></li>
+      <li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a><span class="where">Dec 5, 2026 · This site</span></span></li>
     </ol>
   </nav>
 </div>
@@ -2930,11 +2946,12 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
       <li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a><span class="where">Apr 10, 2026 · Substack</span></span></li>
       <li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a><span class="where">Nov 20, 2026 · This site</span></span></li>
       <li aria-current="page"><span class="code">Part 6</span><span><span class="t">Super or Not, Go Look</span><span class="where">You are here</span></span></li>
+      <li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a><span class="where">Dec 5, 2026 · This site</span></span></li>
     </ol>
   </nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>Six nights earlier, the same dome, no camera.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-snowflake"><b>Part 7: A Universe in a Snowflake</b><span>Brian Cox, a keytar and the one change I am making to my captions.</span></a></li><li><a href="#story-ftc-005"><b>Part 5: You Probably Won’t Get It Until You See It</b><span>Six nights earlier, the same dome, no camera.</span></a></li><li><a href="https://ramidaud.com/work/eclipse-2017/"><b>Case file: Eclipse Across America</b><span>The total eclipse I photographed for NASA in 2017.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#work-writing">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
@@ -4256,13 +4273,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <h1>Framing <i>the</i> Cosmos</h1>
       <p class="ftx-dek">How iconic space photographs shape what we believe, and, since October, what it takes to make one.</p>
       <dl class="ftx-stats">
-        <div><dt>Essays</dt><dd>6</dd><span>the newest on this site</span></div>
+        <div><dt>Essays</dt><dd>7</dd><span>the newest on this site</span></div>
         <div><dt>First night</dt><dd>Oct 23</dd><span>2026</span></div>
         <div><dt>Finished images</dt><dd>7</dd><span>6 deep-sky, 1 Moon composite</span></div>
         <div><dt>Longest stack</dt><dd>8 h 26 min</dd><span>Andromeda</span></div>
       </dl>
       <nav class="ftx-parts" aria-label="On this page">
-        <a href="#ftxEssays"><span>Part 1</span><b>The essays</b><i>Six essays, newest first</i></a>
+        <a href="#ftxEssays"><span>Part 1</span><b>The essays</b><i>Seven essays, newest first</i></a>
         <a href="#ftxSky"><span>Part 2</span><b>The night sky</b><i>From 1,100 miles away</i></a>
         <a href="#ftxNight"><span>Part 3</span><b>How a night works</b><i>Plan to publish</i></a>
         <a href="#ftxWho"><span>Part 4</span><b>Who did what</b><i>The person and the tools</i></a>
@@ -4276,7 +4293,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <video class="ftx-reel" src="assets/astro/m31-flyin.mp4" poster="assets/astro/m31-flyin-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A slow push through a field of stars toward the Andromeda Galaxy, ending on the finished photograph."></video>
         <figcaption>Andromeda, 1,012 x 30 s. Fly-in effect added in post.</figcaption>
       </figure>
-      <div class="ftx-media-row"><a class="btn accent" href="#story-ftc-006">Read Part 6, the newest essay</a><a class="btn ghost" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Substack<span class="sr"> (opens in a new window)</span></a></div>
+      <div class="ftx-media-row"><a class="btn accent" href="#story-snowflake">Read Part 7, the newest essay</a><a class="btn ghost" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Substack<span class="sr"> (opens in a new window)</span></a></div>
     </div>
   </section>
 
@@ -4290,14 +4307,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
   <section class="ftx-light" id="ftxEssays" aria-labelledby="ftxEssaysH">
     <div class="ftx-col">
-      <span class="ftx-kick">Part 1 · Six essays</span>
+      <span class="ftx-kick">Part 1 · Seven essays</span>
       <h2 id="ftxEssaysH">The essays</h2>
-      <a class="ftx-lead" href="#story-ftc-006">
-        <span class="art"><img src="assets/ftc/ftc-006/moon-in-slit.jpg" width="2400" height="1600" loading="lazy" alt="The supermoon shining through the open slit of the Kent State observatory dome, the telescope lit red below."></span>
+      <a class="ftx-lead" href="#story-snowflake">
+        <span class="art"><img src="assets/ftc/snowflake-draft/stage-planck.jpg" width="2000" height="1500" loading="lazy" alt="Brian Cox stands small on the stage of an ornate theater, under a giant screen with the formula for the Planck length."></span>
         <span class="ftx-lead-tx">
-          <span class="ftx-kick">Latest · FTC-006 · Nov 2026</span>
-          <b>Super or Not, <i>Go Look</i></b>
-          <span class="ftx-lead-dek">A supermoon you can barely tell from any full Moon, my son’s first real look through a big telescope, and 1,515 frames to make one picture.</span>
+          <span class="ftx-kick">Latest · FTC-007 · Dec 2026</span>
+          <b>A Universe in a <i>Snowflake</i></b>
+          <span class="ftx-lead-dek">Brian Cox’s Emergence tour as a master class in science communication, and the one change I am making to my own captions.</span>
           <span class="ftx-go">Read the story <span aria-hidden="true">→</span></span>
         </span>
       </a>
@@ -4307,8 +4324,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <li><a href="#story-ftc-003"><span class="art"><img src="assets/ftc/covers/ftc-003-earthrise-print.jpg" width="1200" height="961" loading="lazy" alt="A period print of Earthrise, its colors warmed with age."></span><span class="ftx-kick">FTC-003 · Apr 7, 2026</span><b>From Space Photo to Environmental Movement in 16 Months</b></a></li>
         <li><a href="#story-ftc-004"><span class="art"><img src="assets/ftc/covers/ftc-004-pale-blue-dot.jpg" width="1200" height="1187" loading="lazy" alt="Pale Blue Dot: bands of scattered sunlight across black space, with Earth a single faint point of light inside one band."></span><span class="ftx-kick">FTC-004 · Apr 10, 2026</span><b>The Loneliest Photograph Ever Taken</b></a></li>
         <li><a href="#story-ftc-005"><span class="art"><img src="assets/ftc/covers/ftc-005-telescope.jpg" width="1200" height="799" loading="lazy" alt="The Kent State observatory telescope under the open dome, lit red, pointed at the stars."></span><span class="ftx-kick">FTC-005 · Nov 2026</span><b>You Probably Won’t Get It Until You See It</b></a></li>
+        <li><a href="#story-ftc-006"><span class="art"><img src="assets/ftc/ftc-006/moon-in-slit.jpg" width="2400" height="1600" loading="lazy" alt="The supermoon shining through the open slit of the Kent State observatory dome, the telescope lit red below."></span><span class="ftx-kick">FTC-006 · Nov 2026</span><b>Super or Not, Go Look</b></a></li>
       </ol>
-      <p class="ftx-src">Covers: Earthrise, AS08-14-2383, NASA/Bill Anders · Apollo 8 frame AS08-12-2059, NASA · Earthrise from a print, NASA · Pale Blue Dot Revisited, PIA23645, NASA/JPL-Caltech · Kent State observatory and supermoon, Rami Daud.</p>
+      <p class="ftx-src">Covers: Earthrise, AS08-14-2383, NASA/Bill Anders · Apollo 8 frame AS08-12-2059, NASA · Earthrise from a print, NASA · Pale Blue Dot Revisited, PIA23645, NASA/JPL-Caltech · Kent State observatory and supermoon, Rami Daud · Brian Cox at the KeyBank State Theatre, Rami Daud.</p>
     </div>
   </section>
 
@@ -4384,9 +4402,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <template id="tpl-snowflake" data-cls="" data-back="#story-cosmos|Framing the Cosmos">
 <article class="story">
         <div class="sheet-head">
-          <div class="sheet-no"><span class="label">Framing the Cosmos · Part 7 · Draft</span></div>
+          <div class="sheet-no"><span class="label">Framing the Cosmos · Part 7</span></div>
           <h1>A Universe in a Snowflake: <em>On the Art of Science Communication</em></h1>
-          <p class="byline">Rami Daud<br>KeyBank State Theatre, Playhouse Square, Cleveland<br>Draft, Dec 5, 2026</p>
+          <p class="byline">Rami Daud<br>KeyBank State Theatre, Playhouse Square, Cleveland<br>First published Dec 5, 2026</p>
+          <figure class="ticket"><img src="assets/ftc/snowflake-draft/ticket.jpg" width="1400" height="511" alt="A Playhouse Square ticket for Professor Brian Cox, Emergence, at the KeyBank State Theatre, Friday, Dec. 4, 2026, 7:30 PM. Upstairs, Loge R, row C, seat 704. The ticket holder's name and the barcode are covered."><figcaption>Friday night, upstairs, seat 704. The name and barcode are covered.</figcaption></figure>
         </div>
 
         <div class="night">
@@ -4403,10 +4422,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </div>
 
 <div class="col">
-<p class="draft-note">Draft · not linked from the site · wording not yet approved</p>
 <p>There are about ten million galaxies in this photograph. It comes from the <a href="https://rubinobservatory.org/" target="_blank" rel="noopener">Vera C. Rubin Observatory<span class="sr"> (opens in a new window)</span></a>, whose camera makes pictures so large that Brian Cox got a laugh describing what happens when you try to open the raw file. That joke was aimed squarely at me. I have downloaded these images and lost hours inside them, and I never did get the raw to load.</p>
 <p>I saw that picture on a screen at the KeyBank State Theatre in Cleveland’s Playhouse Square, a stop on his Emergence tour. I was only there because a spare ticket came my way after someone else’s family could not make it. I tried to find someone to come with me, came up empty, and went alone. It was completely worth it. I arrived as a fan and left thinking about craft, because what I watched was a master class in the thing I try to do with photographs, which is to make something enormous feel like it belongs to you.</p>
-<p>If you have only met Cox on television, some context helps. He is a particle physicist at the University of Manchester who works on the ATLAS experiment at CERN, and before any of that he played keyboards in D:Ream. In between, he became the BBC’s guide to the cosmos.</p>
+<p>If you have only met Cox on television, some context helps. He is a particle physicist at the University of Manchester who works on the ATLAS experiment at CERN, and before physics he played keyboards in rock bands. In between, he became the BBC’s guide to the cosmos.</p>
 <p>I am going to leave most of the show alone. It is still touring, and you should see it cold. These are my notes on how he does it, written the same night while it is all still loud in my head.</p>
 
 <h2>He starts small</h2>
@@ -4436,20 +4454,20 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </div>
 
 <div class="col">
-<p>That chamber is part of NASA Glenn, at what was then Plum Brook Station and is now the Neil Armstrong Test Facility, and during my years there I worked inside it plenty. It never ceased to amaze me, as a feat of human engineering and for the knowledge being gained inside it that makes getting into space a little easier. There is a <a href="next/360.html">360 view of it on ramidaud.com</a> if you want to stand where the bowling ball fell.</p>
+<p>That chamber is part of NASA Glenn, at what was then Plum Brook Station and is now the Neil Armstrong Test Facility, and during my years there I worked inside it plenty. It never ceased to amaze me, as a feat of human engineering and for the knowledge being gained inside it that makes getting into space a little easier. I photographed it for a 360 tour in 2018, so you can stand where the bowling ball fell.</p>
 </div>
 
 <div class="night">
   <figure>
-    <img src="assets/motion/360/tour-sec-poster.jpg" width="1600" height="900" loading="lazy" alt="Silver-wrapped test hardware standing on the aluminum floor inside a huge metal-walled chamber.">
-    <figcaption class="fig-cap">Fig. 4 · Inside the Space Power Facility, home of the world’s largest vacuum chamber, from a 360 panorama I shot in 2018. Today it is the Space Environments Complex. Credit: NASA/Rami Daud.</figcaption>
+    <div data-tour360="tour-sec" data-cta="Step inside the chamber"></div>
+    <figcaption class="fig-cap">Fig. 4 · The Space Power Facility in six 360 panoramas I shot in 2018, from the chamber floor to the control room. Today it is the Space Environments Complex. Credit: NASA/Rami Daud.</figcaption>
   </figure>
 </div>
 
 <div class="col">
 
 <h2>He says “I don’t know” out loud</h2>
-<p>He told us early that he would spend the night on what science has yet to work out, and he kept to it. He marked his guesses as guesses and his opinions as opinions.</p>
+<p>Early on he warned us it would be the first of many times that night he would say “we do not know,” and he kept his word. He marked his guesses as guesses and his opinions as opinions.</p>
 <p>Every one of those admissions made me trust him more. I work in a university communications office, where the pull is always toward the tidy conclusion, and I felt a little called out. Near the end he worried aloud about “the vulgar noise of certainty,” a line I expect to be quoting for a while.</p>
 
 <h2>He lets the pictures argue</h2>
@@ -4503,7 +4521,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </figure>
   <figure>
     <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/XzCjzFsGl_c" title="Voyager, PJ Harvey’s song for the tour, official music video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <figcaption class="fig-cap">Fig. 9 · <a href="https://www.youtube.com/watch?v=XzCjzFsGl_c" target="_blank" rel="noopener">“Voyager”<span class="sr"> (opens in a new window)</span></a>, PJ Harvey’s song for the tour. Music video: PJ Harvey.</figcaption>
+    <figcaption class="fig-cap">Fig. 9 · PJ Harvey’s song for the tour, <a href="https://www.youtube.com/watch?v=XzCjzFsGl_c" target="_blank" rel="noopener">“Voyager”<span class="sr"> (opens in a new window)</span></a>. Music video: PJ Harvey.</figcaption>
   </figure>
 </div>
 
@@ -4859,6 +4877,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && snOpen) snClose(true); });
   addEventListener("resize", function () { if (snOpen) snPlace(snOpen); });
   sidenotes(document); window.sidenotes = sidenotes;
+  /* stories: the section you are in shows under the menu, with a progress line; tap it to jump to that heading */
+  var snowEl = document.createElement("div"); snowEl.className = "snow"; snowEl.innerHTML = '<div class="in"><button type="button" class="snow-h"></button><span class="snow-n" aria-hidden="true"></span></div><i class="snow-p" aria-hidden="true"></i>'; document.body.appendChild(snowEl);
+  var snowH = snowEl.querySelector(".snow-h"), snowN = snowEl.querySelector(".snow-n"), snowP = snowEl.querySelector(".snow-p"), snowHs = [], snowCur = -2, snowTick = false, navEl = document.getElementById("nav");
+  function snowSetup() { snowHs = storyOn ? Array.prototype.slice.call(storyBody.querySelectorAll("h2")).filter(function (h) { return !h.closest("aside, .sources, figure, .t360, nav") && h.offsetParent; }) : []; snowCur = -2; snowUpdate(); }
+  function snowUpdate() { snowTick = false;
+    if (!storyOn || snowHs.length < 2) { snowEl.classList.remove("on"); return; }
+    var top = navEl ? navEl.getBoundingClientRect().bottom : 56, h1 = storyBody.querySelector("h1"), r = storyBody.getBoundingClientRect();
+    snowEl.style.top = top + "px";
+    var line = top + Math.min(160, innerHeight * .25), k = -1; snowHs.forEach(function (h, j) { if (h.getBoundingClientRect().top < line) k = j; });
+    var past = h1 ? h1.getBoundingClientRect().bottom < top : true, end = r.bottom < top + 80;
+    snowEl.classList.toggle("on", past && !end);
+    var span = r.height - innerHeight, done = span > 0 ? Math.min(1, Math.max(0, (top - r.top) / span)) : 1; snowP.style.transform = "scaleX(" + done.toFixed(4) + ")";
+    if (k !== snowCur) { snowCur = k; var t = k < 0 ? (h1 ? h1.textContent : "") : snowHs[k].textContent; snowH.textContent = t.replace(/\s+/g, " ").trim(); snowH.setAttribute("aria-label", "Back to the start of this section: " + snowH.textContent); snowN.textContent = k < 0 ? "Start" : (k + 1) + " of " + snowHs.length; } }
+  addEventListener("scroll", function () { if (!snowTick && storyOn) { snowTick = true; requestAnimationFrame(snowUpdate); } }, { passive: true });
+  addEventListener("resize", function () { if (storyOn) snowUpdate(); });
+  snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; var top = navEl ? navEl.getBoundingClientRect().bottom : 56; scrollTo({ top: scrollY + h.getBoundingClientRect().top - top - 56, behavior: reduce ? "auto" : "smooth" }); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
       Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
@@ -4872,7 +4906,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
-    sidenotes(storyBody); if (FEAT[id]) FEAT[id](); return true; }
+    sidenotes(storyBody); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
   function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); snClose(); storyBody.innerHTML = ""; }
   /* links into the old home page’s sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
   var LEGACY = { camera: "#top", panel: "#top", cosmos: "#story-cosmos", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
@@ -4881,7 +4915,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
   function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { inside.scrollIntoView(); return; } }
-    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); }
+    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); }
     if (!id && !leaving) origin = null;
     if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
     var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
@@ -4916,7 +4950,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
   document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
-  var WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
+  var WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Part 7","A Universe in a Snowflake","Dec 5, 2026","https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/"],["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
   var wsets = $("wsets"), wlist = $("wlist"), wdesc = $("wdesc"), wall = $("wall");
   function showSet(G) { wlist.innerHTML = ""; wdesc.textContent = G.d; $("wCount").textContent = G.p.length + (G.p.length === 1 ? " piece" : " pieces"); wall.href = G.all[0]; wall.textContent = G.all[1];
     Array.prototype.forEach.call(wsets.children, function (b) { b.setAttribute("aria-pressed", String(b._g === G)); b.setAttribute("aria-selected", String(b._g === G)); });
@@ -5137,7 +5171,7 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 </script>
 <script>
 (function(){ var tabs = document.querySelectorAll("#mtabs [role=tab]"); if (!tabs.length) return;
-  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.<span class=\"sn\">The zoom from NASA Glenn into the Moon, and the move from the night sky to a snowy campus. A gold tag marks each one while it plays.</span>", "1 film"], "mp-5-ways": ["A complete work sample: a six-minute explainer I filmed and edited for NASA’s Instagram in 2018.", "1 film"], "mp-nasa-films": ["Four more short pieces I shot and edited at NASA Glenn: a profile, a feature on teachers, a test chamber and a time-lapse.", "4 films"], "mp-360": ["A room you can look around: 360 photography made at NASA Glenn for Google Expeditions.", "1 scene"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
+  var desc = { "mp-reel": ["Work since 2015, in one short cut: NASA Glenn, the night sky and Kent State. Two transitions between them were generated with AI.<span class=\"sn\">The zoom from NASA Glenn into the Moon, and the move from the night sky to a snowy campus. A gold tag marks each one while it plays.</span>", "1 film"], "mp-5-ways": ["A complete work sample: a six-minute explainer I filmed and edited for NASA’s Instagram in 2018.", "1 film"], "mp-nasa-films": ["Four more short pieces I shot and edited at NASA Glenn: a profile, a feature on teachers, a test chamber and a time-lapse.", "4 films"], "mp-360": ["Rooms you can look around: 360 photography I made at NASA Glenn, one scene for Google Expeditions and four facility tours.", "1 scene, 4 tours"], "mp-splat": ["A Gaussian splat: a 3D scene rebuilt from photographs, live in your browser.", "1 scene"] };
   function pick(t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute("aria-selected", String(on)); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
     var id = t.getAttribute("aria-controls"), d = desc[id]; var md = document.getElementById("mdesc"); md.innerHTML = d[0]; if (window.sidenotes) window.sidenotes(md); document.getElementById("mcount").textContent = d[1];
     Array.prototype.forEach.call(document.querySelectorAll("#wp-motion video"), function (v) { if (!v.paused && !document.getElementById(id).contains(v)) v.pause(); });

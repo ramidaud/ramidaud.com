@@ -1,0 +1,45 @@
+/* 360 tours: an inline tour with stops (used in stories) and the same tour full screen */
+.t360{margin:0;color:#efebe2}
+.t360-stage{position:relative;aspect-ratio:16/9;background:#0b0c0e;border-radius:6px;overflow:hidden}
+.t360-stage>img.t360-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.t360-go{all:unset;cursor:pointer;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#f2f1ec;color:#1d1d1f;font:600 16px/1 Manrope,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.t360-go:hover{background:#fff}.t360-go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.t360-go b{font:600 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;border:1px solid currentColor;border-radius:4px;padding:3px 5px}
+.t360-hint{position:absolute;left:12px;top:12px;font:400 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#d8d8dc;background:rgba(0,0,0,.5);padding:6px 8px;border-radius:4px;pointer-events:none;transition:opacity .6s}
+.t360.moved .t360-hint{opacity:0}
+.t360-fs{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:40px;height:40px;display:grid;place-items:center;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}
+.t360-fs:focus-visible{outline:2px solid #fff}.t360-fs svg{width:18px;height:18px}
+.t360-load{position:absolute;inset:auto 0 0 0;height:2px;background:rgba(255,255,255,.15)}.t360-load i{display:block;height:100%;width:30%;background:#f2f1ec;animation:t360l 1s infinite linear}
+@keyframes t360l{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.t360-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.t360-nav{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(239,235,226,.28);color:inherit;flex:none}
+.t360-nav:hover{background:rgba(255,255,255,.08)}.t360-nav:focus-visible{outline:2px solid currentColor}.t360-nav[disabled]{opacity:.35;cursor:default}
+.t360-stops{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.t360-stops::-webkit-scrollbar{display:none}
+.t360-stops button{all:unset;cursor:pointer;white-space:nowrap;padding:10px 12px;border-radius:8px;font:500 13px/1 Manrope,system-ui,sans-serif;color:#cfc8b8}
+.t360-stops button span{font:600 10.5px/1 "Geist Mono",ui-monospace,monospace;margin-right:6px;opacity:.7}
+.t360-stops button:hover{background:rgba(255,255,255,.08);color:#fff}
+.t360-stops button[aria-current="step"]{background:#f2f1ec;color:#1d1d1f}
+.t360-stops button:focus-visible{outline:2px solid currentColor}
+.t360-note{margin:10px 0 0;font:400 15px/1.5 Manrope,system-ui,sans-serif;color:#cfc8b8;min-height:1.5em}
+.t360-note b{color:#efebe2;font-weight:600}
+/* full screen: the tour fills the window */
+.t360-ov{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+.t360-ov .t360{flex:1;display:flex;flex-direction:column;min-height:0}
+.t360-ov .t360-stage{flex:1;aspect-ratio:auto;border-radius:4px}
+.t360-ov .t360-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#efebe2}
+.t360-ov .t360-top h2{margin:0;font:600 17px/1.2 Manrope,system-ui,sans-serif}
+.t360-x{all:unset;cursor:pointer;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font:500 14px/1 Manrope,system-ui,sans-serif}
+.t360-x:focus-visible{outline:2px solid #fff}
+html.t360-lock,html.t360-lock body{overflow:hidden}
+/* tour cards (Motion & XR tab) */
+.t360-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+.t360-card{all:unset;cursor:pointer;display:block;border-radius:8px;overflow:hidden;background:#16171a;color:#efebe2}
+.t360-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.t360-card span{display:block;padding:10px 12px 12px;font:600 15px/1.3 Manrope,system-ui,sans-serif}
+.t360-card small{display:block;margin-top:4px;font:400 11px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae}
+.t360-card:hover span{color:#fff}.t360-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.t360-cards-h{margin:26px 0 0;font:400 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae}
+.t360 [hidden],.t360-ov [hidden]{display:none!important}
+.t360-go{white-space:nowrap}
+@media (max-width:520px){.t360-go{padding:11px 16px;font-size:14px;gap:8px}}
