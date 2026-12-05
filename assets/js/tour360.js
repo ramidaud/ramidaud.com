@@ -79,12 +79,34 @@
     });
   }
 
+
+  /* poster first: a still poster and a row of places; nothing moves until someone presses the button, which opens the tour full screen */
+  function picker(host) {
+    tours().then(function (ts) {
+      var order = (host.getAttribute("data-order") || "").split(",").filter(Boolean), list = order.length ? order.map(function (id) { return ts.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean) : ts;
+      var cur = list.filter(function (x) { return x.id === host.getAttribute("data-default"); })[0] || list[0];
+      var root = el("div", "p360"), hero = el("div", "p360-hero"), img = el("img"), go = el("button", "t360-go"), meta = el("span", "p360-meta");
+      img.alt = ""; img.loading = "lazy"; go.type = "button"; hero.appendChild(img); hero.appendChild(go); hero.appendChild(meta); root.appendChild(hero);
+      var lab = el("p", "p360-lab", "Choose a place"); root.appendChild(lab);
+      var row = el("div", "p360-row"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "360 places"); root.appendChild(row);
+      var cap = el("p", "p360-cap"); root.appendChild(cap);
+      function count(t) { return t.panos.length > 1 ? t.panos.length + " stops" : "1 scene"; }
+      var chips = list.map(function (t) { var b = el("button", "p360-chip", '<img alt="" loading="lazy" src="' + BASE + t.poster + '"><span>' + t.title + "</span><small>" + count(t) + "</small>"); b.type = "button"; b.addEventListener("click", function () { pick(t); }); row.appendChild(b); return b; });
+      function pick(t) { cur = t; img.src = BASE + t.poster; go.innerHTML = "<b>360</b>Enter " + (t.short || t.title); go.setAttribute("aria-label", "Open the 360 " + (t.panos.length > 1 ? "tour" : "view") + " of " + t.title + " full screen"); meta.textContent = "Opens full screen · " + count(t);
+        cap.innerHTML = t.caption_html || t.caption || ""; if (window.sidenotes) window.sidenotes(cap);
+        chips.forEach(function (b, k) { b.setAttribute("aria-pressed", list[k] === t ? "true" : "false"); }); }
+      go.addEventListener("click", function () { overlay(cur, 0, go); });
+      pick(cur); host.appendChild(root);
+    });
+  }
+
   function scan(root) {
     root = root || document;
     Array.prototype.forEach.call(root.querySelectorAll("[data-tour360]:not([data-t360-on])"), function (host) {
       host.setAttribute("data-t360-on", ""); tours().then(function (ts) { var t = ts.filter(function (x) { return x.id === host.getAttribute("data-tour360"); })[0]; if (t) build(host, t, { cta: host.getAttribute("data-cta") }); });
     });
     Array.prototype.forEach.call(root.querySelectorAll("[data-tour360-cards]:not([data-t360-on])"), function (host) { host.setAttribute("data-t360-on", ""); cards(host); });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-tour360-picker]:not([data-t360-on])"), function (host) { host.setAttribute("data-t360-on", ""); picker(host); });
   }
   window.RDTour = { scan: scan, open: function (id, k) { tours().then(function (ts) { var t = ts.filter(function (x) { return x.id === id; })[0]; if (t) overlay(t, k || 0); }); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { scan(); }); else scan();
