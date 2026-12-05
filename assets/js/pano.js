@@ -28,9 +28,9 @@
     o = o || {};
     var canvas = document.createElement("canvas");
     canvas.className = "pano-canvas";
-    canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none";
+    canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:none;cursor:grab";
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", (o.label || "360 panorama") + ". Drag to look around.");
+    canvas.setAttribute("aria-label", (o.label || "360 panorama") + ". Use the arrow keys to look around and plus or minus to zoom.");
     canvas.tabIndex = 0;
     var gl = canvas.getContext("webgl", { antialias: false, preserveDrawingBuffer: false });
     if (!gl) return fallback(el, o);
