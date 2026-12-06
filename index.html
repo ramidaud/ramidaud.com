@@ -2151,6 +2151,29 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="prologue"] blockquote.letter p{font-size: 16.5px; line-height: 1.6; margin: 0 0 .8em;}
 #story[data-e="prologue"] blockquote.letter p:last-child{margin-bottom: 0;}
 #story[data-e="prologue"] .dedic .for{font: 400 italic clamp(24px,2.4vw,30px)/1.2 var(--serif); margin-bottom: .6em;}
+/* prologue, Dec 5: shares the paper page's print look (title block, light sheet, Manrope text) and carries a card that links to the paper */
+#story[data-e="prologue"] .story h1{font: 600 clamp(44px, 6vw, 92px)/1 var(--display); letter-spacing: -.045em; max-width: none; margin-top: 18px;}
+#story[data-e="prologue"] .story h1 em{font-family: var(--serif); font-weight: 400; font-size: 1.12em; letter-spacing: -.01em; text-decoration: none;}
+#story[data-e="prologue"] .sheet-head .dek{font: 500 clamp(18px, 1.7vw, 24px)/1.3 var(--body); letter-spacing: -.02em; color: var(--soft); max-width: none; margin-top: 14px;}
+#story[data-e="prologue"] .sheet-head .by{font: 500 clamp(16px, 1.4vw, 19px)/1.3 var(--body); letter-spacing: -.01em; color: var(--soft); margin: 22px 0 0;}
+#story[data-e="prologue"] .sheet-head .meta{display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 400 13px/1.5 var(--mono); color: var(--text);}
+#story[data-e="prologue"] .sheet-head .meta b{font-weight: 500; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 9px;}
+#story[data-e="prologue"] .night.lead{position: relative; padding-bottom: calc(var(--s4) + 30px); margin-bottom: var(--s5);}
+#story[data-e="prologue"] .night.lead::after{content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 30px; background: #f5f5f7; border-radius: 28px 28px 0 0;}
+#story[data-e="prologue"] .story .col p, #story[data-e="prologue"] .story .col li{font-family: var(--body);}
+#story[data-e="prologue"] .story .col > h2{font: 600 clamp(24px, 2.4vw, 32px)/1.15 var(--display); letter-spacing: -.035em; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: .8em;}
+#story[data-e="prologue"] .story .col blockquote.pull p{font-family: var(--serif);}
+#story[data-e="prologue"] a.paper-card{display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; margin: var(--s5) 0 var(--s6); padding: 14px; background: #fff; border-radius: 14px; color: var(--ink); text-decoration: none; transition: box-shadow .25s var(--ease), translate .25s var(--ease);}
+#story[data-e="prologue"] a.paper-card:hover{box-shadow: 0 10px 30px rgba(0,0,0,.1); translate: 0 -2px;}
+#story[data-e="prologue"] a.paper-card:focus-visible{outline: 2px solid var(--ink); outline-offset: 3px;}
+#story[data-e="prologue"] a.paper-card img{display: block; width: 132px; height: 132px; object-fit: cover; border-radius: 8px;}
+#story[data-e="prologue"] a.paper-card .tx{display: block; min-width: 0;}
+#story[data-e="prologue"] a.paper-card .k, #story[data-e="prologue"] a.paper-card .m{display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2);}
+#story[data-e="prologue"] a.paper-card b{display: block; font: 600 18px/1.25 var(--display); letter-spacing: -.025em; margin: 6px 0 8px; text-wrap: balance;}
+#story[data-e="prologue"] a.paper-card .m{font-weight: 400; letter-spacing: .06em;}
+#story[data-e="prologue"] a.paper-card .go{display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 14px/1 var(--body);}
+@media (prefers-reduced-motion: reduce){ #story[data-e="prologue"] a.paper-card{transition: none;} #story[data-e="prologue"] a.paper-card:hover{translate: none;} }
+@media (max-width: 520px){ #story[data-e="prologue"] a.paper-card{grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start;} #story[data-e="prologue"] a.paper-card img{width: 84px; height: 84px;} #story[data-e="prologue"] a.paper-card b{font-size: 16px;} }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -2454,7 +2477,8 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
           <div class="sheet-no"><span class="label">Framing the Cosmos · Prologue</span></div>
           <h1>Framing My <em>Cosmos</em></h1>
           <p class="dek">The twenty-year story behind Framing the Cosmos</p>
-          <p class="byline">Rami Daud<br>Kent State University<br>Published Dec 6, 2026</p>
+          <p class="by">Rami Daud</p>
+          <p class="meta"><span><b>Series</b>Framing the Cosmos</span><span><b>Published</b>December 6, 2026</span><span><b>Place</b>Kent State University</span></p>
         </div>
 
         <div class="night lead">
@@ -2550,6 +2574,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 <blockquote class="letter"><p>Rami,</p><p>Your paper is wonderful. And as I was reading it, I thought, this reads like an article for a public readership.</p><p>So, next week, we need to talk. And the reason is as follows. In terms of the qualities of this work, academically, as a clear, coherent, and cohesive written work that addresses an interesting intellectual consideration for a public readership, your micro is a standalone piece.</p><p>Further, it fulfills all the goals for the senior project, and especially the writing-intensive requirement that you fulfill in spades.</p><p>I want to address two questions. One, do I judge that this paper fulfill the course? If so, then I will submit a grade, and if this is the last course requirement to graduate, you will have completed the degree. Second, what is the future of this line of thought? What will you do next? Is this a potential large scale public scholarship project?</p><p>Talk with you soon.</p><p>David Odell-Scott</p></blockquote>
 <p>He didn’t ask for revisions. The micro paper was the final paper. And technically, it was only supposed to be one section of something much bigger. The other three quarters still live in rough outlines, slowly becoming the articles I publish here.</p>
 <p>You can <a href="#story-paper">read the paper here</a>. I’ve revised it since, mostly to stop citing Wikipedia.</p>
+<a class="paper-card" href="#story-paper"><img src="assets/ftc/covers/ftc-001-earthrise.jpg" width="1200" height="1200" loading="lazy" alt=""><span class="tx"><span class="k">The senior paper</span><b>Framing the Cosmos: How Space Photography Shapes Public Support and Understanding of Science</b><span class="m">Revised December 2026 · Four figures · 9-page PDF</span><span class="go">Read the paper</span></span></a>
 <p>I got an A. I had completed the degree. But none of it felt real. Was I really done?</p>
 <p class="chap">May 8, 2026</p>
 <h2>Last on the stage</h2>
@@ -2606,7 +2631,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
   </nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-ftc-001"><b>Part 1: The Photograph That Changed Nothing (And Everything)</b><span>Where the paper started: Earthrise, and what one picture can and can’t do.</span></a></li><li><a href="#story-snowflake"><b>Part 7: A Universe in a Snowflake</b><span>The newest part: Brian Cox live, and the art of science communication.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-paper"><b>The paper: How Space Photography Shapes Public Support and Understanding of Science</b><span>The senior paper this story is about, revised December 2026.</span></a></li><li><a href="#story-ftc-001"><b>Part 1: The Photograph That Changed Nothing (And Everything)</b><span>Where the paper started: Earthrise, and what one picture can and can’t do.</span></a></li><li><a href="#story-snowflake"><b>Part 7: A Universe in a Snowflake</b><span>The newest part: Brian Cox live, and the art of science communication.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#story-cosmos">Back to: Framing the Cosmos</a>
           <a class="btn solid" href="#work-writing">All writing</a>
