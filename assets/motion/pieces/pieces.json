@@ -88,5 +88,17 @@
     "duration": "0:57",
     "caption": "The November 2016 supermoon over the Green Bank Observatory in West Virginia. My friend Andrew Dolph and I took a road trip to see it and photograph it.",
     "caption_status": "approved"
+  },
+  {
+    "id": "kent-state",
+    "title": "Kent State, 2019 to now",
+    "src": "assets/motion/pieces/kent-state-1080.mp4",
+    "src_small": "assets/motion/pieces/kent-state-720.mp4",
+    "poster": "assets/motion/pieces/kent-state-poster.jpg",
+    "w": 1920,
+    "h": 1080,
+    "duration": "0:50",
+    "caption": "Campus through my lens since 2019: every season on the hill, the aurora over the library, research in the field and the lab, and the Moon rising over Tri-Towers. The score was generated with AI.",
+    "caption_status": "approved"
   }
 ]
