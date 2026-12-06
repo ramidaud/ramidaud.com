@@ -772,6 +772,40 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ecl-rv .ecl-prose.in, #story[data-e="eclipse"] .ecl-rv .ecl-tiles > div.in, #story[data-e="eclipse"] .ecl-rv .ecl-summary > div.in, #story[data-e="eclipse"] .ecl-rv .ecl-vbar.in{opacity: 1; transform: none;}
 #story[data-e="eclipse"] .ecl-rv .ecl-viz > figure, #story[data-e="eclipse"] .ecl-rv figure.ecl-viz{clip-path: none;}
 }
+/* Everyone looked up: the page pins, the reactions slide past in time order, and the sky behind them darkens toward totality and comes back */
+#story[data-e="eclipse"] .ecl-crowd{position: relative; margin-top: clamp(64px, 9vw, 140px);}
+#story[data-e="eclipse"] .cw-pin{position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 24px; padding: 132px max(var(--pad), calc((100vw - var(--col)) / 2)) 22px; background: var(--sky, #000); transition: background-color .25s linear;}
+#story[data-e="eclipse"] .cw-head{grid-column: 1; grid-row: 1; margin: 0; border-top: 0; padding-top: 0;}
+#story[data-e="eclipse"] .cw-head h2{text-shadow: 0 1px 18px rgba(0, 0, 0, .35);}
+#story[data-e="eclipse"] .cw-hud{grid-column: 2; grid-row: 1; align-self: end; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 8px; align-items: center; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff;}
+#story[data-e="eclipse"] .cw-hud canvas{grid-row: 1 / 3; width: 48px; height: 48px;}
+#story[data-e="eclipse"] .cw-bar{display: block; width: 110px; height: 2px; background: rgba(255, 255, 255, .25);}
+#story[data-e="eclipse"] .cw-bar i{display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--gold);}
+#story[data-e="eclipse"] .cw-view{grid-column: 1 / -1; grid-row: 2; min-height: 0; min-width: 0; margin: 0 calc(-1 * max(var(--pad), calc((100vw - var(--col)) / 2)));}
+#story[data-e="eclipse"] .cw-track{--h: min(52svh, 560px); display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); height: 100%; padding: 0 45vw 0 max(var(--pad), calc((100vw - var(--col)) / 2)); width: max-content; will-change: transform;}
+#story[data-e="eclipse"] .cw{flex: 0 0 auto; width: calc(var(--ar) * var(--h)); margin: 0; transform: scale(var(--s, 1)); opacity: var(--o, 1); transform-origin: 50% 50%;}
+#story[data-e="eclipse"] .cw.big{--h: min(60svh, 640px); width: calc(var(--ar) * min(60svh, 640px));}
+#story[data-e="eclipse"] .cw img{display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35);}
+#story[data-e="eclipse"] .cw figcaption{margin-top: 12px; font-size: 15px; line-height: 1.4; color: #f2f1ec;}
+#story[data-e="eclipse"] .cw .tm{display: block; margin-bottom: 4px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold);}
+#story[data-e="eclipse"] .cw .id{display: block; margin-top: 4px; font: 400 10px/1 var(--mono); letter-spacing: .08em; color: rgba(255, 255, 255, .5);}
+#story[data-e="eclipse"] .cw-hint{grid-column: 1 / -1; grid-row: 3; margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .7); transition: opacity .4s;}
+#story[data-e="eclipse"] .ecl-crowd.go .cw-hint{opacity: 0;}
+/* no pinning: reduced motion, or no script */
+#story[data-e="eclipse"] .ecl-crowd:not(.live) .cw-pin{position: relative; height: auto; padding-top: clamp(40px, 6vw, 80px); padding-bottom: 40px;}
+#story[data-e="eclipse"] .ecl-crowd:not(.live) .cw-view{overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;}
+#story[data-e="eclipse"] .ecl-crowd:not(.live) .cw-track{padding-right: max(var(--pad), calc((100vw - var(--col)) / 2)); height: auto; margin-top: 28px;}
+#story[data-e="eclipse"] .ecl-crowd:not(.live) .cw{scroll-snap-align: start;}
+#story[data-e="eclipse"] .ecl-crowd:not(.live) .cw-hint{display: none;}
+@media (max-width: 900px){
+#story[data-e="eclipse"] .cw-pin{padding-top: 122px; grid-template-columns: minmax(0, 1fr); row-gap: 14px;}
+#story[data-e="eclipse"] .cw-hud{grid-column: 1; grid-row: 2; justify-self: start;}
+#story[data-e="eclipse"] .cw-pin{grid-template-rows: auto auto minmax(0, 1fr) auto;}
+#story[data-e="eclipse"] .cw-view{grid-row: 3;} #story[data-e="eclipse"] .cw-hint{grid-row: 4;}
+#story[data-e="eclipse"] .cw-track{--h: min(44svh, 420px); padding-left: var(--s3);}
+#story[data-e="eclipse"] .cw.big{width: calc(var(--ar) * min(48svh, 460px));}
+#story[data-e="eclipse"] .cw figcaption{font-size: 14px;}
+}
 @media (max-width: 900px){
 #story[data-e="eclipse"] .night.ecl-scrolly{display: block; --top: 104px;}
 #story[data-e="eclipse"] .ecl-stage{top: 0; box-sizing: border-box; padding-top: var(--top); height: calc(40vh + var(--top)); height: calc(40svh + var(--top)); z-index: 2; background: #000; margin: 0 calc(-1 * var(--s3));}
@@ -4770,6 +4804,33 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </figure>
         </section>
 
+        <section class="ecl-crowd" aria-labelledby="ch-crowd">
+          <div class="cw-pin">
+            <header class="ecl-chh cw-head"><span class="t">12:22 to 1:56 p.m. · The Capitol lawn</span><h2 id="ch-crowd">Everyone looked up</h2></header>
+            <div class="cw-hud" aria-hidden="true"><canvas width="96" height="96"></canvas><span class="cw-clock">12:22 p.m.</span><span class="cw-bar"><i></i></span></div>
+            <div class="cw-view"><div class="cw-track">
+              <figure class="cw" data-t="44554" style="--ar:1.496"><img src="assets/eclipse/crowd/05594.jpg" width="1400" height="936" loading="lazy" alt="A wide view of a crowd on a green lawn under a bright Sun and thin cloud, with a brick building and trees."><figcaption><span class="tm">12:22 p.m.</span>The lawn, with thin cloud over the Sun.<span class="id">GRC-2017-C-05594</span></figcaption></figure>
+              <figure class="cw" data-t="45220" style="--ar:0.712"><img src="assets/eclipse/crowd/05670.jpg" width="997" height="1400" loading="lazy" alt="A young woman in a plaid shirt and eclipse glasses clasps her hands under her chin and looks up."><figcaption><span class="tm">12:33 p.m.</span>Hands clasped, looking up.<span class="id">GRC-2017-C-05670</span></figcaption></figure>
+              <figure class="cw" data-t="45324" style="--ar:0.726"><img src="assets/eclipse/crowd/05672.jpg" width="1017" height="1400" loading="lazy" alt="A boy in a Ghostbusters shirt and flag-print eclipse glasses looks up with his mouth open."><figcaption><span class="tm">12:35 p.m.</span>Ghostbusters, flag glasses.<span class="id">GRC-2017-C-05672</span></figcaption></figure>
+              <figure class="cw" data-t="45347" style="--ar:0.666"><img src="assets/eclipse/crowd/05673.jpg" width="933" height="1400" loading="lazy" alt="A father and his young daughter both hold their eclipse glasses to their faces and look up."><figcaption><span class="tm">12:35 p.m.</span>Same pose, two sizes.<span class="id">GRC-2017-C-05673</span></figcaption></figure>
+              <figure class="cw" data-t="46505" style="--ar:0.794"><img src="assets/eclipse/crowd/05674.jpg" width="1112" height="1400" loading="lazy" alt="People in a crowd look up through eclipse glasses, a man in a plaid shirt and a child in green in front."><figcaption><span class="tm">12:55 p.m.</span>The crowd thickens.<span class="id">GRC-2017-C-05674</span></figcaption></figure>
+              <figure class="cw" data-t="46530" style="--ar:1.501"><img src="assets/eclipse/crowd/05675.jpg" width="1400" height="933" loading="lazy" alt="A woman in a black T-shirt stands with her hands on her hips, looking up through eclipse glasses."><figcaption><span class="tm">12:55 p.m.</span>Hands on hips.<span class="id">GRC-2017-C-05675</span></figcaption></figure>
+              <figure class="cw" data-t="46598" style="--ar:1.501"><img src="assets/eclipse/crowd/05676.jpg" width="1400" height="933" loading="lazy" alt="A woman looks into a viewer made from a cereal box while a boy looks into his own."><figcaption><span class="tm">12:56 p.m.</span>Cereal-box viewers.<span class="id">GRC-2017-C-05676</span></figcaption></figure>
+              <figure class="cw" data-t="46607" style="--ar:1.406"><img src="assets/eclipse/crowd/05677.jpg" width="1400" height="996" loading="lazy" alt="A close view of an older man in eclipse glasses looking up, mouth open."><figcaption><span class="tm">12:56 p.m.</span>Mouth open.<span class="id">GRC-2017-C-05677</span></figcaption></figure>
+              <figure class="cw" data-t="46666" style="--ar:1.501"><img src="assets/eclipse/crowd/05678.jpg" width="1400" height="933" loading="lazy" alt="A young woman in eclipse glasses sits beside a small telescope under a red and purple umbrella."><figcaption><span class="tm">12:57 p.m.</span>Beside her telescope.<span class="id">GRC-2017-C-05678</span></figcaption></figure>
+              <figure class="cw" data-t="46722" style="--ar:0.852"><img src="assets/eclipse/crowd/05680.jpg" width="1193" height="1400" loading="lazy" alt="A man leans back in tall grass, face to the sky."><figcaption><span class="tm">12:58 p.m.</span>Settled in for it.<span class="id">GRC-2017-C-05680</span></figcaption></figure>
+              <figure class="cw" data-t="46806" style="--ar:0.720"><img src="assets/eclipse/crowd/05682.jpg" width="1008" height="1400" loading="lazy" alt="A woman in a sun hat stands with her arms crossed, looking up, with another woman seated below her."><figcaption><span class="tm">1:00 p.m.</span>Arms crossed, chin up.<span class="id">GRC-2017-C-05682</span></figcaption></figure>
+              <figure class="cw" data-t="46958" style="--ar:0.733"><img src="assets/eclipse/crowd/05683.jpg" width="1026" height="1400" loading="lazy" alt="Two young men stand side by side in eclipse glasses, looking up."><figcaption><span class="tm">1:02 p.m.</span>Side by side.<span class="id">GRC-2017-C-05683</span></figcaption></figure>
+              <figure class="cw" data-t="46975" style="--ar:0.793"><img src="assets/eclipse/crowd/05684.jpg" width="1110" height="1400" loading="lazy" alt="A young man holds a handheld solar viewer to his eyes."><figcaption><span class="tm">1:02 p.m.</span>A handheld viewer.<span class="id">GRC-2017-C-05684</span></figcaption></figure>
+              <figure class="cw big" data-t="47633" style="--ar:1.501"><img src="assets/eclipse/crowd/05691.jpg" width="1400" height="933" loading="lazy" alt="The eclipsed Sun, a white ring, high in a dark blue sky above the edge of a building."><figcaption><span class="tm">1:13 p.m.</span>Totality.<span class="id">GRC-2017-C-05691</span></figcaption></figure>
+              <figure class="cw" data-t="47737" style="--ar:1.318"><img src="assets/eclipse/crowd/05692.jpg" width="1400" height="1062" loading="lazy" alt="On the NASA stage by the Missouri State Capitol, people look up through eclipse glasses as daylight returns."><figcaption><span class="tm">1:15 p.m.</span>The light comes back.<span class="id">GRC-2017-C-05692</span></figcaption></figure>
+              <figure class="cw" data-t="50104" style="--ar:1.501"><img src="assets/eclipse/crowd/05704.jpg" width="1400" height="933" loading="lazy" alt="A man on a sidewalk points to a homemade wooden solar viewer as people gather around."><figcaption><span class="tm">1:55 p.m.</span>After: a homemade viewer.<span class="id">GRC-2017-C-05704</span></figcaption></figure>
+              <figure class="cw" data-t="50193" style="--ar:1.501"><img src="assets/eclipse/crowd/05705.jpg" width="1400" height="933" loading="lazy" alt="A small telescope projects the crescent Sun onto a white card while people watch."><figcaption><span class="tm">1:56 p.m.</span>After: the crescent, projected.<span class="id">GRC-2017-C-05705</span></figcaption></figure>
+            </div></div>
+            <p class="cw-hint" aria-hidden="true">Keep scrolling. The sky goes dark with the eclipse.</p>
+          </div>
+        </section>
+
         <section class="night ecl-ch" aria-labelledby="ch-tot">
           <header class="ecl-chh"><span class="t">1:13:19 p.m. · Second contact</span><h2 id="ch-tot">Totality</h2></header>
           <figure class="ecl-hero">
@@ -4839,7 +4900,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </section>
 
 <div class="col">
-<p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. <span class="ai">The scrolling Sun, the day-to-night time-lapse, the full-day composite and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
+<p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. The crowd photos ran with NASA numbers, shown under each one; credit NASA/Rami Daud. <span class="ai">The scrolling Sun, the day-to-night time-lapse, the full-day composite and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
     <ol>
@@ -5745,6 +5806,31 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function on() { if (!tick) { tick = true; requestAnimationFrame(calc); } }
     keys.concat([N - 1]).forEach(load); var q = 0; (function more() { for (var c = 0; c < 6 && q < N; q++) { if (!ims[q]) { load(q); c++; } } if (q < N) setTimeout(more, 120); })();
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); calc(); }
+  /* Everyone looked up: vertical scroll drives the strip sideways. The time at the middle of the screen sets the clock, the little Sun and the color of the sky. */
+  function eclCrowd(sec) { var pin = sec.querySelector(".cw-pin"), view = sec.querySelector(".cw-view"), track = sec.querySelector(".cw-track"), cards = Array.prototype.slice.call(sec.querySelectorAll(".cw")), cv = sec.querySelector(".cw-hud canvas"), cx = cv.getContext("2d"), clk = sec.querySelector(".cw-clock"), hud = sec.querySelector(".cw-hud"),
+      C1 = 11 * 3600 + 46 * 60 + 5, C2 = 13 * 3600 + 13 * 60 + 19, C3 = C2 + 139, C4 = 14 * 3600 + 41 * 60 + 27, TM = (C2 + C3) / 2, dist = 0, live = !reduce, tick = false, last = "";
+    var DAY = [52, 78, 104], NIGHT = [3, 5, 10];
+    function light(t) { if (t >= C2 && t <= C3) return 0; if (t <= C1 || t >= C4) return 1; var c = 1 - Math.abs(t - TM) / (t < TM ? TM - C1 : C4 - TM); return 1 - Math.pow(Math.max(0, c), 7) * .92; }
+    function sky(L) { return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(NIGHT[i] + (DAY[i] - NIGHT[i]) * L); }).join(",") + ")"; }
+    function fmt(t) { var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " a.m." : " p.m."); }
+    function sun(t, col) { var W = cv.width, R = W * .3, c = W / 2, tot = t >= C2 && t <= C3, ox = Math.max(-2.3, Math.min(2.3, (t - TM) / (TM - C1) * 2)) * R; cx.clearRect(0, 0, W, W);
+      if (tot) { var g = cx.createRadialGradient(c, c, R * .9, c, c, R * 1.9); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.35, "rgba(220,230,255,.35)"); g.addColorStop(1, "rgba(220,230,255,0)"); cx.fillStyle = g; cx.beginPath(); cx.arc(c, c, R * 1.9, 0, 6.3); cx.fill(); }
+      else { cx.fillStyle = "#f6d37a"; cx.beginPath(); cx.arc(c, c, R, 0, 6.3); cx.fill(); }
+      cx.fillStyle = tot ? "#000" : col; cx.beginPath(); cx.arc(c + ox, c, R * 1.03, 0, 6.3); cx.fill(); }
+    function layout() { if (!live) return; sec.style.height = ""; var vw = view.clientWidth; dist = Math.max(0, track.scrollWidth - vw); sec.style.height = (pin.offsetHeight + dist) + "px"; }
+    function frame() { tick = false; if (!sec.isConnected) { removeEventListener("scroll", on); removeEventListener("resize", rs); return; }
+      var vw = view.clientWidth, off;
+      if (live) { var r = sec.getBoundingClientRect(), p = dist ? Math.max(0, Math.min(1, -r.top / dist)) : 0; off = p * dist; track.style.transform = "translate3d(" + (-off).toFixed(1) + "px,0,0)"; sec.classList.toggle("go", p > .03); hud.style.setProperty("--p", p.toFixed(3)); }
+      else { off = view.scrollLeft; hud.style.setProperty("--p", (view.scrollWidth > vw ? off / (view.scrollWidth - vw) : 0).toFixed(3)); }
+      var mid = off + vw * .5, t = +cards[0].getAttribute("data-t"), k;
+      for (k = 0; k < cards.length; k++) { var cc = cards[k].offsetLeft + cards[k].offsetWidth / 2, tk = +cards[k].getAttribute("data-t"); if (cc >= mid) { if (k > 0) { var pc = cards[k - 1].offsetLeft + cards[k - 1].offsetWidth / 2, pt = +cards[k - 1].getAttribute("data-t"); t = pt + (tk - pt) * Math.max(0, Math.min(1, (mid - pc) / (cc - pc))); } else t = tk; break; } t = tk; }
+      if (live) cards.forEach(function (cd) { var d = Math.abs(cd.offsetLeft + cd.offsetWidth / 2 - mid) / vw; cd.style.setProperty("--s", (1 - .07 * Math.min(1, d)).toFixed(3)); cd.style.setProperty("--o", (1 - .35 * Math.min(1, Math.max(0, d - .15))).toFixed(3)); });
+      var col = sky(light(t)); pin.style.setProperty("--sky", col); var lab = fmt(t); if (lab !== last) { clk.textContent = lab; last = lab; } sun(t, col); }
+    function on() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
+    function rs() { layout(); on(); }
+    if (live) sec.classList.add("live"); else view.addEventListener("scroll", on, { passive: true });
+    Array.prototype.forEach.call(track.querySelectorAll("img"), function (im) { im.loading = "eager"; if (!im.complete) im.addEventListener("load", rs); });
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", rs); layout(); frame(); }
   /* Eclipse story: things arrive as they come into view. Photos open from a circle, the way the Sun comes back from behind the Moon; chapter rules draw across; the big numbers count up. */
   function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root.classList.add("ecl-rv");
     var els = root.querySelectorAll(".ecl-ch figure, .ecl-chh, .ecl-prose, .ecl-tiles > div, .ecl-summary > div, .ecl-vbar, .ecl-plot");
@@ -5876,7 +5962,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) eclScroll(ecs); var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); if (ecs) eclReveal(storyBody);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) eclScroll(ecs); var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); if (ecs) eclReveal(storyBody); var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
