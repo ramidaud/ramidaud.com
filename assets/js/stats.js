@@ -21,7 +21,8 @@
     /* Home sheets live in the hash (#practice); count each as its own page, like /sheet/practice. */
     path: function (p) {
       var h = location.hash.replace(/^#/, "").split("/")[0];
-      return (location.pathname === "/" || /\/index\.html$/.test(location.pathname)) && h ? "/sheet/" + h : p;
+      /* window.RD_HOME: the home page, even while its address bar shows an open story's share address (work/eclipse-2017/#story-eclipse) */
+      return (window.RD_HOME || location.pathname === "/" || /\/index\.html$/.test(location.pathname)) && h ? "/sheet/" + h : p;
     }
   };
   var RD = window.RD || (window.RD = {});
