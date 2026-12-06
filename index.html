@@ -832,8 +832,10 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 /* full-bleed chapters */
 #story[data-e="eclipse"] .fb{position: relative; background: #000;}
 #story[data-e="eclipse"] .fb-media{position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000;}
-#story[data-e="eclipse"] .fb-media > img, #story[data-e="eclipse"] .fb-media > video{display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--k, 1.06)); will-change: transform;}
-#story[data-e="eclipse"] .fb.contain .fb-media > img, #story[data-e="eclipse"] .fb.contain .fb-media > video{object-fit: contain; padding: 110px 0 24px; box-sizing: border-box;}
+#story[data-e="eclipse"] .fb{--chrome: 110px;}
+#story[data-e="eclipse"] .fb-media > img, #story[data-e="eclipse"] .fb-media > video{position: absolute; left: 0; right: 0; top: var(--chrome); bottom: 0; display: block; width: 100%; height: calc(100% - var(--chrome)); object-fit: cover; transform: scale(var(--k, 1.06)); transform-origin: 50% 0; will-change: transform;}
+#story[data-e="eclipse"] .fb.contain .fb-media > img, #story[data-e="eclipse"] .fb.contain .fb-media > video{object-fit: contain; padding: 0 0 24px; box-sizing: border-box; transform-origin: 50% 50%;}
+#story[data-e="eclipse"] section[aria-labelledby="ch-jc"] .fb-media > video{object-position: 50% 0;}
 #story[data-e="eclipse"] .fb-media::after{content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .5), transparent 40%); pointer-events: none;}
 #story[data-e="eclipse"] .fb-cards{position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; padding: 88vh var(--P) 36vh; padding: 88svh var(--P) 36svh; display: flex; flex-direction: column; align-items: flex-start; gap: 42vh; gap: 42svh;}
 #story[data-e="eclipse"] .fb-card{width: min(100%, 470px); box-sizing: border-box; margin: 0; padding: clamp(22px, 2.4vw, 34px); background: rgba(12, 12, 14, .74); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .1); border-radius: 20px; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); color: #e6e0cf;}
@@ -850,6 +852,14 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .fb-badge{display: inline-block; margin-top: 18px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(224, 184, 90, .6); color: var(--gold); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;}
 #story[data-e="eclipse"] .fb-badge:hover{background: rgba(224, 184, 90, .12); color: #fff;}
 #story[data-e="eclipse"] .fb-ring .fb-media > img{object-position: 58% 50%;}
+#story[data-e="eclipse"] .big-pair{display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin-top: clamp(48px, 6vw, 96px);}
+#story[data-e="eclipse"] .big-pair .big-prose{margin: 0;}
+#story[data-e="eclipse"] .big-shot{margin: 0; transform: rotate(-1.6deg); transform-origin: 50% 50%;}
+#story[data-e="eclipse"] .big-shot img{display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 40px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .06);}
+#story[data-e="eclipse"] .big-shot figcaption{margin-top: 14px; font: 500 11px/1.55 var(--mono); letter-spacing: .06em; color: #a3a7ae; transform: rotate(1.6deg);}
+#story[data-e="eclipse"] .fb-jc .fb-media > img{object-position: 30% 28%;}
+@media (max-width: 760px){#story[data-e="eclipse"] .big-pair{grid-template-columns: 1fr;} #story[data-e="eclipse"] .big-shot{transform: rotate(-1deg);} #story[data-e="eclipse"] .fb-team .fb-media > img{object-fit: contain;} #story[data-e="eclipse"] section[aria-labelledby="ch-jc"] .fb-media > video{object-position: 18% 0;}}
+@media (prefers-reduced-motion: no-preference){#story[data-e="eclipse"] .ecl-rv .big-shot{opacity: 0; transform: translateY(50px) rotate(-4deg) scale(.96); transition: opacity 1s ease, transform 1.4s cubic-bezier(.16, .8, .2, 1);} #story[data-e="eclipse"] .ecl-rv .big-shot.in{opacity: 1; transform: rotate(-1.6deg);}}
 /* the record, set as type */
 #story[data-e="eclipse"] .ecl-rec2{background: #000; padding: clamp(110px, 13vw, 200px) var(--P) 0;}
 #story[data-e="eclipse"] .rec-h{margin: 0 0 clamp(28px, 4vw, 56px); font: 400 clamp(52px, 7.4vw, 120px)/.92 var(--serif); letter-spacing: -.025em; color: #fff;}
@@ -869,7 +879,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .fb-cards{padding-left: var(--s3); padding-right: var(--s3); gap: 36svh;}
 #story[data-e="eclipse"] .fb-card, #story[data-e="eclipse"] .fb-card.r{align-self: stretch; width: auto;}
 #story[data-e="eclipse"] .fb-inset.fb-tall{align-self: flex-end; width: 62%;}
-#story[data-e="eclipse"] .fb.contain .fb-media > img, #story[data-e="eclipse"] .fb.contain .fb-media > video{padding-top: 104px;}
+#story[data-e="eclipse"] .fb{--chrome: 104px;}
 }
 @media (max-width: 900px){
 #story[data-e="eclipse"] .night.ecl-scrolly{display: block; --top: 104px;}
@@ -4837,7 +4847,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
-          <div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I gave Claude the capture data for all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> and asked what was in there. It sorted the frames by camera and lens, found the Sun in each telescope frame, re-centered it and assembled the sequences on this page. I set the holds on totality and the diamond ring, and I decided what was good enough to show.</p></div>
+          <div class="big-pair"><figure class="big-shot"><img src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I gave Claude the capture data for all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> and asked what was in there. It sorted the frames by camera and lens, found the Sun in each telescope frame, re-centered it and assembled the sequences on this page. I set the holds on totality and the diamond ring, and I decided what was good enough to show.</p></div></div>
           <dl class="big-stats">
             <div><dt>Made between second and third contact</dt><dd data-count="213">213</dd></div>
             <div><dt>Fastest telescope frame</dt><dd>1/4,000<small> s</small></dd></div>
@@ -4875,11 +4885,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </div>
         </section>
 
+        <section class="fb fb-jc" aria-labelledby="ch-arrive">
+          <div class="fb-media"><img src="assets/eclipse/more/capitol-trailer.jpg" width="1500" height="2000" loading="lazy" alt="The Missouri State Capitol in low golden light, beside the side of a NASA trailer lettered NASA Glenn Research Center, Journey to Tomorrow."></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">Jefferson City, Missouri</p><h2 id="ch-arrive">On the Capitol grounds</h2><p>NASA Glenn’s Journey to Tomorrow trailer, parked beside the Missouri State Capitol.</p></div>
+            <figure class="fb-card fb-inset r fb-tall"><img src="assets/eclipse/more/load-in.jpg" width="1050" height="1400" loading="lazy" alt="Two men push a cart stacked high with equipment cases across a crosswalk, with portable toilets and trees behind them."><figcaption>Load-in: Bryan and Jim, and a very full cart.</figcaption></figure>
+            <figure class="fb-card fb-inset fb-tall"><img src="assets/eclipse/more/tv-truck.jpg" width="1050" height="1400" loading="lazy" alt="Seen from behind, a man in headphones works at a rack of monitors and switchers; the screens show camera feeds of the Capitol stage and a map with the path of totality."><figcaption>Inside Glenn’s TV truck, where the live feed ran: camera feeds of the stage and the path of totality on the map.</figcaption></figure>
+            <figure class="fb-card fb-inset r fb-tall"><img src="assets/eclipse/more/sun-on-palm.jpg" width="900" height="1200" loading="lazy" alt="A bright orange disk of sunlight projected from an eyepiece onto an open palm."><figcaption>The Sun, projected through an eyepiece onto a palm.</figcaption></figure>
+          </div>
+        </section>
+
         <section class="fb fb-video" aria-labelledby="ch-jc">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
             <figure class="fb-card fb-inset r fb-tall"><img src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 4 · Me at the mount, hand controller in hand.</figcaption></figure>
+            <figure class="fb-card fb-inset fb-tall"><img src="assets/eclipse/more/window-camera.jpg" width="1050" height="1400" loading="lazy" alt="A camera on a tripod in an open office window, looking down on the Capitol lawn, a red brick building, tents and a crowd."><figcaption>A camera set up in an office window above the lawn.</figcaption></figure>
           </div>
         </section>
 
@@ -4905,6 +4926,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <figure class="cw" data-t="47737" style="--ar:1.318"><img src="assets/eclipse/crowd/05692.jpg" width="1400" height="1062" loading="lazy" alt="On the NASA stage by the Missouri State Capitol, people look up through eclipse glasses as daylight returns."><figcaption><span class="tm">1:15 p.m.</span>The light comes back.<span class="id">GRC-2017-C-05692</span></figcaption></figure>
               <figure class="cw" data-t="50104" style="--ar:1.501"><img src="assets/eclipse/crowd/05704.jpg" width="1400" height="933" loading="lazy" alt="A man on a sidewalk points to a homemade wooden solar viewer as people gather around."><figcaption><span class="tm">1:55 p.m.</span>After: a homemade viewer.<span class="id">GRC-2017-C-05704</span></figcaption></figure>
               <figure class="cw" data-t="50193" style="--ar:1.501"><img src="assets/eclipse/crowd/05705.jpg" width="1400" height="933" loading="lazy" alt="A small telescope projects the crescent Sun onto a white card while people watch."><figcaption><span class="tm">1:56 p.m.</span>After: the crescent, projected.<span class="id">GRC-2017-C-05705</span></figcaption></figure>
+              <figure class="cw" data-t="50400" style="--ar:0.750"><img src="assets/eclipse/more/mooned-in.jpg" width="825" height="1100" loading="lazy" alt="An orange T-shirt printed with a drawing of the Capitol dome and the words I got mooned in, Jefferson City, MO, 08-21-17."><figcaption><span class="tm">Souvenir</span>The shirt from the day.</figcaption></figure>
             </div></div>
             <p class="cw-hint" aria-hidden="true">Keep scrolling. The sky goes dark with the eclipse.</p>
           </div>
@@ -4925,6 +4947,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </div>
         </section>
 
+        <section class="fb fb-team" aria-labelledby="ch-team">
+          <div class="fb-media"><img src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">2018 · GRC-2018-C-08700</p><h2 id="ch-team">The team</h2><p>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</p></div>
+          </div>
+        </section>
+
         <section class="ecl-rec2" aria-labelledby="sum-h">
           <p class="big-k">For the record</p>
           <h2 id="sum-h" class="rec-h">Mission summary</h2>
@@ -4941,7 +4970,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </section>
 
 <div class="col">
-<p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. The crowd photos ran with NASA numbers, shown under each one; credit NASA/Rami Daud. <span class="ai">The scrolling Sun, the day-to-night time-lapse, the full-day composite and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
+<p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. The crowd photos ran with NASA numbers, shown under each one; credit NASA/Rami Daud. The team photo ran as GRC-2018-C-08700. <span class="ai">The scrolling Sun, the day-to-night time-lapse, the full-day composite and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
     <ol>
@@ -5901,7 +5930,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("scroll", on, { passive: true }); frame(); }
   /* Eclipse story: things arrive as they come into view. Photos open from a circle, the way the Sun comes back from behind the Moon; chapter rules draw across; the big numbers count up. */
   function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root.classList.add("ecl-rv");
-    var els = root.querySelectorAll(".ecl-ch figure, .ecl-chh, .ecl-prose, .ecl-tiles > div, .ecl-summary > div, .ecl-vbar, .ecl-plot, .fb-card, .big-h, .big-prose, .big-stats > div, .rec-h");
+    var els = root.querySelectorAll(".ecl-ch figure, .ecl-chh, .ecl-prose, .ecl-tiles > div, .ecl-summary > div, .ecl-vbar, .ecl-plot, .fb-card, .big-h, .big-prose, .big-stats > div, .rec-h, .big-shot");
     Array.prototype.forEach.call(root.querySelectorAll(".ecl-row, .ecl-tiles, .ecl-summary, .big-stats"), function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--d", (i * 110) + "ms"); }); });
     function count(dd) { var txt = dd.textContent, m = /^[\d,]+$/.exec(txt.trim()); if (!m || reduce) return; var n = +txt.replace(/,/g, ""), t0 = performance.now(); (function st(now) { var u = Math.min(1, (now - t0) / 1400), v = Math.round(n * (1 - Math.pow(1 - u, 3))); dd.textContent = v.toLocaleString("en-US"); if (u < 1) requestAnimationFrame(st); })(t0); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var t = e.target; t.classList.add("in"); io.unobserve(t); Array.prototype.forEach.call(t.querySelectorAll("[data-count]"), count); if (t.classList.contains("ecl-plot") && t._sweep) t._sweep(); }); }, { rootMargin: "0px 0px -12% 0px", threshold: .08 });
