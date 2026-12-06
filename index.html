@@ -779,6 +779,12 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .rig-map .mp-l{text-anchor: middle;}
 #story[data-e="eclipse"] .rig-map .rig-pin circle{stroke-width: .9;} #story[data-e="eclipse"] .rig-map .rig-pin text{font-size: 7px;}
 #story[data-e="eclipse"] .ecl-yt{background: #000; color: #efebe2; padding: clamp(90px, 11vw, 170px) var(--P) clamp(60px, 8vw, 120px);}
+#story[data-e="eclipse"] .yt-lede{max-width: 40em; margin: 0 0 clamp(28px, 3vw, 44px); font-family: var(--read, inherit); font-size: clamp(18px, 1.45vw, 20px); line-height: 1.62; color: #d9d4c6;}
+#story[data-e="eclipse"] .yt-ch{list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;}
+#story[data-e="eclipse"] .yt-ch button{appearance: none; min-height: 44px; padding: 8px 14px; border: 1px solid #3a3a3d; border-radius: 999px; background: none; color: #d9d4c6; font: 400 14px/1.2 var(--body); cursor: pointer; display: inline-flex; gap: 8px; align-items: center;}
+#story[data-e="eclipse"] .yt-ch button b{font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--gold);}
+#story[data-e="eclipse"] .yt-ch button:hover, #story[data-e="eclipse"] .yt-ch button[aria-pressed="true"]{border-color: var(--gold); color: #fff;}
+#story[data-e="eclipse"] .yt-ch button:focus-visible{outline: 2px solid var(--gold); outline-offset: 2px;}
 #story[data-e="eclipse"] .yt-fig{margin: 0;}
 #story[data-e="eclipse"] .yt-play{all: unset; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; border-radius: 6px; overflow: hidden; cursor: pointer;}
 #story[data-e="eclipse"] .yt-play img{display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease, ease);}
@@ -5011,7 +5017,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="wx-fc">
             <figure><img src="assets/eclipse/phone/radar.jpg" width="1242" height="1590" loading="lazy" alt="A phone radar map with green and red storm cells around Jefferson City, Missouri."><figcaption>Sunday, 10:20 a.m.</figcaption></figure>
             <figure><img src="assets/eclipse/phone/forecast.jpg" width="900" height="1600" loading="lazy" alt="The Smithsonian eclipse app for Jefferson City: total eclipse visible, 2 minutes 29.4 seconds, and today’s forecast, showers and thunderstorms likely."><figcaption>The eclipse app’s forecast</figcaption></figure>
-            <p>The day before, my phone showed storms around Jefferson City, and my eclipse app was calling for showers and thunderstorms. Monday came up clear.</p>
+            <p>The day before, my phone showed storms around Jefferson City, and my eclipse app was calling for showers and thunderstorms. Monday came up mostly clear.<span class="sn">On the broadcast, the host said showers and thunderstorms had been sitting off to the west all morning, with high clouds streaming in. They broke up in time, and the corona showed through thin cloud.</span></p>
           </div>
           <div class="wx-grid" data-t="660,86,665,87,670,87,675,87,680,87,685,88,690,88,695,88,700,88,705,88,710,88,715,88,720,88,725,89,730,88,735,88,740,88,745,88,750,88,755,89,760,89,765,89,770,89,771,88,772,88,773,88,774,88,775,88,776,88,777,88,778,88,779,88,780,88,781,87,782,88,783,88,784,88,785,88,786,88,787,88,788,88,789,87,790,87,791,87,792,86,793,87,794,86,795,87,796,86,797,86,798,86,799,86,800,86,801,87,802,87,803,86,804,86,805,86,806,86,807,86,808,86,809,86,810,86,811,87,812,86,813,86,814,87,815,86,816,86,817,86,818,86,819,86,820,87,821,87,822,87,823,87,824,87,825,87,826,87,827,88,828,88,829,88,830,88,835,88,840,89,845,89,850,89,855,89,860,89,865,89,870,89,875,90,880,90,885,90,890,90,895,90,900,90,905,90,910,90,915,90,920,91,925,91">
             <figure class="wx-fig wx-ground">
@@ -5025,7 +5031,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <p class="wx-k">On the Sun · north up, as seen from Missouri</p>
               <div class="wx-sun"><canvas width="760" height="760" role="img" aria-label="The Sun’s disk with two sunspot groups: region 2671, about 20 spots just above the center, and region 2672 at the left edge. The Moon crosses from upper right to lower left and covers region 2671 at totality."></canvas><p class="wx-read" aria-live="off"><span data-wx-time>1:00 p.m.</span><span data-wx-cov>90% covered</span></p></div>
               <figcaption class="fig-cap">Fig. 3 · The Moon’s path across the Sun that afternoon, with the day’s sunspot regions. Drawn from NOAA region positions, not a photograph. Drag across the Sun to move the Moon.</figcaption>
-              <div class="wx-prose"><p>The Moon slid right over a sunspot group. Region 2671, about 20 spots near the middle of the disk, is the cluster of dark specks in the partial-phase frames. A second group, 2672, was just turning into view on the east edge. Space weather was mild: a few small C-class flares and a fast stretch of solar wind, with the Sun easing toward the quiet end of its 11-year cycle.</p></div>
+              <div class="wx-prose"><p>The Moon slid right over a sunspot group. Region 2671, about 20 spots near the middle of the disk, is the cluster of dark specks in the partial-phase frames. A second group, 2672, was just turning into view on the east edge. Space weather was mild: a few small C-class flares and a fast stretch of solar wind, with the Sun easing toward the quiet end of its 11-year cycle.<span class="sn">On our broadcast, Dr. Tamitha Skov said several solar storms had launched from the Sun’s left side, changing the corona from what forecasters predicted, and that ham radio operators across Missouri were making contacts they normally couldn’t.</span></p></div>
             </figure>
           </div>
           <dl class="wx-stats">
@@ -5191,11 +5197,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </section>
 
         <section class="ecl-yt" aria-labelledby="ch-yt">
-          <p class="big-k">NASA Glenn Research Center · YouTube</p>
-          <h2 id="ch-yt" class="kit-h" data-snow="Through the eyes of NASA">Through the eyes of NASA</h2>
+          <p class="big-k">About 1:10 to 1:16 p.m. · NASA TV, live</p>
+          <h2 id="ch-yt" class="kit-h" data-snow="Live from our stage">Live from our stage</h2>
+          <p class="yt-lede">Meteorologist Eric Aldrich of the University of Missouri hosted the Jefferson City segment of NASA TV’s coast-to-coast coverage, with Dr. Janet Kavandi, NASA Glenn’s center director and a Missouri native, and Dr. Tamitha Skov, a space weather scientist at The Aerospace Corporation. They talked space weather and astronaut safety, then counted down into totality on the stage I was photographing.</p>
           <figure class="yt-fig">
             <button type="button" class="yt-play" data-id="nqeb_Nzrupk" aria-label="Play Solar Eclipse: Through the Eyes of NASA, from NASA Glenn Research Center on YouTube"><img src="https://i.ytimg.com/vi/nqeb_Nzrupk/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt=""><span class="yt-btn" aria-hidden="true"></span></button>
-            <figcaption class="fig-cap">Solar Eclipse: Through the Eyes of NASA, from NASA Glenn Research Center. Plays from YouTube. <a href="https://www.youtube.com/watch?v=nqeb_Nzrupk" target="_blank" rel="noopener">Watch on YouTube<span class="sr"> (opens in a new window)</span></a></figcaption>
+            <ol class="yt-ch" aria-label="Jump to a moment"><li><button type="button" data-t="0"><b>0:00</b>The festival</button></li><li><button type="button" data-t="40"><b>0:40</b>Astronauts and the Sun</button></li><li><button type="button" data-t="116"><b>1:56</b>Space weather</button></li><li><button type="button" data-t="161"><b>2:41</b>Into totality</button></li><li><button type="button" data-t="215"><b>3:35</b>“I’m starting to hear the crickets”</button></li><li><button type="button" data-t="331"><b>5:31</b>Third contact</button></li></ol>
+            <figcaption class="fig-cap">Solar Eclipse: Through the Eyes of NASA. Video: NASA Glenn Research Center. Plays from YouTube. <a href="https://www.youtube.com/watch?v=nqeb_Nzrupk" target="_blank" rel="noopener">Watch on YouTube<span class="sr"> (opens in a new window)</span></a></figcaption>
           </figure>
         </section>
 
@@ -6268,7 +6276,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("pointermove", function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; ol.classList.add("drag"); } ol.scrollLeft = s0 - dx; });
     addEventListener("pointerup", function () { if (!down) return; down = false; ol.classList.remove("drag"); });
     ol.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true); }
-  function eclYt(b) { b.addEventListener("click", function () { var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-id") + "?autoplay=1&rel=0"; f.title = "Solar Eclipse: Through the Eyes of NASA"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.replaceWith(f); }); }
+  function eclYt(b) { var fig = b.closest(".yt-fig"), box = b, f = null;
+    function play(t) { var src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-id") + "?autoplay=1&rel=0&start=" + (t || 0); if (!f) { f = document.createElement("iframe"); f.title = "Solar Eclipse: Through the Eyes of NASA"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.src = src; box.replaceWith(f); } else f.src = src; }
+    b.addEventListener("click", function () { play(0); });
+    Array.prototype.forEach.call(fig.querySelectorAll(".yt-ch button"), function (c) { c.addEventListener("click", function () { Array.prototype.forEach.call(fig.querySelectorAll(".yt-ch button"), function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); }); play(+c.getAttribute("data-t")); }); }); }
   function eclData(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), tip = fig.querySelector(".ecl-tip"), box = fig.querySelector(".ecl-plot"), seg = fig.querySelectorAll(".ecl-seg button"), D = null, pts = [], hot = null,
       rows = [["A", "Telescope · the Sun"], ["B", "Red filter · the Sun"], ["C", "15mm · sky and crowd"], ["D", "17mm · day to night"], ["E", "Handheld"]],
       V = [[-292 * 60, 66 * 60], [-75, 225]], sweep = reduce ? 1 : 0, p = 0, goal = 0, anim = 0, T2 = 0, T3 = 140, L0 = -400, L1 = 0, W = 0, H = 0, rh = 0, top = 30, mono = (getComputedStyle(fig).getPropertyValue("--mono") || "monospace").trim(),
