@@ -710,6 +710,49 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ecl-flight{list-style: none; margin: 0; padding: 0; counter-reset: f;}
 #story[data-e="eclipse"] .ecl-flight li{counter-increment: f; display: grid; grid-template-columns: 2.4em 1fr; padding: 12px 0; border-top: 1px solid #2c2c30;}
 #story[data-e="eclipse"] .ecl-flight li::before{content: counter(f, decimal-leading-zero); font: 500 11px/2.4 var(--mono); letter-spacing: .1em; color: var(--gold);}
+/* the weather, both kinds */
+#story[data-e="eclipse"] .ecl-wx{background: #000; color: #efebe2; padding: clamp(80px, 10vw, 160px) var(--P) clamp(80px, 10vw, 150px);}
+#story[data-e="eclipse"] .wx-h{margin: 0 0 clamp(40px, 6vw, 88px); max-width: 17ch; font: 400 clamp(40px, 6vw, 92px)/1 var(--serif); letter-spacing: -.025em; color: #fff; text-wrap: balance;}
+#story[data-e="eclipse"] .wx-grid{display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: start;}
+#story[data-e="eclipse"] .wx-fig{margin: 0; min-width: 0;}
+#story[data-e="eclipse"] .wx-k{margin: 0 0 18px; padding-top: 14px; border-top: 1px solid #2c2c30; font: 500 10.5px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold);}
+#story[data-e="eclipse"] .wx-temps{display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 28px); margin: 0 0 clamp(18px, 2.4vw, 30px);}
+#story[data-e="eclipse"] .wx-temps > div:not(.wx-arrow){display: grid; gap: 8px;}
+#story[data-e="eclipse"] .wx-n{font: 400 clamp(72px, 9vw, 150px)/.82 var(--serif); letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums;}
+#story[data-e="eclipse"] .wx-temps > div:last-child .wx-n{color: var(--gold);}
+#story[data-e="eclipse"] .wx-l{font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="eclipse"] .wx-arrow{flex: 0 1 120px; height: 1px; margin-bottom: 40px; background: linear-gradient(90deg, #fff, var(--gold)); position: relative;}
+#story[data-e="eclipse"] .wx-arrow::after{content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--gold); border-right: 0;}
+#story[data-e="eclipse"] .wx-plot{position: relative; touch-action: pan-y;}
+#story[data-e="eclipse"] .wx-plot canvas{display: block; width: 100%; height: clamp(280px, 26vw, 380px); cursor: crosshair;}
+#story[data-e="eclipse"] .wx-sun{position: relative;}
+#story[data-e="eclipse"] .wx-sun canvas{display: block; cursor: ew-resize; touch-action: pan-y; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto;}
+#story[data-e="eclipse"] .wx-read{display: flex; justify-content: center; gap: 18px; margin: 6px 0 0; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae; font-variant-numeric: tabular-nums;}
+#story[data-e="eclipse"] .wx-read span:first-child{color: var(--gold);}
+#story[data-e="eclipse"] .wx-fig .fig-cap{margin-top: 14px; color: #a3a7ae;}
+#story[data-e="eclipse"] .wx-prose{margin-top: clamp(22px, 3vw, 36px); max-width: 36em; color: #d9d4c6;}
+#story[data-e="eclipse"] .wx-prose p{margin: 0; font-family: var(--read, inherit); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.62;}
+#story[data-e="eclipse"] .wx-stats{display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(56px, 7vw, 110px) 0 0; border-top: 1px solid #2c2c30;}
+#story[data-e="eclipse"] .wx-stats div{padding: 18px clamp(10px, 1.6vw, 26px) 0; border-left: 1px solid #2c2c30;}
+#story[data-e="eclipse"] .wx-stats div:first-child{padding-left: 0; border-left: 0;}
+#story[data-e="eclipse"] .wx-stats dt{font: 500 10.5px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="eclipse"] .wx-stats dd{margin: 12px 0 0; font: 400 clamp(48px, 6vw, 96px)/.9 var(--serif); letter-spacing: -.03em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums;}
+#story[data-e="eclipse"] .wx-stats small{font-size: .3em; letter-spacing: 0; margin-left: 4px; color: #a3a7ae;}
+#story[data-e="eclipse"] .wx-table{margin-top: clamp(36px, 4vw, 56px);}
+#story[data-e="eclipse"] .ecl-wx .wx-fig, #story[data-e="eclipse"] .ecl-wx .wx-stats > div{opacity: 0; transform: translateY(36px); transition: opacity .9s ease var(--d, 0ms), transform 1.1s cubic-bezier(.16, .8, .2, 1) var(--d, 0ms);}
+#story[data-e="eclipse"] .ecl-wx.in .wx-fig, #story[data-e="eclipse"] .ecl-wx.in .wx-stats > div{opacity: 1; transform: none;}
+#story[data-e="eclipse"] .ecl-wx .wx-space{--d: 180ms;} #story[data-e="eclipse"] .ecl-wx .wx-stats > div:nth-child(2){--d: 90ms;} #story[data-e="eclipse"] .ecl-wx .wx-stats > div:nth-child(3){--d: 180ms;} #story[data-e="eclipse"] .ecl-wx .wx-stats > div:nth-child(4){--d: 270ms;}
+@media (max-width: 900px){#story[data-e="eclipse"] .wx-grid{grid-template-columns: 1fr;} #story[data-e="eclipse"] .wx-stats{grid-template-columns: 1fr 1fr;} #story[data-e="eclipse"] .wx-stats div:nth-child(3){padding-left: 0; border-left: 0;} #story[data-e="eclipse"] .wx-stats div:nth-child(n+3){margin-top: 24px; border-top: 1px solid #2c2c30;} #story[data-e="eclipse"] .wx-arrow{margin-bottom: 30px;}}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-wx .wx-fig, #story[data-e="eclipse"] .ecl-wx .wx-stats > div{opacity: 1; transform: none; transition: none;}}
+/* Outcome: the page turns to paper and the Sun prints as a negative */
+#story[data-e="eclipse"] .night.ecl-scrolly{transition: background-color .7s ease, color .7s ease;}
+#story[data-e="eclipse"] .ecl-stage{transition: filter .7s ease;}
+#story[data-e="eclipse"] .ecl-step h2, #story[data-e="eclipse"] .ecl-step .ecl-lede, #story[data-e="eclipse"] .ecl-step .ecl-big{transition: color .7s ease;}
+#story[data-e="eclipse"] .night.ecl-scrolly.ecl-paper{background: #fff; color: #1b1b1d;}
+#story[data-e="eclipse"] .ecl-paper .ecl-step h2{color: #0b0b0c;}
+#story[data-e="eclipse"] .ecl-paper .ecl-flight li{border-top-color: #dcd8cf;}
+#story[data-e="eclipse"] .ecl-paper .ecl-stage{filter: invert(1) hue-rotate(180deg);}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .night.ecl-scrolly, #story[data-e="eclipse"] .ecl-stage, #story[data-e="eclipse"] .ecl-step h2{transition: none;}}
 /* chapters: a gold timestamp, a serif title, then the pictures */
 #story[data-e="eclipse"] .night.ecl-ch{margin-top: 0; margin-bottom: 0; padding-top: clamp(64px, 9vw, 140px); padding-bottom: 0;}
 #story[data-e="eclipse"] .night.ecl-ch1{padding-top: clamp(40px, 6vw, 96px);}
@@ -4833,7 +4876,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <div class="ecl-step ecl-tot" data-f="54">
               <p class="ecl-big">It was pure chaos, and I wouldn’t have had it any other way. It was my first total solar eclipse.</p>
             </div>
-            <div class="ecl-step" data-f="69">
+            <div class="ecl-step" data-f="69" data-paper>
               <h2>Outcome</h2>
               <p>The next morning NASA ran the photograph as Image of the Day, <a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">“A Celestial Diamond Ring: Nature’s Gift to Humanity.”<span class="sr"> (opens in a new window)</span></a><span class="sn">The diamond ring is the last bead of sunlight slipping through a valley on the Moon’s edge, with the corona as the band.</span> It is in NASA’s official <a href="https://svs.gsfc.nasa.gov/12704/" target="_blank" rel="noopener">2017 eclipse imagery gallery<span class="sr"> (opens in a new window)</span></a> alongside work by NASA photographers including Bill Ingalls, Joel Kowsky and Aubrey Gemignani, and the University of Chicago used it years later to open <a href="https://artshumanities.uchicago.edu/what-eclipses-have-meant-people-across-ages" target="_blank" rel="noopener">a story on what eclipses have meant to people<span class="sr"> (opens in a new window)</span></a>. NASA recognized the public and education engagement team behind the broadcast with a 2018 Honor Award for Group Achievement.</p>
             </div>
@@ -4870,10 +4913,47 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </figure>
         </div>
 
+        <section class="ecl-wx" aria-labelledby="ch-wx">
+          <p class="big-k">The weather, both kinds</p>
+          <h2 id="ch-wx" class="wx-h" data-snow="The weather, both kinds">On the ground it lost three degrees. On the Sun it was a quiet Monday.</h2>
+          <div class="wx-grid" data-t="660,86,665,87,670,87,675,87,680,87,685,88,690,88,695,88,700,88,705,88,710,88,715,88,720,88,725,89,730,88,735,88,740,88,745,88,750,88,755,89,760,89,765,89,770,89,771,88,772,88,773,88,774,88,775,88,776,88,777,88,778,88,779,88,780,88,781,87,782,88,783,88,784,88,785,88,786,88,787,88,788,88,789,87,790,87,791,87,792,86,793,87,794,86,795,87,796,86,797,86,798,86,799,86,800,86,801,87,802,87,803,86,804,86,805,86,806,86,807,86,808,86,809,86,810,86,811,87,812,86,813,86,814,87,815,86,816,86,817,86,818,86,819,86,820,87,821,87,822,87,823,87,824,87,825,87,826,87,827,88,828,88,829,88,830,88,835,88,840,89,845,89,850,89,855,89,860,89,865,89,870,89,875,90,880,90,885,90,890,90,895,90,900,90,905,90,910,90,915,90,920,91,925,91">
+            <figure class="wx-fig wx-ground">
+              <p class="wx-k">On the ground · Jefferson City airport, across the river</p>
+              <div class="wx-temps"><div><span class="wx-n">89°</span><span class="wx-l">12:50 p.m.</span></div><div class="wx-arrow" aria-hidden="true"></div><div><span class="wx-n">86°</span><span class="wx-l">1:12 p.m., as the light went</span></div></div>
+              <div class="wx-plot"><canvas role="img" aria-label="Two charts on one time line from 11 a.m. to 3:25 p.m. Top: the share of the Sun left uncovered, falling from 100 percent at 11:46 a.m. to zero at totality, 1:13 p.m., and back to 100 percent at 2:41 p.m. Bottom: air temperature at Jefferson City airport, 88 to 89 degrees through midday, down to 86 from 1:12 to about 1:39 p.m., then up to 91 by 3:20. The table below has the readings."></canvas><div class="ecl-tip" hidden></div></div>
+              <figcaption class="fig-cap">Fig. 2 · Sunlight left and air temperature, minute by minute. The airport sensor reads in whole degrees. Hover or tap for a reading.</figcaption>
+              <div class="wx-prose"><p>The air was 89° at 12:50. It hit 86° just before totality and stayed there for most of half an hour, because the light took that long to come back. Stations across the region dropped 3 to 9 degrees that afternoon.<span class="sn">The National Weather Service office in Raleigh later used my diamond ring photograph in its study of how far temperatures fell under the eclipse.</span> Ours was the small end of that range.</p></div>
+            </figure>
+            <figure class="wx-fig wx-space">
+              <p class="wx-k">On the Sun · north up, as seen from Missouri</p>
+              <div class="wx-sun"><canvas width="760" height="760" role="img" aria-label="The Sun’s disk with two sunspot groups: region 2671, about 20 spots just above the center, and region 2672 at the left edge. The Moon crosses from upper right to lower left and covers region 2671 at totality."></canvas><p class="wx-read" aria-live="off"><span data-wx-time>1:00 p.m.</span><span data-wx-cov>90% covered</span></p></div>
+              <figcaption class="fig-cap">Fig. 3 · The Moon’s path across the Sun that afternoon, with the day’s sunspot regions. Drawn from NOAA region positions, not a photograph. Drag across the Sun to move the Moon.</figcaption>
+              <div class="wx-prose"><p>The Moon slid right over a sunspot group. Region 2671, about 20 spots near the middle of the disk, is the cluster of dark specks in the partial-phase frames. A second group, 2672, was just turning into view on the east edge. Space weather was mild: a few small C-class flares and a fast stretch of solar wind, with the Sun easing toward the quiet end of its 11-year cycle.</p></div>
+            </figure>
+          </div>
+          <dl class="wx-stats">
+            <div><dt>Sun’s height at totality</dt><dd>63°</dd></div>
+            <div><dt>Sunspot regions</dt><dd>2</dd></div>
+            <div><dt>Biggest flares</dt><dd>C<small>class</small></dd></div>
+            <div><dt>Solar wind</dt><dd>600<small>km/s</small></dd></div>
+          </dl>
+          <details class="ecl-table wx-table"><summary>The readings</summary>
+            <div class="ecl-tw"><table><thead><tr><th scope="col">Time</th><th scope="col">Air temperature</th><th scope="col">What was happening</th></tr></thead><tbody>
+              <tr><th scope="row">11:46 a.m.</th><td>88°F</td><td>First contact</td></tr>
+              <tr><th scope="row">12:50 p.m.</th><td>89°F</td><td>Last 89° reading before totality</td></tr>
+              <tr><th scope="row">1:12 p.m.</th><td>86°F</td><td>A minute before second contact</td></tr>
+              <tr><th scope="row">1:13 to 1:15 p.m.</th><td>86 to 87°F</td><td>Totality</td></tr>
+              <tr><th scope="row">1:39 p.m.</th><td>86°F</td><td>Last 86° reading</td></tr>
+              <tr><th scope="row">2:41 p.m.</th><td>90°F</td><td>Fourth contact</td></tr>
+            </tbody></table></div>
+            <p>Air temperature: Jefferson City Memorial Airport (KJEF) one-minute data from NOAA, through the Iowa Environmental Mesonet. Contact times for Jefferson City from Fred Espenak, EclipseWise. Sunspot regions: NOAA, via SpaceWeatherLive.</p>
+          </details>
+        </section>
+
         <section class="fb contain" aria-labelledby="fb-arc">
           <div class="fb-media"><img src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right."></div>
           <div class="fb-cards">
-            <div class="fb-card"><p class="t">Fig. 2 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
+            <div class="fb-card"><p class="t">Fig. 4 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
           </div>
         </section>
 
@@ -4881,7 +4961,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/prep-poster.jpg" width="1280" height="720" aria-label="Time-lapse through a circular fisheye lens of camera gear being laid out and packed in a studio. Silent."><source src="assets/eclipse/prep-fisheye-720.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Aug. 19, 2017 · NASA Glenn, Cleveland</p><h2 id="ch-prep">Getting ready</h2><p>Packing, as a time-lapse through a fisheye lens. Silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
-            <figure class="fb-card fb-inset r"><img src="assets/eclipse/studio-prep.jpg" width="1800" height="1350" loading="lazy" alt="A white studio with a tracking mount on a tripod, camera bodies lined up on a cabinet, equipment cases, carts and a whiteboard to-do list beside a U.S. flag."><figcaption>Fig. 3 · The studio before the trip: the tracking mount, the camera bodies, the cases and a whiteboard to-do list.</figcaption></figure>
+            <figure class="fb-card fb-inset r"><img src="assets/eclipse/studio-prep.jpg" width="1800" height="1350" loading="lazy" alt="A white studio with a tracking mount on a tripod, camera bodies lined up on a cabinet, equipment cases, carts and a whiteboard to-do list beside a U.S. flag."><figcaption>Fig. 5 · The studio before the trip: the tracking mount, the camera bodies, the cases and a whiteboard to-do list.</figcaption></figure>
           </div>
         </section>
 
@@ -4899,7 +4979,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
-            <figure class="fb-card fb-inset r fb-tall"><img src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 4 · Me at the mount, hand controller in hand.</figcaption></figure>
+            <figure class="fb-card fb-inset r fb-tall"><img src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 6 · Me at the mount, hand controller in hand.</figcaption></figure>
             <figure class="fb-card fb-inset fb-tall"><img src="assets/eclipse/more/window-camera.jpg" width="1050" height="1400" loading="lazy" alt="A camera on a tripod in an open office window, looking down on the Capitol lawn, a red brick building, tents and a crowd."><figcaption>A camera set up in an office window above the lawn.</figcaption></figure>
           </div>
         </section>
@@ -4935,15 +5015,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <section class="fb" aria-labelledby="ch-tot">
           <div class="fb-media"><img src="assets/eclipse/totality.jpg" width="2400" height="1920" loading="lazy" alt="The Moon covering the Sun during totality, with long white streamers of the corona reaching across a dark blue sky and small pink prominences at the Moon’s edge."></div>
           <div class="fb-cards">
-            <div class="fb-card"><p class="t">1:13:19 p.m. · Second contact</p><h2 id="ch-tot">Totality</h2><p>Fig. 5 · The corona, through the telescope.</p></div>
+            <div class="fb-card"><p class="t">1:13:19 p.m. · Second contact</p><h2 id="ch-tot">Totality</h2><p>Fig. 7 · The corona, through the telescope.</p></div>
           </div>
         </section>
 
         <section class="fb fb-ring" aria-labelledby="ch-ring">
           <div class="fb-media"><img src="assets/eclipse/diamond-ring.jpg" width="1967" height="1729" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
           <div class="fb-cards">
-            <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 6 · The last bead of sunlight before the Sun returns. NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
-            <figure class="fb-card fb-inset r"><img src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 7 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
+            <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 8 · The last bead of sunlight before the Sun returns. NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
+            <figure class="fb-card fb-inset r"><img src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 9 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
           </div>
         </section>
 
@@ -5886,6 +5966,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function calc() { tick = false; if (!root.isConnected) { removeEventListener("scroll", on); removeEventListener("resize", on); return; }
       var y = innerHeight * (innerWidth <= 900 ? .68 : .5), f = keys[0], k;
       for (k = 0; k < steps.length; k++) { var r = steps[k].getBoundingClientRect(), c = r.top + Math.min(r.height / 2, innerHeight * .3); if (c > y) { if (k > 0) { var pr = steps[k - 1].getBoundingClientRect(), pc = pr.top + Math.min(pr.height / 2, innerHeight * .3), u = (y - pc) / (c - pc); f = reduce ? keys[u < .5 ? k - 1 : k] : keys[k - 1] + (keys[k] - keys[k - 1]) * u; } break; } f = keys[k]; if (k === steps.length - 1) { var e = root.getBoundingClientRect().bottom, u2 = Math.max(0, Math.min(1, (y - c) / Math.max(1, e - innerHeight * .4 - c))); if (!reduce) f = keys[k] + (N - 1 - keys[k]) * u2; } }
+      var pap = false; steps.forEach(function (s) { if (!s.hasAttribute("data-paper")) return; var r = s.getBoundingClientRect(); if (r.top < innerHeight * .62 && r.bottom > innerHeight * .38) pap = true; }); root.classList.toggle("ecl-paper", pap);
       want = Math.max(0, Math.min(N - 1, Math.round(f))); draw(want); if (root._onf) root._onf(Math.max(0, Math.min(N - 1, f))); }
     function on() { if (!tick) { tick = true; requestAnimationFrame(calc); } }
     keys.concat([N - 1]).forEach(load); var q = 0; (function more() { for (var c = 0; c < 6 && q < N; q++) { if (!ims[q]) { load(q); c++; } } if (q < N) setTimeout(more, 120); })();
@@ -5937,6 +6018,54 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(els, function (el) { io.observe(el); }); }
   /* Eclipse story: every raw frame from the day as a dot. One row per camera, local time left to right, shutter time on a log scale.
      "Totality, up close" zooms the time axis so each bracket of exposures stands as its own column, with second and third contact labeled. */
+  /* The weather, both kinds: one clock drives the sunlight-and-temperature chart and the Moon on the Sun. */
+  function eclWx(sec) { var grid = sec.querySelector(".wx-grid"), raw = grid.getAttribute("data-t").split(",").map(Number), T = [], i;
+    for (i = 0; i < raw.length; i += 2) T.push([raw[i] * 60, raw[i + 1]]);
+    var cv = sec.querySelector(".wx-plot canvas"), cx = cv.getContext("2d"), tip = sec.querySelector(".wx-plot .ecl-tip"), sc = sec.querySelector(".wx-sun canvas"), sx = sc.getContext("2d"), rT = sec.querySelector("[data-wx-time]"), rC = sec.querySelector("[data-wx-cov]"),
+      C1 = 11 * 3600 + 46 * 60 + 7, C2 = 13 * 3600 + 13 * 60 + 10, C3 = 13 * 3600 + 15 * 60 + 38, C4 = 14 * 3600 + 41 * 60 + 7, TM = (C2 + C3) / 2, K = 1.03, X0 = 11 * 3600, X1 = 15 * 3600 + 25 * 60, now = 12 * 3600 + 40 * 60, played = false;
+    function sep(t) { return (t - TM) / (t < TM ? TM - C1 : C4 - TM) * (1 + K); }
+    function lit(t) { var d = Math.abs(sep(t)), r = K; if (d >= 1 + r) return 1; if (d <= r - 1) return 0; var a = Math.acos((d * d + 1 - r * r) / (2 * d)), b = Math.acos((d * d + r * r - 1) / (2 * d * r)), ov = a + r * r * b - .5 * Math.sqrt(Math.max(0, (-d + 1 + r) * (d + 1 - r) * (d - 1 + r) * (d + 1 + r))); return Math.max(0, 1 - ov / Math.PI); }
+    function tempAt(t) { var best = T[0]; T.forEach(function (p) { if (Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p; }); return best; }
+    function fmt(t) { var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " a.m." : " p.m."); }
+    var L = {};
+    function chart() { var dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+      var pl = 34, pr = 8, gap = 40, h1 = (H - 44 - gap) * .42, h2 = (H - 44 - gap) - h1, y1 = 20, y2 = y1 + h1 + gap; L = { pl: pl, W: W, pr: pr, H: H };
+      function X(t) { return pl + (t - X0) / (X1 - X0) * (W - pl - pr); }
+      cx.font = "500 10px " + getComputedStyle(sec).getPropertyValue("--mono"); cx.textBaseline = "middle";
+      cx.fillStyle = "rgba(255,255,255,.08)"; cx.fillRect(X(C2), y1, Math.max(2, X(C3) - X(C2)), y2 + h2 - y1);
+      cx.strokeStyle = "#1f1f23"; cx.lineWidth = 1; cx.fillStyle = "#6f737a"; cx.textAlign = "right";
+      [0, .5, 1].forEach(function (v) { var y = Math.round(y1 + h1 - v * h1) + .5; cx.beginPath(); cx.moveTo(pl, y); cx.lineTo(W - pr, y); cx.stroke(); cx.fillText(Math.round(v * 100) + "%", pl - 6, y); });
+      [85, 88, 91].forEach(function (v) { var y = Math.round(y2 + h2 - (v - 84) / 8 * h2) + .5; cx.beginPath(); cx.moveTo(pl, y); cx.lineTo(W - pr, y); cx.stroke(); cx.fillText(v + "°", pl - 6, y); });
+      cx.beginPath(); cx.moveTo(X(X0), y1 + h1); for (var t = X0; t <= X1; t += 30) cx.lineTo(X(t), y1 + h1 - lit(t) * h1); cx.lineTo(X(X1), y1 + h1); cx.closePath();
+      var g = cx.createLinearGradient(0, y1, 0, y1 + h1); g.addColorStop(0, "rgba(239,235,226,.9)"); g.addColorStop(1, "rgba(239,235,226,.16)"); cx.fillStyle = g; cx.fill();
+      cx.beginPath(); T.forEach(function (p, k) { var x = X(p[0]), y = y2 + h2 - (p[1] - 84) / 8 * h2; if (!k) cx.moveTo(x, y); else { cx.lineTo(x, y2 + h2 - (T[k - 1][1] - 84) / 8 * h2); cx.lineTo(x, y); } }); cx.strokeStyle = "#e0b85a"; cx.lineWidth = 2; cx.lineJoin = "round"; cx.stroke();
+      cx.textAlign = "left"; cx.fillStyle = "#a3a7ae"; cx.fillText("SUNLIGHT LEFT", pl, y1 - 12); cx.fillText("AIR TEMPERATURE, °F", pl, y2 - 14);
+      cx.textAlign = "center"; cx.fillStyle = "#6f737a"; [11, 12, 13, 14, 15].forEach(function (hh) { var x = X(hh * 3600); cx.fillText((hh % 12 || 12) + (hh < 12 ? " AM" : " PM"), x, H - 8); });
+      cx.fillStyle = "#fff"; cx.fillText("TOTALITY", Math.max(X(TM), pl + 150), y1 - 12);
+      var x = Math.round(X(now)) + .5; cx.strokeStyle = "#fff"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y1); cx.lineTo(x, y2 + h2); cx.stroke();
+      var tp = tempAt(now), ty = y2 + h2 - (tp[1] - 84) / 8 * h2; cx.fillStyle = "#000"; cx.beginPath(); cx.arc(x, ty, 5.5, 0, 7); cx.fill(); cx.fillStyle = "#e0b85a"; cx.beginPath(); cx.arc(x, ty, 4, 0, 7); cx.fill();
+      var ly = y1 + h1 - lit(now) * h1; cx.fillStyle = "#000"; cx.beginPath(); cx.arc(x, ly, 5.5, 0, 7); cx.fill(); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(x, ly, 4, 0, 7); cx.fill(); }
+    function sun() { var W = sc.width, c = W / 2, R = W * .3, d = sep(now), th = 295 * Math.PI / 180, mx = c + Math.sin(th) * d * R, my = c + Math.cos(th) * d * R, cov = 1 - lit(now);
+      sx.clearRect(0, 0, W, W);
+      if (cov > .985) { var cg = sx.createRadialGradient(c, c, R * .95, c, c, R * 2.3); cg.addColorStop(0, "rgba(240,244,255," + (.95 * (cov - .985) / .015) + ")"); cg.addColorStop(.25, "rgba(200,210,235," + (.35 * (cov - .985) / .015) + ")"); cg.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = cg; sx.fillRect(0, 0, W, W); }
+      var g = sx.createRadialGradient(c - R * .08, c - R * .08, R * .1, c, c, R); g.addColorStop(0, "#fbf1d8"); g.addColorStop(.7, "#efd29a"); g.addColorStop(1, "#c98f3c"); sx.fillStyle = g; sx.beginPath(); sx.arc(c, c, R, 0, 7); sx.fill();
+      function spot(lat, lon, n, rr, seed) { var la = lat * Math.PI / 180, lo = lon * Math.PI / 180, px = c + Math.sin(lo) * Math.cos(la) * R, py = c - Math.sin(la) * R, fs = Math.cos(lo), k, a = seed; for (k = 0; k < n; k++) { a = (a * 9301 + 49297) % 233280; var ox = (a / 233280 - .5) * rr * 3.2 * fs; a = (a * 9301 + 49297) % 233280; var oy = (a / 233280 - .5) * rr * 1.3; a = (a * 9301 + 49297) % 233280; var s = rr * (.18 + .5 * a / 233280) * (k < 2 ? 1.9 : 1); sx.fillStyle = "rgba(70,45,20,.55)"; sx.beginPath(); sx.ellipse(px + ox, py + oy, s * 1.7 * Math.max(.25, fs), s * 1.7, 0, 0, 7); sx.fill(); sx.fillStyle = "#2a1a0c"; sx.beginPath(); sx.ellipse(px + ox, py + oy, s * Math.max(.25, fs), s, 0, 0, 7); sx.fill(); } return [px, py]; }
+      var a1 = spot(11, 5, 20, R * .07, 7), a2 = spot(6, -76, 4, R * .07, 3);
+      sx.fillStyle = "#000"; sx.beginPath(); sx.arc(mx, my, R * K, 0, 7); sx.fill();
+      sx.font = "500 " + Math.round(W * (sc.clientWidth < 420 ? .036 : .026)) + "px " + getComputedStyle(sec).getPropertyValue("--mono"); sx.textBaseline = "middle"; sx.fillStyle = "#a3a7ae"; sx.strokeStyle = "#a3a7ae"; sx.lineWidth = 1.5;
+      sx.beginPath(); sx.moveTo(a1[0] + R * .12, a1[1] - R * .06); sx.lineTo(c + R * .8, c - R * 1.12); sx.lineTo(c + R * .9, c - R * 1.12); sx.stroke(); sx.textAlign = "left"; sx.fillText("AR 2671", c + R * .94, c - R * 1.17); sx.fillText("~20 SPOTS", c + R * .94, c - R * 1.05);
+      sx.beginPath(); sx.moveTo(a2[0] - R * .06, a2[1] - R * .04); sx.lineTo(c - R * 1.08, c - R * .62); sx.lineTo(c - R * 1.14, c - R * .62); sx.stroke(); sx.textAlign = "right"; sx.fillText("AR 2672", c - R * 1.17, c - R * .62);
+      sx.textAlign = "center"; sx.fillText("N", c, c - R * 1.55); sx.textAlign = "right"; sx.fillText("E", c - R * 1.5, c); sx.textAlign = "left"; sx.fillText("W", c + R * 1.5, c);
+      rT.textContent = fmt(now); rC.textContent = now >= C2 && now <= C3 ? "Totality" : Math.round(cov * 100) + "% covered"; }
+    function set(t) { now = Math.max(X0, Math.min(X1, t)); chart(); sun(); }
+    function at(e) { var r = cv.getBoundingClientRect(); return X0 + (e.clientX - r.left - L.pl) / (L.W - L.pl - L.pr) * (X1 - X0); }
+    function show(e) { var t = at(e); played = true; set(t); var tp = tempAt(now), r = cv.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = "<b>" + fmt(now) + "</b>" + Math.round(lit(now) * 100) + "% of the Sun showing<br>" + tp[1] + "°F at the airport"; var x = e.clientX - r.left, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - w, x + 14 > r.width - w ? x - w - 14 : x + 14)) + "px"; tip.style.top = "8px"; }
+    function drag(e) { if (e.type === "pointermove" && !e.buttons && e.pointerType !== "mouse") return; var r = sc.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); played = true; set(C4 + 900 - u * (C4 - C1 + 1800)); }
+    sc.addEventListener("pointermove", drag); sc.addEventListener("pointerdown", drag);
+    cv.addEventListener("pointermove", show); cv.addEventListener("pointerdown", show); cv.addEventListener("pointerleave", function () { tip.hidden = true; });
+    function play() { if (played || reduce) return; played = true; var a = 11 * 3600 + 30 * 60, b = 12 * 3600 + 40 * 60, t0 = performance.now(), D = 4200; (function f(ts) { if (!sec.isConnected) return; var u = Math.min(1, (ts - t0) / D), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(a + (TM + 300 - a) * e); if (u < 1) requestAnimationFrame(f); else setTimeout(function () { var t1 = performance.now(); (function g(ts2) { var v = Math.min(1, (ts2 - t1) / 1400); set(TM + 300 + (b - TM - 300) * (v * (2 - v))); if (v < 1 && sec.isConnected) requestAnimationFrame(g); })(t1); }, 1600); })(t0); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === sec) { if (e.isIntersecting) sec.classList.add("in"); } else if (e.intersectionRatio >= .35) { play(); io.unobserve(e.target); } }); }, { threshold: [0, .35] }); io.observe(sec); io.observe(cv);
+    addEventListener("resize", function () { if (sec.isConnected) chart(); }); set(now); }
   function eclData(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), tip = fig.querySelector(".ecl-tip"), box = fig.querySelector(".ecl-plot"), seg = fig.querySelectorAll(".ecl-seg button"), D = null, pts = [], hot = null,
       rows = [["A", "Telescope · the Sun"], ["B", "Red filter · the Sun"], ["C", "15mm · sky and crowd"], ["D", "17mm · day to night"], ["E", "Handheld"]],
       V = [[-292 * 60, 66 * 60], [-75, 225]], sweep = reduce ? 1 : 0, p = 0, goal = 0, anim = 0, T2 = 0, T3 = 140, L0 = -400, L1 = 0, W = 0, H = 0, rh = 0, top = 30, mono = (getComputedStyle(fig).getPropertyValue("--mono") || "monospace").trim(),
@@ -6060,7 +6189,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }

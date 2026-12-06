@@ -28,7 +28,7 @@ def card(slug,kicker,title,img=None,cx=.5,cy=.5,turn=None,solid=.0,maxw=640,righ
     if img:
         src=Image.open(img).convert('RGB')
         if right:
-            s_=H/src.height; src=src.resize((int(src.width*s_),H),Image.LANCZOS); base=Image.new('RGB',(W,H),BG); base.paste(src,(W-src.width,0))
+            s_=H/src.height; src=src.resize((int(src.width*s_),H),Image.LANCZOS); from PIL import ImageChops; lo=min(src.resize((1,1),box=(0,0,8,src.height)).getpixel((0,0))); src=src.point(lambda v:max(0,int((v-lo-4)*255/(251-lo)))); blk=Image.new('RGB',(W,H),(0,0,0)); blk.paste(src,(W-src.width,0)); base=ImageChops.lighter(Image.new('RGB',(W,H),BG),blk)
         else: base=cover(src,cx,cy)
         g=Image.new('L',(W,1)); [g.putpixel((x,0),int(255*(min(1,max(0,(0.97-x/W*1.25))**1.1*1.08) if not solid else (1 if x<W*solid else max(0,1-(x-W*solid)/(W*.32))**1.6)))) for x in range(W)]
         g=g.resize((W,H)); base.paste(Image.new('RGB',(W,H),BG),(0,0),g)
@@ -47,7 +47,7 @@ CARDS=[
  ('cosmos','Essays','Framing the Cosmos','next/img/heart.jpg',.5,.45),
  ('proof','Case file · Proof','The caption was ridiculous.','assets/img/proof/draft.jpg',.62,.5),
  ('ace','Case file · ACE','One morning brief for a student’s scattered systems','assets/img/ace/flashline.jpg',.7,.5),
- ('eclipse','NASA · Aug. 21, 2017','Eclipse Across America','assets/img/preview/corona.jpg',.62,.5),
+ ('eclipse','From the field · Aug. 21, 2017','Eclipse Across America','assets/eclipse/diamond-ring.jpg',.62,.5),
  ('splat','Feature','Gaussian splatting','assets/img/splat/14-camera-ring.jpg',.6,.5),
  ('prompt-to-publish','Field guide','Prompt to Publish',None),
  ('quote-kit','Workshop kit','Checking AI-generated quotes',None),
