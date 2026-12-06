@@ -6029,6 +6029,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
+    /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
     var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
@@ -6062,7 +6063,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("load", function () { fetchSlide(im[1]); });
     setInterval(function () { if (document.hidden || scrollY > innerHeight) return; var n = (i + 1) % im.length; fetchSlide(im[n]); if (!im[n].complete || !im[n].naturalWidth) return; im[i].classList.remove("on"); im[n].classList.add("on"); i = n; capTo(im[n]); fetchSlide(im[(n + 1) % im.length]); }, 6000); })();
   /* video posters load when their player nears the screen, not on first visit (Dec 4 jury) */
-  (function () { var vs = document.querySelectorAll("video[data-poster]"); function set(v) { var poster = v.getAttribute("data-poster"); if (!poster) return; v.poster = poster; v.removeAttribute("data-poster"); }
+  (function () { var vs = document.querySelectorAll("video[data-poster]"); function set(v) { var poster = v.getAttribute("data-poster"); if (!poster) return; v.poster = poster; v.removeAttribute("data-poster"); if (v.controls && v.preload === "none") v.preload = "metadata"; }
     if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(vs, set); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } }); }, { rootMargin: "800px 0px" });
     Array.prototype.forEach.call(vs, function (v) { io.observe(v); }); })();
@@ -6351,7 +6352,7 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
   Array.prototype.forEach.call(document.querySelectorAll("#mp-nasa-films .fpk, #mp-night .fpk"), function (box) { var chips = box.querySelectorAll(".p360-chip"), status = box.querySelector(".fpk-caps [aria-live]");
     Array.prototype.forEach.call(chips, function (c) { c.addEventListener("click", function () { var k = c.getAttribute("data-film"), changed = c.getAttribute("aria-pressed") !== "true";
       Array.prototype.forEach.call(chips, function (x) { x.setAttribute("aria-pressed", String(x === c)); });
-      Array.prototype.forEach.call(box.querySelectorAll(".fpk-v, .fpk-c"), function (el) { var on = el.getAttribute("data-film") === k; el.hidden = !on; var v = el.querySelector("video"); if (v && !on && !v.paused) v.pause(); if (v && on && v.hasAttribute("data-poster")) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); } });
+      Array.prototype.forEach.call(box.querySelectorAll(".fpk-v, .fpk-c"), function (el) { var on = el.getAttribute("data-film") === k; el.hidden = !on; var v = el.querySelector("video"); if (v && !on && !v.paused) v.pause(); if (v && on && v.hasAttribute("data-poster")) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); } if (v && on && v.preload === "none") v.preload = "metadata"; });
       if (changed) status.textContent = box.querySelector(".fpk-c:not([hidden]) b").textContent;
     }); }); });
   (function () { var mh = /^#work-motion-([\w-]+)$/.exec(location.hash); if (mh) window.mPick(mh[1]); })();
