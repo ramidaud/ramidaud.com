@@ -5853,6 +5853,20 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
     if (id === "mp-splat") { if (!splatBox.firstChild) loadSplat(); }
     else if (splatBox.firstChild) splatBox.replaceChildren(); }
   window.mPick = function (k) { var b = document.getElementById("mt-" + k); if (!b) { var fb = document.querySelector('#wp-motion .fpk .p360-chip[data-film="' + k + '"]'); if (fb) { pick(document.getElementById(fb.closest("[role=tabpanel]").getAttribute("aria-labelledby"))); fb.click(); } return; } pick(b); };
+  /* On phones, put the NASA film choices ahead of the player in reading and focus order. */
+  var nasaFilms = document.querySelector("#mp-nasa-films .fpk");
+  if (nasaFilms) {
+    var filmPhone = matchMedia("(max-width: 640px)"), filmStage = nasaFilms.querySelector(".fpk-stage");
+    var filmLabel = nasaFilms.querySelector(".p360-lab"), filmRow = nasaFilms.querySelector(".p360-row");
+    function placeNASAChoices() {
+      var focus = document.activeElement;
+      if (filmPhone.matches) filmStage.before(filmLabel, filmRow);
+      else filmStage.after(filmLabel, filmRow);
+      if (filmRow.contains(focus)) focus.focus({ preventScroll: true });
+    }
+    filmPhone.addEventListener("change", placeNASAChoices);
+    if (filmPhone.matches) placeNASAChoices();
+  }
   /* Film pickers (NASA films, Night sky): one film on stage, a row to choose; switching pauses the one that was playing */
   Array.prototype.forEach.call(document.querySelectorAll("#mp-nasa-films .fpk, #mp-night .fpk"), function (box) { var chips = box.querySelectorAll(".p360-chip"), status = box.querySelector(".fpk-caps [aria-live]");
     Array.prototype.forEach.call(chips, function (c) { c.addEventListener("click", function () { var k = c.getAttribute("data-film"), changed = c.getAttribute("aria-pressed") !== "true";
