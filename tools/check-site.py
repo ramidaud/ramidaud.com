@@ -99,7 +99,7 @@ def is_site_file(path):
 
 
 def json_assignment(source, name):
-    assignment = re.search(rf"(?m)^\s*var {name}\s*=\s*(?=\[)", source)
+    assignment = re.search(rf"(?m)^\s*var {name}\s*=\s*(?:window\.RD_{name}\s*=\s*)?(?=\[)", source)
     if not assignment:
         raise ValueError(f"could not find the {name} array")
     value, _ = json.JSONDecoder().raw_decode(source[assignment.end():])
