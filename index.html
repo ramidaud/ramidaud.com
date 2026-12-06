@@ -4870,7 +4870,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <section class="fb contain fb-video" aria-labelledby="ch-prep">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/prep-poster.jpg" width="1280" height="720" aria-label="Time-lapse through a circular fisheye lens of camera gear being laid out and packed in a studio. Silent."><source src="assets/eclipse/prep-fisheye-720.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
-            <div class="fb-card"><p class="t">Aug. 19, 2017 · NASA Glenn, Cleveland</p><h2 id="ch-prep">Getting ready</h2><p>Packing, as a time-lapse through a fisheye lens. Silent.</p><button type="button" class="fb-pause" aria-pressed="false">Pause</button></div>
+            <div class="fb-card"><p class="t">Aug. 19, 2017 · NASA Glenn, Cleveland</p><h2 id="ch-prep">Getting ready</h2><p>Packing, as a time-lapse through a fisheye lens. Silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
             <figure class="fb-card fb-inset r"><img src="assets/eclipse/studio-prep.jpg" width="1800" height="1350" loading="lazy" alt="A white studio with a tracking mount on a tripod, camera bodies lined up on a cabinet, equipment cases, carts and a whiteboard to-do list beside a U.S. flag."><figcaption>Fig. 3 · The studio before the trip: the tracking mount, the camera bodies, the cases and a whiteboard to-do list.</figcaption></figure>
           </div>
         </section>
@@ -4878,7 +4878,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <section class="fb fb-video" aria-labelledby="ch-jc">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
-            <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="false">Pause</button></div>
+            <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
             <figure class="fb-card fb-inset r fb-tall"><img src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 4 · Me at the mount, hand controller in hand.</figcaption></figure>
           </div>
         </section>
@@ -5890,7 +5890,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function eclFb(root) { var secs = Array.prototype.slice.call(root.querySelectorAll(".fb")); if (!secs.length) return; var tick = false;
     secs.forEach(function (s) { var v = s.querySelector("video"), b = s.querySelector(".fb-pause"); s._user = false; s._vis = false;
       if (v && reduce) { v.controls = true; if (b) b.hidden = true; }
-      if (b && v) b.addEventListener("click", function () { s._user = !s._user; b.setAttribute("aria-pressed", String(s._user)); b.textContent = s._user ? "Play" : "Pause"; if (s._user) v.pause(); else if (s._vis) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }); });
+      if (b && v) { var sync = function () { var on = !v.paused; b.textContent = on ? "Pause" : "Play"; b.setAttribute("aria-pressed", String(!on)); }; v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+        b.addEventListener("click", function () { if (v.paused) { s._user = false; v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { s._user = true; v.pause(); } }); } });
     function frame() { tick = false; if (!root.isConnected) { removeEventListener("scroll", on); return; } var vh = innerHeight;
       secs.forEach(function (s) { var r = s.getBoundingClientRect(), vis = r.bottom > 0 && r.top < vh, m = s.querySelector(".fb-media > img, .fb-media > video"), v = s.querySelector("video");
         if (vis && m && !reduce) { var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))); m.style.setProperty("--k", (1.1 - .1 * p).toFixed(4)); }
