@@ -100,5 +100,16 @@
     "duration": "0:50",
     "caption": "Campus through my lens since 2019: every season on the hill, the aurora over the library, research in the field and the lab, and the Moon rising over Tri-Towers. The score was generated with AI.",
     "caption_status": "approved"
+  },
+  {
+    "id": "be-an-astronaut",
+    "title": "#BeAnAstronaut",
+    "src": "assets/motion/pieces/be-an-astronaut-720.mp4",
+    "poster": "assets/motion/pieces/be-an-astronaut-poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "duration": "1:13",
+    "caption": "Young Astronaut Day at NASA Glenn, November 2015: kids in the hangar on why they want to go to space. Archival footage courtesy of NASA.",
+    "caption_status": "approved"
   }
 ]
