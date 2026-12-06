@@ -872,7 +872,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .rig-tb[aria-selected="true"]{color: #fff; border-color: #e0b85a;}
 #story[data-e="eclipse"] .rig-tb[aria-selected="true"] span{background: #e0b85a; border-color: #e0b85a; color: #000;}
 #story[data-e="eclipse"] .rig-tb:focus-visible{outline: 2px solid #e0b85a; outline-offset: 2px;}
-@media (max-width: 900px){#story[data-e="eclipse"] .lab-t{min-height: 0;} #story[data-e="eclipse"] .lab-t b{margin-top: 10px;} #story[data-e="eclipse"] .ecl-rig.tabs .rig-mapcol{position: static; box-shadow: none;} #story[data-e="eclipse"] .rig-tabs{flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;} #story[data-e="eclipse"] .rig-tb{flex: none;}}
+@media (max-width: 900px){#story[data-e="eclipse"] .lab-t{min-height: 0;} #story[data-e="eclipse"] .lab-t b{margin-top: 10px;} #story[data-e="eclipse"] .ecl-rig.tabs .rig-mapcol{position: static; box-shadow: none; margin: 0; padding-inline: 0; background: transparent;} #story[data-e="eclipse"] .rig-split > *{min-width: 0;} #story[data-e="eclipse"] .rig-tabs{flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;} #story[data-e="eclipse"] .rig-tb{flex: none;}}
 #story[data-e="eclipse"] .ecl-ha{background: #000; color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
 #story[data-e="eclipse"] .ha-grid{display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: start;}
 #story[data-e="eclipse"] .ha-fig{margin: 0; min-width: 0;}
@@ -2784,6 +2784,41 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="ftc-001"] a.paper-card .go, #story[data-e="ftc-002"] a.paper-card .go, #story[data-e="ftc-003"] a.paper-card .go, #story[data-e="ftc-004"] a.paper-card .go{color: var(--card);}
 #story[data-e="ftc-003"] a.paper-card{border: 1px solid var(--ink);}
 @media (max-width: 520px){ #story[data-e="ftc-001"] a.paper-card, #story[data-e="ftc-002"] a.paper-card, #story[data-e="ftc-003"] a.paper-card, #story[data-e="ftc-004"] a.paper-card{grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start;} #story[data-e="ftc-001"] a.paper-card img, #story[data-e="ftc-002"] a.paper-card img, #story[data-e="ftc-003"] a.paper-card img, #story[data-e="ftc-004"] a.paper-card img{width: 84px; height: 84px;} #story[data-e="ftc-001"] a.paper-card b, #story[data-e="ftc-002"] a.paper-card b, #story[data-e="ftc-003"] a.paper-card b, #story[data-e="ftc-004"] a.paper-card b{font-size: 16px;} }
+#story[data-e="eclipse"]:has(.ecl-sky), #story[data-e="eclipse"]:has(.ecl-sky).fx .sheet-head, #story[data-e="eclipse"]:has(.ecl-sky) .night, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-coda{background: transparent;}
+#story[data-e="eclipse"] .ecl-sky{position: fixed; inset: 0; z-index: 0; pointer-events: none; --s1: #1d4c79; --s2: #76a0c8;}
+#story[data-e="eclipse"] .ecl-sky .sk-bg{position: absolute; inset: 0; background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 100%);}
+#story[data-e="eclipse"] .ecl-sky .sk-st{position: absolute; inset: 0; opacity: var(--night, 0); background-image: radial-gradient(1.2px 1.2px at 18% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 81% 16%, #fff 50%, transparent 51%), radial-gradient(1.6px 1.6px at 27% 71%, #fff8e6 50%, transparent 51%), radial-gradient(1px 1px at 64% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 91% 58%, #dfe8ff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 9% 52%, #fff 50%, transparent 51%);}
+#story[data-e="eclipse"] .ecl-sky .sk-sun{position: absolute; left: 74%; top: 50%; width: min(34vh, 28vw); aspect-ratio: 1; transform: translate(-50%, -50%); mix-blend-mode: screen; opacity: 0; transition: opacity .8s ease; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%);}
+#story[data-e="eclipse"] .ecl-sky.sun .sk-sun{opacity: .95;}
+#story[data-e="eclipse"] .ecl-sky canvas{display: block; width: 100%; height: 100%;}
+#story[data-e="eclipse"]:has(.ecl-sky) .story > :not(.ecl-sky){position: relative; z-index: 1;}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-kit, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-rig, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-yt, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-lab, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-ha, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-wx, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-mega, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-plan, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-rec2, #story[data-e="eclipse"]:has(.ecl-sky) .lab-back{background: rgba(3, 7, 16, .55);}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-qa, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-next{background: rgba(0, 0, 0, .72);}
+#story[data-e="eclipse"]:has(.ecl-sky) .cw-pin{background: transparent;}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun{mix-blend-mode: screen;}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun canvas{background-color: transparent;}
+#story[data-e="eclipse"]:has(.ecl-sky) .rig-map{background: rgba(0, 0, 0, .55);}
+#story[data-e="eclipse"] .ecl-plan, #story[data-e="eclipse"] .ecl-qa, #story[data-e="eclipse"] .ecl-next{color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
+#story[data-e="eclipse"] .plan-grid{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 3vw, 44px); align-items: start;}
+#story[data-e="eclipse"] .plan-copy p{margin: 0; max-width: 46ch; font: 400 clamp(18px, 1.5vw, 21px)/1.55 var(--serif, Georgia, serif); color: #e6e0cf;}
+#story[data-e="eclipse"] .plan-w{grid-column: 2; grid-row: 1 / span 2; margin: 0;}
+#story[data-e="eclipse"] .plan-apps{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;}
+#story[data-e="eclipse"] .plan-apps figure{margin: 0;}
+#story[data-e="eclipse"] .ecl-plan img{display: block; width: 100%; height: auto; border-radius: 6px;}
+#story[data-e="eclipse"] .plan-apps img{aspect-ratio: 9 / 14; object-fit: cover; object-position: top;}
+#story[data-e="eclipse"] .ecl-plan figcaption{margin-top: 8px; font: 400 13px/1.4 var(--body, sans-serif); color: #a3a7ae;}
+#story[data-e="eclipse"] .ecl-plan figcaption b{font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold, #e0b85a); margin-right: 6px;}
+#story[data-e="eclipse"] .qa-l{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 80px);}
+#story[data-e="eclipse"] .qa-i p{margin: 0 0 .8em; font: 400 17px/1.6 var(--body, sans-serif); color: #d9d6ce;}
+#story[data-e="eclipse"] .qa-i .qa-q{font: 400 clamp(22px, 2vw, 28px)/1.2 var(--serif, Georgia, serif); color: #fff; margin-bottom: .6em;}
+#story[data-e="eclipse"] .ecl-next ol{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;}
+#story[data-e="eclipse"] .ecl-next li{display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #2c2c30; border-radius: 10px; background: #0b0b0d;}
+#story[data-e="eclipse"] .ecl-next li b{font: 400 30px/1 var(--serif, Georgia, serif); color: #fff;}
+#story[data-e="eclipse"] .ecl-next li .w{font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold, #e0b85a);}
+#story[data-e="eclipse"] .ecl-next li span:last-child{color: #a3a7ae; font-size: 15px; line-height: 1.45;}
+#story[data-e="eclipse"] .ecl-next .tips{max-width: 70ch; margin-top: 28px; color: #d9d6ce; font-size: 17px; line-height: 1.6;}
+#story[data-e="eclipse"] .ecl-next .tips b{color: #fff;}
+@media (max-width: 900px){#story[data-e="eclipse"] .plan-grid, #story[data-e="eclipse"] .qa-l, #story[data-e="eclipse"] .ecl-next ol{grid-template-columns: 1fr;} #story[data-e="eclipse"] .plan-w{grid-column: auto; grid-row: auto;} #story[data-e="eclipse"] .ecl-sky .sk-sun{display: none;} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage, #story[data-e="eclipse"]:has(.ecl-sky) .rig-mapcol{background: rgba(3, 7, 16, .85);}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5073,6 +5108,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </template>
 <template id="tpl-eclipse" data-cls="ftc-dark" data-back="#story-cosmos|Framing the Cosmos">
 <article class="story">
+<div class="ecl-sky" aria-hidden="true"><i class="sk-bg"></i><i class="sk-st"></i><div class="sk-sun"><canvas width="720" height="720"></canvas></div></div>
+
         <div class="sheet-head">
           <div class="sheet-no"><span class="label">Framing the Cosmos · From the field</span></div>
           <h1>Eclipse <em>Across America</em></h1>
@@ -5124,30 +5161,33 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
           </div>
         </section>
+<section class="ecl-plan" data-act="2" aria-labelledby="ch-plan">
+<p class="big-k">Planning</p>
+<h2 id="ch-plan" class="kit-h" data-snow="Planned on a phone">Planned on a phone</h2>
+<div class="plan-grid">
+<div class="plan-copy"><p>PhotoPills put the Sun over the Capitol lawn hour by hour, so I knew where each camera had to point and when the Sun would clear the buildings. The Smithsonian eclipse app had the contact times for Jefferson City. The day before, the radar was full of storms.</p></div>
+<figure class="plan-w"><img src="assets/eclipse/phone/photopills.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="PhotoPills planner on the Capitol grounds: the Sun’s direction and height at 11:46 a.m. on Aug. 21, 2017."><figcaption><b>PhotoPills</b> The Sun’s direction and height over the lawn on eclipse day.</figcaption></figure>
+<div class="plan-apps">
+<figure><img src="assets/eclipse/phone/forecast.jpg" width="900" height="1600" loading="lazy" decoding="async" alt="The Smithsonian eclipse app for Jefferson City: total eclipse visible, with today’s forecast of showers and thunderstorms."><figcaption><b>Smithsonian</b> Contact times for Jefferson City.</figcaption></figure>
+<figure><img src="assets/eclipse/phone/radar.jpg" width="1242" height="1590" loading="lazy" decoding="async" alt="A phone radar map with storm cells around Jefferson City."><figcaption><b>Radar</b> The day before.</figcaption></figure>
+<figure><img src="assets/eclipse/phone/whiteboard.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A whiteboard sketch of a graph with a time axis."><figcaption><b>Whiteboard</b> Where the plan started.</figcaption></figure>
+</div></div>
+</section>
 
-        <section data-act="1" class="fb contain" aria-labelledby="fb-arc">
-          <div class="fb-media"><img decoding="async" src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right."></div>
-          <div class="fb-cards">
-            <div class="fb-card"><p class="t">Fig. 1 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
-          </div>
-        </section>
-
-        <section data-act="2" class="fb contain fb-video" aria-labelledby="ch-prep">
+<section data-act="2" class="fb contain fb-video" aria-labelledby="ch-prep">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/prep-poster.jpg" width="1280" height="720" aria-label="Time-lapse through a circular fisheye lens of camera gear being laid out and packed in a studio. Silent."><source src="assets/eclipse/prep-fisheye-720.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Aug. 2017 · NASA Glenn, Cleveland</p><h2 id="ch-prep">Getting ready</h2><p>Packing, as a time-lapse through a fisheye lens. Silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
             <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/studio-prep.jpg" width="1800" height="1350" loading="lazy" alt="A white studio with a tracking mount on a tripod, camera bodies lined up on a cabinet, equipment cases, carts and a whiteboard to-do list beside a U.S. flag."><figcaption>Fig. 2 · The studio before the trip: the tracking mount, the camera bodies, the cases and a whiteboard to-do list.</figcaption></figure>
           </div>
         </section>
-
-        <section data-act="2" class="ecl-kit" aria-labelledby="ch-kit">
+<section data-act="2" class="ecl-kit" aria-labelledby="ch-kit">
           <p class="big-k">July 14 to Aug. 23, 2017 · from my phone and Instagram</p>
           <h2 id="ch-kit" class="kit-h" data-snow="From a whiteboard to Missouri">Five weeks from a whiteboard to Missouri</h2>
           <div class="kit-wrap"><ol class="kit-line" tabindex="0" aria-label="Phone photos and Instagram posts from the five weeks around the eclipse, oldest first. Scroll sideways."><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BWiQ0XynE0f/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“Working on finalizing some of the preparations for our teams coverage… We’re going to need a few more filters…”</p></blockquote><figcaption><span class="d">July 14</span><a href="https://www.instagram.com/p/BWiQ0XynE0f/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BWkt197n8WH/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“My first attempt at testing out different lens and body combos… a 500mm f8 mirror lens with a 1.4 teleconverter… about 15 stops of ND.”</p></blockquote><figcaption><span class="d">July 15</span><a href="https://www.instagram.com/p/BWkt197n8WH/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BXRoy0rnPAh/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“Waiting for the sun.. the countdown begins. 20 more days to cross off the calendar.”</p></blockquote><figcaption><span class="d">Aug. 1</span><a href="https://www.instagram.com/p/BXRoy0rnPAh/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/whiteboard.jpg" width="1200" height="1600" loading="lazy" alt="A man in a NASA lanyard sketches a graph on a whiteboard, the axis labeled time."><figcaption><span class="d">July 27</span>Planning at Glenn, on a whiteboard.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/mount-crate.jpg" width="1600" height="1200" loading="lazy" alt="A Celestron shipping box marked Advanced VX Mount and Team Lift, on a cart in a storage room."><figcaption><span class="d">Aug. 8</span>The tracking mount arrives. Team lift.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/case-mount.jpg" width="1200" height="1600" loading="lazy" alt="A Celestron tracking mount head nested in cut foam inside a case, seen from above."><figcaption><span class="d">Aug. 13</span>The mount, cut into foam.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/case-lenses.jpg" width="1600" height="1200" loading="lazy" alt="Five Nikon lenses fitted into cut gray foam, seen from above."><figcaption><span class="d">Aug. 16</span>Lenses.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/case-filters.jpg" width="1600" height="1200" loading="lazy" alt="An open case with a small waterproof box and two flat cardboard boxes of solar filters in foam."><figcaption><span class="d">Aug. 16</span>Solar filters.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/case-heads.jpg" width="1600" height="1200" loading="lazy" alt="A case packed with tripod heads, clamps and arms."><figcaption><span class="d">Aug. 16</span>Heads, clamps and arms.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/case-power.jpg" width="1600" height="1200" loading="lazy" alt="A coiled orange extension cord, a power strip, a Celestron AC adapter and a Nikon battery charger in a case."><figcaption><span class="d">Aug. 16</span>Enough extension cord for a lawn.</figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BX62zoRnxWX/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“For now, I give you; Glitched out in H-alpha.”</p></blockquote><figcaption><span class="d">Aug. 17</span><a href="https://www.instagram.com/p/BX62zoRnxWX/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BX_BYjqnMh2/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“Fighting through the clouds… to get my filter properly tuned you can make out a nice solar flare on the left side of the sun.”</p></blockquote><figcaption><span class="d">Aug. 19</span><a href="https://www.instagram.com/p/BX_BYjqnMh2/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/studio-pano.jpg" width="1600" height="711" loading="lazy" alt="A wide view of a white studio with a tracking mount on a tripod, carts of gear, open cases and a U.S. flag."><figcaption><span class="d">Aug. 16, 1 a.m.</span>The studio the night of the test.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/hangar-test.jpg" width="1600" height="1200" loading="lazy" alt="A lit aircraft hangar at night, with a crescent Moon in the sky above it."><figcaption><span class="d">Aug. 16, 2 a.m.</span>A 2 a.m. test outside a hangar, Moon up.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/phone/fly-out.jpg" width="1200" height="1600" loading="lazy" alt="An airport gate with a Delta sign, and a red iPad case with a NASA sticker in the foreground."><figcaption><span class="d">Aug. 19</span>Flying out.</figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BX_86CxHnI7/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“#jeffersoncity #capitoleclipse is the place to be.”</p></blockquote><figcaption><span class="d">Aug. 19, evening</span><a href="https://www.instagram.com/p/BX_86CxHnI7/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/more/capitol-test.jpg" width="1600" height="1068" loading="lazy" alt="Looking down from a high balcony of the Missouri State Capitol onto the south lawn, where a stage and tents are going up, with a statue and stone columns in the foreground."><figcaption><span class="d">Aug. 20, midday</span>A test frame from the Capitol, the day before.</figcaption></figure></li><li><figure><img decoding="async" src="assets/eclipse/more/inflatable-sun.jpg" width="1600" height="1068" loading="lazy" alt="A band plays on a lit outdoor stage at night, seen from behind, with a giant inflatable Sun glowing at the side of the stage and a crowd beyond."><figcaption><span class="d">Aug. 20, night</span>The festival stage and its inflatable Sun.</figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BYEv1LNHtUI/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“What a day!”</p></blockquote><figcaption><span class="d">Aug. 21</span><a href="https://www.instagram.com/p/BYEv1LNHtUI/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BYHt1Ygn5M-/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“Shot with #daystarquark #hydrogenalpha… Nearing totality in #jeffersoncity.”</p></blockquote><figcaption><span class="d">Aug. 22</span><a href="https://www.instagram.com/p/BYHt1Ygn5M-/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a><p class="kit-reply">Bill Ingalls, NASA’s senior photographer, in the comments: “Bravo!”</p></figcaption></figure></li><li class="kit-ig"><figure><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/BYJuzrfDdxF/?utm_source=ig_embed" data-instgrm-version="14" data-instgrm-captioned><p>“One of my favorites from Monday’s event.”</p></blockquote><figcaption><span class="d">Aug. 23</span><a href="https://www.instagram.com/p/BYJuzrfDdxF/" target="_blank" rel="noopener">On my Instagram<span class="sr"> (opens in a new window)</span></a></figcaption></figure></li></ol></div>
           <p class="kit-hint" aria-hidden="true">Drag or scroll sideways</p>
         </section>
-
-        <section data-act="2" class="fb fb-jc" aria-labelledby="ch-arrive">
+<section data-act="2" class="fb fb-jc" aria-labelledby="ch-arrive">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/more/capitol-trailer.jpg" width="1500" height="2000" loading="lazy" alt="The Missouri State Capitol in low golden light, beside the side of a NASA trailer lettered NASA Glenn Research Center, Journey to Tomorrow."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Jefferson City, Missouri</p><h2 id="ch-arrive">On the Capitol grounds</h2><p>NASA Glenn’s Journey to Tomorrow trailer, parked beside the Missouri State Capitol.</p></div>
@@ -5156,8 +5196,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <figure class="fb-card fb-inset r fb-tall"><img decoding="async" src="assets/eclipse/more/sun-on-palm.jpg" width="900" height="1200" loading="lazy" alt="A bright orange disk of sunlight projected from an eyepiece onto an open palm."><figcaption>The Sun, projected through an eyepiece onto a palm.</figcaption></figure>
           </div>
         </section>
-
-        <section data-clock="42365" data-act="3" class="ecl-rig tabs" aria-labelledby="ch-rig">
+<section data-clock="42365" data-act="3" class="ecl-rig tabs" aria-labelledby="ch-rig">
           <p class="big-k">The setup</p>
           <h2 id="ch-rig" class="kit-h" data-snow="Where each camera stood">Where each camera stood</h2>
           <div class="rig-intro"><p>I spent July testing on the Sun: a 500mm mirror lens with a teleconverter behind about 15 stops of neutral density, then a white-light filter, then a DayStar Quark hydrogen-alpha filter for the red Sun. On the day, every camera had one job and a rhythm it could keep without me. The two cameras on the Sun shot in bursts, a few exposures at different shutter speeds, so at least one frame would land whatever the light did. When totality came, the filter came off the telescope and each burst widened from three frames to seven, from 1/4,000 of a second to 1/5, so a single burst caught both the bright inner corona and the faint outer streamers. The wide cameras ran on interval timers. That left my hands for the mount and the D5.</p><p class="rig-key">Each strip below: one camera’s exposures from a minute before totality to a minute after. Higher dot, longer exposure.</p></div><div class="rig-split"><div class="rig-mapcol"><figure class="rig-fig"><svg class="rig-svg rig-map" viewBox="425 300 360 330" role="img" aria-labelledby="rig-t"><title id="rig-t">Map of the Missouri State Capitol grounds. Cameras A, B and D stood on the north side of the Supreme Court building, across High Street from the Capitol lawn, all aimed due south at the Sun. Camera C was in a south-facing office window of the Capitol. E and F, the handheld camera and phone, worked the south lawn. Map data from OpenStreetMap.</title>
@@ -5215,114 +5254,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <p class="rig-note">Example frames and settings come from the raw files. Times are Central. Four of the cameras kept Eastern time, and the window camera kept Central, which the dark frames at 1:14 p.m. confirm.</p>
 
         </section>
-
-        <section data-clock="45720" data-act="3" class="fb fb-video" aria-labelledby="ch-jc">
-          <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
-          <div class="fb-cards">
-            <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
-            <figure class="fb-card fb-inset r fb-tall"><img decoding="async" src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 3 · Me at the mount, hand controller in hand.</figcaption></figure>
-            <figure class="fb-card fb-inset fb-tall"><img decoding="async" src="assets/eclipse/more/window-camera.jpg" width="1050" height="1400" loading="lazy" alt="A camera on a tripod in an open office window, looking down on the Capitol lawn, a red brick building, tents and a crowd."><figcaption>A camera set up in an office window above the lawn.</figcaption></figure>
-          </div>
-        </section>
-
-        <section data-act="4" class="ecl-crowd" aria-labelledby="ch-crowd">
-          <div class="cw-pin">
-            <header class="ecl-chh cw-head"><span class="t">12:22 to 1:56 p.m. · The Capitol lawn</span><h2 id="ch-crowd">Everyone looked up</h2></header>
-            <div class="cw-hud" aria-hidden="true"><canvas width="96" height="96"></canvas><span class="cw-clock">12:22 p.m.</span><span class="cw-bar"><i></i></span></div>
-            <div class="cw-view"><div class="cw-track">
-              <figure class="cw" data-t="44554" style="--ar:1.496"><img decoding="async" src="assets/eclipse/crowd/05594.jpg" width="1400" height="936" loading="lazy" alt="A wide view of a crowd on a green lawn under a bright Sun and thin cloud, with a brick building and trees."><figcaption><span class="tm">12:22 p.m.</span>The lawn, with thin cloud over the Sun.<span class="id">GRC-2017-C-05594</span></figcaption></figure>
-              <figure class="cw" data-t="45220" style="--ar:0.712"><img decoding="async" src="assets/eclipse/crowd/05670.jpg" width="997" height="1400" loading="lazy" alt="A young woman in a plaid shirt and eclipse glasses clasps her hands under her chin and looks up."><figcaption><span class="tm">12:33 p.m.</span>Hands clasped, looking up.<span class="id">GRC-2017-C-05670</span></figcaption></figure>
-              <figure class="cw" data-t="45324" style="--ar:0.726"><img decoding="async" src="assets/eclipse/crowd/05672.jpg" width="1017" height="1400" loading="lazy" alt="A boy in a Ghostbusters shirt and flag-print eclipse glasses looks up with his mouth open."><figcaption><span class="tm">12:35 p.m.</span>Ghostbusters, flag glasses.<span class="id">GRC-2017-C-05672</span></figcaption></figure>
-              <figure class="cw" data-t="45347" style="--ar:0.666"><img decoding="async" src="assets/eclipse/crowd/05673.jpg" width="933" height="1400" loading="lazy" alt="A father and his young daughter both hold their eclipse glasses to their faces and look up."><figcaption><span class="tm">12:35 p.m.</span>Same pose, two sizes.<span class="id">GRC-2017-C-05673</span></figcaption></figure>
-              <figure class="cw" data-t="46505" style="--ar:0.794"><img decoding="async" src="assets/eclipse/crowd/05674.jpg" width="1112" height="1400" loading="lazy" alt="People in a crowd look up through eclipse glasses, a man in a plaid shirt and a child in green in front."><figcaption><span class="tm">12:55 p.m.</span>The crowd thickens.<span class="id">GRC-2017-C-05674</span></figcaption></figure>
-              <figure class="cw" data-t="46530" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05675.jpg" width="1400" height="933" loading="lazy" alt="A woman in a black T-shirt stands with her hands on her hips, looking up through eclipse glasses."><figcaption><span class="tm">12:55 p.m.</span>Hands on hips.<span class="id">GRC-2017-C-05675</span></figcaption></figure>
-              <figure class="cw" data-t="46598" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05676.jpg" width="1400" height="933" loading="lazy" alt="A woman looks into a viewer made from a cereal box while a boy looks into his own."><figcaption><span class="tm">12:56 p.m.</span>Cereal-box viewers.<span class="id">GRC-2017-C-05676</span></figcaption></figure>
-              <figure class="cw" data-t="46607" style="--ar:1.406"><img decoding="async" src="assets/eclipse/crowd/05677.jpg" width="1400" height="996" loading="lazy" alt="A close view of an older man in eclipse glasses looking up, mouth open."><figcaption><span class="tm">12:56 p.m.</span>Mouth open.<span class="id">GRC-2017-C-05677</span></figcaption></figure>
-              <figure class="cw" data-t="46666" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05678.jpg" width="1400" height="933" loading="lazy" alt="A young woman in eclipse glasses sits beside a small telescope under a red and purple umbrella."><figcaption><span class="tm">12:57 p.m.</span>Beside her telescope.<span class="id">GRC-2017-C-05678</span></figcaption></figure>
-              <figure class="cw" data-t="46722" style="--ar:0.852"><img decoding="async" src="assets/eclipse/crowd/05680.jpg" width="1193" height="1400" loading="lazy" alt="A man leans back in tall grass, face to the sky."><figcaption><span class="tm">12:58 p.m.</span>Settled in for it.<span class="id">GRC-2017-C-05680</span></figcaption></figure>
-              <figure class="cw" data-t="46806" style="--ar:0.720"><img decoding="async" src="assets/eclipse/crowd/05682.jpg" width="1008" height="1400" loading="lazy" alt="A woman in a sun hat stands with her arms crossed, looking up, with another woman seated below her."><figcaption><span class="tm">1:00 p.m.</span>Arms crossed, chin up.<span class="id">GRC-2017-C-05682</span></figcaption></figure>
-              <figure class="cw" data-t="46958" style="--ar:0.733"><img decoding="async" src="assets/eclipse/crowd/05683.jpg" width="1026" height="1400" loading="lazy" alt="Two young men stand side by side in eclipse glasses, looking up."><figcaption><span class="tm">1:02 p.m.</span>Side by side.<span class="id">GRC-2017-C-05683</span></figcaption></figure>
-              <figure class="cw" data-t="46975" style="--ar:0.793"><img decoding="async" src="assets/eclipse/crowd/05684.jpg" width="1110" height="1400" loading="lazy" alt="A young man holds a handheld solar viewer to his eyes."><figcaption><span class="tm">1:02 p.m.</span>A handheld viewer.<span class="id">GRC-2017-C-05684</span></figcaption></figure>
-              <figure class="cw big" data-t="47633" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05691.jpg" width="1400" height="933" loading="lazy" alt="The eclipsed Sun, a white ring, high in a dark blue sky above the edge of a building."><figcaption><span class="tm">1:13 p.m.</span>Totality.<span class="id">GRC-2017-C-05691</span></figcaption></figure>
-              <figure class="cw" data-t="47737" style="--ar:1.318"><img decoding="async" src="assets/eclipse/crowd/05692.jpg" width="1400" height="1062" loading="lazy" alt="On the NASA stage by the Missouri State Capitol, people look up through eclipse glasses as daylight returns."><figcaption><span class="tm">1:15 p.m.</span>The light comes back.<span class="id">GRC-2017-C-05692</span></figcaption></figure>
-              <figure class="cw" data-t="49828" style="--ar:1.497"><img decoding="async" src="assets/eclipse/crowd/umbrella.jpg" width="1400" height="935" loading="lazy" alt="On the Capitol lawn, a man in a camp chair with eclipse glasses talks on his phone beside a teenager holding a large umbrella for shade."><figcaption><span class="tm">1:50 p.m.</span>Lawn chairs and an umbrella.<span class="id">Outtake · RAD_7270</span></figcaption></figure>
-              <figure class="cw" data-t="49928" style="--ar:1.497"><img decoding="async" src="assets/eclipse/crowd/viewing-box.jpg" width="1400" height="935" loading="lazy" alt="A wooden pinhole viewing box on the sidewalk, with the crescent Sun projected onto white paper inside."><figcaption><span class="tm">1:52 p.m.</span>The crescent in a viewing box.<span class="id">Outtake · RAD_7300</span></figcaption></figure>
-              <figure class="cw" data-t="50104" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05704.jpg" width="1400" height="933" loading="lazy" alt="A man on a sidewalk points to a homemade wooden solar viewer as people gather around."><figcaption><span class="tm">1:55 p.m.</span>After: a homemade viewer.<span class="id">GRC-2017-C-05704</span></figcaption></figure>
-              <figure class="cw" data-t="50193" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05705.jpg" width="1400" height="933" loading="lazy" alt="A small telescope projects the crescent Sun onto a white card while people watch."><figcaption><span class="tm">1:56 p.m.</span>After: the crescent, projected.<span class="id">GRC-2017-C-05705</span></figcaption></figure>
-              <figure class="cw" data-t="50400" style="--ar:0.750"><img decoding="async" src="assets/eclipse/more/mooned-in.jpg" width="825" height="1100" loading="lazy" alt="An orange T-shirt printed with a drawing of the Capitol dome and the words I got mooned in, Jefferson City, MO, 08-21-17."><figcaption><span class="tm">Souvenir</span>The shirt from the day.</figcaption></figure>
-            </div></div>
-            <p class="cw-hint" aria-hidden="true">Keep scrolling. The sky goes dark with the eclipse.</p>
-          </div>
-        </section>
-
-        <section data-clock="47599" data-act="4" class="fb" aria-labelledby="ch-tot">
-          <div class="fb-media"><img decoding="async" src="assets/eclipse/totality.jpg" width="2400" height="1920" loading="lazy" alt="The Moon covering the Sun during totality, with long white streamers of the corona reaching across a dark blue sky and small pink prominences at the Moon’s edge."></div>
-          <div class="fb-cards">
-            <div class="fb-card"><p class="t">1:13:19 p.m. · Second contact</p><h2 id="ch-tot">Totality</h2><p>Fig. 4 · The corona, through the telescope.</p></div>
-          </div>
-        </section>
-
-        <section data-clock="47738" data-act="4" class="fb fb-ring" aria-labelledby="ch-ring">
-          <div class="fb-media"><img decoding="async" src="assets/eclipse/diamond-ring.jpg" width="1967" height="1729" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
-          <div class="fb-cards">
-            <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 5 · The first bead of sunlight reappears at the Moon’s edge. NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
-            <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 6 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
-          </div>
-        </section>
-
-        <section data-clock="47400" data-act="4" class="ecl-yt" aria-labelledby="ch-yt">
-          <p class="big-k">About 1:10 to 1:16 p.m. · NASA TV, live</p>
-          <h2 id="ch-yt" class="kit-h" data-snow="Live from our stage">Live from our stage</h2>
-          <p class="yt-lede">Meteorologist Eric Aldrich of the University of Missouri hosted the Jefferson City segment of NASA TV’s coast-to-coast coverage, with Dr. Janet Kavandi, NASA Glenn’s center director and a Missouri native, and Dr. Tamitha Skov, a space weather scientist at The Aerospace Corporation. They talked space weather and astronaut safety, then counted down into totality on the stage I was photographing.</p>
-          <figure class="yt-fig">
-            <button type="button" class="yt-play" data-id="nqeb_Nzrupk" aria-label="Play Solar Eclipse: Through the Eyes of NASA, from NASA Glenn Research Center on YouTube"><img decoding="async" src="assets/eclipse/stage-totality.jpg" width="2400" height="1617" loading="lazy" alt=""><span class="yt-btn" aria-hidden="true"></span></button>
-            <ol class="yt-ch" aria-label="Jump to a moment"><li><button type="button" data-t="0"><b>0:00</b>The festival</button></li><li><button type="button" data-t="40"><b>0:40</b>Astronauts and the Sun</button></li><li><button type="button" data-t="116"><b>1:56</b>Space weather</button></li><li><button type="button" data-t="161"><b>2:41</b>Into totality</button></li><li><button type="button" data-t="215"><b>3:35</b>“I’m starting to hear the crickets”</button></li><li><button type="button" data-t="331"><b>5:31</b>Third contact</button></li></ol>
-            <figcaption class="fig-cap">Solar Eclipse: Through the Eyes of NASA. Video: NASA Glenn Research Center. Plays from YouTube. <a href="https://www.youtube.com/watch?v=nqeb_Nzrupk" target="_blank" rel="noopener">Watch on YouTube<span class="sr"> (opens in a new window)</span></a></figcaption>
-          </figure>
-        </section>
-
-        <section data-act="5" class="fb fb-team" aria-labelledby="ch-team">
-          <div class="fb-media"><img decoding="async" src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."></div>
-          <div class="fb-cards">
-            <div class="fb-card"><p class="t">2018 · GRC-2018-C-08700</p><h2 id="ch-team">The team</h2><p>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</p></div>
-            <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure>
-          </div>
-        </section>
-
-        <section data-act="5" class="ecl-rec2" aria-labelledby="sum-h">
-          <p class="big-k">For the record</p>
-          <h2 id="sum-h" class="rec-h">Mission summary</h2>
-          <dl class="ecl-summary">
-            <div><dt>Date</dt><dd>Aug. 21, 2017</dd></div>
-            <div><dt>Where</dt><dd>Jefferson City, Missouri</dd></div>
-            <div><dt>For</dt><dd>NASA Headquarters’ nationwide coverage</dd></div>
-            <div><dt>Team</dt><dd>NASA Glenn video and engineering crew; Glenn TV truck on the live feed</dd></div>
-            <div><dt>Role</dt><dd>Sole photographer; planned and ran six cameras</dd></div>
-            <div><dt>Problem</dt><dd>Extreme heat; tracking mount slipping</dd></div>
-            <div><dt>Result</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; cover of NASA Glenn’s AeroSpace Frontiers, Sept. 2017; reused by the University of Chicago</dd></div>
-            <div><dt>Credit</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd></div>
-          </dl>
-        </section>
-
-        <section data-act="5" class="ecl-coda" aria-labelledby="coda-h">
-          <p class="big-k">Seven years later</p>
-          <h2 id="coda-h" class="coda-h" data-snow="Seven years later"><span>Aug. 21, 2017</span> <span>April 8, 2024</span></h2>
-          <div class="coda-g"><div><p class="coda-p">The first time, getting the picture was my job. In 2024 it was my job again, this time at Kent State, and my son was there for it. I only brought two cameras along this time, and made sure to sit and take it in with my family. Something I didn’t get to do the first time around. Looking forward to the next one!</p></div><figure class="coda-f"><img decoding="async" src="assets/eclipse/phone/son.jpg" width="1600" height="1202" loading="lazy" alt="Rami, in a Total Eclipse T-shirt, smiles beside his young son, who grins and holds a metal pole."><figcaption>Aug. 27, 2017. Home, in the shirt, with my son.</figcaption></figure></div>
-          <div class="k24">
-            <p class="wx-k">Kent State · April 8, 2024</p>
-            <figure class="k24-w"><img decoding="async" src="assets/eclipse/kent2024/00980.jpg" width="1600" height="1067" loading="lazy" alt="Seen from above, a crowd fills a campus plaza and lawn under flags, with a tent and a large screen, waiting for the eclipse."><figcaption><span class="tm">2:40 p.m.</span>The plaza fills up.</figcaption></figure>
-            <figure><img decoding="async" src="assets/eclipse/kent2024/00993.jpg" width="1600" height="1067" loading="lazy" alt="A grinning boy in a white T-shirt wears yellow and blue eclipse glasses."><figcaption><span class="tm">2:44 p.m.</span>My son.</figcaption></figure>
-            <figure><img decoding="async" src="assets/eclipse/kent2024/00985.jpg" width="1600" height="1067" loading="lazy" alt="Students on a balcony hold eclipse glasses to their faces, heads tipped back."><figcaption><span class="tm">2:44 p.m.</span>Heads back on the balcony.</figcaption></figure>
-            <figure><img decoding="async" src="assets/eclipse/kent2024/00963.jpg" width="1600" height="1067" loading="lazy" alt="A student with curly hair leans back with one arm behind his head, looking up through eclipse glasses."><figcaption><span class="tm">2:44 p.m.</span>Settled in.</figcaption></figure>
-            <figure><img decoding="async" src="assets/eclipse/kent2024/00944.jpg" width="1600" height="1067" loading="lazy" alt="Two students at a patio table laugh together, one resting her chin on her hand, eclipse glasses on."><figcaption><span class="tm">2:55 p.m.</span>Between looks.</figcaption></figure>
-            <figure class="k24-t"><div class="k24-v"><video muted playsinline loop preload="none" poster="assets/eclipse/kent2024/diamond-poster.jpg" width="900" height="900" aria-label="Over Kent, the last bead of sunlight shrinks at the Moon’s upper left edge, then the light goes out and the corona appears around the black Moon, with pink prominences at its lower edge. Silent."><source src="assets/eclipse/kent2024/diamond-to-totality.mp4" type="video/mp4"></video></div><button type="button" class="k24-play" aria-pressed="false">Play</button><figcaption>The diamond ring, then totality, over Kent. Eleven frames from a five-second burst, then one frame in totality, each lined up on the Moon’s edge. Photographed for Kent State University.</figcaption></figure>
-          </div>
-        </section>
-<section class="ecl-lab" data-act="lab" aria-labelledby="ch-lab">
+<section class="ecl-lab" data-act="3" aria-labelledby="ch-lab">
 <p class="big-k">The Lab</p>
 <h2 id="ch-lab" class="kit-h" data-snow="The Lab">How the day was made</h2>
-<p class="lab-lede">The charts, the weather and the red-filter work behind the pictures. Open one at a time.</p>
-<div class="lab-grid"><button type="button" class="lab-t" data-p="lab-data" aria-controls="lab-data" aria-expanded="false"><span class="k">Chart</span><b>The day in data</b><span class="d">6,545 frames on one chart, each placed by time and shutter speed.</span></button><button type="button" class="lab-t" data-p="lab-wx" aria-controls="lab-wx" aria-expanded="false"><span class="k">Weather</span><b>The forecast and the sky</b><span class="d">Sunlight, air temperature and the Moon’s path, minute by minute.</span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false"><span class="k">Slider</span><b>Two filters</b><span class="d">White light against hydrogen-alpha through the whole afternoon.</span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false" data-f="#fig-hdr"><span class="k">Composite</span><b>The merged corona</b><span class="d">Seven exposures lined up on the Moon’s edge.</span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false" data-f="#fig-prom"><span class="k">Pairs</span><b>Prominences</b><span class="d">The same two flares of gas, seen by two cameras.</span></button><button type="button" class="lab-t" data-j=".ecl-rig"><span class="k">Map</span><b>Where each camera stood</b><span class="d">Back to the map and the six cameras.</span></button></div>
+<p class="lab-lede">The numbers behind the setup: every frame on one chart, the weather that almost ended it, and the red-filter work. Open one at a time.</p>
+<div class="lab-grid"><button type="button" class="lab-t" data-p="lab-data" aria-controls="lab-data" aria-expanded="false"><span class="k">Chart</span><b>The day in data</b><span class="d">6,545 frames on one chart, each placed by time and shutter speed.</span></button><button type="button" class="lab-t" data-p="lab-wx" aria-controls="lab-wx" aria-expanded="false"><span class="k">Weather</span><b>The forecast and the sky</b><span class="d">Sunlight, air temperature and the Moon’s path, minute by minute.</span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false"><span class="k">Slider</span><b>Two filters</b><span class="d">White light against hydrogen-alpha through the whole afternoon.</span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false" data-f="#fig-hdr"><span class="k">Composite</span><b>The merged corona</b><span class="d">Seven exposures lined up on the Moon’s edge.</span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false" data-f="#fig-prom"><span class="k">Pairs</span><b>Prominences</b><span class="d">The same two flares of gas, seen by two cameras.</span></button></div>
 <div class="lab-p" id="lab-data" hidden><section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
@@ -5446,6 +5382,133 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
         <p class="lab-back"><button type="button" class="lab-x">Close and return to the Lab</button></p></div>
 </section>
+<section data-clock="45720" data-act="3" class="fb fb-video" aria-labelledby="ch-jc">
+          <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
+            <figure class="fb-card fb-inset r fb-tall"><img decoding="async" src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 3 · Me at the mount, hand controller in hand.</figcaption></figure>
+            <figure class="fb-card fb-inset fb-tall"><img decoding="async" src="assets/eclipse/more/window-camera.jpg" width="1050" height="1400" loading="lazy" alt="A camera on a tripod in an open office window, looking down on the Capitol lawn, a red brick building, tents and a crowd."><figcaption>A camera set up in an office window above the lawn.</figcaption></figure>
+          </div>
+        </section>
+<section data-act="4" class="ecl-crowd" aria-labelledby="ch-crowd">
+          <div class="cw-pin">
+            <header class="ecl-chh cw-head"><span class="t">12:22 to 1:56 p.m. · The Capitol lawn</span><h2 id="ch-crowd">Everyone looked up</h2></header>
+            <div class="cw-hud" aria-hidden="true"><canvas width="96" height="96"></canvas><span class="cw-clock">12:22 p.m.</span><span class="cw-bar"><i></i></span></div>
+            <div class="cw-view"><div class="cw-track">
+              <figure class="cw" data-t="44554" style="--ar:1.496"><img decoding="async" src="assets/eclipse/crowd/05594.jpg" width="1400" height="936" loading="lazy" alt="A wide view of a crowd on a green lawn under a bright Sun and thin cloud, with a brick building and trees."><figcaption><span class="tm">12:22 p.m.</span>The lawn, with thin cloud over the Sun.<span class="id">GRC-2017-C-05594</span></figcaption></figure>
+              <figure class="cw" data-t="45220" style="--ar:0.712"><img decoding="async" src="assets/eclipse/crowd/05670.jpg" width="997" height="1400" loading="lazy" alt="A young woman in a plaid shirt and eclipse glasses clasps her hands under her chin and looks up."><figcaption><span class="tm">12:33 p.m.</span>Hands clasped, looking up.<span class="id">GRC-2017-C-05670</span></figcaption></figure>
+              <figure class="cw" data-t="45324" style="--ar:0.726"><img decoding="async" src="assets/eclipse/crowd/05672.jpg" width="1017" height="1400" loading="lazy" alt="A boy in a Ghostbusters shirt and flag-print eclipse glasses looks up with his mouth open."><figcaption><span class="tm">12:35 p.m.</span>Ghostbusters, flag glasses.<span class="id">GRC-2017-C-05672</span></figcaption></figure>
+              <figure class="cw" data-t="45347" style="--ar:0.666"><img decoding="async" src="assets/eclipse/crowd/05673.jpg" width="933" height="1400" loading="lazy" alt="A father and his young daughter both hold their eclipse glasses to their faces and look up."><figcaption><span class="tm">12:35 p.m.</span>Same pose, two sizes.<span class="id">GRC-2017-C-05673</span></figcaption></figure>
+              <figure class="cw" data-t="46505" style="--ar:0.794"><img decoding="async" src="assets/eclipse/crowd/05674.jpg" width="1112" height="1400" loading="lazy" alt="People in a crowd look up through eclipse glasses, a man in a plaid shirt and a child in green in front."><figcaption><span class="tm">12:55 p.m.</span>The crowd thickens.<span class="id">GRC-2017-C-05674</span></figcaption></figure>
+              <figure class="cw" data-t="46530" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05675.jpg" width="1400" height="933" loading="lazy" alt="A woman in a black T-shirt stands with her hands on her hips, looking up through eclipse glasses."><figcaption><span class="tm">12:55 p.m.</span>Hands on hips.<span class="id">GRC-2017-C-05675</span></figcaption></figure>
+              <figure class="cw" data-t="46598" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05676.jpg" width="1400" height="933" loading="lazy" alt="A woman looks into a viewer made from a cereal box while a boy looks into his own."><figcaption><span class="tm">12:56 p.m.</span>Cereal-box viewers.<span class="id">GRC-2017-C-05676</span></figcaption></figure>
+              <figure class="cw" data-t="46607" style="--ar:1.406"><img decoding="async" src="assets/eclipse/crowd/05677.jpg" width="1400" height="996" loading="lazy" alt="A close view of an older man in eclipse glasses looking up, mouth open."><figcaption><span class="tm">12:56 p.m.</span>Mouth open.<span class="id">GRC-2017-C-05677</span></figcaption></figure>
+              <figure class="cw" data-t="46666" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05678.jpg" width="1400" height="933" loading="lazy" alt="A young woman in eclipse glasses sits beside a small telescope under a red and purple umbrella."><figcaption><span class="tm">12:57 p.m.</span>Beside her telescope.<span class="id">GRC-2017-C-05678</span></figcaption></figure>
+              <figure class="cw" data-t="46722" style="--ar:0.852"><img decoding="async" src="assets/eclipse/crowd/05680.jpg" width="1193" height="1400" loading="lazy" alt="A man leans back in tall grass, face to the sky."><figcaption><span class="tm">12:58 p.m.</span>Settled in for it.<span class="id">GRC-2017-C-05680</span></figcaption></figure>
+              <figure class="cw" data-t="46806" style="--ar:0.720"><img decoding="async" src="assets/eclipse/crowd/05682.jpg" width="1008" height="1400" loading="lazy" alt="A woman in a sun hat stands with her arms crossed, looking up, with another woman seated below her."><figcaption><span class="tm">1:00 p.m.</span>Arms crossed, chin up.<span class="id">GRC-2017-C-05682</span></figcaption></figure>
+              <figure class="cw" data-t="46958" style="--ar:0.733"><img decoding="async" src="assets/eclipse/crowd/05683.jpg" width="1026" height="1400" loading="lazy" alt="Two young men stand side by side in eclipse glasses, looking up."><figcaption><span class="tm">1:02 p.m.</span>Side by side.<span class="id">GRC-2017-C-05683</span></figcaption></figure>
+              <figure class="cw" data-t="46975" style="--ar:0.793"><img decoding="async" src="assets/eclipse/crowd/05684.jpg" width="1110" height="1400" loading="lazy" alt="A young man holds a handheld solar viewer to his eyes."><figcaption><span class="tm">1:02 p.m.</span>A handheld viewer.<span class="id">GRC-2017-C-05684</span></figcaption></figure>
+              <figure class="cw big" data-t="47633" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05691.jpg" width="1400" height="933" loading="lazy" alt="The eclipsed Sun, a white ring, high in a dark blue sky above the edge of a building."><figcaption><span class="tm">1:13 p.m.</span>Totality.<span class="id">GRC-2017-C-05691</span></figcaption></figure>
+              <figure class="cw" data-t="47737" style="--ar:1.318"><img decoding="async" src="assets/eclipse/crowd/05692.jpg" width="1400" height="1062" loading="lazy" alt="On the NASA stage by the Missouri State Capitol, people look up through eclipse glasses as daylight returns."><figcaption><span class="tm">1:15 p.m.</span>The light comes back.<span class="id">GRC-2017-C-05692</span></figcaption></figure>
+              <figure class="cw" data-t="49828" style="--ar:1.497"><img decoding="async" src="assets/eclipse/crowd/umbrella.jpg" width="1400" height="935" loading="lazy" alt="On the Capitol lawn, a man in a camp chair with eclipse glasses talks on his phone beside a teenager holding a large umbrella for shade."><figcaption><span class="tm">1:50 p.m.</span>Lawn chairs and an umbrella.<span class="id">Outtake · RAD_7270</span></figcaption></figure>
+              <figure class="cw" data-t="49928" style="--ar:1.497"><img decoding="async" src="assets/eclipse/crowd/viewing-box.jpg" width="1400" height="935" loading="lazy" alt="A wooden pinhole viewing box on the sidewalk, with the crescent Sun projected onto white paper inside."><figcaption><span class="tm">1:52 p.m.</span>The crescent in a viewing box.<span class="id">Outtake · RAD_7300</span></figcaption></figure>
+              <figure class="cw" data-t="50104" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05704.jpg" width="1400" height="933" loading="lazy" alt="A man on a sidewalk points to a homemade wooden solar viewer as people gather around."><figcaption><span class="tm">1:55 p.m.</span>After: a homemade viewer.<span class="id">GRC-2017-C-05704</span></figcaption></figure>
+              <figure class="cw" data-t="50193" style="--ar:1.501"><img decoding="async" src="assets/eclipse/crowd/05705.jpg" width="1400" height="933" loading="lazy" alt="A small telescope projects the crescent Sun onto a white card while people watch."><figcaption><span class="tm">1:56 p.m.</span>After: the crescent, projected.<span class="id">GRC-2017-C-05705</span></figcaption></figure>
+              <figure class="cw" data-t="50400" style="--ar:0.750"><img decoding="async" src="assets/eclipse/more/mooned-in.jpg" width="825" height="1100" loading="lazy" alt="An orange T-shirt printed with a drawing of the Capitol dome and the words I got mooned in, Jefferson City, MO, 08-21-17."><figcaption><span class="tm">Souvenir</span>The shirt from the day.</figcaption></figure>
+            </div></div>
+            <p class="cw-hint" aria-hidden="true">Keep scrolling. The sky goes dark with the eclipse.</p>
+          </div>
+        </section>
+<section data-clock="47599" data-act="5" class="fb" aria-labelledby="ch-tot">
+          <div class="fb-media"><img decoding="async" src="assets/eclipse/totality.jpg" width="2400" height="1920" loading="lazy" alt="The Moon covering the Sun during totality, with long white streamers of the corona reaching across a dark blue sky and small pink prominences at the Moon’s edge."></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">1:13:19 p.m. · Second contact</p><h2 id="ch-tot">Totality</h2><p>Fig. 4 · The corona, through the telescope.</p></div>
+          </div>
+        </section>
+<section data-clock="47738" data-act="5" class="fb fb-ring" aria-labelledby="ch-ring">
+          <div class="fb-media"><img decoding="async" src="assets/eclipse/diamond-ring.jpg" width="2000" height="1764" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 5 · The first bead of sunlight reappears at the Moon’s edge. NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
+            <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 6 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
+          </div>
+        </section>
+<section data-clock="47400" data-act="5" class="ecl-yt" aria-labelledby="ch-yt">
+          <p class="big-k">About 1:10 to 1:16 p.m. · NASA TV, live</p>
+          <h2 id="ch-yt" class="kit-h" data-snow="Live from our stage">Live from our stage</h2>
+          <p class="yt-lede">Meteorologist Eric Aldrich of the University of Missouri hosted the Jefferson City segment of NASA TV’s coast-to-coast coverage, with Dr. Janet Kavandi, NASA Glenn’s center director and a Missouri native, and Dr. Tamitha Skov, a space weather scientist at The Aerospace Corporation. They talked space weather and astronaut safety, then counted down into totality on the stage I was photographing.</p>
+          <figure class="yt-fig">
+            <button type="button" class="yt-play" data-id="nqeb_Nzrupk" aria-label="Play Solar Eclipse: Through the Eyes of NASA, from NASA Glenn Research Center on YouTube"><img decoding="async" src="assets/eclipse/stage-totality.jpg" width="2400" height="1617" loading="lazy" alt=""><span class="yt-btn" aria-hidden="true"></span></button>
+            <ol class="yt-ch" aria-label="Jump to a moment"><li><button type="button" data-t="0"><b>0:00</b>The festival</button></li><li><button type="button" data-t="40"><b>0:40</b>Astronauts and the Sun</button></li><li><button type="button" data-t="116"><b>1:56</b>Space weather</button></li><li><button type="button" data-t="161"><b>2:41</b>Into totality</button></li><li><button type="button" data-t="215"><b>3:35</b>“I’m starting to hear the crickets”</button></li><li><button type="button" data-t="331"><b>5:31</b>Third contact</button></li></ol>
+            <figcaption class="fig-cap">Solar Eclipse: Through the Eyes of NASA. Video: NASA Glenn Research Center. Plays from YouTube. <a href="https://www.youtube.com/watch?v=nqeb_Nzrupk" target="_blank" rel="noopener">Watch on YouTube<span class="sr"> (opens in a new window)</span></a></figcaption>
+          </figure>
+        </section>
+<section data-act="6" class="fb fb-team" aria-labelledby="ch-team">
+          <div class="fb-media"><img decoding="async" src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">2018 · GRC-2018-C-08700</p><h2 id="ch-team">The team</h2><p>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</p></div>
+            <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure>
+          </div>
+        </section>
+<section data-act="6" class="ecl-rec2" aria-labelledby="sum-h">
+          <p class="big-k">For the record</p>
+          <h2 id="sum-h" class="rec-h">Mission summary</h2>
+          <dl class="ecl-summary">
+            <div><dt>Date</dt><dd>Aug. 21, 2017</dd></div>
+            <div><dt>Where</dt><dd>Jefferson City, Missouri</dd></div>
+            <div><dt>For</dt><dd>NASA Headquarters’ nationwide coverage</dd></div>
+            <div><dt>Team</dt><dd>NASA Glenn video and engineering crew; Glenn TV truck on the live feed</dd></div>
+            <div><dt>Role</dt><dd>Sole photographer; planned and ran six cameras</dd></div>
+            <div><dt>Problem</dt><dd>Extreme heat; tracking mount slipping</dd></div>
+            <div><dt>Result</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; cover of NASA Glenn’s AeroSpace Frontiers, Sept. 2017; reused by the University of Chicago</dd></div>
+            <div><dt>Credit</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd></div>
+          </dl>
+        </section>
+<section data-act="6" class="fb contain" aria-labelledby="fb-arc">
+          <div class="fb-media"><img decoding="async" src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right."></div>
+          <div class="fb-cards">
+            <div class="fb-card"><p class="t">Fig. 1 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
+          </div>
+        </section>
+<section data-act="7" class="ecl-coda" aria-labelledby="coda-h">
+          <p class="big-k">Seven years later</p>
+          <h2 id="coda-h" class="coda-h" data-snow="Seven years later"><span>Aug. 21, 2017</span> <span>April 8, 2024</span></h2>
+          <div class="coda-g"><div><p class="coda-p">The first time, getting the picture was my job. In 2024 it was my job again, this time at Kent State, and my son was there for it. I only brought two cameras along this time, and made sure to sit and take it in with my family. Something I didn’t get to do the first time around. Looking forward to the next one!</p></div><figure class="coda-f"><img decoding="async" src="assets/eclipse/phone/son.jpg" width="1600" height="1202" loading="lazy" alt="Rami, in a Total Eclipse T-shirt, smiles beside his young son, who grins and holds a metal pole."><figcaption>Aug. 27, 2017. Home, in the shirt, with my son.</figcaption></figure></div>
+          <div class="k24">
+            <p class="wx-k">Kent State · April 8, 2024</p>
+            <figure class="k24-w"><img decoding="async" src="assets/eclipse/kent2024/00980.jpg" width="1600" height="1067" loading="lazy" alt="Seen from above, a crowd fills a campus plaza and lawn under flags, with a tent and a large screen, waiting for the eclipse."><figcaption><span class="tm">2:40 p.m.</span>The plaza fills up.</figcaption></figure>
+            <figure><img decoding="async" src="assets/eclipse/kent2024/00993.jpg" width="1600" height="1067" loading="lazy" alt="A grinning boy in a white T-shirt wears yellow and blue eclipse glasses."><figcaption><span class="tm">2:44 p.m.</span>My son.</figcaption></figure>
+            <figure><img decoding="async" src="assets/eclipse/kent2024/00985.jpg" width="1600" height="1067" loading="lazy" alt="Students on a balcony hold eclipse glasses to their faces, heads tipped back."><figcaption><span class="tm">2:44 p.m.</span>Heads back on the balcony.</figcaption></figure>
+            <figure><img decoding="async" src="assets/eclipse/kent2024/00963.jpg" width="1600" height="1067" loading="lazy" alt="A student with curly hair leans back with one arm behind his head, looking up through eclipse glasses."><figcaption><span class="tm">2:44 p.m.</span>Settled in.</figcaption></figure>
+            <figure><img decoding="async" src="assets/eclipse/kent2024/00944.jpg" width="1600" height="1067" loading="lazy" alt="Two students at a patio table laugh together, one resting her chin on her hand, eclipse glasses on."><figcaption><span class="tm">2:55 p.m.</span>Between looks.</figcaption></figure>
+            <figure class="k24-t"><div class="k24-v"><video muted playsinline loop preload="none" poster="assets/eclipse/kent2024/diamond-poster.jpg" width="900" height="900" aria-label="Over Kent, the last bead of sunlight shrinks at the Moon’s upper left edge, then the light goes out and the corona appears around the black Moon, with pink prominences at its lower edge. Silent."><source src="assets/eclipse/kent2024/diamond-to-totality.mp4" type="video/mp4"></video></div><button type="button" class="k24-play" aria-pressed="false">Play</button><figcaption>The diamond ring, then totality, over Kent. Eleven frames from a five-second burst, then one frame in totality, each lined up on the Moon’s edge. Photographed for Kent State University.</figcaption></figure>
+          </div>
+        </section>
+<section class="ecl-qa" data-act="7" aria-labelledby="ch-qa">
+    <p class="big-k">Nine years on · Nine questions</p>
+    <h2 id="ch-qa" class="kit-h" data-snow="In my own words">In my own words</h2>
+    <div class="qa-l">
+      <div class="qa-i"><p class="qa-q">Totality lasted 2 minutes 19 seconds. What do you remember from those seconds, apart from the cameras?</p><p>How dark it got, and how quiet. It was like the world stopped, and then the evening creatures came to life and the crickets turned into a cacophony. It was one of the most beautiful moments of my career at NASA, and of my life.</p><p>The one thing missing was my wife and son. They weren’t there to see it with me. It changed me a little on the inside, and I was so happy to share it with them in 2024 from the balcony of the Kent State Student Center.</p></div>
+      <div class="qa-i"><p class="qa-q">When did you know you had the diamond ring?</p><p>When I got back to my computer. I had a pretty good inkling, but there was no time to check during the event. It wasn’t until I got to the laptop that I felt like I had something special.</p><p>Little did I know it would get picked up by anyone outside NASA Glenn. That photo made its rounds across NASA’s social media and ended up as the Image of the Day.</p></div>
+      <div class="qa-i"><p class="qa-q">What did the crowd sound like when the light went?</p><p>A stunned silence as totality approached. Then, at the moment of totality, the crowd went wild.</p></div>
+      <div class="qa-i"><p class="qa-q">What part of the plan failed, and what saved you?</p><p>Oh gosh, so many. I forgot to put the solar filter back on after totality, so those frames were mostly ruined, and it still worked out. The Celestron wasn’t tracking properly. It was close enough that I could make small corrections, but that really had me sweating.</p><p>I’m not thrilled with the ultra-wide time-lapses, because you don’t get a sense of the eclipse until the whole frame is nearly black. And between the tracking and juggling so many cameras and shot lists, I never produced the time-lapse video I really wanted. Until now.</p></div>
+      <div class="qa-i"><p class="qa-q">How did 2017 change the way you photograph the sky?</p><p>It taught me how much planning and testing a good astrophotograph takes. You can have everything set up and ready to go, and then it rains. Or, in this case, the rain misses you, the clouds part, it’s absolutely perfect, and the new gear you picked up doesn’t work the way you thought it would.</p><p>I’d love to get my hands on another hydrogen-alpha filter. I feel like I underused it during my time at NASA Glenn.</p></div>
+      <div class="qa-i"><p class="qa-q">What was it like watching 2024 with your son instead of running six cameras?</p><p>Incredible, watching it with him and my wife. I made a point to just be with them during totality. If I missed it, I missed it. There were a bunch of us shooting it that day, and all I could think was: I got it last time. If I don’t this time, at least I get to experience it this way.</p></div>
+      <div class="qa-i"><p class="qa-q">Going back through all 6,545 frames in 2026, what surprised you?</p><p>How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</p></div>
+      <div class="qa-i"><p class="qa-q">What would you tell a photographer covering their first total eclipse?</p><p>Honestly, if it’s truly your first eclipse, probably don’t photograph it. Experience it and start planning for the next one.</p><p>If you’re anything like me, that won’t land. So bring one camera and a good tripod. Shoot the progression every so often. During totality, don’t forget to take the filter off, then blast away, and bracket your exposures so you have data to combine and play with later.</p><p>And take a moment to look at the people around you. Since the dawn of humanity, eclipses have never been a solitary experience.</p></div>
+      <div class="qa-i"><p class="qa-q">Where will you be for the next one?</p><p>Not sure, but I should start planning.</p></div>
+    </div>
+  </section>
+
+<section class="ecl-next" data-act="7" aria-labelledby="ch-next">
+    <p class="big-k">Where to next</p>
+    <h2 id="ch-next" class="kit-h" data-snow="The next total eclipses">The next total eclipses</h2>
+    <ol class="ecl-next"><li><b>Aug. 2, 2027</b><span class="w">Southern Spain, North Africa, Saudi Arabia, Yemen</span><span>The long one: about 6 minutes 23 seconds of totality near Luxor, Egypt.</span></li><li><b>July 22, 2028</b><span class="w">Australia and New Zealand</span><span>Up to 5 minutes 10 seconds, with the path right over Sydney.</span></li><li><b>Nov. 25, 2030</b><span class="w">Namibia, Botswana, South Africa, Australia</span><span>Up to 3 minutes 43 seconds.</span></li><li><b>March 30, 2033</b><span class="w">Remote northwestern Alaska and Russia</span><span>The only totality on U.S. soil before 2044.</span></li><li><b>August 2044</b><span class="w">Montana and North Dakota, then Canada</span><span>The next one in the lower 48, but only a corner of it.</span></li><li><b>Aug. 12, 2045</b><span class="w">California to Florida</span><span>Coast to coast again, through Missouri.</span></li></ol>
+    <div class="tips">
+      <p><b>How to see one.</b> Get inside the path of totality; 99 percent is not the same thing. Look at the partial phases only through certified eclipse glasses (ISO 12312-2) or a filtered lens. Take the filter off for totality and put it back the moment the light returns. Pick a site with good weather odds, then keep a backup site within driving distance.</p>
+    </div>
+  </section>
+
+
 
 
 <div class="col">
@@ -6363,7 +6426,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(sec.querySelectorAll(".lab-x"), function (b) { b.addEventListener("click", function () { open(null); scrollToStorySection(grid); }); }); }
   /* Eclipse story: the chapter bar. Five acts and the Lab, plus a clock for eclipse day that follows the reading position and jumps to a chosen minute. */
   function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
-    var acts = [["1", "I", "The job"], ["2", "II", "Getting there"], ["3", "III", "The setup"], ["4", "IV", "Totality"], ["5", "V", "After"], ["lab", "", "The Lab"]];
+    var acts = [["1", "I", "The job"], ["2", "II", "The plan"], ["3", "III", "The setup"], ["4", "IV", "The day"], ["5", "V", "Totality"], ["6", "VI", "After"], ["7", "VII", "2024"]];
     var old = snowEl.querySelector(".snow-ecl"); if (old) old.parentNode.removeChild(old);
     var box = document.createElement("div"); box.className = "snow-ecl";
     function pc(t) { return ((t - T0) / (T1 - T0) * 100).toFixed(2) + "%"; }
@@ -6377,14 +6440,27 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function tOf(f) { return f <= 48 ? -7560 * (1 - f / 48) : f <= 60 ? (f - 48) / 12 * 130 : f <= 76 ? 130 + (f - 60) / 16 * 9 : 139 + (f - 76) / 13 * (46 * 60 - 139); }
     function inView(el, line) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; }
     function show(t) { var lab = fmt(t), ph = phase(t); if (lab !== lastLab) { tEl.textContent = lab; lastLab = lab; } phEl.textContent = ph; box.classList.toggle("tot", t > C2 && t < C3); rg.setAttribute("aria-valuetext", lab + ", " + ph); }
+    var sky = root.querySelector(".ecl-sky"), sCv = sky && sky.querySelector("canvas"), sCx = sCv && sCv.getContext("2d"), sFr = [], sCur = null, sGoal = null, sAct = "1", sRaf = 0, sLastF = -1;
+    if (sky) for (var q = 0; q < 90; q++) { var im = new Image(); im.decoding = "async"; sFr.push(im); }
+    function sLoad() { sFr.forEach(function (im, q) { if (!im.src) im.src = "assets/eclipse/scroll/s" + (q < 10 ? "0" : "") + q + ".jpg"; }); }
+    function light(t) { if (t >= C2 && t <= C3) return 0; if (t <= C1 || t >= C4) return 1; var tm = (C2 + C3) / 2, c = 1 - Math.abs(t - tm) / (t < tm ? tm - C1 : C4 - tm); return 1 - Math.pow(Math.max(0, c), 7) * .96; }
+    function fOf(t) { var d = t - C2; if (d <= -7560) return 0; if (d <= 0) return 48 * (1 + d / 7560); if (d <= 130) return 48 + d / 130 * 12; if (d <= 139) return 60 + (d - 130) / 9 * 16; if (d <= 2760) return 76 + (d - 139) / (2760 - 139) * 13; return 89; }
+    function mixc(p, q, k) { return "rgb(" + [0, 1, 2].map(function (j) { return Math.round(p[j] + (q[j] - p[j]) * k); }).join(",") + ")"; }
+    function sPaint() { sRaf = 0; if (!sky || !root.isConnected) return; var g = sGoal;
+      sCur = sCur === null || reduce ? g : sCur + (g - sCur) * .16; if (Math.abs(g - sCur) < .5) sCur = g; else sRaf = requestAnimationFrame(sPaint);
+      var L = sAct === "7" ? 0 : light(sCur), st = sky.style;
+      st.setProperty("--s1", mixc([0, 0, 3], [29, 76, 121], L)); st.setProperty("--s2", mixc([5, 7, 14], [118, 160, 200], L)); st.setProperty("--night", Math.pow(1 - L, 2.2).toFixed(3));
+      var showSun = sAct === "3" || sAct === "4" || sAct === "6"; sky.classList.toggle("sun", showSun);
+      if (showSun && sCx) { var fi = Math.round(sAct === "6" ? 0 : fOf(sCur)), im = sFr[fi]; if (fi !== sLastF && im.complete && im.naturalWidth) { sLastF = fi; sCx.drawImage(im, 0, 0, 720, 720); } } }
+    function skyTo(a, t) { if (!sky) return; sAct = a; sGoal = t !== null ? t : a === "2" ? T0 - 3600 : a === "6" ? C4 + 60 : a === "7" ? C2 + 60 : (lastT !== null ? lastT : T0); if (sFr.length && !sFr[0].src) sLoad(); if (!sRaf) sRaf = requestAnimationFrame(sPaint); }
     function update() { if (!root.isConnected) { snowEl._ecl = null; return; } var line = snowEl.getBoundingClientRect().bottom + Math.min(120, innerHeight * .2), a = "1", i, t = null;
       for (i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < line) a = secs[i].getAttribute("data-act");
       if (a !== curA) { curA = a; lastT = null; btns.forEach(function (b) { var on = b.getAttribute("data-a") === a; if (on) { b.setAttribute("aria-current", "true"); if (b.offsetLeft < nav.scrollLeft || b.offsetLeft + b.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = b.offsetLeft - 8; } else b.removeAttribute("aria-current"); }); }
-      if (a === "1" || a === "3" || a === "4") {
+      if (a === "1" || a === "3" || a === "4" || a === "5") {
         if (scr && scr._t != null && (inView(scr, line) || a === "1")) t = scr._t;
         else if (crowd && crowd._t != null && inView(crowd, line)) t = crowd._t;
         else { for (i = 0; i < stat.length; i++) if (stat[i].getAttribute("data-act") === a && stat[i].getBoundingClientRect().top < line) t = +stat[i].getAttribute("data-clock"); if (t === null) t = lastT; } }
-      clk.classList.toggle("off", t === null); if (t === null) return; lastT = t; if (!drag) { rg.value = Math.max(T0, Math.min(T1, t)); show(t); } }
+      clk.classList.toggle("off", t === null); skyTo(a, t); if (t === null) return; lastT = t; if (!drag) { rg.value = Math.max(T0, Math.min(T1, t)); show(t); } }
     function go(T) { var L = []; stat.forEach(function (el) { L.push({ el: el, t: +el.getAttribute("data-clock") }); });
       if (scr) Array.prototype.forEach.call(scr.querySelectorAll("[data-f]"), function (el) { L.push({ el: el, t: C2 + tOf(+el.getAttribute("data-f")) }); });
       if (crowd) Array.prototype.forEach.call(crowd.querySelectorAll(".cw[data-t]"), function (el) { L.push({ cw: el, t: +el.getAttribute("data-t") }); });
