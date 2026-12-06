@@ -778,6 +778,16 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .rig-map .mp-l, #story[data-e="eclipse"] .rig-map .mp-sun text{font: 500 4px var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: #8a8d94;}
 #story[data-e="eclipse"] .rig-map .mp-l{text-anchor: middle;}
 #story[data-e="eclipse"] .rig-map .rig-pin circle{stroke-width: .9;} #story[data-e="eclipse"] .rig-map .rig-pin text{font-size: 7px;}
+#story[data-e="eclipse"] .ecl-yt{background: #000; color: #efebe2; padding: clamp(90px, 11vw, 170px) var(--P) clamp(60px, 8vw, 120px);}
+#story[data-e="eclipse"] .yt-fig{margin: 0;}
+#story[data-e="eclipse"] .yt-play{all: unset; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; border-radius: 6px; overflow: hidden; cursor: pointer;}
+#story[data-e="eclipse"] .yt-play img{display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease, ease);}
+#story[data-e="eclipse"] .yt-play:hover img{transform: scale(1.03);}
+#story[data-e="eclipse"] .yt-play:focus-visible{outline: 2px solid var(--gold); outline-offset: 4px;}
+#story[data-e="eclipse"] .yt-btn{position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(0, 0, 0, .55); border: 1.5px solid #efebe2; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);}
+#story[data-e="eclipse"] .yt-btn::after{content: ""; position: absolute; left: 37px; top: 30px; border-left: 26px solid #efebe2; border-top: 16px solid transparent; border-bottom: 16px solid transparent;}
+#story[data-e="eclipse"] .yt-fig iframe{display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px;}
+#story[data-e="eclipse"] .yt-fig .fig-cap a{color: inherit;}
 /* forecast, coda photo */
 #story[data-e="eclipse"] .wx-fc{display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(14px, 2vw, 28px); align-items: end; margin: 0 0 clamp(48px, 6vw, 88px);}
 #story[data-e="eclipse"] .wx-fc figure{margin: 0;} #story[data-e="eclipse"] .wx-fc img{display: block; height: clamp(220px, 24vw, 340px); width: auto; border-radius: 14px; border: 1px solid #2c2c30;}
@@ -5180,6 +5190,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </div>
         </section>
 
+        <section class="ecl-yt" aria-labelledby="ch-yt">
+          <p class="big-k">NASA Glenn Research Center · YouTube</p>
+          <h2 id="ch-yt" class="kit-h" data-snow="Through the eyes of NASA">Through the eyes of NASA</h2>
+          <figure class="yt-fig">
+            <button type="button" class="yt-play" data-id="nqeb_Nzrupk" aria-label="Play Solar Eclipse: Through the Eyes of NASA, from NASA Glenn Research Center on YouTube"><img src="https://i.ytimg.com/vi/nqeb_Nzrupk/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt=""><span class="yt-btn" aria-hidden="true"></span></button>
+            <figcaption class="fig-cap">Solar Eclipse: Through the Eyes of NASA, from NASA Glenn Research Center. Plays from YouTube. <a href="https://www.youtube.com/watch?v=nqeb_Nzrupk" target="_blank" rel="noopener">Watch on YouTube<span class="sr"> (opens in a new window)</span></a></figcaption>
+          </figure>
+        </section>
+
         <section class="fb fb-team" aria-labelledby="ch-team">
           <div class="fb-media"><img src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."></div>
           <div class="fb-cards">
@@ -6249,6 +6268,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("pointermove", function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; ol.classList.add("drag"); } ol.scrollLeft = s0 - dx; });
     addEventListener("pointerup", function () { if (!down) return; down = false; ol.classList.remove("drag"); });
     ol.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true); }
+  function eclYt(b) { b.addEventListener("click", function () { var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-id") + "?autoplay=1&rel=0"; f.title = "Solar Eclipse: Through the Eyes of NASA"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.replaceWith(f); }); }
   function eclData(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), tip = fig.querySelector(".ecl-tip"), box = fig.querySelector(".ecl-plot"), seg = fig.querySelectorAll(".ecl-seg button"), D = null, pts = [], hot = null,
       rows = [["A", "Telescope · the Sun"], ["B", "Red filter · the Sun"], ["C", "15mm · sky and crowd"], ["D", "17mm · day to night"], ["E", "Handheld"]],
       V = [[-292 * 60, 66 * 60], [-75, 225]], sweep = reduce ? 1 : 0, p = 0, goal = 0, anim = 0, T2 = 0, T3 = 140, L0 = -400, L1 = 0, W = 0, H = 0, rh = 0, top = 30, mono = (getComputedStyle(fig).getPropertyValue("--mono") || "monospace").trim(),
@@ -6372,7 +6392,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
