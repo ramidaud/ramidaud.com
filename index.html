@@ -78,11 +78,14 @@ html.rv #latest .lc:not(.inview) .im { opacity: 0; transform: translateX(-56px);
 @media (prefers-reduced-motion: reduce) { html.rv #latest .lc .im, html.rv #latest .lc .tx { opacity: 1 !important; transform: none !important; transition: none; } }
 /* iPhone and iPad Safari show the page behind the status bar; the bar now paints upward to cover it (Rami, Dec 4) */
 .nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: inherit; pointer-events: none; }
-/* Safari 26 on iPad and iPhone tints its see-through top bar from a solid fixed strip touching the top of the window,
-   and otherwise shows the page scrolling behind it. This strip is always there and always opaque (Rami, Dec 5) */
+/* Safari 26 on iPad and iPhone tints its see-through top bar from the pinned element it finds about 5px below the top
+   edge, at the centre. It skips anything 10px thick or less, and it keeps its first reading of an element that started
+   out transparent, which the menu does at the top of the page. So this strip, not the menu, is what Safari finds:
+   20px thick, 8px of it on screen, a plain opaque background-color from first paint, above the menu, taking taps.
+   Never make it thinner, transparent, a gradient, or pointer-events: none (Rami, Dec 6) */
 html { background: #0b0c0e; }
-.topcap { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: #0b0c0e; z-index: 31; pointer-events: none; }
-html.navlight { background: #f5f5f7; } html.navlight .topcap { background: #f5f5f7; }
+.topcap { position: fixed; top: -12px; left: 0; right: 0; height: 20px; background-color: #0b0c0e; z-index: 31; transition: background-color .3s; }
+html.navlight { background: #f5f5f7; } html.navlight .topcap { background-color: #f5f5f7; }
 .nav.solid { background: rgba(11, 12, 14, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav .name { font: 600 18px/1 var(--body); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 460px) { .nav { gap: 10px; padding-left: 16px; padding-right: 16px; } .nav .name { font-size: 16px; } .nav ul { gap: 11px; font-size: 14px; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; } }
