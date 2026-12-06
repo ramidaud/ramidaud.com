@@ -677,21 +677,54 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story:not([data-k="essay"]) .legacy .criteria li{margin: 6px 0;}
 #story:not([data-k="essay"]) .legacy .criteria li::marker{color: var(--red);}
 #story:not([data-k="essay"]) .legacy .case-photo{max-width: 980px;}
+/* Eclipse Across America (#story-eclipse): the Sun stays pinned and the Moon crosses it as the reader scrolls */
+#story[data-e="eclipse"]{overflow-x: clip;}
+#story[data-e="eclipse"] .night.ecl-scrolly{--top: 128px; background: #000; color: #efebe2; margin-bottom: 0; padding-top: 0; padding-bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 72px);}
+#story[data-e="eclipse"] .ecl-stage{grid-column: 2; grid-row: 1; position: sticky; top: var(--top); height: calc(100vh - var(--top)); height: calc(100svh - var(--top)); display: grid; place-items: center; align-self: start;}
+#story[data-e="eclipse"] .ecl-sun{width: min(100%, calc(100svh - var(--top) - 90px)); aspect-ratio: 1; transform: scale(var(--sc, 1)); transition: transform .9s cubic-bezier(.2, .7, .2, 1);}
+#story[data-e="eclipse"] .ecl-sun canvas{display: block; width: 100%; height: 100%; background: #000 url(assets/eclipse/scroll/s00.jpg) center / cover; -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 98%); mask-image: radial-gradient(circle closest-side, #000 72%, transparent 98%);}
+#story[data-e="eclipse"] .ecl-phase{position: absolute; left: 0; right: 0; bottom: clamp(14px, 4vh, 40px); margin: 0; text-align: center; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold);}
+#story[data-e="eclipse"] .ecl-phase i{display: block; width: min(220px, 50%); height: 1px; margin: 12px auto 0; background: linear-gradient(90deg, var(--gold) calc(var(--p, 0) * 100%), #3a3a3d 0);}
+#story[data-e="eclipse"] .ecl-steps{grid-column: 1; grid-row: 1; padding: 0 0 30vh;}
+#story[data-e="eclipse"] .ecl-step{min-height: 82vh; display: flex; flex-direction: column; justify-content: center; max-width: 34em;}
+#story[data-e="eclipse"] .ecl-step h2{font: 400 clamp(28px, 2.8vw, 40px)/1.12 var(--serif); margin: 0 0 var(--s4); color: #fff;}
+#story[data-e="eclipse"] .ecl-step p, #story[data-e="eclipse"] .ecl-step li{font-family: var(--read, inherit); font-size: clamp(18px, 1.45vw, 20px); line-height: 1.62; margin: 0;}
+#story[data-e="eclipse"] .ecl-step a{color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+#story[data-e="eclipse"] .ecl-step .ecl-lede{font: 400 clamp(26px, 2.9vw, 40px)/1.2 var(--serif); color: #fff; text-wrap: balance;}
+#story[data-e="eclipse"] .ecl-step .ecl-hint{margin-top: var(--s5); font: 500 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold);}
+#story[data-e="eclipse"] .ecl-step .ecl-big{font: 400 clamp(30px, 3.6vw, 52px)/1.14 var(--serif); color: #fff; text-wrap: balance;}
+#story[data-e="eclipse"] .ecl-flight{list-style: none; margin: 0; padding: 0; counter-reset: f;}
+#story[data-e="eclipse"] .ecl-flight li{counter-increment: f; display: grid; grid-template-columns: 2.4em 1fr; padding: 12px 0; border-top: 1px solid #2c2c30;}
+#story[data-e="eclipse"] .ecl-flight li::before{content: counter(f, decimal-leading-zero); font: 500 11px/2.4 var(--mono); letter-spacing: .1em; color: var(--gold);}
+#story[data-e="eclipse"] .night.ecl-band{background: #000;}
+#story[data-e="eclipse"] .night.ecl-hero{margin-top: 0; padding-top: 0;}
+#story[data-e="eclipse"] .ecl-band figure{margin: 0;}
+#story[data-e="eclipse"] .ecl-band figure + figure, #story[data-e="eclipse"] .ecl-band figure + .ecl-row, #story[data-e="eclipse"] .ecl-band .ecl-row + figure{margin-top: clamp(18px, 2.4vw, 32px);}
+#story[data-e="eclipse"] .ecl-band img, #story[data-e="eclipse"] .ecl-band video{display: block; width: 100%; height: auto; background: #000;}
+#story[data-e="eclipse"] .ecl-hero img{max-height: 92vh; object-fit: contain;}
+#story[data-e="eclipse"] .ecl-row{display: flex; gap: clamp(12px, 1.6vw, 22px); align-items: flex-start;}
+#story[data-e="eclipse"] .ecl-row > figure{flex: var(--ar, 1.5) 1 0; min-width: 0;}
+#story[data-e="eclipse"] .ecl-summary{margin: var(--s6) 0 var(--s7); border: 1px solid var(--ink);}
+#story[data-e="eclipse"] .ecl-summary h2{margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--ink); font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;}
+#story[data-e="eclipse"] .ecl-summary dl{margin: 0; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px 14px; padding: 18px; font: 400 13px/1.55 var(--mono);}
+#story[data-e="eclipse"] .ecl-summary dt{color: var(--hu); text-transform: uppercase; letter-spacing: .08em;}
+#story[data-e="eclipse"] .ecl-summary dd{margin: 0;}
+#story[data-e="eclipse"] .col > h2:last-child{margin-bottom: 0;}
+@media (max-width: 900px){
+#story[data-e="eclipse"] .night.ecl-scrolly{display: block; --top: 104px;}
+#story[data-e="eclipse"] .ecl-stage{height: 40vh; height: 40svh; z-index: 2; background: #000; margin: 0 calc(-1 * var(--s3));}
+#story[data-e="eclipse"] .ecl-stage::after{content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 56px; background: linear-gradient(#000, transparent); pointer-events: none;}
+#story[data-e="eclipse"] .ecl-sun{width: auto; height: calc(100% - 34px); margin-bottom: 30px;}
+#story[data-e="eclipse"] .ecl-phase{bottom: 8px;}
+#story[data-e="eclipse"] .ecl-steps{padding: 12vh 0 34vh;}
+#story[data-e="eclipse"] .ecl-step{min-height: 0; display: block; margin: 0 0 46vh;}
+#story[data-e="eclipse"] .ecl-step:last-child{margin-bottom: 0;}
+#story[data-e="eclipse"] .ecl-row{display: block;}
+#story[data-e="eclipse"] .ecl-row > figure + figure{margin-top: 18px;}
+#story[data-e="eclipse"] .ecl-row > .ecl-tall{max-width: 420px;}
+}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-sun{transition: none; transform: none;}}
 #story .ftx-field{margin: 22px 0 0;} #story .ftx-field a{display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; text-decoration: none; color: inherit;} #story .ftx-field b{font-weight: 500; font-size: 19px;} #story .ftx-field i{opacity: .75; font-size: 15px;}
-#story[data-e="eclipse"] .legacy .ecl-lead .case-photo{max-width: none; margin-top: 0;}
-#story[data-e="eclipse"] .legacy .ecl{margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--ink);}
-#story[data-e="eclipse"] .legacy .ecl h2{font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; margin: 6px 0 0;}
-#story[data-e="eclipse"] .legacy .ecl h3{margin: 44px 0 0; font-weight: 500; color: var(--ink);}
-#story[data-e="eclipse"] .legacy .ecl h3 span{color: var(--red); margin-right: .6em;}
-#story[data-e="eclipse"] .legacy .ecl .case-photo{max-width: none; margin: 14px 0 0;}
-#story[data-e="eclipse"] .legacy .ecl .case-photo video{display: block; width: 100%; height: auto; background: #000;}
-#story[data-e="eclipse"] .legacy .ecl .caption-row{letter-spacing: .02em; line-height: 1.5; font-size: 12px;}
-#story[data-e="eclipse"] .legacy .ecl-row{display: flex; gap: 14px; align-items: flex-start;}
-#story[data-e="eclipse"] .legacy .ecl-row > .case-photo{flex: var(--ar, 1.5) 1 0; min-width: 0;}
-#story[data-e="eclipse"] .legacy .ecl-note{margin: 44px 0 0; max-width: 68ch;}
-#story[data-e="eclipse"] .legacy .ecl-note p + p{font-size: 16px; line-height: 1.65; margin: 6px 0 0;}
-@container (max-width: 760px){#story[data-e="eclipse"] .legacy .ecl-row{display: block;}
-#story[data-e="eclipse"] .legacy .ecl-row > .ecl-tall{max-width: 420px;}}
 #story:not([data-k="essay"]) .legacy .wrap{max-width: none; padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0;}
 #story:not([data-k="essay"]) .legacy .page-hero{padding: 0 0 var(--s4); margin: 0 0 var(--s6); border-bottom: 2px solid var(--ink);}
 #story:not([data-k="essay"]) .legacy .page-hero .kicker{font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--red); margin: 0 0 var(--s2);}
@@ -4570,139 +4603,183 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </nav>
       
 </template>
-<template id="tpl-eclipse" data-cls="" data-kind="guide" data-back="#story-cosmos|Framing the Cosmos">
-<div class="legacy" id="main">
-
-    <div class="wrap page-hero">
-      <p class="label kicker">Framing the Cosmos · From the field</p>
-      <h1>Eclipse <i>Across America</i></h1>
-      <p class="lede">NASA, Aug. 21, 2017. Six cameras, one photographer, about two and a half minutes of totality, and no second take.</p>
-    </div>
-    <div class="wrap ecl-lead">
-      <figure class="case-photo">
-        <img src="assets/eclipse/totality.jpg" width="2400" height="1920" alt="The Moon covering the Sun during totality, with long white streamers of the corona reaching across a dark blue sky and small pink prominences at the Moon’s edge.">
-        <figcaption class="caption-row"><span>Totality · Jefferson City, Mo. · Aug. 21, 2017</span></figcaption>
-      </figure>
-    </div>
-    <div class="wrap case-grid">
-      <div>
-        <div class="two">
-          <div><p class="label kicker">The challenge</p><p>The 2017 eclipse was the first total solar eclipse to cross the contiguous United States in 99 years, and NASA Headquarters covered it coast to coast. Each center took a piece of the path. NASA Glenn was assigned Jefferson City, Missouri, and sent its video and engineering team. The live feed ran from Glenn’s TV truck. The still images were mine.</p></div>
-          <div><p class="label kicker">My role</p><p>I was the only photographer on the Glenn team, working as a Digital Imaging Specialist for Alcyon Technical Services. I planned and ran six cameras: one on a telescope mount tracking the Sun, one shooting a time-lapse of the crowd, a backup eclipse camera, and three bodies on me to photograph the event itself. Then I sent images to NASA as fast as I could.</p></div>
+<template id="tpl-eclipse" data-cls="" data-back="#story-cosmos|Framing the Cosmos">
+<article class="story">
+        <div class="sheet-head">
+          <div class="sheet-no"><span class="label">Framing the Cosmos · From the field</span></div>
+          <h1>Eclipse <em>Across America</em></h1>
+          <p class="byline">Rami Daud<br>Jefferson City, Missouri<br>Aug. 21, 2017</p>
         </div>
-        <p class="label kicker" style="margin-top:36px">How the day ran</p>
-        <ol class="flight">
-          <li><p>Plan six cameras so no single failure loses the moment</p></li>
-          <li><p>Correct the tracking mount by hand when it drifts</p></li>
-          <li><p>Check every frame and caption before it goes to NASA</p></li>
-          <li><p>File fast, while the public is still looking up</p></li>
-        </ol>
-        <div class="two" style="margin-top:36px">
-          <div><p class="label kicker">What went wrong</p><p>The weather was clear and brutally hot, the closest I’ve come to heat stroke. The telescope mount’s auto-tracking kept slipping, so I corrected it as I went while running the other cameras. It was pure chaos, and I wouldn’t have had it any other way. It was my first total solar eclipse.</p></div>
-          <div><p class="label kicker">Outcome</p><p>The next morning NASA ran the photograph as Image of the Day, <a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/">“A Celestial Diamond Ring: Nature’s Gift to Humanity.”</a> It is in NASA’s official <a href="https://svs.gsfc.nasa.gov/12704/">2017 eclipse imagery gallery</a> alongside work by NASA photographers including Bill Ingalls, Joel Kowsky and Aubrey Gemignani, and the University of Chicago used it years later to open <a href="https://artshumanities.uchicago.edu/what-eclipses-have-meant-people-across-ages">a story on what eclipses have meant to people</a>. NASA recognized the public and education engagement team behind the broadcast with a 2018 Honor Award for Group Achievement.</p></div>
+
+        <section class="night ecl-scrolly" aria-label="The day, told as the Moon crosses the Sun">
+          <div class="ecl-stage" aria-hidden="true">
+            <div class="ecl-sun"><canvas width="720" height="720"></canvas></div>
+            <p class="ecl-phase"><span data-ph>First contact</span><i></i></p>
+          </div>
+          <div class="ecl-steps">
+            <div class="ecl-step ecl-open" data-f="0">
+              <p class="ecl-lede">NASA, Aug. 21, 2017. Six cameras, one photographer, about two and a half minutes of totality, and no second take.</p>
+              <p class="ecl-hint">Scroll, and the Moon crosses the Sun.</p>
+            </div>
+            <div class="ecl-step" data-f="10">
+              <h2>The challenge</h2>
+              <p>The 2017 eclipse was the first total solar eclipse to cross the contiguous United States in 99 years, and NASA Headquarters covered it coast to coast. Each center took a piece of the path. NASA Glenn was assigned Jefferson City, Missouri, and sent its video and engineering team. The live feed ran from Glenn’s TV truck. The still images were mine.</p>
+            </div>
+            <div class="ecl-step" data-f="21">
+              <h2>My role</h2>
+              <p>I was the only photographer on the Glenn team, working as a Digital Imaging Specialist for Alcyon Technical Services. I planned and ran six cameras: one on a telescope mount tracking the Sun, one shooting a time-lapse of the crowd, a backup eclipse camera, and three bodies on me to photograph the event itself. Then I sent images to NASA as fast as I could.</p>
+            </div>
+            <div class="ecl-step" data-f="32">
+              <h2>How the day ran</h2>
+              <ol class="ecl-flight">
+                <li>Plan six cameras so no single failure loses the moment</li>
+                <li>Correct the tracking mount by hand when it drifts</li>
+                <li>Check every frame and caption before it goes to NASA</li>
+                <li>File fast, while the public is still looking up</li>
+              </ol>
+            </div>
+            <div class="ecl-step" data-f="44">
+              <h2>What went wrong</h2>
+              <p>The weather was clear and brutally hot, the closest I’ve come to heat stroke. The telescope mount’s auto-tracking kept slipping, so I corrected it as I went while running the other cameras.</p>
+            </div>
+            <div class="ecl-step ecl-tot" data-f="54">
+              <p class="ecl-big">It was pure chaos, and I wouldn’t have had it any other way. It was my first total solar eclipse.</p>
+            </div>
+            <div class="ecl-step" data-f="69">
+              <h2>Outcome</h2>
+              <p>The next morning NASA ran the photograph as Image of the Day, <a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">“A Celestial Diamond Ring: Nature’s Gift to Humanity.”<span class="sr"> (opens in a new window)</span></a> It is in NASA’s official <a href="https://svs.gsfc.nasa.gov/12704/" target="_blank" rel="noopener">2017 eclipse imagery gallery<span class="sr"> (opens in a new window)</span></a> alongside work by NASA photographers including Bill Ingalls, Joel Kowsky and Aubrey Gemignani, and the University of Chicago used it years later to open <a href="https://artshumanities.uchicago.edu/what-eclipses-have-meant-people-across-ages" target="_blank" rel="noopener">a story on what eclipses have meant to people<span class="sr"> (opens in a new window)</span></a>. NASA recognized the public and education engagement team behind the broadcast with a 2018 Honor Award for Group Achievement.</p>
+            </div>
+            <div class="ecl-step" data-f="85">
+              <h2>What I’d do differently</h2>
+              <p>I’d make the case for a second photographer. With more astrophotography experience now, I’d also trust the main time-lapse camera enough to walk away from it. And I’d put the solar filter back on the lens the moment totality ended; I didn’t, and I won’t make that mistake again. In 2024 I watched from Kent with my wife and son, and that time I mostly just took it in.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="night ecl-band ecl-hero">
+          <figure>
+            <img src="assets/eclipse/totality.jpg" width="2400" height="1920" loading="lazy" alt="The Moon covering the Sun during totality, with long white streamers of the corona reaching across a dark blue sky and small pink prominences at the Moon’s edge.">
+            <figcaption class="fig-cap">Fig. 1 · Totality · Jefferson City, Mo. · Aug. 21, 2017</figcaption>
+          </figure>
         </div>
-        <div style="margin-top:36px"><p class="label kicker">What I’d do differently</p><p>I’d make the case for a second photographer. With more astrophotography experience now, I’d also trust the main time-lapse camera enough to walk away from it. And I’d put the solar filter back on the lens the moment totality ended; I didn’t, and I won’t make that mistake again. In 2024 I watched from Kent with my wife and son, and that time I mostly just took it in.</p></div>
-      </div>
-      <aside class="summary" aria-labelledby="sum-h">
-        <h2 id="sum-h">MISSION SUMMARY</h2>
-        <dl>
-          <dt>DATE</dt><dd>Aug. 21, 2017</dd>
-          <dt>WHERE</dt><dd>Jefferson City, Missouri</dd>
-          <dt>FOR</dt><dd>NASA Headquarters' nationwide coverage</dd>
-          <dt>TEAM</dt><dd>NASA Glenn video and engineering crew; Glenn TV truck on the live feed</dd>
-          <dt>ROLE</dt><dd>Sole photographer; planned and ran six cameras</dd>
-          <dt>PROBLEM</dt><dd>Extreme heat; tracking mount slipping</dd>
-          <dt>RESULT</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; reused by the University of Chicago</dd>
-          <dt>CREDIT</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd>
-        </dl>
-      </aside>
-    </div>
-    <section class="wrap ecl" aria-labelledby="ecl-h">
-      <p class="label kicker">From the files</p>
-      <h2 id="ecl-h">The day, start to finish</h2>
 
-      <h3 class="label kicker"><span>01</span> Getting ready</h3>
-      <div class="ecl-row">
-        <figure class="case-photo" style="--ar:1.333">
-          <img src="assets/eclipse/studio-prep.jpg" width="1800" height="1350" loading="lazy" alt="A white studio with a tracking mount on a tripod, camera bodies lined up on a cabinet, equipment cases, carts and a whiteboard to-do list beside a U.S. flag.">
-          <figcaption class="caption-row"><span>The studio at NASA Glenn before the trip: the tracking mount, the camera bodies, the cases and a whiteboard to-do list.</span></figcaption>
-        </figure>
-        <figure class="case-photo" style="--ar:1.778">
-          <video controls muted loop playsinline preload="none" poster="assets/eclipse/prep-poster.jpg" width="1280" height="720" aria-label="Time-lapse through a circular fisheye lens of camera gear being laid out and packed in a studio. Silent."><source src="assets/eclipse/prep-fisheye-720.mp4" type="video/mp4"></video>
-          <figcaption class="caption-row"><span>Packing, Aug. 19, 2017. Time-lapse, 46 seconds, silent.</span></figcaption>
-        </figure>
-        <figure class="case-photo ecl-tall" style="--ar:.75">
-          <img src="assets/eclipse/mount-test.jpg" width="1350" height="1800" loading="lazy" alt="A telephoto lens with a solar filter on a tracking mount and tripod, set up on pavement beside a brick building.">
-          <figcaption class="caption-row"><span>Testing the mount, the telephoto and the solar filter.</span></figcaption>
-        </figure>
-      </div>
+<div class="col">
+<aside class="ecl-summary" aria-labelledby="sum-h">
+  <h2 id="sum-h">Mission summary</h2>
+  <dl>
+    <dt>Date</dt><dd>Aug. 21, 2017</dd>
+    <dt>Where</dt><dd>Jefferson City, Missouri</dd>
+    <dt>For</dt><dd>NASA Headquarters' nationwide coverage</dd>
+    <dt>Team</dt><dd>NASA Glenn video and engineering crew; Glenn TV truck on the live feed</dd>
+    <dt>Role</dt><dd>Sole photographer; planned and ran six cameras</dd>
+    <dt>Problem</dt><dd>Extreme heat; tracking mount slipping</dd>
+    <dt>Result</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; reused by the University of Chicago</dd>
+    <dt>Credit</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd>
+  </dl>
+</aside>
 
-      <h3 class="label kicker"><span>02</span> Jefferson City</h3>
-      <div class="ecl-row">
-        <figure class="case-photo ecl-tall" style="--ar:0.591">
-          <img src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him.">
-          <figcaption class="caption-row"><span>Me at the mount in Jefferson City, hand controller in hand.</span></figcaption>
-        </figure>
-        <figure class="case-photo" style="--ar:1.484">
-          <img src="assets/eclipse/stage-totality.jpg" width="2400" height="1617" loading="lazy" alt="Three people on an outdoor NASA stage look up at the darkened sky, with a crowd on the lawn and the lit dome of the Missouri State Capitol behind them.">
-          <figcaption class="caption-row"><span>The NASA stage at the Missouri State Capitol during totality.</span></figcaption>
-        </figure>
-        <figure class="case-photo" style="--ar:1.5">
-          <video controls muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video>
-          <figcaption class="caption-row"><span>A fixed camera looking up as day turns to night and back. 564 frames, 24 seconds, silent.</span></figcaption>
-        </figure>
-      </div>
-
-      <h3 class="label kicker"><span>03</span> The Sun</h3>
-      <figure class="case-photo">
-        <video controls muted loop playsinline preload="none" poster="assets/eclipse/centered-sun-poster.jpg" width="1920" height="1080" aria-label="Time-lapse of the Sun through a telescope. The Moon crosses it from partial phases to totality, the corona appears, the diamond ring flashes, and the Sun returns. Silent."><source src="assets/eclipse/centered-sun-1080.mp4" type="video/mp4"></video>
-        <figcaption class="caption-row"><span>The Sun through the telescope, from the partial phases to totality and the diamond ring. The mount drifted all day, so every frame was re-centered. 24 seconds, silent.</span></figcaption>
-      </figure>
-      <figure class="case-photo">
-        <img src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right.">
-        <figcaption class="caption-row"><span>The day in one frame: five phases in, totality, the diamond ring and four phases out, all at the same scale.</span></figcaption>
-      </figure>
-
-      <h3 class="label kicker"><span>04</span> Totality</h3>
-      <figure class="case-photo">
-        <img src="assets/eclipse/totality-sequence.jpg" width="2576" height="691" loading="lazy" alt="Five frames in a row on black, from the full corona around the Moon to the diamond ring as sunlight returns.">
-        <figcaption class="caption-row"><span>Five frames, from the corona to the diamond ring.</span></figcaption>
-      </figure>
-      <div class="ecl-row">
-        <figure class="case-photo" style="--ar:1.138">
-          <img src="assets/eclipse/diamond-ring.jpg" width="1967" height="1729" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it.">
-          <figcaption class="caption-row"><span>The diamond ring at third contact.</span></figcaption>
-        </figure>
-        <figure class="case-photo" style="--ar:1.478">
-          <img src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge.">
-          <figcaption class="caption-row"><span>Third contact through a red filter, with prominences along the edge.</span></figcaption>
-        </figure>
-        <figure class="case-photo" style="--ar:1.333">
-          <img src="assets/eclipse/prominences.jpg" width="1800" height="1350" loading="lazy" alt="A close view of the Moon’s black disk with the inner corona around it and pink prominences on the right edge.">
-          <figcaption class="caption-row"><span>Prominences during totality, merged from one bracket of exposures.</span></figcaption>
-        </figure>
-      </div>
-
-      <div class="ecl-note">
-        <p class="label kicker">Going back in 2026</p>
-        <p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I gave Claude the capture data for all 6,545 raw files from eclipse day and asked what was in there. It sorted the frames by camera and lens, found the Sun in each telescope frame, re-centered it and assembled the sequences above. I set the holds on totality and the diamond ring, and I decided what was good enough to show.</p>
-      </div>
-    </section>
-    <div class="wrap">
-      <figure class="case-photo">
-        <img src="assets/img/preview/corona.jpg" width="1090" height="720" loading="lazy" alt="The Sun's corona streaming around the Moon during totality, Aug. 21, 2017, with a single point of sunlight at the Moon's edge.">
-        <figcaption class="caption-row"><span>Image of the Day · Jefferson City, Mo. · Nikon D750 · 1/5 s · ISO 320</span><a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/">NASA.gov ↗</a></figcaption>
-      </figure>
-      <div style="height:64px"></div>
-    </div>
-  
+<h2>Getting ready</h2>
+</div>
+        <div class="night ecl-band">
+          <div class="ecl-row">
+            <figure style="--ar:1.333">
+              <img src="assets/eclipse/studio-prep.jpg" width="1800" height="1350" loading="lazy" alt="A white studio with a tracking mount on a tripod, camera bodies lined up on a cabinet, equipment cases, carts and a whiteboard to-do list beside a U.S. flag.">
+              <figcaption class="fig-cap">Fig. 2 · The studio at NASA Glenn before the trip: the tracking mount, the camera bodies, the cases and a whiteboard to-do list.</figcaption>
+            </figure>
+            <figure style="--ar:1.778">
+              <video controls muted loop playsinline preload="none" poster="assets/eclipse/prep-poster.jpg" width="1280" height="720" aria-label="Time-lapse through a circular fisheye lens of camera gear being laid out and packed in a studio. Silent."><source src="assets/eclipse/prep-fisheye-720.mp4" type="video/mp4"></video>
+              <figcaption class="fig-cap">Fig. 3 · Packing, Aug. 19, 2017. Time-lapse, 46 seconds, silent.</figcaption>
+            </figure>
+            <figure class="ecl-tall" style="--ar:.75">
+              <img src="assets/eclipse/mount-test.jpg" width="1350" height="1800" loading="lazy" alt="A telephoto lens with a solar filter on a tracking mount and tripod, set up on pavement beside a brick building.">
+              <figcaption class="fig-cap">Fig. 4 · Testing the mount, the telephoto and the solar filter.</figcaption>
+            </figure>
+          </div>
         </div>
+<div class="col">
+<h2>Jefferson City</h2>
+</div>
+        <div class="night ecl-band">
+          <div class="ecl-row">
+            <figure class="ecl-tall" style="--ar:0.591">
+              <img src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him.">
+              <figcaption class="fig-cap">Fig. 5 · Me at the mount in Jefferson City, hand controller in hand.</figcaption>
+            </figure>
+            <figure style="--ar:1.484">
+              <img src="assets/eclipse/stage-totality.jpg" width="2400" height="1617" loading="lazy" alt="Three people on an outdoor NASA stage look up at the darkened sky, with a crowd on the lawn and the lit dome of the Missouri State Capitol behind them.">
+              <figcaption class="fig-cap">Fig. 6 · The NASA stage at the Missouri State Capitol during totality.</figcaption>
+            </figure>
+            <figure style="--ar:1.5">
+              <video controls muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video>
+              <figcaption class="fig-cap">Fig. 7 · A fixed camera looking up as day turns to night and back. 564 frames, 24 seconds, silent.</figcaption>
+            </figure>
+          </div>
+        </div>
+<div class="col">
+<h2>The Sun, all day</h2>
+</div>
+        <div class="night ecl-band">
+          <figure>
+            <video controls muted loop playsinline preload="none" poster="assets/eclipse/centered-sun-poster.jpg" width="1920" height="1080" aria-label="Time-lapse of the Sun through a telescope. The Moon crosses it from partial phases to totality, the corona appears, the diamond ring flashes, and the Sun returns. Silent."><source src="assets/eclipse/centered-sun-1080.mp4" type="video/mp4"></video>
+            <figcaption class="fig-cap">Fig. 8 · The Sun through the telescope, from the partial phases to totality and the diamond ring. The mount drifted all day, so every frame was re-centered. 24 seconds, silent.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right.">
+            <figcaption class="fig-cap">Fig. 9 · The day in one frame: five phases in, totality, the diamond ring and four phases out, all at the same scale.</figcaption>
+          </figure>
+        </div>
+<div class="col">
+<h2>Totality</h2>
+</div>
+        <div class="night ecl-band">
+          <figure>
+            <img src="assets/eclipse/totality-sequence.jpg" width="2576" height="691" loading="lazy" alt="Five frames in a row on black, from the full corona around the Moon to the diamond ring as sunlight returns.">
+            <figcaption class="fig-cap">Fig. 10 · Five frames, from the corona to the diamond ring.</figcaption>
+          </figure>
+          <div class="ecl-row">
+            <figure style="--ar:1.138">
+              <img src="assets/eclipse/diamond-ring.jpg" width="1967" height="1729" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it.">
+              <figcaption class="fig-cap">Fig. 11 · The diamond ring at third contact.</figcaption>
+            </figure>
+            <figure style="--ar:1.478">
+              <img src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge.">
+              <figcaption class="fig-cap">Fig. 12 · Third contact through a red filter, with prominences along the edge.</figcaption>
+            </figure>
+            <figure style="--ar:1.333">
+              <img src="assets/eclipse/prominences.jpg" width="1800" height="1350" loading="lazy" alt="A close view of the Moon’s black disk with the inner corona around it and pink prominences on the right edge.">
+              <figcaption class="fig-cap">Fig. 13 · Prominences during totality, merged from one bracket of exposures.</figcaption>
+            </figure>
+          </div>
+          <figure>
+            <img src="assets/img/preview/corona.jpg" width="1090" height="720" loading="lazy" alt="The Sun's corona streaming around the Moon during totality, Aug. 21, 2017, with a single point of sunlight at the Moon's edge.">
+            <figcaption class="fig-cap">Fig. 14 · Image of the Day · Jefferson City, Mo. · Nikon D750 · 1/5 s · ISO 320 · <a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA.gov<span class="sr"> (opens in a new window)</span></a></figcaption>
+          </figure>
+        </div>
+<div class="col">
+<h2>Going back in 2026</h2>
+<p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I gave Claude the capture data for all 6,545 raw files from eclipse day and asked what was in there. It sorted the frames by camera and lens, found the Sun in each telescope frame, re-centered it and assembled the sequences above. I set the holds on totality and the diamond ring, and I decided what was good enough to show.</p>
+
+  <nav class="series" aria-labelledby="series-h">
+    <h2 id="series-h">The series</h2>
+    <ol>
+      <li><span class="code">Prologue</span><span><a class="t" href="#story-prologue">Framing My Cosmos</a><span class="where">Dec 6, 2026 · This site</span></span></li><li><span class="code">Paper</span><span><a class="t" href="#story-paper">How Space Photography Shapes Public Support and Understanding of Science</a><span class="where">Revised Dec 2026 · This site</span></span></li>
+      <li><span class="code">Part 1</span><span><a class="t" href="#story-ftc-001">The Photograph That Changed Nothing (And Everything)</a><span class="where">Mar 8, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 2</span><span><a class="t" href="#story-ftc-002">The Accidental Masterpiece: How Earthrise Happened</a><span class="where">Mar 15, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 3</span><span><a class="t" href="#story-ftc-003">From Space Photo to Environmental Movement in 16 Months</a><span class="where">Apr 7, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 4</span><span><a class="t" href="#story-ftc-004">The Loneliest Photograph Ever Taken</a><span class="where">Apr 10, 2026 · Substack</span></span></li>
+      <li><span class="code">Part 5</span><span><a class="t" href="#story-ftc-005">You Probably Won’t Get It Until You See It</a><span class="where">Nov 20, 2026 · This site</span></span></li>
+      <li><span class="code">Part 6</span><span><a class="t" href="#story-ftc-006">Super or Not, Go Look</a><span class="where">Nov 25, 2026 · This site</span></span></li>
+      <li><span class="code">Part 7</span><span><a class="t" href="#story-snowflake">A Universe in a Snowflake</a><span class="where">Dec 5, 2026 · This site</span></span></li><li aria-current="page"><span class="code">Field</span><span><span class="t">Eclipse Across America</span><span class="where">You are here</span></span></li>
+    </ol>
+  </nav>
+</div>
+
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-cosmos"><b>Framing the Cosmos</b><span>The series on how space photographs shape what we understand.</span></a></li><li><a href="#work-photography"><b>More photography</b><span>NASA, the night sky and a university, in Photography.</span></a></li></ul></nav>
-        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p>Facts from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s Scientific Visualization Studio gallery 12704, Rami’s CV and the photo’s own file. <span class="hu">Day-of details are Rami’s own account.</span> Reuse found by web search: University of Chicago Arts and Humanities. <span class="ai">The two Sun time-lapses, the full-day composite and the prominences merge were assembled with Claude in December 2026 from Rami’s original frames.</span> <span class="ai">Copy drafted with Claude</span> <span class="hu">and checked by Rami.</span></p></aside>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p>Facts from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s Scientific Visualization Studio gallery 12704, Rami’s CV and the photo’s own file. <span class="hu">Day-of details are Rami’s own account.</span> Reuse found by web search: University of Chicago Arts and Humanities. <span class="ai">The scrolling Sun, the two Sun time-lapses, the full-day composite and the prominences merge were assembled with Claude in December 2026 from Rami’s original frames.</span> <span class="ai">Copy drafted with Claude</span> <span class="hu">and checked by Rami.</span></p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#story-cosmos">Back to: Framing the Cosmos</a>
         </nav>
-      
+      </article>
 </template>
 <template id="tpl-contact" data-cls="" data-kind="guide" data-back="#contact|Contact">
 <div class="legacy" id="main">
@@ -5565,6 +5642,21 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   }
   var pfdHome = document.createComment("pfd"); (function () { var p = $("pfd"); if (p) p.parentNode.insertBefore(pfdHome, p); })();
   /* Gaussian splat case: 60 frames of the working render, turned by scroll */
+  /* Eclipse story: 90 frames of the centered Sun, tied to the reading position. Each text step names the frame it belongs to; the Sun moves between them. */
+  function eclScroll(root) { var cv = root.querySelector("canvas"), cx = cv.getContext("2d"), N = 90, ims = [], cur = -1, tick = false, stage = root.querySelector(".ecl-stage"), sun = root.querySelector(".ecl-sun"), lab = root.querySelector("[data-ph]"), steps = Array.prototype.slice.call(root.querySelectorAll("[data-f]")), keys = steps.map(function (s) { return +s.getAttribute("data-f"); });
+    function name(i) { return i < 3 ? "First contact" : i < 40 ? "Partial phase" : i < 48 ? "Second contact" : i < 60 ? "Totality" : i < 76 ? "Third contact · Diamond ring" : "Partial phase"; }
+    function ready(i) { var im = ims[i]; return im && im.complete && im.naturalWidth; }
+    function draw(i) { var j = i, d = 0; while (!ready(j) && d < N) { d++; j = ready(i - d) ? i - d : ready(i + d) ? i + d : j; } if (!ready(j)) return; if (j !== cur) { cx.drawImage(ims[j], 0, 0, cv.width, cv.height); cur = j; }
+      lab.textContent = name(i); stage.style.setProperty("--p", (i / (N - 1)).toFixed(3)); var t = i < 44 ? 0 : i < 50 ? (i - 44) / 6 : i < 60 ? 1 : i < 66 ? (66 - i) / 6 : 0; sun.style.setProperty("--sc", (1 + .16 * t).toFixed(3)); }
+    function load(i) { if (ims[i] || i < 0 || i >= N) return; var im = new Image(); im.decoding = "async"; im.onload = function () { if (want === i || cur < 0) draw(want); }; im.src = "assets/eclipse/scroll/s" + (i < 10 ? "0" : "") + i + ".jpg"; ims[i] = im; }
+    var want = 0;
+    function calc() { tick = false; if (!root.isConnected) { removeEventListener("scroll", on); removeEventListener("resize", on); return; }
+      var y = innerHeight * (innerWidth <= 900 ? .68 : .5), f = keys[0], k;
+      for (k = 0; k < steps.length; k++) { var r = steps[k].getBoundingClientRect(), c = r.top + Math.min(r.height / 2, innerHeight * .3); if (c > y) { if (k > 0) { var pr = steps[k - 1].getBoundingClientRect(), pc = pr.top + Math.min(pr.height / 2, innerHeight * .3), u = (y - pc) / (c - pc); f = reduce ? keys[u < .5 ? k - 1 : k] : keys[k - 1] + (keys[k] - keys[k - 1]) * u; } break; } f = keys[k]; if (k === steps.length - 1) { var e = root.getBoundingClientRect().bottom, u2 = Math.max(0, Math.min(1, (y - c) / Math.max(1, e - innerHeight * .4 - c))); if (!reduce) f = keys[k] + (N - 1 - keys[k]) * u2; } }
+      want = Math.max(0, Math.min(N - 1, Math.round(f))); draw(want); }
+    function on() { if (!tick) { tick = true; requestAnimationFrame(calc); } }
+    keys.concat([N - 1]).forEach(load); var q = 0; (function more() { for (var c = 0; c < 6 && q < N; q++) { if (!ims[q]) { load(q); c++; } } if (q < N) setTimeout(more, 120); })();
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); calc(); }
   function spxOrbit(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), n = +fig.getAttribute("data-frames"), src = fig.getAttribute("data-src"), ims = [], cur = -1;
     for (var i = 0; i < n; i++) { var im = new Image(); im.decoding = "async"; im.src = src.replace("{n}", (i < 10 ? "0" : "") + i); ims.push(im); if (i === 0) im.onload = function () { draw(); }; }
     function draw() { if (!fig.isConnected) { window.removeEventListener("scroll", draw); return; } var r = fig.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))), k = reduce ? 0 : Math.round(t * (n - 1) * 1.5) % n, im = ims[k];
@@ -5644,7 +5736,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) eclScroll(ecs);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
