@@ -710,10 +710,24 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ecl-summary dt{color: var(--hu); text-transform: uppercase; letter-spacing: .08em;}
 #story[data-e="eclipse"] .ecl-summary dd{margin: 0;}
 #story[data-e="eclipse"] .col > h2:last-child{margin-bottom: 0;}
+#story[data-e="eclipse"] .ecl-tiles{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); margin: 0 0 clamp(20px, 3vw, 36px);}
+#story[data-e="eclipse"] .ecl-tiles div{border-top: 1px solid #3a3a3d; padding-top: 12px;}
+#story[data-e="eclipse"] .ecl-tiles dt{font: 500 10.5px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="eclipse"] .ecl-tiles dd{margin: 6px 0 0; font: 400 clamp(26px, 3.6vw, 52px)/1.05 var(--serif); color: #fff;}
+#story[data-e="eclipse"] .ecl-plot{position: relative;}
+#story[data-e="eclipse"] .ecl-plot canvas{display: block; width: 100%; touch-action: pan-y; cursor: crosshair;}
+#story[data-e="eclipse"] .ecl-tip{position: absolute; z-index: 3; pointer-events: none; min-width: 150px; padding: 8px 10px; background: #f2f1ec; color: #1d1d1f; border-radius: 6px; font: 500 11px/1.5 var(--mono); letter-spacing: .04em; box-shadow: 0 6px 20px rgba(0, 0, 0, .5);}
+#story[data-e="eclipse"] .ecl-tip b{display: block; font-weight: 600;}
+#story[data-e="eclipse"] .ecl-table{margin-top: var(--s4); color: #efebe2;}
+#story[data-e="eclipse"] .ecl-table summary{cursor: pointer; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); padding: 10px 0;}
+#story[data-e="eclipse"] .ecl-tw{overflow-x: auto;}
+#story[data-e="eclipse"] .ecl-table table{border-collapse: collapse; width: 100%; min-width: 620px; font: 400 12.5px/1.5 var(--mono);}
+#story[data-e="eclipse"] .ecl-table th, #story[data-e="eclipse"] .ecl-table td{text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid #2c2c30; white-space: nowrap;}
+#story[data-e="eclipse"] .ecl-table thead th{color: #a3a7ae; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px;}
+#story[data-e="eclipse"] .ecl-table p{font: 400 12px/1.6 var(--mono); color: #a3a7ae; margin: 12px 0 0;}
 @media (max-width: 900px){
 #story[data-e="eclipse"] .night.ecl-scrolly{display: block; --top: 104px;}
-#story[data-e="eclipse"] .ecl-stage{height: 40vh; height: 40svh; z-index: 2; background: #000; margin: 0 calc(-1 * var(--s3));}
-#story[data-e="eclipse"] .ecl-stage::before{content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: #000; pointer-events: none;}
+#story[data-e="eclipse"] .ecl-stage{top: 0; box-sizing: border-box; padding-top: var(--top); height: calc(40vh + var(--top)); height: calc(40svh + var(--top)); z-index: 2; background: #000; margin: 0 calc(-1 * var(--s3));}
 #story[data-e="eclipse"] .ecl-stage::after{content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 56px; background: linear-gradient(#000, transparent); pointer-events: none;}
 #story[data-e="eclipse"] .ecl-sun{width: auto; height: calc(100% - 34px); margin-bottom: 30px;}
 #story[data-e="eclipse"] .ecl-phase{bottom: 8px;}
@@ -721,11 +735,11 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ecl-step{min-height: 0; display: block; margin: 0 0 46vh;}
 #story[data-e="eclipse"] .ecl-step:last-child{margin-bottom: 0;}
 #story[data-e="eclipse"] .ecl-row{display: block;}
+#story[data-e="eclipse"] .ecl-tiles{grid-template-columns: 1fr 1fr;} #story[data-e="eclipse"] .ecl-tiles div:last-child{grid-column: 1 / -1;}
 #story[data-e="eclipse"] .ecl-row > figure + figure{margin-top: 18px;}
 #story[data-e="eclipse"] .ecl-row > .ecl-tall{max-width: 420px;}
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-sun{transition: none; transform: none;}}
-#story .ftx-field{margin: 22px 0 0;} #story .ftx-field a{display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; text-decoration: none; color: inherit;} #story .ftx-field b{font-weight: 500; font-size: 19px;} #story .ftx-field i{opacity: .75; font-size: 15px;}
 #story:not([data-k="essay"]) .legacy .wrap{max-width: none; padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0;}
 #story:not([data-k="essay"]) .legacy .page-hero{padding: 0 0 var(--s4); margin: 0 0 var(--s6); border-bottom: 2px solid var(--ink);}
 #story:not([data-k="essay"]) .legacy .page-hero .kicker{font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--red); margin: 0 0 var(--s2);}
@@ -1631,6 +1645,20 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)
 #story[data-e="cosmos"] .ftx-begin .d{color: var(--ink-2); max-width: 44ch;}
 #story[data-e="cosmos"] .ftx-begin a:hover b{text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;}
 #story[data-e="cosmos"] .ftx-act{margin-top: clamp(48px, 5vw, 72px);}
+#story[data-e="cosmos"] .ftx-feature{display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; margin: clamp(28px, 3.4vw, 48px) 0 0; border-radius: 14px; overflow: hidden; background: #000; color: #f2f1ec; text-decoration: none;}
+#story[data-e="cosmos"] .ftx-feature .art{grid-column: 2; grid-row: 1; display: block; aspect-ratio: 16 / 9; overflow: hidden;}
+#story[data-e="cosmos"] .ftx-feature img{display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease);}
+#story[data-e="cosmos"] .ftx-feature:hover img{transform: scale(1.05);}
+#story[data-e="cosmos"] .ftx-feature .tx{grid-column: 1; grid-row: 1; align-self: center; display: grid; gap: 12px; padding: clamp(24px, 3.4vw, 52px);}
+#story[data-e="cosmos"] .ftx-feature .ftx-kick{color: var(--gold, #e0b85a);}
+#story[data-e="cosmos"] .ftx-feature b{font: 400 clamp(34px, 4.2vw, 60px)/1 var(--serif); letter-spacing: -.015em; color: #fff;}
+#story[data-e="cosmos"] .ftx-feature b i{font-style: italic;}
+#story[data-e="cosmos"] .ftx-feature .d{font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; color: #d9d8d2;}
+#story[data-e="cosmos"] .ftx-feature .go{justify-self: start; margin-top: 6px; padding: 12px 18px; border-radius: 10px; background: #f2f1ec; color: #0b0c0e; font: 500 15px/1 var(--body);}
+#story[data-e="cosmos"] .ftx-feature:hover .go{background: #fff;}
+@media (max-width: 760px){#story[data-e="cosmos"] .ftx-feature{grid-template-columns: 1fr;}
+#story[data-e="cosmos"] .ftx-feature .art, #story[data-e="cosmos"] .ftx-feature .tx{grid-column: 1; grid-row: auto;}
+#story[data-e="cosmos"] .ftx-feature .tx{padding-top: 4px;}}
 #story[data-e="cosmos"] .ftx-act-h{display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: 14px; border-top: 1px solid var(--rule);}
 #story[data-e="cosmos"] .ftx-act-h h3{order: -1; margin: 0; font: 600 clamp(24px, 2.4vw, 32px)/1.1 var(--display); letter-spacing: -.035em;}
 #story[data-e="cosmos"] .ftx-act-h h3 i{font-family: var(--serif); font-weight: 400; letter-spacing: -.015em;}
@@ -4759,6 +4787,23 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <div class="col">
 <h2>Going back in 2026</h2>
 <p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I gave Claude the capture data for all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> and asked what was in there. It sorted the frames by camera and lens, found the Sun in each telescope frame, re-centered it and assembled the sequences above. I set the holds on totality and the diamond ring, and I decided what was good enough to show.</p>
+</div>
+        <div class="night ecl-band ecl-data">
+          <figure class="ecl-viz" data-src="assets/eclipse/frames.json">
+            <dl class="ecl-tiles">
+              <div><dt>Raw frames that day</dt><dd>6,545</dd></div>
+              <div><dt>Made during totality</dt><dd>262</dd></div>
+              <div><dt>Telescope shutter range</dt><dd>1/4,000 to 1/5 s</dd></div>
+            </dl>
+            <div class="ecl-plot"><canvas role="img" aria-label="Five rows of dots, one row per camera, across about six hours. Each dot is one exposure and sits higher when the shutter was open longer. Exposures get much longer in every row at totality. The table below the chart has the numbers."></canvas><div class="ecl-tip" hidden></div></div>
+            <figcaption class="fig-cap">Fig. 15 · Every raw frame from eclipse day, one dot per exposure, one row per camera. Left to right is time. Higher is a longer shutter. The bright line is totality. Tap or hover a dot for its settings.</figcaption>
+            <details class="ecl-table"><summary>The numbers</summary>
+              <div class="ecl-tw"><table><thead><tr><th scope="col">Camera</th><th scope="col">Frames</th><th scope="col">First frame</th><th scope="col">Last frame</th><th scope="col">Fastest</th><th scope="col">Slowest</th><th scope="col">In totality</th></tr></thead><tbody><tr><th scope="row">D750 · telescope</th><td>1,084</td><td>2 h 6 min before</td><td>46 min after</td><td>1/3,981 s</td><td>1/5 s</td><td>85</td></tr><tr><th scope="row">D810 · 24mm</th><td>2,924</td><td>1 h 21 min before</td><td>1 h 4 min after</td><td>1/3,162 s</td><td>0.6 s</td><td>120</td></tr><tr><th scope="row">D750 · 15mm</th><td>1,858</td><td>4 h 45 min before</td><td>24 min after</td><td>1/1,259 s</td><td>1/126 s</td><td>18</td></tr><tr><th scope="row">D800 · 17mm</th><td>589</td><td>31 min before</td><td>24 min after</td><td>1/7,943 s</td><td>1/30 s</td><td>37</td></tr><tr><th scope="row">D5 and D800 · handheld</th><td>90</td><td>3 h 21 min before</td><td>6 h 1 min after</td><td>1/7,943 s</td><td>1/13 s</td><td>2</td></tr></tbody></table></div>
+              <p>Times are measured from the start of totality on the telescope camera’s clock. From the capture data in the raw files.</p>
+            </details>
+          </figure>
+        </div>
+<div class="col">
 
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
@@ -5053,7 +5098,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <li><a href="#story-ftc-006"><span class="art"><img src="assets/ftc/ftc-006/moon-in-slit.jpg" width="2400" height="1600" loading="lazy" alt="The supermoon shining through the open slit of the Kent State observatory dome, the telescope lit red below."></span><span class="ftx-kick">Part 6 · Nov 25, 2026</span><b>Super or Not, Go Look</b></a></li>
           <li><a href="#story-snowflake"><span class="art"><img src="assets/ftc/snowflake-draft/stage-planck.jpg" width="2000" height="1500" loading="lazy" alt="Brian Cox stands small on the stage of an ornate theater, under a giant screen with the formula for the Planck length."></span><span class="ftx-kick"><em class="new">Newest</em> · Part 7 · Dec 5, 2026</span><b>A Universe in a Snowflake</b></a></li>
         </ol>
-        <p class="ftx-field"><a href="#story-eclipse"><span class="ftx-kick">From the field · Aug. 21, 2017</span><b>Eclipse Across America</b><i>Six cameras, one photographer and about two and a half minutes of totality, for NASA.</i></a></p>
+        <a class="ftx-feature" href="#story-eclipse">
+          <span class="art"><img src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun in an arc on black, from partial phases rising on the left, through totality and the diamond ring at the top, to partial phases descending on the right."></span>
+          <span class="tx">
+            <span class="ftx-kick">From the field · Aug. 21, 2017 · NASA Glenn</span>
+            <b>Eclipse <i>Across America</i></b>
+            <span class="d">Six cameras, one photographer and about two and a half minutes of totality. The Moon crosses the Sun as you read.</span>
+            <span class="go">Read the story <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </div>
       <p class="ftx-src">Covers: Prologue wall, Rami Daud, center photo Bob Christy · Earthrise, AS08-14-2383, NASA/Bill Anders · Apollo 8 frame AS08-12-2059, NASA · Earthrise from a print, NASA · Pale Blue Dot Revisited, PIA23645, NASA/JPL-Caltech · Kent State observatory and supermoon, Rami Daud · Brian Cox at the KeyBank State Theatre, Rami Daud.</p>
     </div>
@@ -5658,6 +5711,28 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function on() { if (!tick) { tick = true; requestAnimationFrame(calc); } }
     keys.concat([N - 1]).forEach(load); var q = 0; (function more() { for (var c = 0; c < 6 && q < N; q++) { if (!ims[q]) { load(q); c++; } } if (q < N) setTimeout(more, 120); })();
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); calc(); }
+  /* Eclipse story: every raw frame from the day as a dot. One row per camera, time left to right, shutter time on a log scale. */
+  function eclData(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), tip = fig.querySelector(".ecl-tip"), box = fig.querySelector(".ecl-plot"), D = null, pts = [], hot = null,
+      rows = [["A", "D750 · telescope"], ["B", "D810 · 24mm"], ["C", "D750 · 15mm"], ["D", "D800 · 17mm"], ["E", "D5 and D800 · handheld"]], X0 = -290 * 60, X1 = 70 * 60, L0 = -400, L1 = 0, W = 0, H = 0, rh = 0, top = 26, padL = 0, mono = (getComputedStyle(fig).getPropertyValue("--mono") || "monospace").trim();
+    function sh(l) { var s = Math.pow(10, l / 100); return s >= .3 ? s.toFixed(1) + " s" : "1/" + Math.round(1 / s).toLocaleString("en-US") + " s"; }
+    function rel(t) { if (t >= 0 && t <= 181) return "During totality"; var m = Math.round(Math.abs(t) / 60), h = Math.floor(m / 60), mm = m % 60; return (h ? h + " h " + mm + " min" : mm + " min") + (t < 0 ? " before totality" : " after totality"); }
+    function x(t) { return padL + (t - X0) / (X1 - X0) * (W - padL - 6); }
+    function draw() { var dpr = Math.min(window.devicePixelRatio || 1, 2), small; W = box.clientWidth; if (!W) return; small = W < 560; rh = small ? 92 : 104; H = top + rows.length * rh + 30; cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); pts = [];
+      var tx0 = x(0), tx1 = Math.max(x(181), tx0 + 3); cx.fillStyle = "rgba(255,255,255,.22)"; cx.fillRect(tx0, top - 8, tx1 - tx0, rows.length * rh + 8);
+      cx.font = "500 10px " + mono; cx.textBaseline = "alphabetic";
+      rows.forEach(function (r, i) { var y0 = top + i * rh, base = y0 + rh - 14, hh = rh - 40, a = D ? D[r[0]] : [];
+        cx.strokeStyle = "#2c2c30"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(padL, base + .5); cx.lineTo(W, base + .5); cx.stroke();
+        [-300, -100].forEach(function (g) { var gy = Math.round(base - (g - L0) / (L1 - L0) * hh) + .5; cx.strokeStyle = "#1c1c1f"; cx.beginPath(); cx.moveTo(padL, gy); cx.lineTo(W, gy); cx.stroke(); cx.fillStyle = "#6f7379"; cx.textAlign = "right"; cx.fillText(g === -300 ? "1/1000" : "1/10", W - 2, gy - 3); });
+        cx.fillStyle = "#efebe2"; cx.textAlign = "left"; cx.fillText(r[1].toUpperCase(), padL, y0 + 12); cx.fillStyle = "#a3a7ae"; cx.fillText((a.length ? a.length.toLocaleString("en-US") + " FRAMES" : ""), padL + cx.measureText(r[1].toUpperCase()).width + 12, y0 + 12);
+        cx.fillStyle = "rgba(224,184,90,.62)"; for (var k = 0; k < a.length; k++) { var t = a[k][0]; if (t > X1) continue; var px = x(t), py = base - (Math.max(L0, a[k][1]) - L0) / (L1 - L0) * hh; cx.fillRect(px - 1, py - 1, 2, 2); pts.push([px, py, i, k]); } });
+      cx.fillStyle = "#a3a7ae"; cx.textAlign = "center"; var by = top + rows.length * rh + 16; [-4, -3, -2, -1, 1].forEach(function (h) { var px = x(h * 3600); if (small && (h === -3 || h === -1)) return; cx.fillText((h < 0 ? "−" : "+") + Math.abs(h) + " H", px, by); });
+      cx.fillStyle = "#fff"; cx.fillText("TOTALITY", Math.min(W - 34, (tx0 + tx1) / 2), by); cx.fillText("TOTALITY", Math.min(W - 34, (tx0 + tx1) / 2), 10);
+      if (hot) { cx.strokeStyle = "#fff"; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(hot[0], hot[1], 5, 0, 6.3); cx.stroke(); cx.fillStyle = "#fff"; cx.fillRect(hot[0] - 1.5, hot[1] - 1.5, 3, 3); } }
+    function pick(e) { if (!D) return; var b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top, best = null, bd = 22 * 22; for (var i = 0; i < pts.length; i++) { var dx = pts[i][0] - mx, dy = pts[i][1] - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = pts[i]; } }
+      if (!best) { if (hot) { hot = null; tip.hidden = true; draw(); } return; } hot = best; var p = D[rows[best[2]][0]][best[3]]; tip.innerHTML = ""; var bb = document.createElement("b"); bb.textContent = rows[best[2]][1]; tip.appendChild(bb); tip.appendChild(document.createTextNode(sh(p[1]) + " · ISO " + p[2])); tip.appendChild(document.createElement("br")); tip.appendChild(document.createTextNode(rel(p[0]))); tip.hidden = false; var tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, best[0] - tw / 2)) + "px"; tip.style.top = (best[1] > 90 ? best[1] - tip.offsetHeight - 12 : best[1] + 14) + "px"; draw(); }
+    cv.addEventListener("pointermove", pick); cv.addEventListener("pointerdown", pick); cv.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hot = null; tip.hidden = true; draw(); } });
+    function rs() { if (!fig.isConnected) { removeEventListener("resize", rs); return; } hot = null; tip.hidden = true; draw(); } addEventListener("resize", rs);
+    draw(); fetch(fig.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) { D = j; draw(); }).catch(function () {}); }
   function spxOrbit(fig) { var cv = fig.querySelector("canvas"), cx = cv.getContext("2d"), n = +fig.getAttribute("data-frames"), src = fig.getAttribute("data-src"), ims = [], cur = -1;
     for (var i = 0; i < n; i++) { var im = new Image(); im.decoding = "async"; im.src = src.replace("{n}", (i < 10 ? "0" : "") + i); ims.push(im); if (i === 0) im.onload = function () { draw(); }; }
     function draw() { if (!fig.isConnected) { window.removeEventListener("scroll", draw); return; } var r = fig.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))), k = reduce ? 0 : Math.round(t * (n - 1) * 1.5) % n, im = ims[k];
@@ -5737,7 +5812,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(storyBody.querySelectorAll(".sheet-head, .pf > header, .night, .pf .dark, .page-hero, .rec-head"), function (el) { el.classList.add("darkband"); });
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) eclScroll(ecs);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) eclScroll(ecs); var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
@@ -5785,7 +5860,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
   /* Escape leaves a story the same way the back link does, unless a menu, panel or lightbox has it */
   document.addEventListener("keydown", function (e) { if (e.defaultPrevented || e.key !== "Escape" || !storyOn) return; var lb = document.querySelector(".box"); if ((typeof chat !== "undefined" && !chat.hidden) || (lb && !lb.hidden) || nav.classList.contains("open")) return; location.hash = $("storyBack").getAttribute("href"); });
-  var WR = window.RD_WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Prologue","Framing My Cosmos","Dec 6, 2026","https://ramidaud.com/framing-the-cosmos/ftc-000-framing-my-cosmos/","prologue"],["Part 7","A Universe in a Snowflake","Dec 5, 2026","https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/","snowflake"],["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Paper","Framing the Cosmos: How Space Photography Shapes Public Support and Understanding of Science","Mar 13, 2026","https://ramidaud.com/framing-the-cosmos/senior-paper/","paper"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
+  var WR = window.RD_WR = [{"t":"Framing the Cosmos","d":"Essays on how iconic space photographs shape what we believe.","all":["#story-cosmos","All Framing the Cosmos"],"p":[["Prologue","Framing My Cosmos","Dec 6, 2026","https://ramidaud.com/framing-the-cosmos/ftc-000-framing-my-cosmos/","prologue"],["From the field","Eclipse Across America","Dec 6, 2026","https://ramidaud.com/work/eclipse-2017/","eclipse"],["Part 7","A Universe in a Snowflake","Dec 5, 2026","https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/","snowflake"],["Part 6","Super or Not, Go Look","Nov 25, 2026","https://ramidaud.com/framing-the-cosmos/ftc-006-super-or-not-go-look/"],["Part 5","You Probably Won’t Get It Until You See It","Nov 20, 2026","https://ramidaud.com/framing-the-cosmos/ftc-005-you-probably-wont-get-it/"],["Part 4","The Loneliest Photograph Ever Taken","Apr 10, 2026","https://ramidaud.com/framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/"],["Part 3","From Space Photo to Environmental Movement in 16 Months","Apr 7, 2026","https://ramidaud.com/framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/"],["Part 2","The Accidental Masterpiece: How Earthrise Happened","Mar 15, 2026","https://ramidaud.com/framing-the-cosmos/ftc-002-the-accidental-masterpiece/"],["Paper","Framing the Cosmos: How Space Photography Shapes Public Support and Understanding of Science","Mar 13, 2026","https://ramidaud.com/framing-the-cosmos/senior-paper/","paper"],["Part 1","The Photograph That Changed Nothing (And Everything)","Mar 8, 2026","https://ramidaud.com/framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/"]]},{"t":"Midlife Survivors devlog","d":"Build memos from making a browser game with AI tools, newest first.","all":["https://midlifesurvivors.com/devlog/","The devlog"],"p":[["Memo 14","Achievement Unlocked: Gaussian Splatting.","Nov 11, 2026","https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/"],["Memo 13","Music is one of the most important side characters.","Nov 7, 2026","https://midlifesurvivors.com/devlog/13-side-characters/"],["Memo 12","Restless. Also, who’s actually playing?","Nov 6, 2026","https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/"],["Memo 11","If that’s where community is, that’s where I want to be.","Nov 4, 2026","https://midlifesurvivors.com/devlog/11-where-community-is/"],["Memo 10","This is starting to feel real.","Nov 4, 2026","https://midlifesurvivors.com/devlog/10-version-two/"],["Memo 09","My friends work here now.","Nov 3, 2026","https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/"],["Memo 08","I got promoted four times before lunch.","Nov 2, 2026","https://midlifesurvivors.com/devlog/08-promoted-four-times/"],["Memo 07","My office got jokes. Then my enemies got smarter.","Nov 1, 2026","https://midlifesurvivors.com/devlog/07-around-the-desk/"],["Memo 06","The office got bigger. Somebody lost a binder.","Nov 1, 2026","https://midlifesurvivors.com/devlog/06-the-office-got-bigger/"],["Memo 05","There’s a coffee button now. It feels weird.","Nov 1, 2026","https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/"],["Memo 04","I could beat my own game standing still. So I hired a robot.","Nov 1, 2026","https://midlifesurvivors.com/devlog/04-midlife-is-hard/"],["Memo 03","The office has seen a few restructurings.","Nov 1, 2026","https://midlifesurvivors.com/devlog/03-office-with-some-history/"],["Memo 02","The office has people in it now. And they walk.","Oct 31, 2026","https://midlifesurvivors.com/devlog/02-three-different-strides/"],["Memo 01","I’ve never made a game. Here’s a green dollar sign chasing a square.","Oct 30, 2026","https://midlifesurvivors.com/devlog/01-never-made-a-game/"]]},{"t":"Essays and research","d":"Pieces outside the two series.","all":["https://ramidaud.com/writing/","All writing"],"p":[["Photo roundup","My Favorite Photos from April","May 6, 2026","https://ramidaud.substack.com/p/my-favorite-photos-from-april"],["Essay","What I Found When I Started Paying Attention","Mar 10, 2026","https://ramidaud.substack.com/p/what-i-found-when-i-started-paying"],["Paper","The Nelson stone tool cache, North-Central Ohio, U.S.A.: Assessing its cultural affiliation","2021","https://www.sciencedirect.com/science/article/pii/S2352409X2100184X"]]}];
   var wsets = $("wsets"), wlist = $("wlist"), wdesc = $("wdesc"), wall = $("wall");
   function showSet(G) { wlist.innerHTML = ""; wdesc.textContent = G.d; $("wCount").textContent = G.p.length + (G.p.length === 1 ? " piece" : " pieces"); wall.href = G.all[0]; wall.textContent = G.all[1];
     Array.prototype.forEach.call(wsets.children, function (b) { b.setAttribute("aria-pressed", String(b._g === G)); b.setAttribute("aria-selected", String(b._g === G)); });
@@ -6158,6 +6233,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   var box = document.getElementById("latest"), lc = box && box.querySelector(".lc"); if (!lc || !window.RD_WR) return;
   var LX = { // image, line, credit and in-site link for each piece; anything missing falls back by series
     "Framing My Cosmos": { img: "assets/img/og/prologue.jpg", line: "The twenty-year story behind Framing the Cosmos.", cr: "Center photo: Bob Christy", href: "#story-prologue" },
+    "Eclipse Across America": { img: "assets/eclipse/latest-card.jpg", line: "Six cameras, one photographer and two and a half minutes of totality for NASA. The Moon crosses the Sun as you read.", href: "#story-eclipse" },
     "A Universe in a Snowflake": { img: "assets/ftc/snowflake-draft/latest-card.jpg", line: "Notes from seeing Brian Cox live, on the art of science communication.", cr: "Image: NSF–DOE Vera C. Rubin Observatory", href: "#story-snowflake" },
     "Super or Not, Go Look": { img: "assets/ftc/ftc-006/og.jpg", line: "A supermoon seen by eye at the Kent State University Observatory, then built from 1,515 frames.", href: "#story-ftc-006" },
     "You Probably Won’t Get It Until You See It": { img: "assets/ftc/ftc-005/og.jpg", line: "A night at the Kent State University Observatory, a telescope with no camera, and a friend who didn’t get it until he looked.", href: "#story-ftc-005" },
