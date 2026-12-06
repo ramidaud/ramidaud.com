@@ -2796,7 +2796,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"]:has(.ecl-sky) .ecl-qa, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-next{background: rgba(0, 0, 0, .72);}
 #story[data-e="eclipse"]:has(.ecl-sky) .cw-pin{background: transparent;}
 #story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun{mix-blend-mode: screen;}
-#story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun canvas{background-color: transparent;}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun canvas{background: none;} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun{mix-blend-mode: normal;}
 #story[data-e="eclipse"]:has(.ecl-sky) .rig-map{background: rgba(0, 0, 0, .55);}
 #story[data-e="eclipse"] .ecl-plan, #story[data-e="eclipse"] .ecl-qa, #story[data-e="eclipse"] .ecl-next{color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
 #story[data-e="eclipse"] .plan-grid{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 3vw, 44px); align-items: start;}
@@ -6474,10 +6474,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     btns.forEach(function (b) { b.addEventListener("click", function () { var s = first[b.getAttribute("data-a")]; if (s) scrollToStorySection(s); }); });
     snowEl._ecl = update; }
   /* Eclipse story: 90 frames of the centered Sun, tied to the reading position. Each text step names the frame it belongs to; the Sun moves between them. */
+  /* Turn a frame's black sky see-through: brightness becomes opacity, so the Sun sits on whatever is behind it. */
+  function keyBlack(cx, w, h) { try { var id = cx.getImageData(0, 0, w, h), d = id.data, i, a, k; for (i = 0; i < d.length; i += 4) { a = d[i] > d[i + 1] ? d[i] : d[i + 1]; if (d[i + 2] > a) a = d[i + 2]; a = a <= 8 ? 0 : (a - 8) * 255 / 247; if (a > 255) a = 255; if (a > 0) { k = 255 / a; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); } d[i + 3] = a; } cx.putImageData(id, 0, 0); } catch (e) {} }
   function eclScroll(root) { var cv = root.querySelector("canvas"), cx = cv.getContext("2d"), N = 90, ims = [], cur = -1, tick = false, stage = root.querySelector(".ecl-stage"), sun = root.querySelector(".ecl-sun"), lab = root.querySelector("[data-ph]"), steps = Array.prototype.slice.call(root.querySelectorAll("[data-f]")), keys = steps.map(function (s) { return +s.getAttribute("data-f"); });
     function name(i) { return i < 3 ? "First contact" : i < 40 ? "Partial phase" : i < 48 ? "Second contact" : i < 60 ? "Totality" : i < 76 ? "Third contact · Diamond ring" : "Partial phase"; }
     function ready(i) { var im = ims[i]; return im && im.complete && im.naturalWidth; }
-    function draw(i) { var j = i, d = 0; while (!ready(j) && d < N) { d++; j = ready(i - d) ? i - d : ready(i + d) ? i + d : j; } if (!ready(j)) return; if (j !== cur) { cx.drawImage(ims[j], 0, 0, cv.width, cv.height); cur = j; }
+    function draw(i) { var j = i, d = 0; while (!ready(j) && d < N) { d++; j = ready(i - d) ? i - d : ready(i + d) ? i + d : j; } if (!ready(j)) return; if (j !== cur) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(ims[j], 0, 0, cv.width, cv.height); if (root.closest && root.closest(".story") && root.closest(".story").querySelector(".ecl-sky")) keyBlack(cx, cv.width, cv.height); cur = j; }
       lab.textContent = name(i); stage.style.setProperty("--p", (i / (N - 1)).toFixed(3)); var t = i < 44 ? 0 : i < 50 ? (i - 44) / 6 : i < 60 ? 1 : i < 66 ? (66 - i) / 6 : 0; sun.style.setProperty("--sc", (1 + .16 * t).toFixed(3)); }
     function load(i) { if (ims[i] || i < 0 || i >= N) return; var im = new Image(); im.decoding = "async"; im.onload = function () { if (want === i || cur < 0) draw(want); }; im.src = "assets/eclipse/scroll/s" + (i < 10 ? "0" : "") + i + ".jpg"; ims[i] = im; }
     var want = 0;
