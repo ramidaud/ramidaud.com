@@ -6406,7 +6406,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var a = e.target.closest('a[href^="#"]'), target = a && document.getElementById(a.hash.slice(1));
     if (!target || !storyBody.contains(target)) return;
     e.preventDefault();
-    if (location.hash !== a.hash) history.pushState(null, "", a.hash);
+    if (location.hash !== a.hash) history.pushState(null, "", a.hash); addr();
     scrollToStorySection(target);
   });
   snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; scrollToStorySection(h); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
@@ -6431,7 +6431,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   function legacy() { if (location.hash === "#story-contact") { history.replaceState(null, "", "#contact"); return false; } var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
     if (LEGACY[lm[1]]) { history.replaceState(null, "", LEGACY[lm[1]]); return false; }
     if (/^https?:/.test(location.protocol) && location.pathname.indexOf("/versions/") < 0) { location.replace("/versions/v7.html" + location.hash); return true; } return false; }
-  function fromHash() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
+  /* The address bar. Link previews never see what follows the #, so a link copied from the bar at /#story-eclipse could only show the home page card.
+     While a story is open the bar shows that story's share address instead (work/eclipse-2017/#story-eclipse): the share page carries the preview and forwards back here.
+     The page itself never reloads. A <base> keeps every relative file path pointing where it always did, and the canonical link follows the story for browsers that share it. */
+  var HOMEPATH = location.pathname, ADDR = /^https?:$/.test(location.protocol) && /^\/(index\.html)?$/.test(HOMEPATH), canon = document.querySelector('link[rel="canonical"]'), canon0 = canon ? canon.getAttribute("href") : "";
+  window.RD_HOME = true;
+  function addr() { if (!ADDR) return; var S = window.RD_SHARE, sp = storyOn && S && S[storyOn] ? S[storyOn] : "", p = sp ? "/" + sp : HOMEPATH;
+    if (canon) { var c = sp ? "https://ramidaud.com/" + sp : canon0; if (canon.getAttribute("href") !== c) canon.setAttribute("href", c); }
+    if (location.pathname === p) return;
+    if (sp && !document.querySelector("base")) { var b = document.createElement("base"); b.href = location.origin + HOMEPATH; document.head.insertBefore(b, document.head.firstChild); }
+    try { history.replaceState(history.state, "", p + location.search + location.hash); } catch (e) {} }
+  window.rdAddr = addr;
+  /* a # link is followed from the home address, so it stays a jump inside this page and never a reload; addr() puts the story address back afterwards */
+  addEventListener("click", function (e) { if (!ADDR || location.pathname === HOMEPATH) return; var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    try { history.replaceState(history.state, "", HOMEPATH + location.search + location.hash); } catch (x) {} setTimeout(addr, 0); }, true);
+  function fromHash() { route(); addr(); }
+  function route() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { scrollToStorySection(inside); return; } }
     if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); }
     if (!id && !leaving) origin = null;
@@ -6445,7 +6460,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!done) go(); }); ro.observe(document.body); }
     addEventListener("load", function () { if (!done) go(); }, { once: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) go(); });
     setTimeout(stop, 2500); }
-  window.addEventListener("hashchange", fromHash);
+  /* Back and Forward between two addresses with different paths (a story's share address and the home page) fire popstate, and in Chrome no hashchange, so popstate routes when hashchange has not */
+  var popT = 0, popH = null;
+  window.addEventListener("hashchange", function () { clearTimeout(popT); if (popH === location.hash) { popH = null; addr(); return; } fromHash(); });
+  window.addEventListener("popstate", function () { if (!ADDR) return; clearTimeout(popT); popT = setTimeout(function () { var m = /^#story-([\w-]+)$/.exec(location.hash), id = m ? m[1] : "", inside = null;
+    if (!id && storyOn && location.hash.length > 1) { try { inside = storyBody.querySelector("[id='" + location.hash.slice(1).replace(/'/g, "") + "']"); } catch (e) {} }
+    if (id !== storyOn && !inside) { popH = location.hash; setTimeout(function () { popH = null; }, 400); fromHash(); } else addr(); }, 60); });
   (function () { var box = document.querySelector(".oslides"); if (!box) return; var im = box.querySelectorAll("img"), i = 0, rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var cap = document.getElementById("oscap"); function capTo(el) { if (!cap) return; cap.classList.add("swap"); setTimeout(function () { var t = el.getAttribute("data-cap") || "", k = t.indexOf(" \u00b7 GRC"); cap.textContent = k < 0 ? t : t.slice(0, k); if (k > -1) { var g = document.createElement("span"); g.className = "grc"; g.textContent = t.slice(k); cap.appendChild(g); } cap.classList.remove("swap"); }, 450); }
     /* load one slide ahead instead of all nine at once (Dec 4 jury: about 1 MB saved on first visit) */
@@ -6785,6 +6805,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
     "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "prologue": "framing-the-cosmos/ftc-000-framing-my-cosmos/", "paper": "framing-the-cosmos/senior-paper/", "proof": "work/proof/", "ace": "work/ace/", "eclipse": "work/eclipse-2017/",
     "splat": "work/splat/", "prompt-to-publish": "guides/prompt-to-publish/", "quote-kit": "guides/checking-ai-quotes/", "record": "cv/",
     "practice": "ai-in-practice/", "work-projects": "work/", "work-photography": "work/photography/", "work-motion": "work/motion/", "work-writing": "writing/", "about": "about/", "contact": "contact/" };
+  window.RD_SHARE = SHARE; if (window.rdAddr) window.rdAddr();
   var NAMES = { "practice": "AI in practice", "work-projects": "Work", "work-photography": "Photography", "work-motion": "Motion & XR", "work-writing": "Writing", "about": "About Rami Daud", "contact": "Contact" };
   var touch = window.matchMedia && matchMedia("(pointer: coarse)").matches && navigator.share;
   function links(url, title) { var u = encodeURIComponent(url), t = encodeURIComponent(title), tu = encodeURIComponent(title + " " + url);

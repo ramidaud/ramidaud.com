@@ -12,6 +12,7 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 
 - The series hub and essays live in story templates in `index.html`. The `framing-the-cosmos/` index forwards to `/#story-cosmos`.
 - Share the stable `framing-the-cosmos/ftc-00N-slug/` URLs. These pages carry the preview metadata and forward to the corresponding home-page stories.
+- While a story is open, the address bar shows its share address (for example `work/eclipse-2017/#story-eclipse`), so a link copied from the bar gets the story's own preview. `addr()` in `index.html` does this from the `SHARE` map without reloading the page. A new story needs a share page (`tools/og/make_share_pages.py`) and a `SHARE` entry.
 - Media lives in `assets/ftc/`.
 
 ## Proof demo
