@@ -846,10 +846,10 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ha-track{position: relative; flex: 1; padding-bottom: 18px;}
 #story[data-e="eclipse"] .ha-range{width: 100%; accent-color: var(--gold); margin: 0;}
 #story[data-e="eclipse"] .ha-tick{position: absolute; bottom: 0; transform: translateX(-50%); font: 500 11px/1 var(--mono); letter-spacing: .08em; color: #a3a7ae;}
-#story[data-e="eclipse"] .ha-read{display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 600px; margin: 18px 0 0; border-top: 1px solid #2c2c30;}
+#story[data-e="eclipse"] .ha-read{display: grid; grid-template-columns: .8fr 1.1fr 1.35fr 1.1fr; max-width: 600px; margin: 18px 0 0; border-top: 1px solid #2c2c30;}
 #story[data-e="eclipse"] .ha-read div{padding: 12px 12px 0 0;}
 #story[data-e="eclipse"] .ha-read dt{font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
-#story[data-e="eclipse"] .ha-read dd{margin: 4px 0 0; font: 500 13px/1.4 var(--mono); color: var(--gold); font-variant-numeric: tabular-nums;}
+#story[data-e="eclipse"] .ha-read dd{white-space: nowrap; margin: 4px 0 0; font: 500 13px/1.4 var(--mono); color: var(--gold); font-variant-numeric: tabular-nums;}
 #story[data-e="eclipse"] .ha-fig .fig-cap{max-width: 600px;}
 #story[data-e="eclipse"] .ha-prose{max-width: 36em; color: #d9d4c6;}
 #story[data-e="eclipse"] .ha-prose p{margin: 0 0 1.1em;}
@@ -6376,7 +6376,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function drag(e) { if (e.type === "pointermove" && !e.buttons && e.pointerType !== "mouse") return; var r = sc.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); played = true; set(C4 + 900 - u * (C4 - C1 + 1800)); }
     sc.addEventListener("pointermove", drag); sc.addEventListener("pointerdown", drag);
     cv.addEventListener("pointermove", show); cv.addEventListener("pointerdown", show); cv.addEventListener("pointerleave", function () { tip.hidden = true; });
-    function play() { if (played || reduce) return; played = true; var a = 11 * 3600 + 30 * 60, b = 12 * 3600 + 40 * 60, t0 = performance.now(), D = 4200; (function f(ts) { if (!sec.isConnected) return; var u = Math.min(1, (ts - t0) / D), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(a + (TM + 300 - a) * e); if (u < 1) requestAnimationFrame(f); else setTimeout(function () { var t1 = performance.now(); (function g(ts2) { var v = Math.min(1, (ts2 - t1) / 1400); set(TM + 300 + (b - TM - 300) * (v * (2 - v))); if (v < 1 && sec.isConnected) requestAnimationFrame(g); })(t1); }, 1600); })(t0); }
+    function play() { if (!D) return; if (+rg.value >= D.length - 1) rg.value = 0; pb.setAttribute("aria-pressed", "true"); pb.textContent = "Pause"; warmAll(); timer = true; (function step() { if (!timer) return; var v = +rg.value + 1; if (v >= D.length) { stop(); return; } rg.value = v; var t0 = performance.now(); show(v).then(function () { if (timer) timer = setTimeout(step, Math.max(0, 125 - (performance.now() - t0))); }); })(); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === sec) { if (e.isIntersecting) sec.classList.add("in"); } else if (e.intersectionRatio >= .35) { play(); io.unobserve(e.target); } }); }, { threshold: [0, .35] }); io.observe(sec); io.observe(cv);
     addEventListener("resize", function () { if (sec.isConnected) chart(); }); set(now); }
   /* Setup diagram: hover a camera card or pin to light its sightline. Kit strip: drag to scroll. */
@@ -6424,12 +6424,16 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function clock(t) { var p = t.split(":"), h = +p[0], ap = h >= 12 ? "p.m." : "a.m."; h = h % 12 || 12; return h + ":" + p[1] + " " + ap; }
     function sh(e) { if (!e) return "None"; if (e >= 0.3) return (Math.round(e * 10) / 10) + " s"; return "1/" + Math.round(1 / e).toLocaleString("en-US") + " s"; }
     function src(k, i) { return "assets/eclipse/ha/" + k + (i === "tot" ? "-tot" : ("00" + i).slice(-3)) + ".webp"; }
-    function pre(u) { if (!cache[u]) { var im = new Image(); im.decoding = "async"; im.src = u; cache[u] = im; } }
-    function show(i) { var d = D[i]; if (!d) return; ib.src = src("h", i); if (d.w !== null) { ia.src = src("w", d.w); ia.style.visibility = ""; none.hidden = true; } else { ia.style.visibility = "hidden"; none.hidden = false; }
+    var cur = -1, warm = false;
+    function load(u) { if (!cache[u]) { var im = new Image(); im.decoding = "async"; im.src = u; cache[u] = (im.decode ? im.decode() : Promise.resolve()).then(function () { return u; }, function () { return u; }); } return cache[u]; }
+    function warmAll() { if (warm || !D) return; warm = true; var k = 0; (function next() { if (k >= D.length) return; var d = D[k]; var ps = [load(src("h", k))]; if (d.w !== null) ps.push(load(src("w", d.w))); k++; Promise.all(ps).then(function () { setTimeout(next, 30); }); })(); }
+    function show(i) { var d = D[i]; if (!d) return; cur = i;
       var s = sec2(d.t), ph = s < sec2("13:13:10") ? "Partial, before" : s <= sec2("13:15:38") ? "Totality" : "Partial, after";
       sec.querySelector(".ha-t").textContent = clock(d.t); sec.querySelector(".ha-p").textContent = ph; sec.querySelector(".ha-b").textContent = sh(d.be) + ", ISO " + d.bi; sec.querySelector(".ha-a").textContent = d.k === "tot" ? "Merged, Fig. 11" : (d.ae ? sh(d.ae) : "No frame");
-      for (var j = 1; j < 4; j++) { var n = D[i + j]; if (n) { pre(src("h", i + j)); if (n.w !== null) pre(src("w", n.w)); } } }
-    function stop() { clearInterval(timer); timer = null; pb.setAttribute("aria-pressed", "false"); pb.textContent = "Play"; }
+      var hu = src("h", i), wu = d.w !== null ? src("w", d.w) : null, ps = [load(hu)]; if (wu) ps.push(load(wu));
+      return Promise.all(ps).then(function () { if (cur !== i) return; ib.src = hu; if (wu) { ia.src = wu; ia.style.visibility = ""; none.hidden = true; } else { ia.style.visibility = "hidden"; none.hidden = false; } });
+    }
+    function stop() { clearTimeout(timer); timer = null; pb.setAttribute("aria-pressed", "false"); pb.textContent = "Play"; }
     function play() { if (!D) return; if (+rg.value >= D.length - 1) rg.value = 0; pb.setAttribute("aria-pressed", "true"); pb.textContent = "Pause"; timer = setInterval(function () { var v = +rg.value + 1; if (v >= D.length) { stop(); return; } rg.value = v; show(v); }, 140); }
     pb.addEventListener("click", function () { if (timer) stop(); else play(); });
     Array.prototype.forEach.call(sec.querySelectorAll(".ha-jump button"), function (b) { b.addEventListener("click", function () { if (!D) return; if (timer) stop(); var s = sec2(b.getAttribute("data-at")), i = 0; while (i < D.length - 1 && sec2(D[i].t) < s) i++; rg.value = i; show(i); }); });
@@ -6437,8 +6441,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     fetch("assets/eclipse/ha/ha.json").then(function (r) { return r.json(); }).then(function (d) { D = d; rg.max = D.length - 1;
       var t0 = sec2(D[0].t), t1 = sec2(D[D.length - 1].t);
       Array.prototype.forEach.call(sec.querySelectorAll(".ha-tick"), function (k) { var s = sec2(k.getAttribute("data-at")), i = 0; while (i < D.length - 1 && sec2(D[i].t) < s) i++; k.style.left = (i / (D.length - 1) * 100) + "%"; });
-      show(0); }).catch(function () {});
-    var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (!vis && timer) stop(); }, { threshold: 0.2 }); io.observe(st);
+      show(0); if (vis) warmAll(); }).catch(function () {});
+    var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) warmAll(); if (!vis && timer) stop(); }, { threshold: 0.2 }); io.observe(st);
   }
   function eclYt(b) { var fig = b.closest(".yt-fig"), box = b, f = null;
     function play(t) { var src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-id") + "?autoplay=1&rel=0&start=" + (t || 0); if (!f) { f = document.createElement("iframe"); f.title = "Solar Eclipse: Through the Eyes of NASA"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.src = src; box.replaceWith(f); } else f.src = src; }
