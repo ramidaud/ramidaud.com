@@ -710,6 +710,10 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ecl-flight{list-style: none; margin: 0; padding: 0; counter-reset: f;}
 #story[data-e="eclipse"] .ecl-flight li{counter-increment: f; display: grid; grid-template-columns: 2.4em 1fr; padding: 12px 0; border-top: 1px solid #2c2c30;}
 #story[data-e="eclipse"] .ecl-flight li::before{content: counter(f, decimal-leading-zero); font: 500 11px/2.4 var(--mono); letter-spacing: .1em; color: var(--gold);}
+#story[data-e="eclipse"] .ecl-coda{background: #000; color: #efebe2; padding: clamp(110px, 14vw, 220px) var(--P) clamp(90px, 12vw, 180px);}
+#story[data-e="eclipse"] .coda-h{margin: 0; display: grid; gap: .08em; font: 400 clamp(52px, 9vw, 150px)/.92 var(--serif); letter-spacing: -.035em; color: #fff;}
+#story[data-e="eclipse"] .coda-h span:first-child{color: #5c5d62;}
+#story[data-e="eclipse"] .coda-p{max-width: 30em; margin: clamp(32px, 4vw, 56px) 0 0; font: 400 clamp(22px, 2.2vw, 32px)/1.35 var(--serif); color: #d9d4c6; text-wrap: pretty;}
 /* the weather, both kinds */
 #story[data-e="eclipse"] .ecl-wx{background: #000; color: #efebe2; padding: clamp(80px, 10vw, 160px) var(--P) clamp(80px, 10vw, 150px);}
 #story[data-e="eclipse"] .wx-h{margin: 0 0 clamp(40px, 6vw, 88px); max-width: 17ch; font: 400 clamp(40px, 6vw, 92px)/1 var(--serif); letter-spacing: -.025em; color: #fff; text-wrap: balance;}
@@ -4853,14 +4857,18 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <p class="ecl-hint">Scroll, and the Moon crosses the Sun.</p>
             </div>
             <div class="ecl-step" data-f="10">
+              <h2>Then the mount started slipping</h2>
+              <p>The one camera I couldn’t afford to lose sat on a tracking mount that was supposed to follow the Sun by itself. It kept drifting. It was clear and brutally hot, the closest I’ve come to heat stroke, and I kept pulling the Sun back into frame by hand while running the other five cameras. You get one shot at totality, so I had planned for everything. Here’s what the plan was.</p>
+            </div>
+            <div class="ecl-step" data-f="21">
               <h2>The challenge</h2>
               <p>The 2017 eclipse was the first total solar eclipse to cross the contiguous United States in 99 years,<span class="sn">The last one was June 8, 1918. Its path ran from Washington state to Florida.</span> and NASA Headquarters covered it coast to coast. Each center took a piece of the path. NASA Glenn was assigned Jefferson City, Missouri, and sent its video and engineering team. The live feed ran from Glenn’s TV truck. The still images were mine.</p>
             </div>
-            <div class="ecl-step" data-f="21">
+            <div class="ecl-step" data-f="32">
               <h2>My role</h2>
               <p>I was the only photographer on the Glenn team, working as a Digital Imaging Specialist for Alcyon Technical Services. I planned and ran six cameras: one on a telescope mount tracking the Sun,<span class="sn">A Celestron tracking mount, with a solar filter over the lens for everything except totality.</span> one shooting a time-lapse of the crowd, a backup eclipse camera, and three bodies on me to photograph the event itself. Then I sent images to NASA as fast as I could.</p>
             </div>
-            <div class="ecl-step" data-f="32">
+            <div class="ecl-step" data-f="44">
               <h2>How the day ran</h2>
               <ol class="ecl-flight">
                 <li>Plan six cameras so no single failure loses the moment</li>
@@ -4868,10 +4876,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
                 <li>Check every frame and caption before it goes to NASA</li>
                 <li>File fast, while the public is still looking up</li>
               </ol>
-            </div>
-            <div class="ecl-step" data-f="44">
-              <h2>What went wrong</h2>
-              <p>The weather was clear and brutally hot, the closest I’ve come to heat stroke. The telescope mount’s auto-tracking kept slipping, so I corrected it as I went while running the other cameras.</p>
             </div>
             <div class="ecl-step ecl-tot" data-f="54">
               <p class="ecl-big">It was pure chaos, and I wouldn’t have had it any other way. It was my first total solar eclipse.</p>
@@ -4882,7 +4886,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
             <div class="ecl-step" data-f="85">
               <h2>What I’d do differently</h2>
-              <p>I’d make the case for a second photographer. With more astrophotography experience now, I’d also trust the main time-lapse camera enough to walk away from it. And I’d put the solar filter back on the lens the moment totality ended; I didn’t, and I won’t make that mistake again.<span class="sn">The files show the opposite mistake too. The filter was still on when totality began, so the diamond ring on the way in is seven black frames.</span> In 2024 I watched from Kent with my wife and son, and that time I mostly just took it in.</p>
+              <p>I’d make the case for a second photographer. With more astrophotography experience now, I’d also trust the main time-lapse camera enough to walk away from it. And I’d put the solar filter back on the lens the moment totality ended; I didn’t, and I won’t make that mistake again.<span class="sn">The files show the opposite mistake too. The filter was still on when totality began, so the diamond ring on the way in is seven black frames.</span></p>
             </div>
           </div>
         </section>
@@ -4890,7 +4894,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
-          <div class="big-pair"><figure class="big-shot"><img src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I gave Claude the capture data for all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> and asked what was in there. It sorted the frames by camera and lens, found the Sun in each telescope frame, re-centered it and assembled the sequences on this page. I set the holds on totality and the diamond ring, and I decided what was good enough to show.</p></div></div>
+          <div class="big-pair"><figure class="big-shot"><img src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I went back through all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> to see what was in there. The sequences on this page came out of that: the Sun found and re-centered in every telescope frame, holds on totality and the diamond ring, and my call on what was good enough to show.</p></div></div>
           <dl class="big-stats">
             <div><dt>Made between second and third contact</dt><dd data-count="213">213</dd></div>
             <div><dt>Fastest telescope frame</dt><dd>1/4,000<small> s</small></dd></div>
@@ -5049,6 +5053,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </dl>
         </section>
 
+        <section class="ecl-coda" aria-labelledby="coda-h">
+          <p class="big-k">Seven years later</p>
+          <h2 id="coda-h" class="coda-h" data-snow="Seven years later"><span>Aug. 21, 2017</span> <span>April 8, 2024</span></h2>
+          <p class="coda-p">The first time, getting the picture was my job. In 2024 I watched from Kent with my wife and son, and that time I mostly just took it in.</p>
+        </section>
+
 <div class="col">
 <p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. The crowd photos ran with NASA numbers, shown under each one; credit NASA/Rami Daud. The team photo ran as GRC-2018-C-08700. <span class="ai">The scrolling Sun, the day-to-night time-lapse, the full-day composite and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
   <nav class="series" aria-labelledby="series-h">
@@ -5066,7 +5076,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </nav>
 </div>
 
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-cosmos"><b>Framing the Cosmos</b><span>The series on how space photographs shape what we understand.</span></a></li><li><a href="#work-photography"><b>More photography</b><span>NASA, the night sky and a university, in Photography.</span></a></li></ul></nav>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>How I use AI tools</b><span>I sorted these frames with Claude and kept the final say. Proof is where I set the rules for that kind of work.</span></a></li><li><a href="#story-cosmos"><b>Framing the Cosmos</b><span>The series on how space photographs shape what we understand.</span></a></li><li><a href="#work-photography"><b>More photography</b><span>NASA, the night sky and a university, in Photography.</span></a></li></ul></nav>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#story-cosmos">Back to: Framing the Cosmos</a>
         </nav>
