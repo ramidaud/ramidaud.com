@@ -76,6 +76,9 @@ html.t360-lock,html.t360-lock body{overflow:hidden}
 .xrow.fpk{display:block;min-width:0}
 @media (max-width:640px){.fpk-stage{aspect-ratio:auto;height:auto}.fpk-v{position:static}.fpk-v video{aspect-ratio:16/9;height:auto}.fpk-v.vert video{aspect-ratio:9/16;max-height:72svh;width:auto;margin:0 auto}}
 
+/* The phone film choices precede the stage. */
+@media (max-width:640px){#mp-nasa-films .p360-row + .fpk-stage{margin-top:18px}}
+
 /* every caption shares one cell, so the stage never jumps when the film changes */
 .fpk-caps .fpk-c{grid-area:1/1}
 .fpk-caps .fpk-c[hidden]{display:block!important;visibility:hidden}
