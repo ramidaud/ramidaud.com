@@ -1588,6 +1588,14 @@ body.reading .nav { padding-left: max(var(--pad), calc((100vw - var(--col)) / 2)
 @media (prefers-reduced-motion: reduce){ #story[data-e="cosmos"] .ftx-begin img{transition: none;} }
 #story[data-e="cosmos"] .ftx-covers .art, #story[data-e="cosmos"] .ftx-begin .art{position: relative;}
 #story[data-e="cosmos"] .ftx-covers .art img, #story[data-e="cosmos"] .ftx-begin .art img{position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover;}
+#story[data-e="cosmos"] .ftx-hero.ftx-bg{position: relative; background-color: var(--bg); background-image: linear-gradient(90deg, rgba(11,12,14,.97) 0%, rgba(11,12,14,.88) 38%, rgba(11,12,14,.55) 68%, rgba(11,12,14,.42) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(11,12,14,0) 22%), url(assets/astro/m31-hero-wide.jpg); background-size: cover, cover, cover; background-position: center, center, 70% 45%; background-repeat: no-repeat;}
+#story[data-e="cosmos"] .ftx-hero.ftx-bg .ftx-media-row{margin-top: 26px;}
+#story[data-e="cosmos"] .ftx-hero.ftx-bg .ftx-start a{background: rgba(11,12,14,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);}
+#story[data-e="cosmos"] .ftx-hero.ftx-bg .ftx-start a:hover{background: rgba(19,21,24,.82);}
+#story[data-e="cosmos"] .ftx-bg-cr{margin: 18px 0 0; font: 400 11px/1.5 var(--mono); letter-spacing: .04em; color: #8d9198;}
+#story[data-e="cosmos"] .ftx-fly{margin: clamp(32px, 4vw, 48px) 0 0;}
+#story[data-e="cosmos"] .ftx-fly figcaption{margin-top: 10px; text-align: center; font: 400 11.5px/1.5 var(--mono); letter-spacing: .04em; color: var(--muted);}
+@media (max-width: 760px){ #story[data-e="cosmos"] .ftx-hero.ftx-bg{background-image: linear-gradient(180deg, rgba(11,12,14,.72) 0%, rgba(11,12,14,.9) 40%, var(--bg) 100%), url(assets/astro/m31-hero-wide.jpg); background-size: cover, auto 70%; background-position: center, 70% 0;} }
 #story[data-e="cosmos"] .ftx-onpage a{background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;}
 #story[data-e="cosmos"] .ftx-onpage a::after, #story[data-e="cosmos"] .ftx-onpage a::before{display: none !important;}
 
@@ -4763,7 +4771,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </template>
 <template id="tpl-cosmos" data-cls="ftc-dark" data-kind="feature" data-back="#work-projects|Projects">
 <div class="ftx">
-  <header class="ftx-hero">
+  <header class="ftx-hero ftx-bg">
     <div class="ftx-col">
       <span class="ftx-kick">Projects · Framing the Cosmos · Since March 2026</span>
       <h1>Framing <i>the</i> Cosmos</h1>
@@ -4783,18 +4791,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </ol>
       </nav>
       <p class="ftx-onpage"><span>On this page</span><a href="#ftxEssays">The essays</a><a href="#ftxSky">The night sky</a><a href="#ftxNight">How a night works</a><a href="#ftxWho">Who did what</a></p>
+      <div class="ftx-media-row"><a class="btn accent" href="#story-snowflake">Newest: Part 7</a><a class="btn ghost" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Substack<span class="sr"> (opens in a new window)</span></a></div>
+      <p class="ftx-bg-cr">Background: Andromeda Galaxy, M31, turned on its side. 1,012 x 30 s over three nights.</p>
     </div>
   </header>
 
-  <section class="ftx-media" aria-label="Andromeda fly-in">
-    <div class="ftx-col">
-      <figure>
-        <video class="ftx-reel" src="assets/astro/m31-flyin.mp4" poster="assets/astro/m31-flyin-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A slow push through a field of stars toward the Andromeda Galaxy, ending on the finished photograph."></video>
-        <figcaption>Andromeda, 1,012 x 30 s. Fly-in effect added in post.</figcaption>
-      </figure>
-      <div class="ftx-media-row"><a class="btn accent" href="#story-prologue">Start with the prologue</a><a class="btn ghost" href="#story-snowflake">Newest: Part 7</a><a class="btn ghost" href="https://ramidaud.substack.com/" target="_blank" rel="noopener">Substack<span class="sr"> (opens in a new window)</span></a></div>
-    </div>
-  </section>
+  
 
   <section class="ftx-light ftx-open">
     <div class="ftx-col">
@@ -4837,6 +4839,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="ftx-col">
       <span class="ftx-kick">Seestar S30 Pro at Starfront Observatories</span>
       <h2 id="ftxSkyH">The night sky, <i>from 1,100 miles away</i></h2>
+      <figure class="ftx-fly">
+        <video class="ftx-reel" src="assets/astro/m31-flyin.mp4" poster="assets/astro/m31-flyin-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A slow push through a field of stars toward the Andromeda Galaxy, ending on the finished photograph."></video>
+        <figcaption>Andromeda, 1,012 x 30 s. Fly-in effect added in post.</figcaption>
+      </figure>
       <div class="ftx-astro">
         <figure><a href="assets/astro/m42-orion-lg.jpg"><img src="assets/astro/m42-orion.jpg" loading="lazy" width="1080" height="1350" alt="The Orion Nebula photographed with a small telescope, a bright pink and white cloud of gas with a brilliant core of a few stars, a smaller nebula above it, and faint reddish-brown dust across a field of stars."></a><figcaption><b>Orion Nebula</b><span class="ftx-id">M42 · about 1,344 light-years</span><span class="ftx-exp">380 x 20 s · 2 h 7 min in one night</span></figcaption></figure>
         <figure><a href="assets/astro/ic1805-heart-lg.jpg"><img src="assets/astro/ic1805-heart.jpg" loading="lazy" width="1080" height="1350" alt="The Heart Nebula photographed with a small telescope, a large ring of glowing red hydrogen gas shaped roughly like a heart, with a small cluster of stars near its center and a brighter red knot at the upper right."></a><figcaption><b>Heart Nebula</b><span class="ftx-id">IC 1805 · about 7,500 light-years</span><span class="ftx-exp">443 x 20 s · 2 h 28 min in one night</span></figcaption></figure>
