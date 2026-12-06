@@ -875,6 +875,10 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .k24 figcaption{margin-top: 10px; font: 500 11px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
 #story[data-e="eclipse"] .k24 .tm{display: block; color: var(--gold);}
 @media (max-width: 900px){#story[data-e="eclipse"] .k24{grid-template-columns: 1fr 1fr;}}
+#story[data-e="eclipse"] .k24 .k24-v{max-width: 720px; margin: 0 auto;}
+#story[data-e="eclipse"] .k24 .k24-v video{display: block; width: 100%; height: auto; background: #000;}
+#story[data-e="eclipse"] .k24 .k24-play{display: block; margin: 16px auto 0; appearance: none; border: 1px solid rgba(255, 255, 255, .3); background: none; color: #fff; border-radius: 999px; padding: 11px 16px; font: 500 13px/1 var(--body); cursor: pointer;}
+#story[data-e="eclipse"] .k24 .k24-play:focus-visible{outline: 2px solid var(--gold); outline-offset: 3px;}
 /* page end aligns to the same left edge as every section */
 #story[data-e="eclipse"] .col, #story.fx[data-e="eclipse"] .col{max-width: none; margin-left: 0; margin-right: 0; padding-left: var(--P); padding-right: var(--P);}
 #story[data-e="eclipse"] .col > *, #story.fx[data-e="eclipse"] .col > *{max-width: 44rem;}
@@ -5379,7 +5383,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <figure><img decoding="async" src="assets/eclipse/kent2024/00985.jpg" width="1600" height="1067" loading="lazy" alt="Students on a balcony hold eclipse glasses to their faces, heads tipped back."><figcaption><span class="tm">2:44 p.m.</span>Heads back on the balcony.</figcaption></figure>
             <figure><img decoding="async" src="assets/eclipse/kent2024/00963.jpg" width="1600" height="1067" loading="lazy" alt="A student with curly hair leans back with one arm behind his head, looking up through eclipse glasses."><figcaption><span class="tm">2:44 p.m.</span>Settled in.</figcaption></figure>
             <figure><img decoding="async" src="assets/eclipse/kent2024/00944.jpg" width="1600" height="1067" loading="lazy" alt="Two students at a patio table laugh together, one resting her chin on her hand, eclipse glasses on."><figcaption><span class="tm">2:55 p.m.</span>Between looks.</figcaption></figure>
-            <figure class="k24-t"><div class="k24-pair"><img decoding="async" src="assets/eclipse/kent2024/00028.jpg" width="1200" height="1200" loading="lazy" alt="Totality over Kent: the black Moon ringed by a white corona, with small pink prominences at its lower edge."><img decoding="async" src="assets/eclipse/kent2024/00008.jpg" width="1200" height="1200" loading="lazy" alt="The diamond ring over Kent: a burst of sunlight breaks out at the Moon’s upper left edge, with a soft glow around it."></div><figcaption>Totality, then the diamond ring, over Kent. Photographed for Kent State University.</figcaption></figure>
+            <figure class="k24-t"><div class="k24-v"><video muted playsinline loop preload="none" poster="assets/eclipse/kent2024/diamond-poster.jpg" width="900" height="900" aria-label="Over Kent, the last bead of sunlight shrinks at the Moon’s upper left edge, then the light goes out and the corona appears around the black Moon, with pink prominences at its lower edge. Silent."><source src="assets/eclipse/kent2024/diamond-to-totality.mp4" type="video/mp4"></video></div><button type="button" class="k24-play" aria-pressed="false">Play</button><figcaption>The diamond ring, then totality, over Kent. Eleven frames from a five-second burst, then one frame in totality, each lined up on the Moon’s edge. Photographed for Kent State University.</figcaption></figure>
           </div>
         </section>
 
@@ -6465,6 +6469,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       show(0); if (vis) warmAll(); }).catch(function () {});
     var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) warmAll(); if (!vis && timer) stop(); }, { threshold: 0.2 }); io.observe(st);
   }
+  function eclK24(f) { var v = f.querySelector("video"), b = f.querySelector(".k24-play"), user = null, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function set(on) { if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "Pause" : "Play"; }
+    b.addEventListener("click", function () { user = v.paused; set(v.paused); });
+    new IntersectionObserver(function (es) { var vis = es[0].isIntersecting; if (!vis) { if (!v.paused) set(false); } else if (user === true || (user === null && !reduce)) set(true); }, { threshold: 0.5 }).observe(v);
+  }
   function eclYt(b) { var fig = b.closest(".yt-fig"), box = b, f = null;
     function play(t) { var src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-id") + "?autoplay=1&rel=0&start=" + (t || 0); if (!f) { f = document.createElement("iframe"); f.title = "Solar Eclipse: Through the Eyes of NASA"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.src = src; box.replaceWith(f); } else f.src = src; }
     b.addEventListener("click", function () { play(0); });
@@ -6592,7 +6601,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
