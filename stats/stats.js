@@ -130,31 +130,52 @@
   });
 
   /* ---------- data ---------- */
+  /* The last good answer for each site and range is kept in this browser, so the page always has
+     something to show: it paints the saved numbers at once, then fetches fresh ones, and keeps the
+     saved ones on screen if GoatCounter or the network says no. */
+  function saveKey(d) { return "rd-stats:" + site + ":" + d; }
+  function saved(d) { try { var x = JSON.parse(localStorage.getItem(saveKey(d)) || "null"); return x && x.j ? x : null; } catch (e) { return null; } }
+  function save(d, j) { try { localStorage.setItem(saveKey(d), JSON.stringify({ at: Date.now(), j: j })); } catch (e) {} }
+  function ageText(ms) { var m = Math.round(ms / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " hr ago"; }
+  function show(j, at) {
+    data = j; lastAt = at; $("#main").classList.remove("wait");
+    if (wantReplay) { prevAct = []; prevF = []; ["kTotal", "kToday", "kAvg", "kAct"].forEach(function (id) { $("#" + id).setAttribute("data-v", "0"); }); }
+    render(j);
+    if (wantReplay) { wantReplay = false; replay(); }
+  }
+  var stale = false;
   async function load() {
     if (!session) return;
-    $("#ago").textContent = "Updating";
     var d = days === "since" ? daysSince(SINCE) : days;
+    var keep = saved(d);
+    if (keep && (!data || wantReplay)) { show(keep.j, keep.at); stale = true; }
+    $("#ago").textContent = "Updating";
     try {
       var r = await fetch(FN + "?site=" + site + "&days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
       var j = await r.json().catch(function () { return { error: "Bad answer (" + r.status + ")" }; });
       if (!r.ok) throw new Error(j.error || ("Error " + r.status));
-      data = j; lastAt = Date.now(); $("#main").classList.remove("wait");
+      save(d, j); stale = false;
+      show(j, Date.now());
       var part = (j.partial || (j.visits && j.visits.partial) || []);
       $("#err").hidden = !part.length; if (part.length) $("#err").textContent = "GoatCounter is busy, so " + part.join(", ") + " will fill in on the next refresh.";
-      if (wantReplay) { prevAct = []; prevF = []; ["kTotal", "kToday", "kAvg", "kAct"].forEach(function (id) { $("#" + id).setAttribute("data-v", "0"); }); }
-      render(j);
-      if (wantReplay) { wantReplay = false; replay(); }
       var lv = $("#live"); lv.classList.add("on"); lv.classList.remove("pulse"); void lv.offsetWidth; lv.classList.add("pulse");
       tick();
     } catch (e) {
-      $("#err").hidden = false; $("#err").textContent = "Couldn't load the numbers: " + e.message;
-      $("#ago").textContent = "Not updated";
+      $("#err").hidden = false;
+      if (data && lastAt) {
+        stale = true;
+        $("#err").textContent = "Showing the numbers from " + ageText(Date.now() - lastAt) + ". " + e.message;
+        $("#live").classList.remove("on"); tick();
+      } else {
+        $("#err").textContent = "Couldn't load the numbers: " + e.message;
+        $("#ago").textContent = "Not updated";
+      }
     }
   }
   function tick() {
     if (!lastAt) return;
     var s = Math.round((Date.now() - lastAt) / 1000);
-    $("#ago").textContent = "Live · updated " + (s < 10 ? "just now" : s < 60 ? s + " sec ago" : Math.round(s / 60) + " min ago");
+    $("#ago").textContent = (stale ? "Saved · from " : "Live · updated ") + (s < 10 ? "just now" : s < 60 ? s + " sec ago" : ageText(s * 1000));
   }
   function start() { stop(); timer = setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
