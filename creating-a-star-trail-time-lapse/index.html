@@ -2,13 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photography · Rami Daud</title>
-<!-- Old address from the Adobe Portfolio site or an earlier build, forwarded so visitors don't hit Page not found. -->
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://ramidaud.com/#work-photography">
-<meta http-equiv="refresh" content="0; url=../#work-photography">
-<script>location.replace("../#work-photography");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Creating a star trail time-lapse · Rami Daud</title>
+<meta name="description" content="How I shot about 500 frames of the night sky at Observatory Park in Montville, Ohio, and turned them into a time-lapse, a composite and a star trail. Settings, planning, software and what I'd change.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://ramidaud.com/creating-a-star-trail-time-lapse/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Creating a star trail time-lapse">
+<meta property="og:description" content="About 500 frames, one night at Observatory Park, three finished pieces. Settings, planning, software and what I'd change.">
+<meta property="og:image" content="https://ramidaud.com/next/ph/sky-05.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="1065">
+<meta property="og:url" content="https://ramidaud.com/creating-a-star-trail-time-lapse/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramidaud.com/next/ph/sky-05.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Creating a star trail time-lapse","description":"How Rami Daud shot about 500 frames of the night sky at Observatory Park in Montville, Ohio, and turned them into a time-lapse, a composite and a star trail.","image":"https://ramidaud.com/next/ph/sky-05.jpg","author":{"@type":"Person","name":"Rami Daud","url":"https://ramidaud.com/"},"tool":[{"@type":"HowToTool","name":"Nikon D810"},{"@type":"HowToTool","name":"24mm lens"},{"@type":"HowToTool","name":"Tripod and intervalometer"}],"step":[{"@type":"HowToStep","name":"Plan the frame"},{"@type":"HowToStep","name":"Set the camera"},{"@type":"HowToStep","name":"Commit and leave it"},{"@type":"HowToStep","name":"Make a composite first"},{"@type":"HowToStep","name":"Build the time-lapse"},{"@type":"HowToStep","name":"Stack the star trails"},{"@type":"HowToStep","name":"Export for the web"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/css/site-frame.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<style>
+  .st { --ease: cubic-bezier(.19, 1, .22, 1); }
+  .st-hero { padding-top: clamp(28px, 5vw, 64px); max-width: 980px; }
+  .st-hero .label { display: block; margin-bottom: 18px; }
+  .st h1 { margin: 0; font: 600 clamp(44px, 8vw, 104px)/.95 var(--sans); letter-spacing: -.045em; }
+  .st h1 em, .st h2 em { font: italic 400 1.08em/1 var(--serif); letter-spacing: -.01em; }
+  .st-dek { max-width: 640px; margin: 24px 0 0; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: #c9ccd1; }
+  .st-shot { margin: clamp(36px, 5vw, 64px) 0 0; }
+  .st-shot img { display: block; width: 100%; border-radius: 14px; background: var(--card); }
+  .st figcaption { margin-top: 10px; font: 500 12px/1.5 var(--mono); letter-spacing: .06em; color: var(--muted); }
+  .st-spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--rule); }
+  .st-spec div { padding: 18px 20px; background: var(--bg); }
+  .st-spec dt { font: 500 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .st-spec dd { margin: 6px 0 0; font-size: 16px; line-height: 1.4; }
+  .st-film { margin: clamp(48px, 6vw, 80px) 0 0; }
+  .st-film .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--film); }
+  .st-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .st-body { max-width: 720px; margin: clamp(56px, 7vw, 96px) auto 0; }
+  .st-body p { margin: 0 0 1.1em; }
+  .st h2 { margin: 0 0 20px; font: 600 clamp(30px, 4.4vw, 48px)/1.02 var(--sans); letter-spacing: -.035em; }
+  .st-steps { list-style: none; counter-reset: s; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+  .st-steps > li { counter-increment: s; position: relative; padding: 28px 0 8px 64px; border-top: 1px solid var(--rule); }
+  .st-steps > li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 30px; font: 500 13px/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
+  .st-steps h3 { margin: 0 0 10px; font: 600 22px/1.2 var(--sans); letter-spacing: -.02em; }
+  .st-steps figure { margin: 8px 0 20px; }
+  .st-steps figure img { display: block; width: 100%; border-radius: 12px; }
+  .st-change { margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--rule); border-left: 3px solid var(--red); border-radius: 14px; background: var(--card); }
+  .st-change h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  .st-change p:last-child { margin-bottom: 0; }
+  @media (max-width: 600px) { .st-spec div:last-child { grid-column: 1 / -1; } .st-steps > li { padding-left: 0; padding-top: 52px; } .st-steps > li::before { top: 26px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .st-hero > *, .st-shot { animation: st-up .9s var(--ease) both; }
+    .st-hero > :nth-child(2) { animation-delay: 70ms; } .st-hero > :nth-child(3) { animation-delay: 140ms; } .st-shot { animation-delay: 210ms; }
+    @keyframes st-up { from { opacity: 0; transform: translateY(22px); } }
+  }
+</style>
 </head>
-<body><p><a href="../#work-photography">Photography · Rami Daud</a></p></body>
+<body class="sf">
+<a class="sf-skip" href="#panel">Skip to content</a>
+<nav class="sf-nav" aria-label="Main">
+  <span class="sf-brand"><a class="sf-ask" href="../#ask" aria-label="Ask about Rami’s work"><img src="../assets/img/rami-avatar.jpg" alt="" width="28" height="28"><span class="badge" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0A1.5 1.5 0 0 1 3 9.5z"/></svg></span><span class="askw" aria-hidden="true">Ask</span></a><a class="sf-name" href="../">Rami Daud</a></span>
+  <button class="sf-tog" type="button" aria-expanded="false" aria-controls="sfList">Menu <i aria-hidden="true"></i></button>
+  <ul id="sfList"><li><a href="../#practice">AI in practice</a></li><li><a href="../#work" aria-current="true">Work</a></li><li><a href="../#about">About</a></li><li><a href="../#contact">Contact</a></li></ul>
+</nav>
+<div class="sf-bar"><a class="sf-back" href="../#work-photography">&larr; Photography</a></div>
+<div class="sf-page">
+<main class="panel st" id="panel" tabindex="-1">
+
+  <header class="st-hero">
+    <span class="label">Guide · Night sky · Observatory Park, Montville, Ohio</span>
+    <h1>Creating a star trail <em>time-lapse</em></h1>
+    <p class="st-dek">One night, about 500 frames, three finished pieces: a time-lapse, a single composite of the Milky Way and meteors, and a star trail. Here is how I planned it, shot it and put it together.</p>
+  </header>
+
+  <figure class="st-shot">
+    <img src="../next/ph/sky-05.jpg" width="1600" height="1065" alt="Circular star trails wheel around Polaris above a weathervane at Observatory Park." fetchpriority="high">
+    <figcaption>Star trails over the weathervane at Observatory Park, stacked from the same frames as the time-lapse.</figcaption>
+  </figure>
+
+  <dl class="st-spec">
+    <div><dt>Camera</dt><dd>Nikon D810 on a tripod</dd></div>
+    <div><dt>Lens</dt><dd>24mm</dd></div>
+    <div><dt>Exposure</dt><dd>ISO 5000, f/2.8, 30 seconds</dd></div>
+    <div><dt>Frames</dt><dd>About 500, midnight to 5 a.m.</dd></div>
+    <div><dt>Software</dt><dd>PhotoPills, Lightroom, LRTimelapse 5, StarStaX</dd></div>
+  </dl>
+
+  <section class="st-film" aria-labelledby="h-film">
+    <h2 id="h-film" class="sr">The time-lapse</h2>
+    <div class="frame"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/5ArjPynuQ22/embed" title="Star trail time-lapse from Observatory Park, Montville, Ohio" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div>
+  </section>
+
+  <div class="st-body">
+    <p>My boss Marv once told me, “I never consider anything finished.” I think about that every time I go back to a night like this one. The goal was simple: frame the weathervane’s arrow on Polaris, let the stars turn around it, and catch the Milky Way as it rose. My friend Dobo came along and spent the night naming constellations.</p>
+
+    <ol class="st-steps">
+      <li>
+        <h3>Plan the frame</h3>
+        <p>I used PhotoPills on my iPhone to see when the Milky Way would rise and fade, then lined the weathervane’s arrow up with Polaris, the point the whole sky turns around.</p>
+      </li>
+      <li>
+        <h3>Set the camera</h3>
+        <p>ISO 5000, f/2.8 and 30 seconds at 24mm. Turn long exposure noise reduction off, or it leaves gaps between frames.</p>
+      </li>
+      <li>
+        <h3>Commit and leave it</h3>
+        <p>Start the intervalometer early and decide quickly. I ran from midnight to about 5 a.m. By blue hour the gear was covered in frost.</p>
+      </li>
+      <li>
+        <h3>Make a composite first</h3>
+        <figure>
+          <img src="../next/ph/sky-04.jpg" width="1600" height="1065" loading="lazy" alt="Meteors streak across the Milky Way above the weathervane at Observatory Park.">
+          <figcaption>The composite: the Milky Way’s color and detail, with the meteors from across the night combined into one frame.</figcaption>
+        </figure>
+        <p>Before building anything that moves, I pulled the frames with the best Milky Way color and detail and combined them with every frame that caught a meteor. That gave me one still to finish the night with.</p>
+      </li>
+      <li>
+        <h3>Build the time-lapse</h3>
+        <p>I corrected the frames in Lightroom with LRTimelapse 5 and used its deflicker to smooth out the flashes from headlamps nearby. The master came out as a 6K .MOV.</p>
+      </li>
+      <li>
+        <h3>Stack the star trails</h3>
+        <p>StarStaX blended every frame into the single star trail image above. I also had it save the progressive JPEGs along the way, then rendered those as a second time-lapse where the trails draw themselves across the sky.</p>
+      </li>
+      <li>
+        <h3>Export for the web</h3>
+        <p>A 4K UHD MP4, and a low-bitrate 720p version for Instagram and Facebook.</p>
+      </li>
+    </ol>
+
+    <section class="st-change" aria-labelledby="h-change">
+      <h2 id="h-change">What I’d <em>change</em></h2>
+      <p>I’d lower the ISO and probably shorten the exposure. At 30 seconds and ISO 5000 there was almost too much information for the star trails.</p>
+    </section>
+
+    <aside class="keep" aria-label="Keep going">
+      <span class="label">Keep going</span>
+      <ul>
+        <li><a href="../#work-photography"><b>Night sky photography</b><span>Eclipses, meteors and moonrises from the gallery.</span></a></li>
+        <li><a href="../#contact"><b>Get in touch</b><span>Questions about this shoot, or about working together.</span></a></li>
+      </ul>
+    </aside>
+  </div>
+
+</main>
+</div>
+<footer class="sf-foot"><span>Rami Daud · Kent, Ohio</span><span>Built with Claude · checked by a person</span></footer>
+<script>(function(){var b=document.querySelector(".sf-tog"),n=document.querySelector(".sf-nav");if(!b)return;b.addEventListener("click",function(){var o=!n.classList.contains("open");n.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();</script>
+<script src="/assets/js/stats.js"></script>
+<script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
 </html>
