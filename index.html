@@ -3182,7 +3182,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .fb.scr, #story[data-e="eclipse"]:has(.ecl-sky) .fb.scr{background: #000; height: 100svh;}
 #story[data-e="eclipse"] .fb.scr::before{display: none;}
 #story[data-e="eclipse"]:has(.ecl-sky) .fb.contain.scr .fb-media{background: #000;}
-#story[data-e="eclipse"] .fb.scr.contain .fb-media > video, #story[data-e="eclipse"] .fb.scr.contain .fb-media > img{left: 0; right: 0; width: 100%; top: 110px; bottom: 0; height: calc(100% - 110px); border-radius: 0; background: #000; object-fit: contain;}
+#story[data-e="eclipse"] .fb.scr .fb-media > video, #story[data-e="eclipse"] .fb.scr .fb-media > img{object-fit: contain; transform: none; left: 0; right: 0; width: 100%; top: 110px; bottom: 0; height: calc(100% - 110px); border-radius: 0; background: #000; object-fit: contain;}
 #story[data-e="eclipse"] .fb.scr .fb-cards{padding: 150px var(--P) 40px;}
 @keyframes scrIris{0%{clip-path: circle(8% at 50% 50%); transform: scale(1.08);} 100%{clip-path: circle(85% at 50% 50%); transform: none;}}
 #story[data-e="eclipse"] .fb.scr.lock > .fb-media{animation: none;}
@@ -3232,6 +3232,161 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .ecl-more.scr.lock .mo-pair .mo-f:nth-child(2){animation: scrPin2 .9s var(--slot) .42s both;}
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .fb.scr.lock .fb-media > video, #story[data-e="eclipse"] .fb.scr.lock .fb-card, #story[data-e="eclipse"] .fb.scr.lock .fb-inset, #story[data-e="eclipse"] .ecl-more.scr.lock .mo-q, #story[data-e="eclipse"] .ecl-more.scr.lock .mo-pair .mo-f{animation: none;}}
+/* totality takes over the interface */
+html.ecl-tk .nav > *, html.ecl-tk .snow > *{transition: opacity 1.2s ease;} html.ecl-tk .nav, html.ecl-tk .snow{transition: background-color 1.6s ease, border-color 1.6s ease;}
+html.ecl-dark .nav > *, html.ecl-dark .snow.on > *{opacity: .07; transition: opacity 2.2s ease;} html.ecl-dark .nav, html.ecl-dark .snow.on{background-color: #000; border-color: transparent;}
+html.ecl-dark .nav:hover > *, html.ecl-dark .nav:focus-within > *, html.ecl-dark .snow.on:hover > *, html.ecl-dark .snow.on:focus-within > *{opacity: 1; transition: opacity .3s;}
+html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #story[data-e="eclipse"] .mo-felt .mo-k{opacity: .45; transition: opacity 2s ease;}
+#story[data-e="eclipse"] .ring-flood{position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--bx, 58%) var(--by, 45%), rgba(255, 255, 255, .95) 0, rgba(255, 252, 240, .7) 6%, rgba(214, 228, 255, .28) 22%, transparent 48%); mix-blend-mode: screen;}
+@keyframes ringFlood{0%{opacity: 0; transform: scale(.4);} 22%{opacity: 1;} 100%{opacity: 0; transform: scale(2.6);}}
+#story[data-e="eclipse"] .fb-ring.flood .ring-flood{animation: ringFlood 1.9s cubic-bezier(.2, .7, .2, 1) both; transform-origin: var(--bx, 58%) var(--by, 45%);}
+@media (prefers-reduced-motion: reduce){html.ecl-dark .nav > *, html.ecl-dark .snow.on > *{opacity: 1;} #story[data-e="eclipse"] .ring-flood{display: none;}}
+
+/* Acts V and VI as desktop screens */
+@media (min-width: 1100px) and (min-height: 640px){
+/* shared: black screens that are not photo bands, and open screens, sit without a panel */
+#story[data-e="eclipse"] .lp-res.scr::before, #story[data-e="eclipse"] .ecl-chart.scr::before, #story[data-e="eclipse"] .ecl-team.scr::before{display: none;}
+#story[data-e="eclipse"] .lp-res.scr, #story[data-e="eclipse"] .ecl-chart.scr, #story[data-e="eclipse"]:has(.ecl-sky) .lp-res.scr, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-chart.scr{background: #000;}
+#story[data-e="eclipse"] .scr .prt{background: #f4f2ec; padding: 10px 10px 12px; border-radius: 6px; box-shadow: 0 34px 60px -26px rgba(0, 0, 0, .85); transition: transform .6s var(--slot), box-shadow .4s;}
+#story[data-e="eclipse"] .scr .prt img, #story[data-e="eclipse"] .scr .prt video{border-radius: 2px;}
+#story[data-e="eclipse"] .scr .prt figcaption{color: #2a2a2c; margin-top: 10px; font: 400 13px/1.4 var(--body);}
+#story[data-e="eclipse"] .scr .prt figcaption a{color: #2a2a2c;}
+#story[data-e="eclipse"] .scr .prt:hover{z-index: 4; box-shadow: 0 44px 70px -24px rgba(0, 0, 0, .9);}
+@keyframes pinA{0%{opacity: 0; transform: translate(90px, -60px) rotate(10deg) scale(1.08);} 100%{opacity: 1; transform: rotate(var(--r, 0deg));}}
+@keyframes pinB{0%{opacity: 0; transform: translate(-80px, 80px) rotate(-10deg) scale(1.08);} 100%{opacity: 1; transform: rotate(var(--r, 0deg));}}
+#story[data-e="eclipse"] .scr .prt{transform: rotate(var(--r, 0deg));}
+#story[data-e="eclipse"] .scr .prt:hover{transform: rotate(0deg) scale(1.03);}
+#story[data-e="eclipse"] .scr.lock .prt{animation: pinA .95s var(--slot) .2s both;}
+#story[data-e="eclipse"] .scr.lock .prt.pb{animation-name: pinB; animation-delay: .38s;}
+#story[data-e="eclipse"] .scr.lock .prt.pc{animation-delay: .52s;}
+#story[data-e="eclipse"] .ecl-more.scr.lock > *, #story[data-e="eclipse"] .ecl-team.scr.lock > *{animation: none;}
+#story[data-e="eclipse"] .scr .mo-q{border-left: 0; padding-left: 0; text-wrap: balance;}
+#story[data-e="eclipse"] .ecl-more.scr .mo-f{opacity: 1; transform: rotate(var(--r, 0deg));}
+
+/* 15 what it felt like, what it sounded like (open) */
+#story[data-e="eclipse"] .mo-felt.scr{height: var(--scr); padding: 56px var(--P) 26px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; column-gap: clamp(32px, 4.5vw, 80px); row-gap: 14px;}
+#story[data-e="eclipse"] .mo-felt .mo-grid, #story[data-e="eclipse"] .mo-felt .mo-sound{display: contents;}
+#story[data-e="eclipse"] .mo-felt .mo-grid > div:first-child{grid-column: 1; grid-row: 1; align-self: center;}
+#story[data-e="eclipse"] .mo-felt .mo-grid .mo-q{font-size: clamp(24px, 2.35vw, 42px); line-height: 1.16;}
+#story[data-e="eclipse"] .mo-felt .mo-sound > div{grid-column: 1; grid-row: 2;}
+#story[data-e="eclipse"] .mo-felt .mo-sound .mo-q{font-size: clamp(17px, 1.35vw, 22px); line-height: 1.35;}
+#story[data-e="eclipse"] .mo-felt .mo-sound > figure{grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; width: min(100%, 620px); margin: 0; --r: 1.6deg;}
+#story[data-e="eclipse"] .mo-felt .mo-sound > figure video{display: block; width: 100%; height: auto; max-height: calc(var(--scr) - 330px);}
+#story[data-e="eclipse"] .mo-felt .mo-stack{position: absolute; top: 40px; right: calc(var(--P) - 18px); width: clamp(140px, 13vw, 210px); z-index: 2;}
+#story[data-e="eclipse"] .mo-felt .mo-stack .mo-f{--r: -5deg;}
+#story[data-e="eclipse"] .mo-felt .mo-stack .mo-f figcaption{font-size: 12px;}
+#story[data-e="eclipse"] .mo-felt .mo-stack .mo-go{display: none;}
+#story[data-e="eclipse"] .mo-felt .mo-wide{grid-column: 1 / -1; grid-row: 3; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 18px;}
+#story[data-e="eclipse"] .mo-felt .mo-wide img{height: clamp(80px, 13svh, 150px); width: auto; border-radius: 10px;}
+#story[data-e="eclipse"] .mo-felt .mo-wide figcaption{margin: 0 0 4px; font: 400 14px/1.45 var(--body); color: #c9ccd1;}
+
+/* 17 the 2017 edit and the 2026 merge (open) */
+#story[data-e="eclipse"] .mo-cmpq.scr{height: var(--scr); padding: 56px var(--P) 26px; box-sizing: border-box; display: grid; align-content: center;}
+#story[data-e="eclipse"] .mo-cmpq .mo-grid{grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px);}
+#story[data-e="eclipse"] .mo-cmpq .mo-q{font-size: clamp(26px, 2.6vw, 46px); line-height: 1.15;}
+#story[data-e="eclipse"] .mo-cmpq .mo-f{justify-self: center; width: min(100%, calc(var(--scr) - 190px)); margin: 0; --r: 2deg;}
+#story[data-e="eclipse"] .mo-cmpq .mo-f .cmp{max-width: none; border-radius: 2px;}
+
+/* 18 two filters (card): the stage is a square as tall as the screen allows; everything else beside it */
+#story[data-e="eclipse"] .lp-ha.scr{--st: calc(var(--scr) - 104px); height: var(--scr); padding: 64px var(--P) 26px; box-sizing: border-box; display: grid; grid-template-columns: var(--st) minmax(0, 1fr); grid-template-rows: auto auto auto auto minmax(0, 1fr) auto; column-gap: clamp(28px, 3.6vw, 60px); align-content: start;}
+#story[data-e="eclipse"] .lp-ha .lab-p, #story[data-e="eclipse"] .lp-ha .ecl-ha, #story[data-e="eclipse"] .lp-ha .ha-grid, #story[data-e="eclipse"] .lp-ha .ha-fig{display: contents;}
+#story[data-e="eclipse"] .lp-ha .ecl-ha > h2{display: none;}
+#story[data-e="eclipse"] .lp-ha .ha-stage{grid-column: 1; grid-row: 1 / -1; width: var(--st); height: var(--st); max-width: none; align-self: start; border-radius: var(--pic-r);}
+#story[data-e="eclipse"] .lp-ha .ecl-ha > .big-k{grid-column: 2; grid-row: 1; margin: 0;}
+#story[data-e="eclipse"] .lp-ha .lab-lede{grid-column: 2; grid-row: 2; padding: 0; margin: 8px 0 0; font-size: clamp(20px, 1.7vw, 28px); max-width: none;}
+#story[data-e="eclipse"] .lp-ha .ha-ctl{grid-column: 2; grid-row: 3; margin-top: 14px; max-width: none;}
+#story[data-e="eclipse"] .lp-ha .ha-read{grid-column: 2; grid-row: 4; margin-top: 10px; max-width: none;}
+#story[data-e="eclipse"] .lp-ha .ha-prose{grid-column: 2; grid-row: 5; min-height: 0; overflow: auto; margin-top: 12px; padding-right: 6px; scrollbar-width: thin;}
+#story[data-e="eclipse"] .lp-ha .ha-prose p{font-size: 14.5px; line-height: 1.55;}
+#story[data-e="eclipse"] .lp-ha .ha-fig .fig-cap{grid-column: 2; grid-row: 6; margin: 10px 0 0; font-size: 11px; line-height: 1.5; max-width: none;}
+
+/* 19 merged corona and prominences (black): three squares at one height */
+#story[data-e="eclipse"] .lp-res.scr{--sq: calc(var(--scr) - 290px); height: var(--scr); padding: 34px var(--P) 22px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) var(--sq); grid-template-rows: auto var(--sq) auto; gap: 16px clamp(28px, 3.6vw, 60px); align-content: center;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p, #story[data-e="eclipse"] .lp-res.scr > .lab-p > figure{display: contents;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > .lab-lede{grid-row: 1; padding: 0; margin: 0; font-size: clamp(19px, 1.6vw, 27px); max-width: 30ch; align-self: end;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(1) > .lab-lede, #story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(1) > figure > *{grid-column: 1;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(2) > .lab-lede, #story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(2) > figure > *{grid-column: 2;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .cmp.wide{grid-row: 2; width: var(--sq); height: var(--sq); max-width: none; aspect-ratio: 1; border-radius: var(--pic-r); justify-self: start;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .ha-pgrid{grid-row: 2; display: grid; grid-template-columns: repeat(2, calc((var(--sq) - 10px) / 2)); gap: 10px; max-width: none; width: auto;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .ha-pgrid img{width: calc((var(--sq) - 10px) / 2); height: calc((var(--sq) - 10px) / 2); object-fit: cover; border-radius: var(--pic-r);}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .fig-cap{grid-row: 3; font: 400 11px/1.5 var(--body); max-width: none; margin: 0; align-self: start;}
+
+/* 20 live from our stage (card) */
+#story[data-e="eclipse"] .ecl-yt.scr{height: var(--scr); padding: 64px var(--P) 26px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: clamp(28px, 3.6vw, 64px); align-content: start;}
+#story[data-e="eclipse"] .ecl-yt .yt-fig{display: contents;}
+#story[data-e="eclipse"] .ecl-yt .yt-play{grid-column: 1; grid-row: 1 / span 3; width: 100%; max-height: calc(var(--scr) - 210px); aspect-ratio: 16 / 9; border-radius: var(--pic-r);}
+#story[data-e="eclipse"] .ecl-yt .yt-fig iframe{grid-column: 1; grid-row: 1 / span 3; border-radius: var(--pic-r);}
+#story[data-e="eclipse"] .ecl-yt .yt-ch{grid-column: 1; grid-row: 4; margin-top: 14px; align-content: start;}
+#story[data-e="eclipse"] .ecl-yt .yt-ch button{min-height: 38px; padding: 6px 12px; font-size: 13px;}
+#story[data-e="eclipse"] .ecl-yt > .big-k{grid-column: 2; grid-row: 1; margin: 0;}
+#story[data-e="eclipse"] .ecl-yt > .kit-h{grid-column: 2; grid-row: 2; font-size: clamp(32px, 3vw, 52px); margin: 8px 0 12px;}
+#story[data-e="eclipse"] .ecl-yt > .yt-lede{grid-column: 2; grid-row: 3; margin: 0; font-size: 15px; line-height: 1.55;}
+#story[data-e="eclipse"] .ecl-yt .yt-fig .fig-cap{grid-column: 2; grid-row: 4; align-self: start; margin-top: 12px; font-size: 12px;}
+#story[data-e="eclipse"] .ecl-yt .yt-bts{grid-column: 2; grid-row: 4; align-self: end; margin: 0; gap: 10px;}
+#story[data-e="eclipse"] .ecl-yt .yt-bts img{max-height: calc(var(--scr) - 560px); min-height: 90px; object-fit: cover;}
+#story[data-e="eclipse"] .ecl-yt .yt-bts figcaption{display: none;}
+
+/* 21 the team (open): three prints */
+#story[data-e="eclipse"] .ecl-team.scr{height: var(--scr); padding: 56px var(--P) 26px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);}
+#story[data-e="eclipse"] .ecl-team.scr .rail-ctl, #story[data-e="eclipse"] .ecl-team.scr .rail-bar{display: none;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track{position: relative; display: block; overflow: visible; margin: 0; padding: 0; min-height: 0;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track > figure{position: absolute; max-width: none;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track > figure:nth-child(1){left: 0; top: 1%; width: min(46%, calc((var(--scr) - 320px) * 1.43)); --r: -1.8deg;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track > figure:nth-child(2){left: 54%; top: 0; width: min(18%, calc((var(--scr) - 300px) * .75)); --r: 3.5deg;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track > figure:nth-child(3){right: 0; bottom: 4%; width: min(27%, 380px); --r: -3deg;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track img{border-radius: 2px;}
+#story[data-e="eclipse"] .ecl-team.scr .tm-track figcaption{color: #2a2a2c;}
+
+/* 22 mission summary and where the photos ran (card) */
+#story[data-e="eclipse"] .ecl-ran.scr{height: var(--scr); padding: 64px var(--P) 22px; box-sizing: border-box; display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: clamp(28px, 3.6vw, 56px);}
+#story[data-e="eclipse"] .ecl-ran.scr .ran-sum{grid-column: 1; grid-row: 1 / span 3; border-right: 1px solid #2f3440; padding-right: clamp(20px, 2.6vw, 40px); overflow: auto; scrollbar-width: thin;}
+#story[data-e="eclipse"] .ecl-ran.scr .ran-sum .rec-h{font: 400 clamp(24px, 2vw, 34px)/1.05 var(--serif); margin: 4px 0 4px; color: #fff;}
+#story[data-e="eclipse"] .ecl-ran.scr .ecl-summary{grid-template-columns: 1fr; gap: 0;}
+#story[data-e="eclipse"] .ecl-ran.scr .ecl-summary div{padding: 3px 0 4px;}
+#story[data-e="eclipse"] .ecl-ran.scr .ecl-summary dd{font: 400 12.5px/1.38 var(--body); color: #e6e0cf; margin-top: 1px;} #story[data-e="eclipse"] .ecl-ran.scr .ecl-summary dt{font-size: 10.5px;}
+#story[data-e="eclipse"] .ecl-ran.scr .rail-head{grid-column: 2; grid-row: 1; margin-bottom: 10px;}
+#story[data-e="eclipse"] .ecl-ran.scr .kit-h{font-size: clamp(32px, 3vw, 52px); max-width: none;}
+#story[data-e="eclipse"] .ecl-ran.scr .rail-track{grid-column: 2; grid-row: 2; margin-right: calc(-1 * var(--P)); align-self: center;}
+#story[data-e="eclipse"] .ecl-ran.scr .rail-bar{grid-column: 2; grid-row: 3;}
+
+/* 24 cutting room floor (open) */
+#story[data-e="eclipse"] .mo-floor.scr{height: var(--scr); padding: 56px var(--P) 26px; box-sizing: border-box; display: grid; align-content: center;}
+#story[data-e="eclipse"] .mo-floor .mo-grid{grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end;}
+#story[data-e="eclipse"] .mo-floor .mo-q{font-size: clamp(30px, 3.2vw, 58px); line-height: 1.12;}
+#story[data-e="eclipse"] .mo-floor .mo-stack{padding-bottom: 10px;}
+#story[data-e="eclipse"] .mo-floor .mo-note{font: 400 16px/1.5 var(--body); color: #c9ccd1; max-width: 30ch;}
+#story[data-e="eclipse"] .mo-floor.lock .mo-q{animation: scrWord .9s var(--slot) .1s both;}
+
+/* 25 6,545 frames (card) */
+#story[data-e="eclipse"] .lp-data.scr{height: var(--scr); padding: 60px var(--P) 22px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: clamp(28px, 4vw, 72px); row-gap: 10px;}
+#story[data-e="eclipse"] .lp-data .lab-p, #story[data-e="eclipse"] .lp-data .ecl-mega, #story[data-e="eclipse"] .lp-data .big-pair{display: contents;}
+#story[data-e="eclipse"] .lp-data .ecl-mega > .big-k{grid-column: 1; grid-row: 1; margin: 0;}
+#story[data-e="eclipse"] .lp-data .big-h{grid-column: 1; grid-row: 2;}
+#story[data-e="eclipse"] .lp-data .big-h .mega{font-size: clamp(80px, 9vw, 150px); line-height: .85;}
+#story[data-e="eclipse"] .lp-data .big-h .mega-l{font-size: clamp(17px, 1.4vw, 23px); line-height: 1.3;}
+#story[data-e="eclipse"] .lp-data .lab-lede{grid-column: 1; grid-row: 3; align-self: end; padding: 0; margin: 0 0 6px; font-size: clamp(18px, 1.5vw, 25px);}
+#story[data-e="eclipse"] .lp-data .big-shot{grid-column: 2; grid-row: 1 / span 2; justify-self: start; width: min(100%, calc((var(--scr) - 380px) * 1.55));}
+#story[data-e="eclipse"] .lp-data .big-shot figcaption{font-size: 11px; margin-top: 8px;}
+#story[data-e="eclipse"] .lp-data .big-prose{grid-column: 2; grid-row: 3; min-height: 0; overflow: auto; margin: 6px 0 0; scrollbar-width: thin;}
+#story[data-e="eclipse"] .lp-data .big-prose p{font-size: 14.5px; line-height: 1.55;}
+#story[data-e="eclipse"] .lp-data .big-stats{grid-column: 1 / -1; grid-row: 4; margin: 0;}
+#story[data-e="eclipse"] .lp-data .big-stats div{padding-top: 10px;}
+#story[data-e="eclipse"] .lp-data .big-stats dd{font-size: clamp(38px, 4.2vw, 70px); margin-top: 6px;}
+
+/* 26 every frame, the chart (black) */
+#story[data-e="eclipse"] .ecl-chart.scr{height: var(--scr); padding: 30px var(--P) 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;}
+#story[data-e="eclipse"] .ecl-chart .ecl-vizband{margin: 0; padding: 0; background: transparent;}
+
+/* 27 until now (open) */
+#story[data-e="eclipse"] .mo-until.scr{height: var(--scr); padding: 56px var(--P) 26px; box-sizing: border-box; display: grid; align-content: center;}
+#story[data-e="eclipse"] .mo-until .mo-grid{grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);}
+#story[data-e="eclipse"] .mo-until .mo-q{font-size: clamp(24px, 2.3vw, 40px); line-height: 1.17;}
+#story[data-e="eclipse"] .mo-until .mo-f{margin: 0; --r: 2deg;}
+#story[data-e="eclipse"] .mo-until .mo-f video{display: block; width: 100%; height: auto; max-height: calc(var(--scr) - 200px);}
+
+/* black photo screens keep their own reveal: the arc wipes, it does not iris */
+#story[data-e="eclipse"] .fb-wipe.scr.lock .fb-media > img{animation: none;}
+}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5705,22 +5860,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <p class="cw-hint" aria-hidden="true">Keep scrolling. The sky goes dark with the eclipse.</p>
           </div>
         </section>
-<section data-clock="47599" data-act="5" class="fb" aria-labelledby="ch-tot">
+<section data-clock="47599" data-act="5" class="fb scr scr-tot" aria-labelledby="ch-tot">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/totality.jpg" width="2400" height="1920" loading="lazy" alt="The Moon covering the Sun during totality, with long white streamers of the corona reaching across a dark blue sky and small pink prominences at the Moon’s edge."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">1:13:19 p.m. · Second contact</p><h2 id="ch-tot">Totality</h2><p>Fig. 4 · The corona, through the telescope.</p></div>
           </div>
         </section>
-<section class="ecl-more" data-act="5"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><p class="mo-l">What it felt like</p><blockquote class="mo-q">How dark it got, and how quiet. It was like the world stopped, and then the evening creatures came to life and the crickets turned into a cacophony. It was one of the most beautiful moments of my career at NASA, and of my life.</blockquote></div><div class="mo-stack"><figure class="mo-f"><img src="assets/eclipse/prominences.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Totality up close: the black Moon with the white corona and a pink prominence at its edge."><figcaption>Prominences at the Moon’s edge.</figcaption></figure><button type="button" class="mo-go" data-go="#fig-hdr">See the merged corona →</button></div></div><div class="mo-sound"><div><p class="mo-l">What it sounded like</p><blockquote class="mo-q">A stunned silence as totality approached. Then, at the moment of totality, the crowd went wild.</blockquote></div><figure class="mo-f"><video src="assets/eclipse/lawn-totality-1080.mp4" poster="assets/eclipse/lawn-totality-poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="The Capitol lawn going dark at totality, in real time with sound: a quiet crowd, then cheering as the light goes."></video><figcaption>The Capitol lawn into totality, in real time. Turn the sound on: the quiet, then the cheer. Those are my tripods at the lower left. Video: <a href="https://www.instagram.com/aaron.fuhrman" target="_blank" rel="noopener">Aaron Fuhrman<span class="sr"> (opens in a new window)</span></a>.</figcaption></figure></div><figure class="mo-f mo-wide"><img src="assets/eclipse/totality-sequence.jpg" width="2576" height="691" loading="lazy" decoding="async" alt="Five telescope frames in a row, from totality to the first bead of sunlight at the Moon’s edge."><figcaption>From totality to the diamond ring, through the telescope.</figcaption></figure></section>
+<section class="ecl-more scr mo-felt" data-act="5"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><p class="mo-l">What it felt like</p><blockquote class="mo-q">How dark it got, and how quiet. It was like the world stopped, and then the evening creatures came to life and the crickets turned into a cacophony. It was one of the most beautiful moments of my career at NASA, and of my life.</blockquote></div><div class="mo-stack"><figure class="prt pb mo-f"><img src="assets/eclipse/prominences.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Totality up close: the black Moon with the white corona and a pink prominence at its edge."><figcaption>Prominences at the Moon’s edge.</figcaption></figure><button type="button" class="mo-go" data-go="#fig-hdr">See the merged corona →</button></div></div><div class="mo-sound"><div><p class="mo-l">What it sounded like</p><blockquote class="mo-q">A stunned silence as totality approached. Then, at the moment of totality, the crowd went wild.</blockquote></div><figure class="prt pa mo-f"><video src="assets/eclipse/lawn-totality-1080.mp4" poster="assets/eclipse/lawn-totality-poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="The Capitol lawn going dark at totality, in real time with sound: a quiet crowd, then cheering as the light goes."></video><figcaption>The Capitol lawn into totality, in real time. Turn the sound on: the quiet, then the cheer. Those are my tripods at the lower left. Video: <a href="https://www.instagram.com/aaron.fuhrman" target="_blank" rel="noopener">Aaron Fuhrman<span class="sr"> (opens in a new window)</span></a>.</figcaption></figure></div><figure class="mo-f mo-wide"><img src="assets/eclipse/totality-sequence.jpg" width="2576" height="691" loading="lazy" decoding="async" alt="Five telescope frames in a row, from totality to the first bead of sunlight at the Moon’s edge."><figcaption>From totality to the diamond ring, through the telescope.</figcaption></figure></section>
 
-<section data-clock="47738" data-act="5" class="fb fb-ring" aria-labelledby="ch-ring">
+<section data-clock="47738" data-act="5" class="fb fb-ring scr" aria-labelledby="ch-ring">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/diamond-ring.jpg" width="2000" height="1764" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 5 · The first bead of sunlight reappears at the Moon’s edge. NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
             <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 6 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
           </div>
         </section>
-<section class="ecl-more" data-act="5"><div class="mo-grid rev"><figure class="mo-f"><div class="cmp mo-cmp" data-pos="50"><img class="cmp-a" src="assets/eclipse/diamond-ring-2017-cmp.jpg" width="1400" height="1400" loading="lazy" decoding="async" alt="The diamond ring as edited in 2017, with a brighter bead and a hazier sky."><img class="cmp-b" src="assets/eclipse/diamond-ring-2026-cmp.jpg" width="1400" height="1400" loading="lazy" decoding="async" alt="The same diamond ring merged in 2026 from five raw frames, with sharper prominences and corona."><span class="cmp-l l">2017 edit</span><span class="cmp-l r">2026 merge</span><div class="cmp-h" role="slider" tabindex="0" aria-label="Compare the 2017 edit and the 2026 merge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div><figcaption>Left: the 2017 edit. Right: 2026, five raw frames from 1/320 to 1/20 s, lined up on the Moon’s edge, with each frame’s glare taken out before the merge.</figcaption></figure><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">I had a pretty good inkling, but there was no time to check during the event. It wasn’t until I got to the laptop that I felt like I had something special. Little did I know it would get picked up by anyone outside NASA Glenn.</blockquote></div></div></section><div class="lab-panes solo" data-act="5"><div class="lab-p"><p class="lab-lede">In totality, the red filter loses the corona entirely and keeps only the prominences.</p><section class="ecl-ha" aria-labelledby="ch-ha">
+<section class="ecl-more scr mo-cmpq" data-act="5"><div class="mo-grid rev"><figure class="prt  mo-f"><div class="cmp mo-cmp" data-pos="50"><img class="cmp-a" src="assets/eclipse/diamond-ring-2017-cmp.jpg" width="1400" height="1400" loading="lazy" decoding="async" alt="The diamond ring as edited in 2017, with a brighter bead and a hazier sky."><img class="cmp-b" src="assets/eclipse/diamond-ring-2026-cmp.jpg" width="1400" height="1400" loading="lazy" decoding="async" alt="The same diamond ring merged in 2026 from five raw frames, with sharper prominences and corona."><span class="cmp-l l">2017 edit</span><span class="cmp-l r">2026 merge</span><div class="cmp-h" role="slider" tabindex="0" aria-label="Compare the 2017 edit and the 2026 merge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div><figcaption>Left: the 2017 edit. Right: 2026, five raw frames from 1/320 to 1/20 s, lined up on the Moon’s edge, with each frame’s glare taken out before the merge.</figcaption></figure><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">I had a pretty good inkling, but there was no time to check during the event. It wasn’t until I got to the laptop that I felt like I had something special. Little did I know it would get picked up by anyone outside NASA Glenn.</blockquote></div></div></section><div class="lab-panes solo lp-ha scr" data-act="5"><div class="lab-p"><p class="lab-lede">In totality, the red filter loses the corona entirely and keeps only the prominences.</p><section class="ecl-ha" aria-labelledby="ch-ha">
           <p class="big-k">Two filters, one afternoon</p>
           <h2 id="ch-ha" class="wx-h" data-snow="Two filters, one afternoon">The same Sun, two ways</h2>
           <div class="ha-grid">
@@ -5752,7 +5907,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
           </div>
           
-        </section></div><div class="lab-p"><p class="lab-lede">Seven exposures fired within one second hold what no single frame could: the prominences and the outer streamers at once.</p><figure id="fig-hdr" class="ha-fig ha-hdr">
+        </section></div></div><div class="lab-panes solo lp-res scr" data-act="5"><div class="lab-p"><p class="lab-lede">Seven exposures fired within one second hold what no single frame could: the prominences and the outer streamers at once.</p><figure id="fig-hdr" class="ha-fig ha-hdr">
             <div class="ha-stage cmp wide" data-pos="50">
               <img class="cmp-a" src="assets/eclipse/corona-single.jpg" width="1600" height="1600" loading="lazy" alt="Totality in a single telescope frame: a bright white ring around the dark Moon fading into a gray sky." decoding="async">
               <img class="cmp-b" src="assets/eclipse/corona-hdr.jpg" width="1600" height="1600" loading="lazy" alt="The same totality merged from seven frames: fine streamers and polar plumes of the corona reach out in every direction, with pink prominences at the Moon’s right edge." decoding="async">
@@ -5770,7 +5925,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <figcaption class="fig-cap">Fig. 12 · The same two prominences, seen by two cameras. Left: the merged telescope frames from Fig. 11. Right: the red filter at third contact, 24 seconds later, turned to the telescope’s view. They sit side by side rather than layered, because two lenses never line up perfectly. The faint second arc in the red frames is a reflection inside the optics.</figcaption>
           </figure></div></div>
 
-<section data-clock="47400" data-act="5" class="ecl-yt" aria-labelledby="ch-yt">
+<section data-clock="47400" data-act="5" class="ecl-yt scr" aria-labelledby="ch-yt">
           <p class="big-k">About 1:10 to 1:16 p.m. · NASA TV, live</p>
           <h2 id="ch-yt" class="kit-h" data-snow="Live from our stage">Live from our stage</h2>
           <p class="yt-lede">Meteorologist Eric Aldrich of the University of Missouri hosted the Jefferson City segment of NASA TV’s coast-to-coast coverage, with Dr. Janet Kavandi, NASA Glenn’s center director and a Missouri native, and Dr. Tamitha Skov, a space weather scientist at The Aerospace Corporation. They talked space weather and astronaut safety, then counted down into totality on the stage I was photographing.</p>
@@ -5780,10 +5935,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <figcaption class="fig-cap">Solar Eclipse: Through the Eyes of NASA. Video: NASA Glenn Research Center. Plays from YouTube. <a href="https://www.youtube.com/watch?v=nqeb_Nzrupk" target="_blank" rel="noopener">Watch on YouTube<span class="sr"> (opens in a new window)</span></a></figcaption>
           </figure><div class="pg-row yt-bts"><figure style="--ar:0.75"><img decoding="async" src="assets/eclipse/more/tv-truck.jpg" width="1050" height="1400" loading="lazy" alt="Seen from behind, a man in headphones works at a rack of monitors and switchers; the screens show camera feeds of the Capitol stage and a map with the path of totality."><figcaption>Inside Glenn’s TV truck, where the live feed ran: camera feeds of the stage and the path of totality on the map.</figcaption></figure><figure style="--ar:1.3333"><img decoding="async" src="assets/eclipse/more/at-the-mixer.jpg" width="1400" height="1050" loading="lazy" alt="Under a tent beside a brick building, Rami leans in with a camera to photograph a man in a headset working at an audio mixing board."><figcaption>Me, photographing Bryan at the audio mixer. <a href="https://x.com/NASAglenn/status/899656908042317825" target="_blank" rel="noopener">NASA Glenn posted this one<span class="sr"> (opens in a new window)</span></a> the morning of the eclipse. Photo: NASA.</figcaption></figure></div>
         </section>
-<section data-act="6" class="ecl-team ecl-rail" aria-labelledby="ch-team"><div class="rail-head"><div><p class="big-k">2018 · GRC-2018-C-08700</p><h2 id="ch-team" class="kit-h">The team</h2></div></div><div class="rail-track tm-track"><figure style="--ar:1.4286"><img decoding="async" src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."><figcaption>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</figcaption></figure><figure style="--ar:0.7500"><img decoding="async" src="assets/eclipse/more/load-in.jpg" width="1050" height="1400" loading="lazy" alt="Two men push a cart stacked high with equipment cases across a crosswalk on a downtown street at dusk."><figcaption>Load-in: Bryan and Jim, and a very full cart.</figcaption></figure><figure style="--ar:1.3311"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure></div></section>
-<section data-act="6" class="ecl-rec2" aria-labelledby="sum-h">
+<section data-act="6" class="ecl-team ecl-rail scr" aria-labelledby="ch-team"><div class="rail-head"><div><p class="big-k">2018 · GRC-2018-C-08700</p><h2 id="ch-team" class="kit-h">The team</h2></div></div><div class="rail-track tm-track"><figure class="prt " style="--ar:1.4286"><img decoding="async" src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."><figcaption>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</figcaption></figure><figure class="prt pb" style="--ar:0.7500"><img decoding="async" src="assets/eclipse/more/load-in.jpg" width="1050" height="1400" loading="lazy" alt="Two men push a cart stacked high with equipment cases across a crosswalk on a downtown street at dusk."><figcaption>Load-in: Bryan and Jim, and a very full cart.</figcaption></figure><figure class="prt pc" style="--ar:1.3311"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure></div></section>
+
+<section class="ecl-ran ecl-rail scr" data-act="6" aria-labelledby="ch-ran">
+<div class="rail-head"><div><p class="big-k">Credit: NASA/Rami Daud</p>
+<h2 id="ch-ran" class="kit-h" data-snow="Where the photos ran">Where the photos ran</h2></div></div>
+<div class="ran-sum" aria-labelledby="sum-h">
           <p class="big-k">For the record</p>
-          <h2 id="sum-h" class="rec-h">Mission summary</h2>
+          <h3 id="sum-h" class="rec-h">Mission summary</h3>
           <dl class="ecl-summary">
             <div><dt>Date</dt><dd>Aug. 21, 2017</dd></div>
             <div><dt>Where</dt><dd>Jefferson City, Missouri</dd></div>
@@ -5794,20 +5953,16 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <div><dt>Result</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; cover of NASA Glenn’s AeroSpace Frontiers, Sept. 2017; reused by the University of Chicago</dd></div>
             <div><dt>Credit</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd></div>
           </dl>
-        </section>
-<section class="ecl-ran ecl-rail" data-act="6" aria-labelledby="ch-ran">
-<div class="rail-head"><div><p class="big-k">Credit: NASA/Rami Daud</p>
-<h2 id="ch-ran" class="kit-h" data-snow="Where the photos ran">Where the photos ran</h2></div></div>
-<ol class="rn-l rail-track"><li><div class="rn-c"><span class="rn-d">Aug. 21, 2017</span><span class="rn-o">NASA Glenn on Instagram</span><a href="https://www.instagram.com/p/BYEg9U7FGOb/" target="_blank" rel="noopener">“Breathtaking view of #eclipse2017 from Jefferson City, MO,” posted the afternoon of the eclipse<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 21, 2017</span><span class="rn-o">NASA Glenn on X</span><a href="https://x.com/NASAglenn/status/899740740720394240" target="_blank" rel="noopener">The same diamond ring, posted later that day<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 2017</span><span class="rn-o">NASA Glenn on Flickr</span><a href="https://www.flickr.com/photos/nasaglenn/albums/72157687813795506/" target="_blank" rel="noopener">#Eclipse2017: The Path of Totality, Jefferson City, Missouri. Fifteen photos<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 22, 2017</span><span class="rn-o">NASA</span><a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">Image of the Day: “A Celestial Diamond Ring: Nature’s Gift to Humanity”<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 31, 2017</span><span class="rn-o">NASA Scientific Visualization Studio</span><a href="https://svs.gsfc.nasa.gov/30893/" target="_blank" rel="noopener">2017 Eclipse Image Collection<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 31, 2017</span><span class="rn-o">NASA Goddard</span><a href="https://svs.gsfc.nasa.gov/12704/" target="_blank" rel="noopener">NASA Eclipse Imagery, the agency’s official gallery<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">2018</span><span class="rn-o">National Weather Service</span><a href="https://www.weather.gov/media/rah/science/2018.NWS.Blaes.Weiss.eclipse.pdf" target="_blank" rel="noopener">A forecasters’ briefing on how far temperatures fell during the eclipse<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Early 2024</span><span class="rn-o">NASA Glenn on LinkedIn</span><a href="https://www.linkedin.com/posts/nasaglenn_eclipse-cleveland-eclipseglasses-activity-7157900236001083392-ziZY" target="_blank" rel="noopener">A post inviting Cleveland to the 2024 eclipse<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">March 21, 2024</span><span class="rn-o">North Country Public Radio</span><a href="https://www.northcountrypublicradio.org/news/story/49511/20240321/here-s-your-guide-to-experiencing-totality-in-tupper-lake-even-if-it-s-cloudy" target="_blank" rel="noopener">A guide to totality in Tupper Lake, New York<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">April 2024</span><span class="rn-o">Pennsylvania Capital-Star</span><a href="https://penncapital-star.com/energy-environment/even-better-in-the-dark-erie-is-ready-for-its-close-up-during-the-april-8-solar-eclipse/" target="_blank" rel="noopener">Erie gets ready for the April 8 eclipse<span class="sr"> (opens in a new window)</span></a></div></li></ol>
+        </div><ol class="rn-l rail-track"><li><div class="rn-c"><span class="rn-d">Aug. 21, 2017</span><span class="rn-o">NASA Glenn on Instagram</span><a href="https://www.instagram.com/p/BYEg9U7FGOb/" target="_blank" rel="noopener">“Breathtaking view of #eclipse2017 from Jefferson City, MO,” posted the afternoon of the eclipse<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 21, 2017</span><span class="rn-o">NASA Glenn on X</span><a href="https://x.com/NASAglenn/status/899740740720394240" target="_blank" rel="noopener">The same diamond ring, posted later that day<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 2017</span><span class="rn-o">NASA Glenn on Flickr</span><a href="https://www.flickr.com/photos/nasaglenn/albums/72157687813795506/" target="_blank" rel="noopener">#Eclipse2017: The Path of Totality, Jefferson City, Missouri. Fifteen photos<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 22, 2017</span><span class="rn-o">NASA</span><a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">Image of the Day: “A Celestial Diamond Ring: Nature’s Gift to Humanity”<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 31, 2017</span><span class="rn-o">NASA Scientific Visualization Studio</span><a href="https://svs.gsfc.nasa.gov/30893/" target="_blank" rel="noopener">2017 Eclipse Image Collection<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Aug. 31, 2017</span><span class="rn-o">NASA Goddard</span><a href="https://svs.gsfc.nasa.gov/12704/" target="_blank" rel="noopener">NASA Eclipse Imagery, the agency’s official gallery<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">2018</span><span class="rn-o">National Weather Service</span><a href="https://www.weather.gov/media/rah/science/2018.NWS.Blaes.Weiss.eclipse.pdf" target="_blank" rel="noopener">A forecasters’ briefing on how far temperatures fell during the eclipse<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">Early 2024</span><span class="rn-o">NASA Glenn on LinkedIn</span><a href="https://www.linkedin.com/posts/nasaglenn_eclipse-cleveland-eclipseglasses-activity-7157900236001083392-ziZY" target="_blank" rel="noopener">A post inviting Cleveland to the 2024 eclipse<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">March 21, 2024</span><span class="rn-o">North Country Public Radio</span><a href="https://www.northcountrypublicradio.org/news/story/49511/20240321/here-s-your-guide-to-experiencing-totality-in-tupper-lake-even-if-it-s-cloudy" target="_blank" rel="noopener">A guide to totality in Tupper Lake, New York<span class="sr"> (opens in a new window)</span></a></div></li><li><div class="rn-c"><span class="rn-d">April 2024</span><span class="rn-o">Pennsylvania Capital-Star</span><a href="https://penncapital-star.com/energy-environment/even-better-in-the-dark-erie-is-ready-for-its-close-up-during-the-april-8-solar-eclipse/" target="_blank" rel="noopener">Erie gets ready for the April 8 eclipse<span class="sr"> (opens in a new window)</span></a></div></li></ol>
 </section>
 
-<section data-act="6" class="fb contain fb-wipe" aria-labelledby="fb-arc">
+<section data-act="6" class="fb contain fb-wipe scr" aria-labelledby="fb-arc">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Fig. 1 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
           </div>
         </section>
-<section class="ecl-more" data-act="6"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</blockquote></div><div class="mo-stack"><p class="mo-note">Every one of the 6,545 frames from that day is plotted by time and shutter speed.</p><button type="button" class="mo-go" data-go=".ecl-viz">Open the chart →</button></div></div></section><div class="lab-panes solo" data-act="6"><div class="lab-p"><p class="lab-lede">Totality lasted 2 minutes and 19 seconds, and I made 229 frames inside it.</p><section class="ecl-mega" aria-labelledby="ch-data">
+<section class="ecl-more scr mo-floor" data-act="6"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</blockquote></div><div class="mo-stack"><p class="mo-note">Every one of the 6,545 frames from that day is plotted by time and shutter speed.</p><button type="button" class="mo-go" data-go=".ecl-viz">Open the chart →</button></div></div></section><div class="lab-panes solo lp-data scr" data-act="6"><div class="lab-p"><p class="lab-lede">Totality lasted 2 minutes and 19 seconds, and I made 229 frames inside it.</p><section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
           <div class="big-pair"><figure class="big-shot"><img decoding="async" src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I went back through all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> to see what was in there. The sequences on this page came out of that: the Sun found and re-centered in every telescope frame, holds on totality and the diamond ring, and my call on what was good enough to show.</p></div></div>
@@ -5818,7 +5973,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </dl>
         </section>
 
-        <div class="night ecl-vizband">
+        </div></div><section class="ecl-chart scr" data-act="6" aria-label="Every frame from eclipse day"><div class="night ecl-vizband">
           <figure class="ecl-viz" data-src="assets/eclipse/frames.json">
             <div class="ecl-vbar">
               <div class="ecl-seg" role="group" aria-label="Chart range"><button type="button" data-v="0" aria-pressed="true">The whole day</button><button type="button" data-v="1" aria-pressed="false">Totality, up close</button></div>
@@ -5831,7 +5986,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <p>Local time, from the capture data in the raw files. The camera clocks were set to Eastern time. Totality runs from the telescope camera’s second-contact bracket to its third-contact bracket; the other cameras’ clocks may differ by a few seconds.</p>
             </details>
           </figure>
-        </div></div></div><section class="ecl-more" data-act="6"><div class="mo-grid rev"><figure class="mo-f mo-v"><video src="assets/eclipse/centered-sun-1080.mp4" poster="assets/eclipse/centered-sun-poster.jpg" controls muted playsinline preload="none" width="1600" height="900"></video><figcaption>The telescope camera’s whole afternoon, every frame found and re-centered in December 2026. Silent.</figcaption></figure><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">I’m not thrilled with the ultra-wide time-lapses, because you don’t get a sense of the eclipse until the whole frame is nearly black. And between the tracking and juggling so many cameras and shot lists, I never produced the time-lapse video I really wanted. Until now.</blockquote></div></div></section>
+        </div></section><section class="ecl-more scr mo-until" data-act="6"><div class="mo-grid rev"><figure class="prt  mo-f mo-v"><video src="assets/eclipse/centered-sun-1080.mp4" poster="assets/eclipse/centered-sun-poster.jpg" controls muted playsinline preload="none" width="1600" height="900"></video><figcaption>The telescope camera’s whole afternoon, every frame found and re-centered in December 2026. Silent.</figcaption></figure><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">I’m not thrilled with the ultra-wide time-lapses, because you don’t get a sense of the eclipse until the whole frame is nearly black. And between the tracking and juggling so many cameras and shot lists, I never produced the time-lapse video I really wanted. Until now.</blockquote></div></div></section>
 
 <section data-act="7" class="ecl-coda" aria-labelledby="coda-h">
           <p class="big-k">Seven years later</p>
@@ -7075,15 +7230,19 @@ function eclScreens(root) {
       if (u < 1) raf = requestAnimationFrame(st); else { busy = false; cool = performance.now() + 320; lock(s); }
     })(t0);
   }
+  function geo() { return secs.map(function (s) { var r = s.getBoundingClientRect(); return { p: pos(s), t: r.top + scrollY, b: r.bottom + scrollY }; }); }
   function target(dir) {
-    var y = scrollY, ps = secs.map(pos), i, n = ps.length;
-    if (dir > 0) { if (y < ps[0] - 8) return ps[0] - y < innerHeight * .7 ? secs[0] : null; for (i = 0; i < n; i++) if (ps[i] > y + 8) return secs[i]; return null; }
-    if (y > ps[n - 1] + 8) return y - ps[n - 1] < innerHeight * .7 ? secs[n - 1] : null; for (i = n - 1; i >= 0; i--) if (ps[i] < y - 8) return secs[i]; return null;
+    var y = scrollY, g = geo(), n = g.length, i, at = -1;
+    for (i = 0; i < n; i++) if (Math.abs(y - g[i].p) <= 8) { at = i; break; }
+    if (at >= 0) { var j = at + dir; if (j < 0 || j >= n) return null; var gap = dir > 0 ? g[j].t - g[at].b : g[at].t - g[j].b; return gap < 80 ? secs[j] : null; }
+    if (dir > 0) { for (i = 0; i < n; i++) if (g[i].p > y + 8) return g[i].p - y < innerHeight * .7 ? secs[i] : null; return null; }
+    for (i = n - 1; i >= 0; i--) if (g[i].p < y - 8) return y - g[i].p < innerHeight * .7 ? secs[i] : null; return null;
   }
+  function inRun(y) { var g = geo(); for (var i = 0; i < g.length; i++) if (y >= g[i].p - 4 && y <= g[i].b - innerHeight + 4) return true; return false; }
   function onWheel(e) {
     if (!root.isConnected) { removeEventListener("wheel", onWheel); removeEventListener("keydown", onKey); return; }
     if (!mq.matches || reduce || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (busy || performance.now() < cool) { var y = scrollY, ps = secs.map(pos); if (busy || (y >= ps[0] - 4 && y <= ps[ps.length - 1] + 4)) e.preventDefault(); return; }
+    if (busy || performance.now() < cool) { if (busy || inRun(scrollY)) e.preventDefault(); return; }
     if (Math.abs(e.deltaY) < 4) return;
     var t = target(e.deltaY > 0 ? 1 : -1); if (!t) return;
     e.preventDefault(); go(t);
@@ -7116,6 +7275,29 @@ function eclArc(tr) {
   tr.addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
   if (mq.matches) requestAnimationFrame(function () { var f = items[0]; tr.scrollLeft = f.offsetLeft - tr.offsetLeft + f.offsetWidth / 2 - tr.clientWidth / 2; paint(); });
   setTimeout(paint, 600); setTimeout(paint, 2000);
+}
+/* Eclipse story: totality takes over the interface. From Totality until the diamond ring, the menu and the chapter bars fade nearly away (they come back on hover or focus). When the diamond ring arrives, light floods out from the bead on the Moon's right edge. */
+function eclTakeover(root) {
+  var tot = root.querySelector(".scr-tot") || root.querySelector('[aria-labelledby="ch-tot"]'), ring = root.querySelector(".fb-ring"); if (!tot || !ring) return;
+  var html = document.documentElement, img = ring.querySelector(".fb-media > img"), fl = document.createElement("i"), was = false, tick = false;
+  fl.className = "ring-flood"; fl.setAttribute("aria-hidden", "true"); ring.appendChild(fl); html.classList.add("ecl-tk");
+  function bead() {
+    if (!img || !img.naturalWidth) return; var r = img.getBoundingClientRect(), sr = ring.getBoundingClientRect(), cs = getComputedStyle(img), iw = img.naturalWidth, ih = img.naturalHeight;
+    var k = cs.objectFit === "cover" ? Math.max(r.width / iw, r.height / ih) : Math.min(r.width / iw, r.height / ih), w = iw * k, h = ih * k;
+    var px = cs.objectPosition.split(" "), ox = (parseFloat(px[0]) || 50) / 100, oy = (parseFloat(px[1]) || 50) / 100;
+    var x = r.left + (r.width - w) * ox + .586 * w - sr.left, y = r.top + (r.height - h) * oy + .374 * h - sr.top;
+    fl.style.setProperty("--bx", Math.round(x) + "px"); fl.style.setProperty("--by", Math.round(y) + "px");
+  }
+  function check() {
+    tick = false; if (!root.isConnected) { html.classList.remove("ecl-dark", "ecl-tk"); removeEventListener("scroll", on); return; }
+    var mid = innerHeight * .5, t = tot.getBoundingClientRect(), g = ring.getBoundingClientRect(), dark = t.top <= mid && g.top > mid;
+    html.classList.toggle("ecl-dark", dark);
+    if (was && !dark && g.top <= mid && g.bottom > mid && !reduce) { bead(); ring.classList.remove("flood"); void fl.offsetWidth; ring.classList.add("flood"); }
+    was = dark;
+  }
+  function on() { if (!tick) { tick = true; requestAnimationFrame(check); } }
+  fl.addEventListener("animationend", function () { ring.classList.remove("flood"); });
+  addEventListener("scroll", on, { passive: true }); check();
 }
 function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root.classList.add("ecl-rv");
     var els = root.querySelectorAll(".ecl-ch figure, .ecl-chh, .ecl-prose, .ecl-tiles > div, .ecl-summary > div, .ecl-vbar, .ecl-plot, .fb-card, .big-h, .big-prose, .big-stats > div, .rec-h, .big-shot, .rail-track, .kit-line, .plan-copy, .pg-row, .fb-wipe, .ecl-more .mo-q, .ecl-more .mo-f, .ecl-more .mo-l, .rail-head");
@@ -7259,7 +7441,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     function range() { var e = ease(p), c0 = (V[0][0] + V[0][1]) / 2, c1 = (V[1][0] + V[1][1]) / 2, w0 = V[0][1] - V[0][0], w1 = V[1][1] - V[1][0], w = Math.exp(Math.log(w0) + (Math.log(w1) - Math.log(w0)) * e), c = c0 + (c1 - c0) * Math.min(1, e * 1.15); return [c - w / 2, c + w / 2]; }
     function clock(t, sec) { var s = base0 + Math.round(t), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60, hh = h % 12 || 12; return hh + ":" + (m < 10 ? "0" : "") + m + (sec ? ":" + (ss < 10 ? "0" : "") + ss : "") + (h < 12 ? " a.m." : " p.m."); }
     function sh(l) { var s = Math.pow(10, l / 100); return s >= .3 ? s.toFixed(1) + " s" : "1/" + Math.round(1 / s).toLocaleString("en-US") + " s"; }
-    function draw() { var dpr = Math.min(window.devicePixelRatio || 1, 2), small, r = range(), X0 = r[0], X1 = r[1], e = ease(p), padR = 0; W = box.clientWidth; if (!W) return; small = W < 560; rh = small ? 88 : 100; H = top + rows.length * rh + 34;
+    function draw() { var dpr = Math.min(window.devicePixelRatio || 1, 2), small, r = range(), X0 = r[0], X1 = r[1], e = ease(p), padR = 0; W = box.clientWidth; if (!W) return; small = W < 560; rh = small ? 88 : (fig.closest(".scr") && matchMedia("(min-width: 1100px) and (min-height: 640px)").matches ? Math.max(56, Math.min(100, Math.floor((innerHeight - 352) / rows.length))) : 100); H = top + rows.length * rh + 34;
       cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); pts = [];
       function x(t) { return (t - X0) / (X1 - X0) * (W - padR); }
       var bx0 = x(T2), bx1 = Math.max(x(T3), bx0 + 2); cx.fillStyle = "rgba(255,255,255," + (.16 - .08 * e).toFixed(3) + ")"; cx.fillRect(bx0, top - 10, bx1 - bx0, rows.length * rh + 10);
@@ -7374,7 +7556,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); eclTilt(storyBody); eclScreens(storyBody); var eka = storyBody.querySelector(".ecl-kit.scr .kit-line"); if (eka) eclArc(eka); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); eclTilt(storyBody); eclScreens(storyBody); eclTakeover(storyBody); var eka = storyBody.querySelector(".ecl-kit.scr .kit-line"); if (eka) eclArc(eka); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
