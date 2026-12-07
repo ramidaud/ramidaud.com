@@ -133,9 +133,9 @@
   /* The last good answer for each site and range is kept in this browser, so the page always has
      something to show: it paints the saved numbers at once, then fetches fresh ones, and keeps the
      saved ones on screen if GoatCounter or the network says no. */
-  function saveKey(d) { return "rd-stats:" + site + ":" + d; }
-  function saved(d) { try { var x = JSON.parse(localStorage.getItem(saveKey(d)) || "null"); return x && x.j ? x : null; } catch (e) { return null; } }
-  function save(d, j) { try { localStorage.setItem(saveKey(d), JSON.stringify({ at: Date.now(), j: j })); } catch (e) {} }
+  function saveKey(st, d) { return "rd-stats:" + st + ":" + d; }
+  function saved(st, d) { try { var x = JSON.parse(localStorage.getItem(saveKey(st, d)) || "null"); return x && x.j && (x.j.site || "rd") === st ? x : null; } catch (e) { return null; } }
+  function save(st, d, j) { try { localStorage.setItem(saveKey(st, d), JSON.stringify({ at: Date.now(), j: j })); } catch (e) {} }
   function ageText(ms) { var m = Math.round(ms / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " hr ago"; }
   function show(j, at) {
     data = j; lastAt = at; $("#main").classList.remove("wait");
@@ -146,21 +146,24 @@
   var stale = false;
   async function load() {
     if (!session) return;
-    var d = days === "since" ? daysSince(SINCE) : days;
-    var keep = saved(d);
+    var d = days === "since" ? daysSince(SINCE) : days, st = site, rangeKey = days;
+    var keep = saved(st, d);
     if (keep && (!data || wantReplay)) { show(keep.j, keep.at); stale = true; }
     $("#ago").textContent = "Updating";
     try {
-      var r = await fetch(FN + "?site=" + site + "&days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
+      var r = await fetch(FN + "?site=" + st + "&days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
       var j = await r.json().catch(function () { return { error: "Bad answer (" + r.status + ")" }; });
       if (!r.ok) throw new Error(j.error || ("Error " + r.status));
-      save(d, j); stale = false;
+      save(st, d, j);
+      if (st !== site || rangeKey !== days) return; // the view changed while this was loading
+      stale = false;
       show(j, Date.now());
       var part = (j.partial || (j.visits && j.visits.partial) || []);
       $("#err").hidden = !part.length; if (part.length) $("#err").textContent = "GoatCounter is busy, so " + part.join(", ") + " will fill in on the next refresh.";
       var lv = $("#live"); lv.classList.add("on"); lv.classList.remove("pulse"); void lv.offsetWidth; lv.classList.add("pulse");
       tick();
     } catch (e) {
+      if (st !== site || rangeKey !== days) return;
       $("#err").hidden = false;
       if (data && lastAt) {
         stale = true;
