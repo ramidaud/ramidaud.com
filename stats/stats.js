@@ -7,7 +7,7 @@
   var SB_KEY = "sb_publishable_zkBwMyrwywrriq0lJWTXTg_pIos5d5s";
   var FN = SB_URL + "/functions/v1/site-stats";
   var SINCE = "2026-11-24";
-  var REFRESH_MS = 60000;
+  var REFRESH_MS = 120000;
   var TZ = "America/New_York";
   var NS = "http://www.w3.org/2000/svg";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -138,7 +138,9 @@
       var r = await fetch(FN + "?site=" + site + "&days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
       var j = await r.json().catch(function () { return { error: "Bad answer (" + r.status + ")" }; });
       if (!r.ok) throw new Error(j.error || ("Error " + r.status));
-      data = j; lastAt = Date.now(); $("#err").hidden = true; $("#main").classList.remove("wait");
+      data = j; lastAt = Date.now(); $("#main").classList.remove("wait");
+      var part = (j.partial || (j.visits && j.visits.partial) || []);
+      $("#err").hidden = !part.length; if (part.length) $("#err").textContent = "GoatCounter is busy, so " + part.join(", ") + " will fill in on the next refresh.";
       if (wantReplay) { prevAct = []; prevF = []; ["kTotal", "kToday", "kAvg", "kAct"].forEach(function (id) { $("#" + id).setAttribute("data-v", "0"); }); }
       render(j);
       if (wantReplay) { wantReplay = false; replay(); }

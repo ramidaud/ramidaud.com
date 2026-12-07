@@ -113,39 +113,70 @@ Deno.serve(async (req) => {
   }
 });
 
-/* ---------- GoatCounter ---------- */
+/* ---------- GoatCounter ----------
+   GoatCounter's API allows only a few requests at a time, so calls go one by one, wait out a 429
+   using its X-Rate-Limit-Reset header, and results are kept in memory for a short while (the core
+   numbers 50 seconds, the lists 5 minutes). A list that still can't be read comes back empty and is
+   named in "partial", so the page shows everything else. */
+const cache = new Map<string, { at: number; v: unknown }>();
+async function cached<T>(key: string, ttl: number, fn: () => Promise<T>): Promise<T> {
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < ttl) return hit.v as T;
+  const v = await fn();
+  cache.set(key, { at: Date.now(), v });
+  if (cache.size > 200) cache.delete(cache.keys().next().value!);
+  return v;
+}
 async function visits(base: string, token: string, start: string, end: string) {
-  async function gc(path: string, params: Record<string, string | number> = {}) {
+  const day = start.slice(0, 10), tag = `${base}|${day}|${end.slice(0, 10)}`;
+  async function gc(path: string, params: Record<string, string | number> = {}, tries = 5) {
     const q = new URLSearchParams({ start, end, ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])) });
-    for (let attempt = 0; attempt < 3; attempt++) {
+    let last = "";
+    for (let attempt = 0; attempt < tries; attempt++) {
       const r = await fetch(`${base}${path}?${q}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
-      if (r.status === 429) { await sleep(1200); continue; }
+      if (r.status === 429) {
+        const reset = parseFloat(r.headers.get("X-Rate-Limit-Reset") || r.headers.get("Retry-After") || "2");
+        last = `limit ${r.headers.get("X-Rate-Limit-Limit") || "?"}, reset ${reset}s`;
+        await r.body?.cancel();
+        await sleep(Math.min(12, Math.max(1, reset)) * 1000 + 250);
+        continue;
+      }
       if (!r.ok) throw new Error(`GoatCounter ${path} answered ${r.status}`);
       return await r.json();
     }
-    throw new Error(`GoatCounter ${path} kept saying slow down`);
+    throw new Error(`GoatCounter ${path} kept saying slow down (${last})`);
   }
-  const [total, hits, refs, browsers] = await Promise.all([
-    gc("/stats/total"), gc("/stats/hits", { limit: 100 }), gc("/stats/toprefs", { limit: 100 }), gc("/stats/browsers", { limit: 20 }),
-  ]);
-  await sleep(1000);
-  const [systems, sizes, locations, campaigns] = await Promise.all([
-    gc("/stats/systems", { limit: 20 }), gc("/stats/sizes", { limit: 20 }), gc("/stats/locations", { limit: 100 }), gc("/stats/campaigns", { limit: 50 }),
-  ]);
+  // core numbers: needed for the page to make sense, refreshed every minute
+  const total = await cached(`${tag}|total|${end.slice(0, 16)}`, 50_000, () => gc("/stats/total"));
+  const hits = await cached(`${tag}|hits|${end.slice(0, 16)}`, 50_000, () => gc("/stats/hits", { limit: 100 }));
+  // lists: change slowly, so a few minutes old is fine
+  const partial: string[] = [];
+  const opt = async (name: string, path: string, limit: number) => {
+    try { return await cached(`${tag}|${name}`, 300_000, () => gc(path, { limit }, 3)); }
+    catch { partial.push(name); return null; }
+  };
+  const refs = await opt("referrers", "/stats/toprefs", 100);
+  const locations = await opt("locations", "/stats/locations", 100);
+  const campaigns = await opt("campaigns", "/stats/campaigns", 50);
+  const sizes = await opt("sizes", "/stats/sizes", 20);
+  const systems = await opt("systems", "/stats/systems", 20);
+  const browsers = await opt("browsers", "/stats/browsers", 20);
   const list = (x: any) => (x?.stats || []).map((s: any) => ({ name: s.name || "(unknown)", count: s.count || 0 }));
-  const rows = (hits?.hits || []).map((h: any) => ({
+  const rows = ((hits as any)?.hits || []).map((h: any) => ({
     path: String(h.path || "").split("?")[0], title: h.title || "", event: !!h.event, count: h.count || 0,
     daily: (h.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0 })),
   }));
+  const t = total as any;
   return {
-    total: total?.total ?? 0,
-    totalEvents: total?.total_events ?? 0,
-    daily: (total?.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0, hourly: d.hourly || [] })),
+    total: t?.total ?? 0,
+    totalEvents: t?.total_events ?? 0,
+    daily: (t?.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0, hourly: d.hourly || [] })),
     pages: rows.filter((r: any) => !r.event && !/^Page not found/.test(r.title)),
     events: rows.filter((r: any) => r.event),
     missing: rows.filter((r: any) => !r.event && /^Page not found/.test(r.title)),
-    morePages: !!hits?.more,
+    morePages: !!(hits as any)?.more,
     referrers: list(refs), browsers: list(browsers), systems: list(systems), sizes: list(sizes), locations: list(locations), campaigns: list(campaigns),
+    partial,
   };
 }
 
