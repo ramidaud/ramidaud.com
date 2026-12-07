@@ -737,7 +737,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .ecl-flight li::before{content: counter(f, decimal-leading-zero); font: 500 11px/2.4 var(--mono); letter-spacing: .1em; color: var(--gold);}
 #story[data-e="eclipse"] .ecl-coda{background: #000; color: #efebe2; padding: clamp(110px, 14vw, 220px) var(--P) clamp(90px, 12vw, 180px);}
 #story[data-e="eclipse"] .coda-h{margin: 0; display: grid; gap: .08em; font: 400 clamp(52px, 9vw, 150px)/.92 var(--serif); letter-spacing: -.035em; color: #fff;}
-#story[data-e="eclipse"] .coda-h span:first-child{color: #5c5d62;}
+#story[data-e="eclipse"] .coda-h span:first-child{color: #8a8d94;}
 #story[data-e="eclipse"] .coda-p{max-width: 30em; margin: clamp(32px, 4vw, 56px) 0 0; font: 400 clamp(22px, 2.2vw, 32px)/1.35 var(--serif); color: #d9d4c6; text-wrap: pretty;}
 /* the kit: phone photos, three weeks before */
 #story[data-e="eclipse"] .ecl-kit, #story[data-e="eclipse"] .ecl-rig{background: #000; color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
@@ -752,7 +752,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .kit-line img{display: block; height: clamp(260px, 34vw, 440px); width: auto; border-radius: 6px; background: #111; user-select: none; -webkit-user-drag: none;}
 #story[data-e="eclipse"] .kit-line figcaption{max-width: 30ch; margin-top: 12px; font-size: 15px; line-height: 1.45; color: #cfc8b8;}
 #story[data-e="eclipse"] .kit-line .d{display: block; margin-bottom: 4px; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold);}
-#story[data-e="eclipse"] .kit-hint{margin: 12px 0 0; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #6f737a;}
+#story[data-e="eclipse"] .kit-hint{margin: 12px 0 0; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae;}
 #story[data-e="eclipse"] .kit-hint::after{content: " \2192";}
 #story[data-e="eclipse"] .kit-ig figure{width: clamp(240px, 22vw, 320px); height: clamp(260px, 34vw, 440px); display: flex; flex-direction: column;}
 #story[data-e="eclipse"] .kit-ig blockquote{flex: 1; margin: 0; padding: clamp(18px, 2vw, 26px); border: 1px solid #2c2c30; border-radius: 6px; background: #0d0d0f; display: flex; flex-direction: column; justify-content: center; gap: 14px;}
@@ -829,7 +829,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .rig-ex dt{font: 500 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #6f737a;}
 #story[data-e="eclipse"] .rig-ex dd{margin: 0; font: 500 12px/1.45 var(--mono); color: #d9d4c6; overflow-wrap: anywhere;}
 #story[data-e="eclipse"] .ex-n{margin: 7px 0 0; font-size: 13px; line-height: 1.45; color: #a3a7ae;}
-#story[data-e="eclipse"] .rig-note{margin: 18px 0 0; max-width: 46em; font-size: 14px; line-height: 1.5; color: #6f737a;}
+#story[data-e="eclipse"] .rig-note{margin: 18px 0 0; max-width: 46em; font-size: 14px; line-height: 1.5; color: #b9bcc4;}
 #story[data-e="eclipse"] .rig-cards{align-items: start;}
 #story[data-e="eclipse"] .rig-split{display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start;}
 #story[data-e="eclipse"] .rig-mapcol{position: sticky; top: 128px;}
@@ -2768,7 +2768,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="ftc-003"] a.paper-card{border: 1px solid var(--ink);}
 @media (max-width: 520px){ #story[data-e="ftc-001"] a.paper-card, #story[data-e="ftc-002"] a.paper-card, #story[data-e="ftc-003"] a.paper-card, #story[data-e="ftc-004"] a.paper-card{grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start;} #story[data-e="ftc-001"] a.paper-card img, #story[data-e="ftc-002"] a.paper-card img, #story[data-e="ftc-003"] a.paper-card img, #story[data-e="ftc-004"] a.paper-card img{width: 84px; height: 84px;} #story[data-e="ftc-001"] a.paper-card b, #story[data-e="ftc-002"] a.paper-card b, #story[data-e="ftc-003"] a.paper-card b, #story[data-e="ftc-004"] a.paper-card b{font-size: 16px;} }
 #story[data-e="eclipse"]:has(.ecl-sky), #story[data-e="eclipse"]:has(.ecl-sky).fx .sheet-head, #story[data-e="eclipse"]:has(.ecl-sky) .night, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-coda{background: transparent;}
-#story[data-e="eclipse"] .ecl-sky{position: fixed; inset: 0; z-index: 0; pointer-events: none; --s1: #1d4c79; --s2: #76a0c8;}
+#story[data-e="eclipse"] .ecl-sky{position: fixed; inset: 0; z-index: 0; pointer-events: none; --s1: #1d4c79; --s2: #4672a0;}
 #story[data-e="eclipse"] .ecl-sky .sk-bg{position: absolute; inset: 0; background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 100%);}
 #story[data-e="eclipse"] .ecl-sky .sk-st{position: absolute; inset: 0; opacity: var(--night, 0); background-image: radial-gradient(1.2px 1.2px at 18% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 81% 16%, #fff 50%, transparent 51%), radial-gradient(1.6px 1.6px at 27% 71%, #fff8e6 50%, transparent 51%), radial-gradient(1px 1px at 64% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 91% 58%, #dfe8ff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 9% 52%, #fff 50%, transparent 51%);}
 #story[data-e="eclipse"] .ecl-sky canvas{display: block; width: 100%; height: 100%;}
@@ -2883,6 +2883,13 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 @keyframes labIn{from{opacity: 0; transform: translateX(var(--dx, 36px));} to{opacity: 1; transform: none;}}
 #story[data-e="eclipse"] .lab-panes{overflow-x: clip;}
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .lab-p.lab-in{animation: none;}}
+#story[data-e="eclipse"]:has(.ecl-sky.clear) .sheet-head .label, #story[data-e="eclipse"]:has(.ecl-sky.clear) .sheet-head .byline, #story[data-e="eclipse"]:has(.ecl-sky.clear) .ecl-hint, #story[data-e="eclipse"]:has(.ecl-sky.clear) .ecl-phase, #story[data-e="eclipse"]:has(.ecl-sky.clear) .ecl-live .n, #story[data-e="eclipse"]:has(.ecl-sky.clear) .ecl-live .c, #story[data-e="eclipse"]:has(.ecl-sky.clear) .cw-head .t, #story[data-e="eclipse"]:has(.ecl-sky.clear) .cw-hint, #story[data-e="eclipse"]:has(.ecl-sky.clear) .cw-clock{color: #f2f1ec;}
+#story[data-e="eclipse"] .sn-card .sn-n{font-size: 11px;}
+#story[data-e="eclipse"] .sn-x{width: 44px; height: 44px; top: 0; right: 0;}
+.snow .se-acts button{position: relative;} .snow .se-acts button::after{content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px;}
+#story[data-e="eclipse"] .rig-tb{min-height: 44px; box-sizing: border-box;}
+#story[data-e="eclipse"] .fb-pause, #story[data-e="eclipse"] .fb-badge, #story[data-e="eclipse"] .mo-go, #story[data-e="eclipse"] .k24 .k24-play, #story[data-e="eclipse"] .yt-ch button, #story[data-e="eclipse"] .ecl-seg button, #story[data-e="eclipse"] .ha-play, #story[data-e="eclipse"] .ha-jump button{min-height: 44px; box-sizing: border-box;}
+#story[data-e="eclipse"] .fb-badge{display: inline-flex; align-items: center;}
 #story[data-e="eclipse"] .lab-nx{display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: clamp(32px, 4vw, 56px) var(--P) 0; padding-top: 18px; border-top: 1px solid #2f3440;}
 #story[data-e="eclipse"] .lab-nx span{font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a3a7ae;}
 #story[data-e="eclipse"] .lab-go{appearance: none; cursor: pointer; min-height: 46px; padding: 0 20px; border: 1px solid #f2f1ec; border-radius: 10px; background: transparent; color: #f2f1ec; font: 500 16px/1 var(--body);}
@@ -2891,7 +2898,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .lab-p > figure + .lab-nx{margin-top: clamp(32px, 4vw, 56px);}
 @media (max-width: 900px){#story[data-e="eclipse"] .lab-t{font-size: 15px; padding-right: 14px;}}
 #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar{position: relative; z-index: 3; background: transparent;}
-#story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .back{color: #e8ecf2;} #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .back:hover{color: #fff;}
+#story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .back{color: #e8ecf2;} #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .shbtn{color: #e8ecf2;} #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .back:hover{color: #fff;}
 #story[data-e="eclipse"] .fb-card figcaption a{color: inherit;}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -6520,7 +6527,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function sPaint() { sRaf = 0; if (!sky || !root.isConnected) return; var g = sGoal;
       sCur = sCur === null || reduce ? g : sCur + (g - sCur) * .16; if (Math.abs(g - sCur) < .5) sCur = g; else sRaf = requestAnimationFrame(sPaint);
       var L = sAct === "7" ? 0 : light(sCur), st = sky.style;
-      st.setProperty("--s1", mixc([0, 0, 3], [29, 76, 121], L)); st.setProperty("--s2", mixc([5, 7, 14], [118, 160, 200], L)); st.setProperty("--night", Math.pow(1 - L, 2.2).toFixed(3)); }
+      st.setProperty("--s1", mixc([0, 0, 3], [29, 76, 121], L)); st.setProperty("--s2", mixc([5, 7, 14], [70, 114, 160], L)); st.setProperty("--night", Math.pow(1 - L, 2.2).toFixed(3)); }
     function skyTo(a, t) { if (!sky) return; sAct = a; sGoal = t !== null ? t : a === "2" ? T0 - 3600 : a === "6" ? C4 + 60 : a === "7" ? C2 + 60 : (lastT !== null ? lastT : T0);
       var sr = scr && scr.getBoundingClientRect(), cr = crowd && crowd.getBoundingClientRect(); sky.classList.toggle("clear", !!((sr && sr.bottom >= innerHeight * .98) || (cr && cr.top <= 130 && cr.bottom >= innerHeight)));
       var lt = Math.round(snowEl.getBoundingClientRect().bottom); if (lt !== labTop) { labTop = lt; root.style.setProperty("--lab-top", lt + "px"); } if (labBar) labBar.classList.toggle("stuck", labBar.getBoundingClientRect().top <= lt + 1);
