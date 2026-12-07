@@ -2900,6 +2900,52 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar{position: relative; z-index: 3; background: transparent;}
 #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .back{color: #e8ecf2;} #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .shbtn{color: #e8ecf2;} #story[data-e="eclipse"]:has(.ecl-sky).fx > .bar .back:hover{color: #fff;}
 #story[data-e="eclipse"] .fb-card figcaption a{color: inherit;}
+/* gold rule: gold marks only what a tool produced in 2026 (the Sun sequence, frame chart, weather readouts, two filters, the Lab). Labels are neutral. */
+#story[data-e="eclipse"]{--lbl: #d5d8de; --label: var(--lbl);} #story[data-e="eclipse"] .night{--label: var(--lbl);}
+#story[data-e="eclipse"] .ecl-step .ecl-hint{color: var(--lbl);}
+#story[data-e="eclipse"] .ecl-flight li::before{color: var(--lbl);}
+#story[data-e="eclipse"] .kit-line li::before{background: var(--lbl);}
+#story[data-e="eclipse"] .kit-line .d{color: var(--lbl);}
+#story[data-e="eclipse"] .kit-ig .kit-reply{color: var(--lbl);}
+#story[data-e="eclipse"] .rig-pin circle{stroke: #f2f1ec;}
+#story[data-e="eclipse"] .rig-pin text{fill: #f2f1ec;}
+#story[data-e="eclipse"] .rig-pin.on circle{fill: #f2f1ec;}
+#story[data-e="eclipse"] .rig-k{border-color: #f2f1ec; color: #f2f1ec;}
+#story[data-e="eclipse"] .rig-c.on .rig-k{background: #f2f1ec; color: #0b0c0e;}
+#story[data-e="eclipse"] .rig-w{color: var(--lbl);}
+#story[data-e="eclipse"] .rig-map .mp-key path{stroke: #f2f1ec;}
+#story[data-e="eclipse"] .rig-split .rig-c.act{box-shadow: inset 2px 0 0 #f2f1ec;}
+#story[data-e="eclipse"] .rig-tb[aria-selected="true"]{border-color: #f2f1ec;}
+#story[data-e="eclipse"] .rig-tb[aria-selected="true"] span{background: #f2f1ec; border-color: #f2f1ec;}
+#story[data-e="eclipse"] .yt-ch button b{color: var(--lbl);}
+#story[data-e="eclipse"] .yt-ch button:hover, #story[data-e="eclipse"] .yt-ch button[aria-pressed="true"]{border-color: #f2f1ec;}
+#story[data-e="eclipse"] .ex-sh{color: #f2f1ec;}
+#story[data-e="eclipse"] .k24 .tm{color: var(--lbl);}
+#story[data-e="eclipse"] .wx-k{color: var(--lbl);}
+#story[data-e="eclipse"] .ecl-chh .t{color: var(--lbl);}
+#story[data-e="eclipse"] .ecl-iotd .badge{border-color: rgba(242, 241, 236, .5); color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-summary dt{color: var(--lbl);}
+#story[data-e="eclipse"] .cw-bar i{background: #f2f1ec;}
+#story[data-e="eclipse"] .cw .tm{color: var(--lbl);}
+#story[data-e="eclipse"] .big-k{color: var(--lbl);}
+#story[data-e="eclipse"] .fb-card .t{color: var(--lbl);}
+#story[data-e="eclipse"] .fb-badge{border-color: rgba(242, 241, 236, .5); color: #f2f1ec;}
+#story[data-e="eclipse"] .fb-badge:hover{background: rgba(242, 241, 236, .12);}
+#story[data-e="eclipse"] .ecl-plan figcaption b{color: var(--lbl);}
+#story[data-e="eclipse"] .ecl-next li .w{color: var(--lbl);}
+#story[data-e="eclipse"] .mo-k{color: var(--lbl);}
+#story[data-e="eclipse"] .mo-q{border-left-color: rgba(242, 241, 236, .55);}
+#story[data-e="eclipse"] .sn-card .sn-n{color: #a3a7ae;}
+#story[data-e="eclipse"] .kit-line:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .yt-ch button:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .yt-play:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .rig-tb:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .ha-play:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .k24 .k24-play:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-seg button:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .fb-pause:focus-visible, #story[data-e="eclipse"] .fb-badge:focus-visible{outline-color: #f2f1ec;}
+#story[data-e="eclipse"] .lab-go:focus-visible{outline-color: #f2f1ec;}
+.snow-ecl .se-acts button i{color: inherit; opacity: .6;} .snow-ecl.tot .se-ph{color: #f2f1ec;} .snow-ecl .se-tot{background: #f2f1ec;}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
