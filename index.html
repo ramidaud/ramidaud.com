@@ -3389,7 +3389,7 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 }
 
 /* flow pass: screens play once, totality and the stage run sideways, the ending gets a summary */
-#story[data-e="eclipse"] .hz:not(.ecl-scrolly), #story[data-e="eclipse"] .hz-track:not(.ecl-steps){display: contents;}
+#story[data-e="eclipse"] :where(.hz:not(.ecl-scrolly)), #story[data-e="eclipse"] :where(.hz-track:not(.ecl-steps)){display: contents;}
 #story[data-e="eclipse"] .hz-nav, #story[data-e="eclipse"] .hz-side, #story[data-e="eclipse"] .rn-shot{display: none;}
 #story[data-e="eclipse"] .nx-side{margin-top: 28px;}
 #story[data-e="eclipse"] .ecl-journey{color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
