@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://pgxmvhabcgxvdnjtiect.supabase.co">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="stats.css?v=7">
+<link rel="stylesheet" href="stats.css?v=8">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
 </head>
@@ -154,10 +154,23 @@
         <p class="foot">Your own browsers are left out (ramidaud.com/?me=1). Days follow Eastern time. Numbers come straight from GoatCounter and refresh every two minutes while this page is open.</p>
       </div>
     </section>
+    <!-- The old site, from Google Analytics -->
+    <section class="sec t1" id="s-old" data-only="rd" aria-labelledby="h-old">
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">06 · Before Nov 24 · Google Analytics</span><h2 id="h-old">Before the <em>move</em></h2></div><p>The old Adobe Portfolio site, April 2023 to Nov 23, 2026. Google counted visits its own way and some of it was bots, so these numbers sit apart from everything above.</p></div>
+        <div class="kpis old" id="oldKpis"></div>
+        <div class="sky old" id="oldSky"><div class="lbl"><span>Page views by month</span><span>Line: visitors</span></div><div id="oldChart"></div><div class="tip" id="oldTip"></div></div>
+        <div class="cols">
+          <div class="bars"><span class="lbl">Most viewed pages</span><div id="oldPages"></div></div>
+          <div class="bars"><span class="lbl">Where visits came from</span><div id="oldCh"></div><span class="lbl" style="margin-top:28px">Countries</span><div id="oldCo"></div></div>
+        </div>
+        <p class="note" id="oldNote"></p>
+      </div>
+    </section>
   </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="stats.js?v=7"></script>
+<script src="stats.js?v=8"></script>
 </body>
 </html>

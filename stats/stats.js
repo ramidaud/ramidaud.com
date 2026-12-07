@@ -204,11 +204,12 @@
     clockMode = b.dataset.m; if (data) { drawClock(data); var s = $("#s-when"); s.classList.remove("in"); requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add("in"); }); }); }
   });
   $("#moreBtn").addEventListener("click", function () { showAll = !showAll; if (data) { drawPages(data); $("#s-read").classList.add("in"); } });
-  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (data) drawSky(data.site === "ms" ? { range: data.range, daily: data.game.daily } : data); }, 200); });
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (data) drawSky(data.site === "ms" ? { range: data.range, daily: data.game.daily } : data); try { var oh = JSON.parse(localStorage.getItem("rd-history:v1") || "null"); if (oh && oldDone) drawOldChart(oh); } catch (e) {} }, 200); });
 
   /* ---------- render ---------- */
   function render(j) {
     if (j.site === "ms") return renderGame(j);
+    loadOld();
     drawHero(j); drawSky(j); drawPages(j); drawClock(j); drawSources(j); drawPeople(j); drawActions(j);
   }
 
@@ -377,6 +378,62 @@
     $("#events").innerHTML = bars(other, 8, "No other clicks in this range.");
     $("#missing").innerHTML = bars((j.missing || []).map(function (m) { return { name: m.path, count: m.count }; }), 6, "None in this range.");
   }
+  /* ---------- the old site, from Google Analytics (fixed history, fetched once) ---------- */
+  var oldDone = false;
+  async function loadOld() {
+    if (oldDone || !session) return;
+    var h = null;
+    try { var c = JSON.parse(localStorage.getItem("rd-history:v1") || "null"); if (c && c.months) h = c; } catch (e) {}
+    if (!h) {
+      try {
+        var r = await fetch(FN + "?history=1", { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
+        var j = await r.json(); if (r.ok && j.history) { h = j.history; try { localStorage.setItem("rd-history:v1", JSON.stringify(h)); } catch (e) {} }
+      } catch (e) {}
+    }
+    if (!h) { $("#oldNote").textContent = "The old site's history couldn't be loaded right now."; return; }
+    oldDone = true; drawOld(h);
+  }
+  var MONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function drawOld(h) {
+    var t = h.totals;
+    $("#oldKpis").innerHTML = [
+      ["Page views", t.views, "Apr 2023 to Nov 2026"],
+      ["Visitors", t.users, "as Google counted them"],
+      ["Visits", t.sessions, "sessions, all sources"],
+      ["Engaged", t.engaged, Math.round(100 * t.engaged / t.sessions) + "% of visits lasted 10+ seconds or saw 2+ pages"]
+    ].map(function (k, i) { return '<div class="kpi rv" style="--i:' + i + '"><span class="lbl">' + k[0] + '</span><span class="v">' + fmt(k[1]) + '</span><span class="d">' + esc(k[2]) + "</span></div>"; }).join("");
+    drawOldChart(h);
+    var max = h.pages.length ? h.pages[0].views : 1;
+    $("#oldPages").innerHTML = bars(h.pages.map(function (p) { return { name: p.name, count: p.views, tag: p.path === "/creating-a-star-trail-time-lapse" ? "no page now" : "" }; }), 12, "No pages.");
+    $("#oldCh").innerHTML = bars(h.channels.map(function (c) { return { name: c.name, count: c.sessions, tag: c.sessions ? Math.round(100 * c.engaged / c.sessions) + "% engaged" : "" }; }), 6, "None.");
+    $("#oldCo").innerHTML = bars(h.countries.slice(0, 10).map(function (c) { return { name: c.name, count: c.users, tag: !c.engaged && c.users >= 20 ? "likely bots" : "" }; }), 10, "None.");
+    $("#oldNote").textContent = h.note;
+  }
+  function drawOldChart(h) {
+    var box = $("#oldChart"), ms = h.months, n = ms.length;
+    var W = Math.max(300, box.clientWidth || 900), H = Math.max(200, Math.min(340, Math.round(window.innerHeight * 0.3))), top = 26, bot = 30, ph = H - top - bot;
+    var max = Math.max(1, Math.max.apply(null, ms.map(function (m) { return Math.max(m.views, m.users); })));
+    var bw = W / n, gap = Math.max(1.5, Math.min(6, bw * 0.2)), peaks = ms.map(function (m) { return m.views; }).slice().sort(function (a, b) { return b - a; }).slice(0, 3);
+    var lastLbl = -99, s = '<svg viewBox="0 0 ' + W + " " + H + '" style="height:' + H + 'px" role="img" aria-label="Old site page views by month, April 2023 to November 2026">';
+    ms.forEach(function (m, i) {
+      var p = m.m.split("-"), mo = +p[1], hgt = ph * m.views / max, x = i * bw + gap / 2, y = top + ph - hgt, w = bw - gap, pk = peaks.indexOf(m.views) > -1 && m.views > 0;
+      if (mo === 1 && i) s += '<line class="yr" x1="' + (i * bw).toFixed(1) + '" x2="' + (i * bw).toFixed(1) + '" y1="' + top + '" y2="' + (top + ph) + '"/>';
+      s += '<rect class="b' + (pk ? " pk" : "") + '" style="--i:' + i + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(m.views ? 2 : 0, hgt).toFixed(1) + '" rx="' + Math.min(4, w / 3).toFixed(1) + '" data-l="' + MONS[mo - 1] + " " + p[0] + '" data-v="' + m.views + '" data-u="' + m.users + '"/>';
+      if (pk && x - lastLbl > 28) { lastLbl = x; s += '<text class="v" style="--i:' + i + '" x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle">' + m.views + "</text>"; }
+      if (mo === 1 || i === 0) s += '<text x="' + (x + 2).toFixed(1) + '" y="' + (H - 8) + '">' + (i === 0 ? MONS[mo - 1] + " " : "") + p[0] + "</text>";
+    });
+    s += '<polyline class="avg" points="' + ms.map(function (m, i) { return ((i + .5) * bw).toFixed(1) + "," + (top + ph - ph * m.users / max).toFixed(1); }).join(" ") + '"/>';
+    box.innerHTML = s + "</svg>";
+    var tip = $("#oldTip");
+    box.onmousemove = function (e) {
+      var r = e.target.closest && e.target.closest("rect"); if (!r) { tip.classList.remove("on"); return; }
+      var bb = r.getBoundingClientRect(), pb = $("#oldSky").getBoundingClientRect();
+      tip.textContent = r.dataset.l + ": " + r.dataset.v + " views, " + r.dataset.u + " visitors" + (r.dataset.v === "0" ? " (not tracked)" : "");
+      tip.style.left = (bb.left + bb.width / 2 - pb.left) + "px"; tip.style.top = (bb.top - pb.top - 8) + "px"; tip.classList.add("on");
+    };
+    box.onmouseleave = function () { tip.classList.remove("on"); };
+  }
+
   /* ---------- Midlife Survivors ---------- */
   var prevF = [];
   function renderGame(j) {
