@@ -2988,6 +2988,13 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .ecl-six-ph .pg-row{max-width: 900px;}
 @media (max-width: 560px){#story[data-e="eclipse"] .fb.fb-six .fb-media > video{padding: 12px 0 24px;}}
 #story[data-e="eclipse"] .lab-bar{transition: background-color .25s, transform .32s cubic-bezier(.19, 1, .22, 1);} html.ecl-subon #story[data-e="eclipse"] .lab-bar.stuck{transform: translateY(var(--sub-h, 46px));}
+#story[data-e="eclipse"] .ecl-snd{margin: 14px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;}
+#story[data-e="eclipse"] .ecl-snd button{all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(242, 241, 236, .45); border-radius: 999px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-snd button:hover{border-color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-snd button[aria-pressed="true"]{background: #f2f1ec; color: #0b0c0e;}
+#story[data-e="eclipse"] .ecl-snd button:focus-visible{outline: 2px solid #f2f1ec; outline-offset: 3px;}
+#story[data-e="eclipse"] .ecl-snd svg{width: 14px; height: 14px;} #story[data-e="eclipse"] .ecl-snd .w{opacity: .35;} #story[data-e="eclipse"] .ecl-snd button[aria-pressed="true"] .w{opacity: 1;}
+#story[data-e="eclipse"] .ecl-snd .cr{font: 400 12px/1.4 var(--body); color: #c9ccd1;}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -6584,31 +6591,45 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(sec.querySelectorAll(".lab-go"), function (g) { g.addEventListener("click", function () { open(g.getAttribute("data-tile"), true); }); });
     sec._open = function (id) { open(id, true); }; }
   /* Eclipse story: the chapter bar. Five acts and the Lab, plus a clock for eclipse day that follows the reading position and jumps to a chosen minute. */
-  /* Eclipse story: optional crowd sound. Off until the reader turns it on in the chapter bar. Aaron Fuhrman's lawn audio fades in as Totality scrolls into view (the quiet, then the cheer at about 19 s) and fades out past the diamond ring. */
+  /* Eclipse story: optional sound. Off until the reader turns it on (chapter bar, or the link on the opening screen). Two beds, each fading in and out with its part of the page: the NASA TV host's opening from the Capitol lawn under Act I, at low volume, and Aaron Fuhrman's lawn audio under Totality (the quiet, then the cheer at about 19 s) until past the diamond ring. */
 function eclSound(root) {
-  var box = snowEl.querySelector(".snow-ecl"), tot = root.querySelector('[aria-labelledby="ch-tot"]'), ring = root.querySelector(".fb-ring");
+  var box = snowEl.querySelector(".snow-ecl"), scr = root.querySelector(".ecl-scrolly"), tot = root.querySelector('[aria-labelledby="ch-tot"]'), ring = root.querySelector(".fb-ring");
   if (!box || !tot || !ring) return;
   var old = box.querySelector(".se-snd"); if (old) old.parentNode.removeChild(old);
+  var icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.3 6.3 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var b = document.createElement("button"); b.type = "button"; b.className = "se-snd"; b.setAttribute("aria-pressed", "false");
-  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.3 6.3 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span><span class="sr"> of the crowd at totality</span>';
+  b.innerHTML = icon + '<span>Sound</span><span class="sr"> from the Capitol lawn</span>';
   box.appendChild(b);
-  var a = new Audio(); a.preload = "none"; a.src = "assets/eclipse/lawn-sound.m4a"; a.volume = 0;
-  var on = false, want = 0, raf = 0, armed = true;
-  function step() { var v = a.volume + (want - a.volume) * 0.08; if (Math.abs(want - v) < 0.01) v = want; a.volume = Math.max(0, Math.min(1, v)); if (a.volume === 0 && want === 0) { a.pause(); raf = 0; return; } raf = requestAnimationFrame(step); }
-  function fade(to) { want = to; if (!raf) raf = requestAnimationFrame(step); }
-  function zone() { var h = innerHeight, t = tot.getBoundingClientRect(), r = ring.getBoundingClientRect(); if (t.top > h * 0.6) return -1; if (r.bottom < h * 0.4) return 1; return 0; }
-  function check() {
-    if (!root.isConnected) { a.pause(); removeEventListener("scroll", check); return; }
-    var z = zone();
-    if (z === -1) { armed = true; }
-    if (!on) return;
-    if (z === 0 && !document.hidden) { if (armed) { a.currentTime = 0; armed = false; } if (a.paused && !a.ended) a.play().catch(function () {}); fade(0.9); }
-    else fade(0);
+  var hint = scr && scr.querySelector(".ecl-open .ecl-hint"), b2 = null;
+  if (hint && !hint.parentNode.querySelector(".ecl-snd")) {
+    var p = document.createElement("p"); p.className = "ecl-snd";
+    p.innerHTML = '<button type="button" aria-pressed="false">' + icon + '<span class="l">Sound on</span></button><span class="cr">Opening audio: NASA Glenn Research Center, live from the lawn</span>';
+    hint.parentNode.insertBefore(p, hint.nextSibling); b2 = p.querySelector("button");
   }
-  b.addEventListener("click", function () {
-    on = !on; b.setAttribute("aria-pressed", String(on));
-    if (on) { a.preload = "auto"; check(); if (zone() !== 0) { a.load(); } } else fade(0);
-  });
+  function mk(src, vol, zone, restart) { var a = new Audio(); a.preload = "none"; a.src = src; a.volume = 0; return { a: a, vol: vol, zone: zone, restart: restart, want: 0, raf: 0, armed: true }; }
+  function inView(top, bot) { var h = innerHeight, t = top.getBoundingClientRect(), r = bot.getBoundingClientRect(); if (t.top > h * 0.6) return -1; if (r.bottom < h * 0.4) return 1; return 0; }
+  var tracks = [mk("assets/eclipse/lawn-sound.m4a", 0.9, function () { return inView(tot, ring); }, true)];
+  if (scr) tracks.unshift(mk("assets/eclipse/nasa-intro.m4a", 0.35, function () { var r = scr.getBoundingClientRect(); return r.bottom < innerHeight * 0.5 ? 1 : 0; }, false));
+  var on = false;
+  function step(k) { var v = k.a.volume + (k.want - k.a.volume) * 0.08; if (Math.abs(k.want - v) < 0.01) v = k.want; k.a.volume = Math.max(0, Math.min(1, v)); if (k.a.volume === 0 && k.want === 0) { k.a.pause(); k.raf = 0; return; } k.raf = requestAnimationFrame(function () { step(k); }); }
+  function fade(k, to) { k.want = to; if (!k.raf) k.raf = requestAnimationFrame(function () { step(k); }); }
+  function check() {
+    if (!root.isConnected) { tracks.forEach(function (k) { k.a.pause(); }); removeEventListener("scroll", check); return; }
+    tracks.forEach(function (k) {
+      var z = k.zone();
+      if (z === -1 && k.restart) k.armed = true;
+      if (!on) return;
+      if (z === 0 && !document.hidden) { if (k.armed) { k.a.currentTime = 0; k.armed = false; } if (k.a.paused && !k.a.ended) k.a.play().catch(function () {}); fade(k, k.vol); }
+      else fade(k, 0);
+    });
+  }
+  function set(v) {
+    on = v; [b, b2].forEach(function (x) { if (x) x.setAttribute("aria-pressed", String(on)); });
+    if (b2) b2.querySelector(".l").textContent = on ? "Sound off" : "Sound on";
+    if (on) { tracks.forEach(function (k) { if (k.a.preload === "none") { k.a.preload = "auto"; k.a.load(); } }); check(); } else tracks.forEach(function (k) { fade(k, 0); });
+  }
+  b.addEventListener("click", function () { set(!on); });
+  if (b2) b2.addEventListener("click", function () { set(!on); });
   addEventListener("scroll", check, { passive: true });
   document.addEventListener("visibilitychange", check);
 }
