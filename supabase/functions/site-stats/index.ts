@@ -136,12 +136,13 @@ async function visits(base: string, token: string, start: string, end: string) {
       const r = await fetch(`${base}${path}?${q}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
       if (r.status === 429) {
         const reset = parseFloat(r.headers.get("X-Rate-Limit-Reset") || r.headers.get("Retry-After") || "2");
-        last = `limit ${r.headers.get("X-Rate-Limit-Limit") || "?"}, reset ${reset}s`;
-        await r.body?.cancel();
+        const body = (await r.text().catch(() => "")).slice(0, 160);
+        last = `limit ${r.headers.get("X-Rate-Limit-Limit") || "?"}, remaining ${r.headers.get("X-Rate-Limit-Remaining") || "?"}, reset ${reset}s`;
+        console.log("goatcounter 429", base, path, last, JSON.stringify(body));
         await sleep(Math.min(12, Math.max(1, reset)) * 1000 + 250);
         continue;
       }
-      if (!r.ok) throw new Error(`GoatCounter ${path} answered ${r.status}`);
+      if (!r.ok) { const body = (await r.text().catch(() => "")).slice(0, 160); console.log("goatcounter", r.status, base, path, JSON.stringify(body)); throw new Error(`GoatCounter ${path} answered ${r.status}`); }
       return await r.json();
     }
     throw new Error(`GoatCounter ${path} kept saying slow down (${last})`);
