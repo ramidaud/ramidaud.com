@@ -250,6 +250,14 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion:reduce){.snow{transition:none}}
 .snow:not(.ecl) .snow-ecl,.snow.ecl .snow-h,.snow.ecl .snow-n{display:none}
 .snow-ecl{flex:1;min-width:0;display:flex;align-items:center;gap:20px}
+.se-snd{all:unset;flex:none;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid #3a3d44;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae;transition:color .2s,border-color .2s,background .2s;position:relative}
+.se-snd::after{content:"";position:absolute;inset:-6px}
+.se-snd svg{width:14px;height:14px}.se-snd .w{opacity:.25}
+.se-snd:hover{color:#f2f1ec;border-color:#6b6f77}
+.se-snd[aria-pressed="true"]{color:#0b0c0e;background:#f2f1ec;border-color:#f2f1ec}.se-snd[aria-pressed="true"] .w{opacity:1}
+.se-snd:focus-visible{outline:2px solid #f2f1ec;outline-offset:2px}
+@media (max-width:700px){.se-snd span{display:none}.se-snd{padding:0 9px}}
+@media (max-width:1500px){.snow-ecl .se-trk{width:130px}.snow-ecl .se-ph{min-width:0}}
 .se-acts{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
 .se-acts::-webkit-scrollbar{display:none}
 .se-acts button{all:unset;flex:none;cursor:pointer;padding:7px 11px;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae;white-space:nowrap;transition:color .2s,background .2s}
@@ -6561,7 +6569,35 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     Array.prototype.forEach.call(sec.querySelectorAll(".lab-go"), function (g) { g.addEventListener("click", function () { open(g.getAttribute("data-tile"), true); }); });
     sec._open = function (id) { open(id, true); }; }
   /* Eclipse story: the chapter bar. Five acts and the Lab, plus a clock for eclipse day that follows the reading position and jumps to a chosen minute. */
-  function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
+  /* Eclipse story: optional crowd sound. Off until the reader turns it on in the chapter bar. Aaron Fuhrman's lawn audio fades in as Totality scrolls into view (the quiet, then the cheer at about 19 s) and fades out past the diamond ring. */
+function eclSound(root) {
+  var box = snowEl.querySelector(".snow-ecl"), tot = root.querySelector('[aria-labelledby="ch-tot"]'), ring = root.querySelector(".fb-ring");
+  if (!box || !tot || !ring) return;
+  var old = box.querySelector(".se-snd"); if (old) old.parentNode.removeChild(old);
+  var b = document.createElement("button"); b.type = "button"; b.className = "se-snd"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.3 6.3 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span><span class="sr"> of the crowd at totality</span>';
+  box.appendChild(b);
+  var a = new Audio(); a.preload = "none"; a.src = "assets/eclipse/lawn-sound.m4a"; a.volume = 0;
+  var on = false, want = 0, raf = 0, armed = true;
+  function step() { var v = a.volume + (want - a.volume) * 0.08; if (Math.abs(want - v) < 0.01) v = want; a.volume = Math.max(0, Math.min(1, v)); if (a.volume === 0 && want === 0) { a.pause(); raf = 0; return; } raf = requestAnimationFrame(step); }
+  function fade(to) { want = to; if (!raf) raf = requestAnimationFrame(step); }
+  function zone() { var h = innerHeight, t = tot.getBoundingClientRect(), r = ring.getBoundingClientRect(); if (t.top > h * 0.6) return -1; if (r.bottom < h * 0.4) return 1; return 0; }
+  function check() {
+    if (!root.isConnected) { a.pause(); removeEventListener("scroll", check); return; }
+    var z = zone();
+    if (z === -1) { armed = true; }
+    if (!on) return;
+    if (z === 0 && !document.hidden) { if (armed) { a.currentTime = 0; armed = false; } if (a.paused && !a.ended) a.play().catch(function () {}); fade(0.9); }
+    else fade(0);
+  }
+  b.addEventListener("click", function () {
+    on = !on; b.setAttribute("aria-pressed", String(on));
+    if (on) { a.preload = "auto"; check(); if (zone() !== 0) { a.load(); } } else fade(0);
+  });
+  addEventListener("scroll", check, { passive: true });
+  document.addEventListener("visibilitychange", check);
+}
+function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
     var acts = [["1", "I", "The job"], ["2", "II", "The plan"], ["3", "III", "The setup"], ["4", "IV", "The day"], ["5", "V", "Totality"], ["6", "VI", "After"], ["7", "VII", "2024"]];
     var old = snowEl.querySelector(".snow-ecl"); if (old) old.parentNode.removeChild(old);
     var box = document.createElement("div"); box.className = "snow-ecl";
@@ -6921,7 +6957,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
