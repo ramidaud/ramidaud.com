@@ -3062,7 +3062,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 @media (max-width: 700px){#story[data-e="eclipse"] .plan-track{--h: 46svh;}}
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-rv .kit-line > li, #story[data-e="eclipse"] .ecl-rv .plan-copy{opacity: 1; transform: none; transition: none;}}
 /* one motion formula, with some life in it: things are dealt in at a slight angle and slot home with a small overshoot; the card you are on stands forward; cards lean toward the pointer */
-#story[data-e="eclipse"]{--slot: cubic-bezier(.22, 1.28, .36, 1);}
+#story[data-e="eclipse"]{--slot: cubic-bezier(.2, 1.55, .36, 1); --card-r: 22px; --pic-r: 14px;}
 #story[data-e="eclipse"] .ecl-rv .rail-track > *, #story[data-e="eclipse"] .ecl-rv .kit-line > li{opacity: 0; transform: none; transition: opacity .55s ease var(--d, 0ms);}
 #story[data-e="eclipse"] .ecl-rv .rail-track.in > *, #story[data-e="eclipse"] .ecl-rv .kit-line.in > li{opacity: 1;}
 #story[data-e="eclipse"] .ecl-rv .rail-track > * > *, #story[data-e="eclipse"] .ecl-rv .kit-line > li > figure, #story[data-e="eclipse"] .ecl-rv .tm-track > figure > img{transform: translate3d(56px, 38px, 0) rotate(3deg) scale(.93); transform-origin: 0 100%; transition: transform 1s var(--slot) var(--d, 0ms);}
@@ -3110,6 +3110,11 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .rail-b:not(:disabled):hover{transform: scale(1.08);}
 #story[data-e="eclipse"] .rail-b:not(:disabled):active{transform: scale(.9);}
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-rv .rail-track > *, #story[data-e="eclipse"] .ecl-rv .kit-line > li, #story[data-e="eclipse"] .ecl-rv .rail-track > * > *, #story[data-e="eclipse"] .ecl-rv .kit-line > li > figure, #story[data-e="eclipse"] .ecl-rv .tm-track > figure > img, #story[data-e="eclipse"] .ecl-rv .tm-track > figure > figcaption, #story[data-e="eclipse"] .ecl-rv .pg-row > figure, #story[data-e="eclipse"] .ecl-rv .fb-card, #story[data-e="eclipse"] .ecl-rv .ecl-more .mo-f, #story[data-e="eclipse"] .ecl-ran .rail-track.done > li.cur .rn-c{opacity: 1; transform: none; transition: none;} #story[data-e="eclipse"] .ecl-rv .ecl-ran.ecl-rail .rn-l li::before, #story[data-e="eclipse"] .ecl-rv .ecl-ran.ecl-rail .rn-l li::after, #story[data-e="eclipse"] .ecl-rv .kit-line > li::before{transform: none; transition: none;} #story[data-e="eclipse"] .ecl-rig.tabs .rig-c.act, #story[data-e="eclipse"] .ecl-rig.tabs .rig-c.act .rig-ex img{animation: none;} #story[data-e="eclipse"] .ecl-ran .rail-track.done > li .rn-c{opacity: 1;}}
+/* rounder cards and pictures */
+#story[data-e="eclipse"] .rn-c{border-radius: var(--card-r);}
+#story[data-e="eclipse"] .tm-track img, #story[data-e="eclipse"] .pg-row img, #story[data-e="eclipse"] .rig-bts img, #story[data-e="eclipse"] .rig-bts video, #story[data-e="eclipse"] .ecl-more .mo-f img, #story[data-e="eclipse"] .ecl-more .mo-f video, #story[data-e="eclipse"] .kit-line img, #story[data-e="eclipse"] .rig-ex img, #story[data-e="eclipse"] .ecl-plan img{border-radius: var(--pic-r);}
+#story[data-e="eclipse"] .fb-card{border-radius: 24px;} #story[data-e="eclipse"] .fb-inset img{border-radius: 14px;}
+#story[data-e="eclipse"] .rig-split .rig-c{border-radius: 16px;}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
