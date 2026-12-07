@@ -6707,7 +6707,7 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
       st.setProperty("--s1", mixc([0, 0, 3], [29, 76, 121], L)); st.setProperty("--s2", mixc([5, 7, 14], [70, 114, 160], L)); st.setProperty("--night", Math.pow(1 - L, 2.2).toFixed(3)); }
     function skyTo(a, t) { if (!sky) return; sAct = a; sGoal = t !== null ? t : a === "2" ? T0 - 3600 : a === "6" ? C4 + 60 : a === "7" ? C2 + 60 : (lastT !== null ? lastT : T0);
       var sr = scr && scr.getBoundingClientRect(), cr = crowd && crowd.getBoundingClientRect(); sky.classList.toggle("clear", !!((sr && sr.bottom >= innerHeight * .98) || (cr && cr.top <= 130 && cr.bottom >= innerHeight)));
-      var lt = Math.round(snowEl.getBoundingClientRect().bottom); if (lt !== labTop) { labTop = lt; root.style.setProperty("--lab-top", lt + "px"); } if (labBar) labBar.classList.toggle("stuck", labBar.getBoundingClientRect().top <= lt + 1);
+      var lt = Math.round(snowEl.getBoundingClientRect().bottom); if (lt !== labTop) { labTop = lt; root.style.setProperty("--lab-top", lt + "px"); } if (labBar) { var lsr = labBar.parentElement.getBoundingClientRect(), lbr = labBar.getBoundingClientRect(); labBar.classList.toggle("stuck", lsr.top <= lt + 1 && lsr.bottom > lt + (lbr.bottom - lbr.top)); }
       if (!sRaf) sRaf = requestAnimationFrame(sPaint); }
     function update() { if (!root.isConnected) { snowEl._ecl = null; return; } var line = snowEl.getBoundingClientRect().bottom + Math.min(120, innerHeight * .2), a = "1", i, t = null;
       for (i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < line) a = secs[i].getAttribute("data-act");
