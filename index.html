@@ -2852,6 +2852,15 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 @media (max-width: 900px){#story[data-e="eclipse"] .lab-p > figure{grid-template-columns: 1fr;} #story[data-e="eclipse"]:has(.ecl-sky) .keep ul{grid-template-columns: 1fr;} #story[data-e="eclipse"] .lab-t{font-size: 16px;}}
 #story[data-e="eclipse"]:has(.ecl-sky) .fb, #story[data-e="eclipse"]:has(.ecl-sky) .fb-media{background: transparent;}
 #story[data-e="eclipse"]:has(.ecl-sky) .fb.contain .fb-media{background: #000; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);}
+#story[data-e="eclipse"] .ecl-ran{color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
+#story[data-e="eclipse"] .rn-l{list-style: none; margin: 0; padding: 0; border-top: 1px solid #2f3440;}
+#story[data-e="eclipse"] .rn-l li{display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 7fr); gap: 8px clamp(16px, 2.4vw, 32px); align-items: baseline; padding: 18px 0; border-bottom: 1px solid #2f3440;}
+#story[data-e="eclipse"] .rn-d{font: 500 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="eclipse"] .rn-o{font: 600 16px/1.35 var(--body); color: #f2f1ec;}
+#story[data-e="eclipse"] .rn-l a{font: 400 clamp(19px, 1.7vw, 23px)/1.3 var(--serif); color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 4px;}
+#story[data-e="eclipse"] .rn-l a:hover{text-decoration-color: #fff;}
+#story[data-e="eclipse"] .rn-l a:focus-visible{outline: 2px solid #f2f1ec; outline-offset: 3px;}
+@media (max-width: 760px){#story[data-e="eclipse"] .rn-l li{grid-template-columns: 1fr; gap: 4px; padding: 16px 0;}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5494,6 +5503,12 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <div><dt>Credit</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd></div>
           </dl>
         </section>
+<section class="ecl-ran" data-act="6" aria-labelledby="ch-ran">
+<p class="big-k">Credit: NASA/Rami Daud</p>
+<h2 id="ch-ran" class="kit-h" data-snow="Where the photos ran">Where the photos ran</h2>
+<ol class="rn-l"><li><span class="rn-d">Aug. 22, 2017</span><span class="rn-o">NASA</span><a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">Image of the Day: “A Celestial Diamond Ring: Nature’s Gift to Humanity”<span class="sr"> (opens in a new window)</span></a></li><li><span class="rn-d">Aug. 31, 2017</span><span class="rn-o">NASA Scientific Visualization Studio</span><a href="https://svs.gsfc.nasa.gov/30893/" target="_blank" rel="noopener">2017 Eclipse Image Collection<span class="sr"> (opens in a new window)</span></a></li><li><span class="rn-d">Aug. 31, 2017</span><span class="rn-o">NASA Goddard</span><a href="https://svs.gsfc.nasa.gov/12704/" target="_blank" rel="noopener">NASA Eclipse Imagery, the agency’s official gallery<span class="sr"> (opens in a new window)</span></a></li><li><span class="rn-d">2018</span><span class="rn-o">National Weather Service</span><a href="https://www.weather.gov/media/rah/science/2018.NWS.Blaes.Weiss.eclipse.pdf" target="_blank" rel="noopener">A forecasters’ briefing on how far temperatures fell during the eclipse<span class="sr"> (opens in a new window)</span></a></li><li><span class="rn-d">Early 2024</span><span class="rn-o">NASA Glenn on LinkedIn</span><a href="https://www.linkedin.com/posts/nasaglenn_eclipse-cleveland-eclipseglasses-activity-7157900236001083392-ziZY" target="_blank" rel="noopener">A post inviting Cleveland to the 2024 eclipse<span class="sr"> (opens in a new window)</span></a></li><li><span class="rn-d">March 21, 2024</span><span class="rn-o">North Country Public Radio</span><a href="https://www.northcountrypublicradio.org/news/story/49511/20240321/here-s-your-guide-to-experiencing-totality-in-tupper-lake-even-if-it-s-cloudy" target="_blank" rel="noopener">A guide to totality in Tupper Lake, New York<span class="sr"> (opens in a new window)</span></a></li><li><span class="rn-d">April 2024</span><span class="rn-o">Pennsylvania Capital-Star</span><a href="https://penncapital-star.com/energy-environment/even-better-in-the-dark-erie-is-ready-for-its-close-up-during-the-april-8-solar-eclipse/" target="_blank" rel="noopener">Erie gets ready for the April 8 eclipse<span class="sr"> (opens in a new window)</span></a></li></ol>
+</section>
+
 <section data-act="6" class="fb contain" aria-labelledby="fb-arc">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right."></div>
           <div class="fb-cards">
