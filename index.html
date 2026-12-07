@@ -3991,6 +3991,45 @@ html.ecl-snap{scroll-snap-type: y proximity;}
 #story[data-e="eclipse"] .hz .fb.contain .fb-media > img{position: relative; width: 100%; height: auto; max-height: 60svh; object-fit: contain;}
 #story[data-e="eclipse"] .hz .fb.contain .fb-cards{gap: 0; padding-top: 8px; padding-bottom: 24px; margin-top: 0;}
 }
+@media (min-width: 1100px) and (min-height: 640px){
+/* Getting ready: the two cards sit low, in the bottom third, clear of the dots */
+#story[data-e="eclipse"] .hz-desk .fb-video.scr{position: relative;}
+#story[data-e="eclipse"] .hz-desk .fb-video .fb-cards{position: absolute; z-index: 2; left: var(--P); right: var(--P); top: auto; bottom: 78px; height: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0; margin: 0; transform: none;}
+#story[data-e="eclipse"] .hz-desk .fb-video .fb-card{position: static; width: auto; max-width: 400px; margin: 0; padding: 20px 24px 22px; transform: none;}
+#story[data-e="eclipse"] .hz-desk .fb-video .fb-card h2{font-size: clamp(30px, 2.4vw, 40px); margin: 6px 0 6px;}
+#story[data-e="eclipse"] .hz-desk .fb-video .fb-card.fb-inset{width: 290px; padding: 10px 10px 12px;}
+}
+/* the setup's roll call: a stronger entrance */
+#story[data-e="eclipse"] .rig-hd .rr-t{height: 8px; border-radius: 4px;}
+#story[data-e="eclipse"] .rig-hd .rr-t i{border-radius: 4px; background: #b9b9bf; transition: transform 1.6s cubic-bezier(.19, 1, .22, 1) calc(var(--i) * 140ms + .25s);}
+#story[data-e="eclipse"] .rig-hd .rig-roll li.top .rr-t i{background: #1d1d1f;}
+#story[data-e="eclipse"] .rig-hd .rr-n{font-size: clamp(28px, 2.8vw, 46px); letter-spacing: -.045em;}
+#story[data-e="eclipse"] .rig-hd .rig-roll li{opacity: 0; transform: translateY(16px); transition: opacity .6s ease calc(var(--i) * 140ms), transform .9s cubic-bezier(.19, 1, .22, 1) calc(var(--i) * 140ms);}
+#story[data-e="eclipse"] .rig-hd.rr-go .rig-roll li{opacity: 1; transform: none;}
+#story[data-e="eclipse"] .rig-hd:not(.rr-go) .rr-t i{transform: scaleX(0);}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .rig-hd .rig-roll li{opacity: 1; transform: none; transition: none;} #story[data-e="eclipse"] .rig-hd .rr-t i{transform: none !important; transition: none;}}
+@media (min-width: 1100px) and (min-height: 640px){
+/* Planned on a phone: a white sheet, the four phone screens pinned up together, all in view at once */
+#story[data-e="eclipse"] .ecl-plan.scr{display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); grid-template-rows: auto auto; column-gap: clamp(40px, 5vw, 96px); align-content: center; color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-plan.scr::before{background: #f5f5f7; border: 0; box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .6);}
+#story[data-e="eclipse"] .ecl-plan .rail-head{grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 20px;}
+#story[data-e="eclipse"] .ecl-plan .rail-head .kit-h{font: 600 clamp(48px, 4.8vw, 88px)/.95 var(--body); letter-spacing: -.05em; color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-plan .rail-head .big-k{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-plan .plan-copy{grid-column: 1; grid-row: 2; align-self: start; margin: 0;}
+#story[data-e="eclipse"] .ecl-plan .plan-copy p{color: #1d1d1f; font-size: clamp(17px, 1.35vw, 20px);}
+#story[data-e="eclipse"] .ecl-plan .rail-ctl, #story[data-e="eclipse"] .ecl-plan .rail-bar{display: none;}
+#story[data-e="eclipse"] .ecl-plan .plan-track{grid-column: 2; grid-row: 1 / 3; position: relative; display: block; height: calc(var(--scr) - 150px); min-height: 420px; overflow: visible; padding: 0; margin: 0;}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure{position: absolute; margin: 0; max-width: none; background: #fff; padding: 8px 8px 10px; border-radius: 8px; box-shadow: 0 22px 50px -22px rgba(0, 0, 0, .45); opacity: 1; transform: rotate(var(--r, 0deg));}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure img{width: 100%; height: auto; border-radius: 4px;}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure figcaption{margin: 8px 2px 0; font: 400 12px/1.35 var(--body); color: #3a3a3e;}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure figcaption b{display: block; margin: 0 0 3px; color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-plan .plan-track{--th: max(420px, calc(var(--scr) - 150px));} #story[data-e="eclipse"] .ecl-plan .plan-track > figure:nth-child(1){top: 0; right: 0; width: min(74%, calc(var(--th) * .8)); --r: 1deg; z-index: 4;}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure:nth-child(2){bottom: 0; left: 0; width: min(21%, calc(var(--th) * .27)); --r: -3deg; z-index: 2;}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure:nth-child(3){bottom: 3%; left: 25%; width: min(25%, calc(var(--th) * .32)); --r: 2deg; z-index: 3;}
+#story[data-e="eclipse"] .ecl-plan .plan-track > figure:nth-child(4){bottom: 0; right: 5%; width: min(24%, calc(var(--th) * .31)); --r: -2deg; z-index: 2;}
+#story[data-e="eclipse"] .ecl-plan.scr.lock .plan-track > figure{animation: pinA .95s var(--slot) both;}
+#story[data-e="eclipse"] .ecl-plan.scr.lock .plan-track > figure:nth-child(2){animation-delay: .12s;} #story[data-e="eclipse"] .ecl-plan.scr.lock .plan-track > figure:nth-child(3){animation-delay: .24s;} #story[data-e="eclipse"] .ecl-plan.scr.lock .plan-track > figure:nth-child(4){animation-delay: .36s;}
+}
 /* stats language, closing pass */
 #story[data-e="eclipse"] .cw-spark{display: none;}
 #story[data-e="eclipse"] .st-num{font: 500 1em/1 var(--mono); letter-spacing: .1em; opacity: .6; margin-right: .6em;}
@@ -8093,19 +8132,22 @@ function eclScreens(root) {
     var t = target(dir); if (!t) return false; go(t, dir); return true;
   }
   /* one gesture, one step: a trackpad flick keeps sending wheel events as it coasts, so after a step nothing moves until the wheel has been quiet for a moment. Inside a screen, small deltas add up instead of scrolling the page out from under it. */
-  var gLock = false, gFree = false, gT = 0, acc = 0, accT = 0, lastAbs = 0, lastTs = 0, wasLock = false;
-  function quiet() { clearTimeout(gT); gT = setTimeout(function rel() { if (busy) { gT = setTimeout(rel, 40); return; } gLock = false; gFree = false; acc = 0; }, 150); }
+  var lAcc = 0, gLock = false, gFree = false, gT = 0, acc = 0, accT = 0, lastAbs = 0, lastTs = 0, wasLock = false;
+  function quiet() { clearTimeout(gT); gT = setTimeout(function rel() { if (busy) { gT = setTimeout(rel, 40); return; } gLock = false; gFree = false; acc = 0; lAcc = 0; }, 150); }
   function held(y) { return at() >= 0 || inRun(y); }
   function onWheel(e) {
     if (!root.isConnected) { removeEventListener("wheel", onWheel); removeEventListener("keydown", onKey); removeEventListener("resize", onResize); return; }
     if (!mq.matches || reduce || e.ctrlKey) return;
     var side = Math.abs(e.deltaX) > Math.abs(e.deltaY), a = at(), d = side ? e.deltaX : e.deltaY;
     if (side) { if (a < 0 || !(secs[a]._ps || secs[a]._step)) return; if (e.target.closest && e.target.closest(".rail-track, .kit-line, .stg-strip")) return; }
-    var now0 = performance.now(), ad = Math.abs(d), coast = wasLock && now0 - lastTs < 200 && ad <= lastAbs + 1; lastTs = now0; lastAbs = ad;
+    var now0 = performance.now(), ad = Math.abs(d), coast = wasLock && now0 - lastTs < 200 && ad <= lastAbs + 1, push = ad >= 4 && ad >= lastAbs - .5; lastTs = now0; lastAbs = ad;
     if (gFree) { quiet(); return; }
     var inside = side || busy || held(scrollY);
     if (coast && !gLock) gLock = true; /* still the tail of the last flick */
-    if (gLock || busy) { wasLock = true; if (inside) e.preventDefault(); quiet(); return; }
+    if (gLock || busy) { wasLock = true; if (inside) e.preventDefault();
+      /* a long, steady push keeps walking the photos inside a screen (the crowd, the cameras), one more each 520 px or so; a coasting flick still counts once */
+      if (push && !busy && a >= 0 && secs[a]._step && !secs[a]._ps) { lAcc += d; if (Math.abs(lAcc) > 520) { var dd = lAcc > 0 ? 1 : -1; lAcc = 0; if (secs[a]._step(dd)) { busy = true; setTimeout(function () { busy = false; }, 300); } } } else if (!push) lAcc = 0;
+      quiet(); return; }
     wasLock = false;
     var now = performance.now(); if (now - accT > 220) acc = 0; accT = now; acc += d;
     if (Math.abs(acc) < 24) { if (inside) e.preventDefault(); return; }
@@ -8273,7 +8315,11 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     /* the roll call on the opening screen: each camera, its job, and how many frames it made */
     var roll = sec.querySelector(".rig-roll");
     if (roll) { var cs = Array.prototype.slice.call(sec.querySelectorAll(".rig-c")), nums = cs.map(function (c) { var i = c.querySelector(".rig-n i"); return i ? +i.textContent.replace(/,/g, "") : 0; }), mx = Math.max.apply(null, nums);
-      roll.innerHTML = cs.map(function (c, i) { return '<li style="--i:' + i + ';--w:' + (nums[i] ? (nums[i] / mx * 100).toFixed(1) : 0) + '%"><span class="rr-k">' + c.getAttribute("data-k") + '</span><b>' + c.querySelector("b").textContent + '</b><span class="rr-g">' + c.querySelector(".rig-g").textContent + '</span><span class="rr-n">' + (nums[i] ? nums[i].toLocaleString("en-US") : "") + '</span><span class="rr-t"><i></i></span></li>'; }).join(""); }
+      roll.innerHTML = cs.map(function (c, i) { return '<li style="--i:' + i + ';--w:' + (nums[i] ? (nums[i] / mx * 100).toFixed(1) : 0) + '%"><span class="rr-k">' + c.getAttribute("data-k") + '</span><b>' + c.querySelector("b").textContent + '</b><span class="rr-g">' + c.querySelector(".rig-g").textContent + '</span><span class="rr-n">' + (nums[i] ? nums[i].toLocaleString("en-US") : "") + '</span><span class="rr-t"><i></i></span></li>'; }).join(""); 
+      /* the roll call plays in: rows rise one by one, the bars grow and the counts run up; the busiest camera is the one dark bar */
+      var lis = roll.children, top = nums.indexOf(mx); if (lis[top]) lis[top].classList.add("top");
+      var hd = sec.querySelector(".rig-hd") || sec, go = function () { if (hd.classList.contains("rr-go")) return; hd.classList.add("rr-go"); if (reduce) return; Array.prototype.forEach.call(lis, function (li, i) { var el = li.querySelector(".rr-n"), n = nums[i]; if (!n || !el) return; var t0 = performance.now() + 250 + i * 140, D = 1500; el.textContent = "0"; (function st(now) { var u = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - u, 4); el.textContent = Math.round(n * e).toLocaleString("en-US"); if (u < 1) requestAnimationFrame(st); })(performance.now()); }); };
+      if ("IntersectionObserver" in window) { var rio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); rio.disconnect(); } }, { threshold: .4 }); rio.observe(hd); } else go(); }
     if (!tabs && !run) { var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cur = e.target.getAttribute("data-k"); paint(); } }); }, { rootMargin: (innerWidth <= 900 ? "-62%" : "-45%") + " 0px -30% 0px" });
     Array.prototype.forEach.call(sec.querySelectorAll(".rig-c"), function (c) { cio.observe(c); });
     var sio = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) { cur = null; paint(); } }); if (split) sio.observe(split); }
@@ -8473,7 +8519,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-ran"), eclRanBg); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); (function () { /* number each screen's first label within its act, like the stats page: 01 · The problem */ var cnt = {}, KS = ".big-k, .st-k, .mo-k, .wx-k";
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-ran"), eclRanBg); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); if (!matchMedia("(min-width: 1100px) and (min-height: 640px)").matches) Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); /* desktop: the phone screens as a pinned-up collage instead */ (function () { /* number each screen's first label within its act, like the stats page: 01 · The problem */ var cnt = {}, KS = ".big-k, .st-k, .mo-k, .wx-k";
     function num(k, n) { if (!k || k.querySelector(".st-num")) return; var e = document.createElement("span"); e.className = "st-num"; e.setAttribute("aria-hidden", "true"); e.textContent = (n < 10 ? "0" : "") + n + " \u00b7"; k.insertBefore(e, k.firstChild); }
     Array.prototype.forEach.call(storyBody.querySelectorAll(".scr"), function (sc) { if (sc.classList.contains("hz")) return; var ae = sc.hasAttribute("data-act") ? sc : (sc.closest("[data-act]") || sc.querySelector("[data-act]")); if (!ae) return; var a = ae.getAttribute("data-act"); cnt[a] = (cnt[a] || 0) + 1; num(sc.querySelector(KS), cnt[a]); }); })();
   eclTilt(storyBody); eclScreens(storyBody); eclTakeover(storyBody); Array.prototype.forEach.call(storyBody.querySelectorAll(".jr-row button"), function (b) { b.addEventListener("click", function () { var a = snowEl.querySelector('.se-acts button[data-a="' + b.getAttribute("data-a") + '"]'); if (a) a.click(); }); }); var esg = storyBody.querySelector(".ecl-chart .ecl-seg"); if (esg) esg.addEventListener("click", function () { esg.classList.add("tried"); }, { once: true }); var eka = storyBody.querySelector(".ecl-kit.scr .kit-line"); if (eka) eclArc(eka); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
