@@ -74,8 +74,8 @@
     var from = parseFloat(el.getAttribute("data-v") || "0") || 0;
     el.setAttribute("data-v", to);
     var show = function (v) { el.textContent = dec ? v.toFixed(dec) : fmt(v); };
-    if (reduce || from === to) { show(to); return; }
     cancelAnimationFrame(tweens[el.id]);
+    if (reduce || from === to) { show(to); return; }
     var t0 = performance.now(), dur = 1400;
     (function step(t) {
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
