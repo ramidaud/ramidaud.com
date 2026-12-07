@@ -2957,6 +2957,14 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 @media (max-width: 560px){#story[data-e="eclipse"] .yt-bts{flex-direction: column;} #story[data-e="eclipse"] .yt-bts > figure{width: 100%;}}
 /* stacked scrolly (900px and under): a shorter stage and a short fade, so each paragraph has most of the screen to be read in */
 @media (max-width: 900px){#story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage{height: calc(36vh + var(--top)); height: calc(36svh + var(--top)); min-height: calc(230px + var(--top));} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage::after{height: 24px;} #story[data-e="eclipse"] .ecl-step{margin-bottom: 38vh;}}
+/* Six cameras: the time-lapse at its full frame (never cropped), photos in a row below */
+#story[data-e="eclipse"]:has(.ecl-sky) .fb.contain.fb-six .fb-media{-webkit-mask-image: none; mask-image: none; background: transparent;}
+#story[data-e="eclipse"] .fb-six .fb-media::after{display: none;} #story[data-e="eclipse"] .fb.fb-six{background: transparent;} #story[data-e="eclipse"] .fb.fb-six .fb-media > video{border-radius: 6px;} #story[data-e="eclipse"] .fb-six .fb-media{overflow: visible;}
+#story[data-e="eclipse"] .fb.fb-six .fb-media > video{padding: 24px var(--P) 40px; transform: none; object-position: 50% 50%;}
+#story[data-e="eclipse"] .fb-six .fb-cards{gap: 0; padding-bottom: 40svh;}
+#story[data-e="eclipse"] .ecl-six-ph{position: relative; z-index: 1; padding: 0 var(--P) var(--ecl-sb);}
+#story[data-e="eclipse"] .ecl-six-ph .pg-row{max-width: 900px;}
+@media (max-width: 560px){#story[data-e="eclipse"] .fb.fb-six .fb-media > video{padding: 12px 0 24px;}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5503,14 +5511,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </figure><p class="lab-nx"><span>5 of 5</span><button type="button" class="lab-go" data-tile="lab-data">Back to: The day in data →</button></p></div>
 </div>
 </section>
-<section data-clock="45720" data-act="3" class="fb fb-video" aria-labelledby="ch-jc">
+<section data-clock="45720" data-act="3" class="fb contain fb-video fb-six" aria-labelledby="ch-jc">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Aug. 21, 2017 · Jefferson City, Missouri</p><h2 id="ch-jc">Six cameras, one photographer</h2><p>One of the six: a fixed camera looking up from 12:42 to 1:37 p.m., as day turns to night and back. 564 frames, silent.</p><button type="button" class="fb-pause" aria-pressed="true">Play</button></div>
-            <figure class="fb-card fb-inset r fb-tall"><img decoding="async" src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 3 · Me at the mount, hand controller in hand.</figcaption></figure>
-            <figure class="fb-card fb-inset fb-tall"><img decoding="async" src="assets/eclipse/more/window-camera.jpg" width="1050" height="1400" loading="lazy" alt="A camera on a tripod in an open office window, looking down on the Capitol lawn, a red brick building, tents and a crowd."><figcaption>A camera set up in an office window above the lawn.</figcaption></figure>
+            
+            
           </div>
-        </section>
+        </section><div class="ecl-six-ph" data-act="3"><div class="pg-row"><figure style="--ar:0.5909"><img decoding="async" src="assets/eclipse/at-the-mount.jpg" width="1242" height="2102" loading="lazy" alt="Rami, in a black NASA polo with a badge around his neck, sits beside the telescope mount and looks up, holding the mount’s hand controller. A second camera on a tripod and a brick building are behind him."><figcaption>Fig. 3 · Me at the mount, hand controller in hand.</figcaption></figure><figure style="--ar:0.7500"><img decoding="async" src="assets/eclipse/more/window-camera.jpg" width="1050" height="1400" loading="lazy" alt="A camera on a tripod in an open office window, looking down on the Capitol lawn, a red brick building, tents and a crowd."><figcaption>A camera set up in an office window above the lawn.</figcaption></figure></div></div>
 <section class="ecl-more" data-act="3"><div class="mo-grid rev"><figure class="mo-f mo-v"><video src="assets/eclipse/centered-sun-1080.mp4" poster="assets/eclipse/centered-sun-poster.jpg" controls muted playsinline preload="none" width="1600" height="900"></video><figcaption>The telescope camera’s whole afternoon, every frame found and re-centered in December 2026. Silent.</figcaption></figure><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">I’m not thrilled with the ultra-wide time-lapses, because you don’t get a sense of the eclipse until the whole frame is nearly black. And between the tracking and juggling so many cameras and shot lists, I never produced the time-lapse video I really wanted. Until now.</blockquote></div></div></section>
 
 <section data-act="4" class="ecl-crowd" aria-labelledby="ch-crowd">
