@@ -4,6 +4,7 @@ Run from the repo root after editing PAGES: python3 tools/og/make_share_pages.py
 Framing the Cosmos parts 1 to 7 and work/5-ways have hand-made pages and are not touched here."""
 import html, os
 SITE='https://ramidaud.com/'
+VER={'eclipse':'?v=2'}  # bump when a card image changes, so LinkedIn and iMessage refetch
 PAGES=[ # path, target hash, title, description, preview card (assets/img/og/<slug>.jpg), alt text
  ('framing-the-cosmos/','#story-cosmos','Framing the Cosmos','Essays on how iconic space photographs shape what we believe, from someone who spent four years making them at NASA.','cosmos','The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars.'),
  ('work/proof/','#story-proof','Case file: Proof','I tested AI on my own photo workflow, watched where it went wrong, and turned each mistake into a rule. Proof is the tool that came out of it, and the rules are the part I’d bring to any team.','proof','Proof drafting a caption for an observatory photo, with the draft marked for a person to review.'),
@@ -35,12 +36,12 @@ T='''<!doctype html>
 <meta property="og:site_name" content="Rami Daud">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}assets/img/og/{img}.jpg">
+<meta property="og:image" content="{SITE}assets/img/og/{img}.jpg{v}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{alt}">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}assets/img/og/{img}.jpg">
+<meta name="twitter:image" content="{SITE}assets/img/og/{img}.jpg{v}">
 <meta http-equiv="refresh" content="0; url={up}{hash}">
 <script>location.replace("{up}" + "{hash}");</script>
 <link rel="icon" href="{up}favicon.ico" sizes="any">
@@ -53,5 +54,5 @@ T='''<!doctype html>
 for path,hash_,title,desc,img,alt in PAGES:
     up='../'*path.count('/'); e=lambda s: html.escape(s,quote=True)
     os.makedirs(path,exist_ok=True)
-    open(path+'index.html','w').write(T.format(title=e(title),desc=e(desc),alt=e(alt),img=img,hash=hash_,up=up,url=SITE+path,SITE=SITE))
+    open(path+'index.html','w').write(T.format(title=e(title),desc=e(desc),alt=e(alt),img=img,v=VER.get(img,""),hash=hash_,up=up,url=SITE+path,SITE=SITE))
 print('wrote',len(PAGES))
