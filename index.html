@@ -2955,6 +2955,8 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .pg-row figcaption a{color: inherit;}
 #story[data-e="eclipse"] .yt-bts{margin-top: clamp(28px, 3.4vw, 48px);}
 @media (max-width: 560px){#story[data-e="eclipse"] .yt-bts{flex-direction: column;} #story[data-e="eclipse"] .yt-bts > figure{width: 100%;}}
+/* stacked scrolly (900px and under): a shorter stage and a short fade, so each paragraph has most of the screen to be read in */
+@media (max-width: 900px){#story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage{height: calc(36vh + var(--top)); height: calc(36svh + var(--top)); min-height: calc(230px + var(--top));} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage::after{height: 24px;} #story[data-e="eclipse"] .ecl-step{margin-bottom: 38vh;}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5571,7 +5573,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="fb-media"><img decoding="async" src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">2018 · GRC-2018-C-08700</p><h2 id="ch-team">The team</h2><p>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</p></div>
-            <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure>
+            <figure class="fb-card fb-inset fb-tall"><img decoding="async" src="assets/eclipse/more/load-in.jpg" width="1050" height="1400" loading="lazy" alt="Two men push a cart stacked high with equipment cases across a crosswalk on a downtown street at dusk."><figcaption>Load-in: Bryan and Jim, and a very full cart.</figcaption></figure> <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure>
           </div>
         </section>
 <section data-act="6" class="ecl-rec2" aria-labelledby="sum-h">
