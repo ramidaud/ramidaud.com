@@ -5,358 +5,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0b0c0e">
-<title>Site stats · Rami Daud</title>
+<title>Who's coming · Rami Daud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://pgxmvhabcgxvdnjtiect.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="stats.css">
 <link rel="icon" href="../favicon.ico" sizes="any">
-<style>
-:root{
-  --bg:#0b0c0e; --panel:#131418; --panel2:#181a1f; --line:#24262d; --ink:#ecebe6; --dim:#9a9a94; --faint:#5f6068;
-  --accent:#e9b44c; --accent2:#7fb7a4; --hot:#f08a5d; --good:#8fcf8a;
-  --mono:"Geist Mono",ui-monospace,Menlo,monospace; --sans:Manrope,system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 64px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
-h1{font:400 clamp(34px,6vw,52px)/1 var(--serif);margin:0;letter-spacing:-.01em}
-h1 i{color:var(--accent)}
-.sub{color:var(--dim);font-size:13px;margin-top:6px}
-.live{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--mono);color:var(--dim)}
-.live b{width:7px;height:7px;border-radius:50%;background:var(--faint)}
-.live.on b{background:var(--good);box-shadow:0 0 0 0 rgba(143,207,138,.6);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(143,207,138,0)}100%{box-shadow:0 0 0 0 rgba(143,207,138,0)}}
-@media (prefers-reduced-motion:reduce){.live.on b{animation:none}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%;min-width:0}
-.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{all:unset;cursor:pointer;white-space:nowrap;flex:none;font:500 13px var(--sans);color:var(--dim);padding:6px 12px;border-radius:999px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn{all:unset;cursor:pointer;font:500 13px var(--sans);color:var(--dim);padding:7px 12px;border:1px solid var(--line);border-radius:999px}
-.btn:hover{color:var(--ink)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
-.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
-@media (max-width:900px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
-@media (max-width:520px){.grid{gap:10px}.card{padding:14px}}
-h2{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;justify-content:space-between;gap:8px}
-h2 small{font:400 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--faint)}
-.kpi .n{font:500 clamp(30px,5vw,40px)/1.05 var(--mono);letter-spacing:-.02em}
-.kpi .d{color:var(--dim);font-size:13px;margin-top:6px}
-.kpi.asu .n{color:var(--faint)}
-.kpi.asu.hit{border-color:var(--accent);background:linear-gradient(180deg,rgba(233,180,76,.12),var(--panel) 70%)}
-.kpi.asu.hit .n{color:var(--accent)}
-.up{color:var(--good)}.down{color:var(--hot)}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.axis{font:400 10.5px var(--mono);fill:var(--faint)}
-.val{font:500 10.5px var(--mono);fill:var(--dim)}
-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
-td{padding:7px 0;border-top:1px solid var(--line);vertical-align:middle}
-tr:first-child td{border-top:0}
-td.num{text-align:right;font:500 13px var(--mono);white-space:nowrap;padding-left:10px;width:52px}
-td.spark{width:108px;padding-left:12px}
-@media (max-width:520px){td.spark{display:none}}
-.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pth{display:block;font:400 11px var(--mono);color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb{position:relative;padding:6px 0}
-.hb .t{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;position:relative;z-index:1}
-.hb .t span:last-child{font:500 12.5px var(--mono);color:var(--dim)}
-.hb .f{height:4px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
-.hb .f i{display:block;height:100%;background:var(--accent2);border-radius:2px}
-.tag{font:500 10.5px var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
-.new{color:var(--accent);border-color:rgba(233,180,76,.4)}
-.empty{color:var(--faint);font-size:13.5px;padding:4px 0}
-.note{color:var(--dim);font-size:13px;margin-top:10px}
-.err{border-color:#5a2c2c;background:#1a1112;color:#f1b3a8}
-/* sign-in */
-.gate{max-width:420px;margin:12vh auto 0;padding:0 16px}
-.gate h1{margin-bottom:10px}
-.gate p{color:var(--dim)}
-.gate form{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.gate input{flex:1 1 220px;min-width:0;font:15px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
-.gate button{all:unset;cursor:pointer;font:600 14px var(--sans);background:var(--ink);color:var(--bg);border-radius:10px;padding:11px 16px}
-.gate button[disabled]{opacity:.5;cursor:default}
-.msg{margin-top:14px;font-size:14px;color:var(--dim);min-height:1.5em}
-[hidden]{display:none!important}
-.sk{color:transparent!important;background:linear-gradient(90deg,var(--panel2),#20232a,var(--panel2));background-size:200% 100%;animation:sk 1.4s infinite;border-radius:6px}
-@keyframes sk{to{background-position:-200% 0}}
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
 </head>
 <body>
 
 <section class="gate" id="gate" hidden>
-  <h1>Site <i>stats</i></h1>
-  <p>Private. Enter your email and I'll send a sign-in link.</p>
-  <form id="signin">
-    <input id="email" aria-label="Email" type="email" autocomplete="email" required placeholder="you@example.com">
-    <button type="submit" id="send">Send link</button>
-  </form>
-  <div class="msg" id="gmsg" role="status" aria-live="polite"></div>
+  <div class="col">
+    <span class="lbl">Private · ramidaud.com</span>
+    <h1>Who's <em>coming</em></h1>
+    <p>Enter your email and a sign-in link will arrive. It opens this page.</p>
+    <form id="signin">
+      <input id="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email">
+      <button class="go" type="submit" id="send">Send link</button>
+    </form>
+    <div class="msg" id="gmsg" role="status" aria-live="polite"></div>
+  </div>
 </section>
 
-<main class="wrap" id="app" hidden>
-  <header>
-    <div>
-      <h1>Who's <i>coming</i></h1>
-      <div class="sub"><span class="live" id="live"><b></b><span id="ago">Loading</span></span></div>
-    </div>
-    <div class="bar">
-      <div class="seg" role="group" aria-label="Range" id="range">
-        <button type="button" data-days="1">Today</button>
-        <button type="button" data-days="2">2 days</button>
-        <button type="button" data-days="7" aria-pressed="true">7 days</button>
-        <button type="button" data-days="30">30 days</button>
-        <button type="button" data-days="since">Since Nov 24</button>
+<div id="app" hidden>
+  <header class="bar">
+    <div class="col">
+      <a class="me" href="../">Rami Daud<span>Stats · private</span></a>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Range" id="range">
+          <button type="button" data-days="1">Today</button>
+          <button type="button" data-days="2">2 days</button>
+          <button type="button" data-days="7" aria-pressed="true">7 days</button>
+          <button type="button" data-days="30">30 days</button>
+          <button type="button" data-days="since">All<span class="lg"> since Nov 24</span></button>
+        </div>
+        <button class="ibtn" type="button" id="refresh" aria-label="Refresh now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+        <button class="ibtn" type="button" id="out">Sign out</button>
       </div>
-      <button class="btn" type="button" id="refresh">Refresh</button>
-      <button class="btn" type="button" id="out">Sign out</button>
     </div>
   </header>
 
-  <div class="card err" id="err" hidden style="margin-bottom:14px"></div>
+  <main id="main" class="wait">
+    <!-- 1. Hero: the big number and the skyline -->
+    <section class="sec t5 hero" id="s-hero" aria-labelledby="h-hero">
+      <div class="col">
+        <span class="lbl live rv" id="live"><i></i><span id="ago">Loading</span></span>
+        <h1 id="h-hero" class="rv" style="--i:1">Who's <em>coming</em></h1>
+        <div id="asu" class="asu rv" style="--i:2" hidden><i></i><span></span></div>
+        <div class="kpis">
+          <div class="kpi big rv" style="--i:2"><span class="lbl">Visits</span><span class="v" id="kTotal">0</span><span class="d" id="kTotalD">&nbsp;</span></div>
+          <div class="kpi rv" style="--i:3"><span class="lbl">Today so far</span><span class="v" id="kToday">0</span><span class="d" id="kTodayD">&nbsp;</span></div>
+          <div class="kpi rv" style="--i:4"><span class="lbl">Daily average</span><span class="v" id="kAvg">0</span><span class="d" id="kAvgD">&nbsp;</span></div>
+          <div class="kpi act rv" style="--i:5" id="kActCard"><span class="lbl">Reached out</span><span class="v" id="kAct">0</span><span class="d" id="kActD">&nbsp;</span></div>
+        </div>
+        <div class="sky" id="sky">
+          <div class="lbl"><span>Visits by day</span><span id="skyNote"></span></div>
+          <div id="skyChart"></div>
+          <div class="tip" id="skyTip"></div>
+        </div>
+        <div class="err" id="err" hidden></div>
+      </div>
+    </section>
 
-  <div class="grid">
-    <div class="card kpi c3"><h2>Visits</h2><div class="n" id="kTotal">&nbsp;</div><div class="d" id="kTotalD">&nbsp;</div></div>
-    <div class="card kpi c3"><h2>Today so far</h2><div class="n" id="kToday">&nbsp;</div><div class="d" id="kTodayD">&nbsp;</div></div>
-    <div class="card kpi c3"><h2>Daily average</h2><div class="n" id="kAvg">&nbsp;</div><div class="d" id="kAvgD">&nbsp;</div></div>
-    <div class="card kpi asu c3" id="kAsuCard"><h2>ASU links</h2><div class="n" id="kAsu">&nbsp;</div><div class="d" id="kAsuD">&nbsp;</div></div>
+    <!-- 2. What they read -->
+    <section class="sec t1" id="s-read" aria-labelledby="h-read">
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">01 · Pages</span><h2 id="h-read">What they <em>read</em></h2></div><p id="readNote"></p></div>
+        <ol class="race" id="race"></ol>
+        <button class="more" type="button" id="moreBtn" hidden>Show all pages</button>
+      </div>
+    </section>
 
-    <div class="card c8"><h2>Visits by day <small id="dayNote"></small></h2><div id="dayChart"></div></div>
-    <div class="card c4"><h2>Today by hour <small>ET</small></h2><div id="hourChart"></div></div>
+    <!-- 3. When they come -->
+    <section class="sec t3" id="s-when" aria-labelledby="h-when">
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">02 · Hours, Eastern time</span><h2 id="h-when">When they <em>come</em></h2></div>
+          <div class="toggle" role="group" aria-label="Clock shows" id="clockMode"><button type="button" data-m="range" aria-pressed="true">This range</button><button type="button" data-m="today">Today</button></div></div>
+        <div class="clock">
+          <div id="clockChart"></div>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="card c7"><h2>What they read <small id="pageNote"></small></h2><table id="pages"></table></div>
-    <div class="card c5">
-      <h2>What they did</h2><div id="events"></div>
-      <h2 style="margin-top:20px">Where they came from</h2><div id="refs"></div>
-    </div>
+    <!-- 4. Where they come from -->
+    <section class="sec t4" id="s-from" aria-labelledby="h-from">
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">03 · Sources</span><h2 id="h-from">Where they <em>come from</em></h2></div><p>Shared links are your own share pages opened from LinkedIn, Instagram or a message.</p></div>
+        <div class="stack" id="stack" role="img"></div>
+        <div class="legend" id="legend"></div>
+        <div class="cols">
+          <div class="bars"><span class="lbl">Top sources</span><div id="refs"></div></div>
+          <div class="bars"><span class="lbl">Countries</span><div id="locs"></div></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="card c4"><h2>Countries</h2><div id="locs"></div></div>
-    <div class="card c4"><h2>Screens</h2><div id="sizes"></div><h2 style="margin-top:18px">Systems</h2><div id="systems"></div></div>
-    <div class="card c4"><h2>Browsers</h2><div id="browsers"></div><h2 style="margin-top:18px">Broken links people tried</h2><div id="missing"></div></div>
-  </div>
-  <p class="note">Your own browsers are left out (ramidaud.com/?me=1). Days follow Eastern time. Numbers come straight from GoatCounter each time this page refreshes.</p>
-</main>
+    <!-- 5. Who they are -->
+    <section class="sec t2" id="s-who" aria-labelledby="h-who">
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">04 · Screens</span><h2 id="h-who">What they <em>hold</em></h2></div><p>Each dot is one in a hundred visits. Computers during work hours often mean colleagues or recruiters.</p></div>
+        <div class="units">
+          <div><div class="dots" id="dots" role="img"></div></div>
+          <div><div class="key" id="key"></div>
+            <div class="cols" style="margin-top:40px"><div class="bars"><span class="lbl">Systems</span><div id="systems"></div></div><div class="bars"><span class="lbl">Browsers</span><div id="browsers"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. What they did -->
+    <section class="sec t5" id="s-did" aria-labelledby="h-did">
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">05 · Actions</span><h2 id="h-did">What they <em>did</em></h2></div><p>Red marks a visitor's decision to reach you: an email, the form, your résumé, an ASU link.</p></div>
+        <div class="acts" id="acts"></div>
+        <div class="cols">
+          <div class="bars"><span class="lbl">Other clicks</span><div id="events"></div></div>
+          <div class="bars"><span class="lbl">Broken links people tried</span><div id="missing"></div></div>
+        </div>
+        <p class="foot">Your own browsers are left out (ramidaud.com/?me=1). Days follow Eastern time. Numbers come straight from GoatCounter and refresh every minute while this page is open.</p>
+      </div>
+    </section>
+  </main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-(function () {
-  "use strict";
-  var SB_URL = "https://pgxmvhabcgxvdnjtiect.supabase.co";
-  var SB_KEY = "sb_publishable_zkBwMyrwywrriq0lJWTXTg_pIos5d5s";
-  var FN = SB_URL + "/functions/v1/site-stats";
-  var SINCE = "2026-11-24";
-  var REFRESH_MS = 60000;
-
-  var NAMES = {"/": "Home page", "/sheet/practice": "AI in practice", "/sheet/top": "Back to the top", "/sheet/work-photography": "Work: Photography", "/sheet/projects": "Projects (old home)", "/sheet/story-snowflake": "Part 7: A Universe in a Snowflake", "/sheet/story-eclipse": "Eclipse Across America", "/sheet/story-cosmos": "Framing the Cosmos series", "/sheet/about": "About", "/framing-the-cosmos/ftc-005-you-probably-wont-get-it": "Part 5: You Probably Won’t Get It", "/sheet/work": "Work", "/sheet/work-motion": "Work: Motion & XR", "/sheet/work-projects": "Work: Projects", "/framing-the-cosmos/ftc-006-super-or-not-go-look": "Part 6: Super or Not, Go Look", "/sheet/photography": "Photography (old home)", "/sheet/story-proof": "Case file: Proof", "/sheet/camera": "Camera hub (old home)", "/midlife-survivors": "Midlife Survivors page", "/sheet/writing": "Writing (old home)", "/sheet/story-record": "The full record", "/sheet/glance": "About: At a glance", "/sheet/story-splat": "Gaussian splatting", "/sheet/work-writing": "Work: Writing", "/sheet/more": "More AI work", "/sheet/contact": "Contact", "/work/proof": "Proof (old page)", "/sheet/threads": "Threads (old home)", "/sheet/cosmos": "Cosmos (old home)", "/sheet/story-paper": "Senior paper", "/sheet/story-prologue": "Framing the Cosmos: Prologue", "/sheet/approach": "How I lead change", "/sheet/story-ace": "Case file: ACE", "/work/proof/demo": "Try Proof demo", "/sheet/proof": "Proof section", "/sheet/people": "About: People", "/sheet/story-ftc-006": "Part 6 (in site)", "/sheet/story-quote-kit": "Quote-checking kit", "/sheet/story-ftc-005": "Part 5 (in site)", "/guides/prompt-to-publish": "Prompt to Publish (old page)", "/sheet/record": "Record (old home)", "/sheet/work-motion-5-ways": "Moon explainer", "/sheet/ab-nasa": "About: NASA", "/guides": "Guides (old page)", "/sheet/story-contact": "Contact (story)", "/work/lightroom-archive": "Lightroom archive (old page)", "/framing-the-cosmos/ftc-002-the-accidental-masterpiece": "Part 2 (old page)"};
-  var EVENTS = {"flight-plan-finished": "Finished the flight plan", "email-click": "Clicked your email", "contact-sent": "Sent the contact form", "download-Rami-Daud-Resume.pdf": "Downloaded your résumé", "quiz-picked-real": "Quote test: picked the real quote", "quiz-picked-fake": "Quote test: picked the fake quote"};
-  var OUT = {"midlifesurvivors.com": "midlifesurvivors.com", "supercluster.com": "Supercluster", "theskepticsguide.org": "The Skeptics' Guide", "chrisgunn.com": "Chris Gunn", "andrewdolphphotography.com": "Andrew Dolph Photography", "esa.int": "ESA", "ramidaud.substack.com": "Substack"};
-
-  function $(s) { return document.querySelector(s); }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
-  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function md(s) { var p = s.split("-"); return MON[+p[1] - 1] + " " + (+p[2]); }
-  function etToday() { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
-  function daysSince(d) { return Math.round((Date.parse(etToday()) - Date.parse(d)) / 86400000) + 1; }
-
-  function pageName(p) {
-    if (NAMES[p]) return NAMES[p];
-    var m = /^\/sheet\/(?:story-)?(.+)$/.exec(p);
-    if (m) return m[1].replace(/-/g, " ").replace(/^./, function (c) { return c.toUpperCase(); });
-    return p;
-  }
-  function eventName(e) {
-    e = e.replace(/^\//, "");
-    if (EVENTS[e]) return EVENTS[e];
-    var m;
-    if ((m = /^out-(.+)$/.exec(e))) return "Clicked out to " + (OUT[m[1]] || m[1]);
-    if ((m = /^download-(.+)$/.exec(e))) return "Downloaded " + m[1];
-    if ((m = /^quiz-picked-(.+)$/.exec(e))) return "Quote test: picked " + m[1];
-    return e;
-  }
-  function refKind(name) {
-    var n = name.toLowerCase();
-    if (!name || n === "(unknown)" || n === "(no data)") return ["Direct, apps or bookmarks", "direct"];
-    if (/ramidaud\.(com|github\.io)/.test(n)) {
-      var path = n.replace(/^.*?ramidaud\.(com|github\.io)/, "") || "/";
-      var m = /framing-the-cosmos\/ftc-0*(\d+)/.exec(path);
-      if (m) return ["Shared link: Framing the Cosmos part " + m[1], "share"];
-      if (/^\/work\/([^/#?]+)/.test(path)) return ["Shared link: work/" + /^\/work\/([^/#?]+)/.exec(path)[1], "share"];
-      if (/ai-in-practice/.test(path)) return ["Shared link: AI in practice", "share"];
-      if (/midlife-survivors/.test(path)) return ["Midlife Survivors page", "own"];
-      return ["Your site: " + path, "own"];
-    }
-    if (/google\./.test(n)) return ["Google", "search"];
-    if (/bing\./.test(n)) return ["Bing", "search"];
-    if (/duckduckgo/.test(n)) return ["DuckDuckGo", "search"];
-    if (/facebook\.com/.test(n)) return ["Facebook", "social"];
-    if (/instagram\.com|^ig$/.test(n)) return ["Instagram", "social"];
-    if (/linkedin\.com|lnkd\.in/.test(n)) return ["LinkedIn", "social"];
-    if (/threads\.(net|com)/.test(n)) return ["Threads", "social"];
-    if (/bsky\./.test(n)) return ["Bluesky", "social"];
-    if (/^(x\.com|t\.co|twitter\.com)/.test(n)) return ["X", "social"];
-    return [name, "other"];
-  }
-
-  /* ---------- auth ---------- */
-  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  var session = null, days = 7, timer = null, lastAt = 0, data = null;
-
-  function showGate(msg) { $("#app").hidden = true; $("#gate").hidden = false; if (msg) $("#gmsg").textContent = msg; }
-  function showApp() { $("#gate").hidden = true; $("#app").hidden = false; }
-
-  $("#signin").addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var email = $("#email").value.trim();
-    $("#send").disabled = true; $("#gmsg").textContent = "Sending…";
-    var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
-    $("#send").disabled = false;
-    $("#gmsg").textContent = r.error ? "That didn't work: " + r.error.message : "Check your email for the sign-in link. It opens this page.";
-  });
-  $("#out").addEventListener("click", async function () { await sb.auth.signOut(); stop(); showGate("Signed out."); });
-
-  sb.auth.onAuthStateChange(function (_e, s) {
-    session = s;
-    if (s) { showApp(); if (location.hash.indexOf("access_token") > -1) history.replaceState(null, "", location.pathname); load(); start(); }
-    else { stop(); showGate(); }
-  });
-
-  /* ---------- data ---------- */
-  async function load() {
-    if (!session) return;
-    $("#live").classList.remove("on"); $("#ago").textContent = "Updating";
-    var d = days === "since" ? daysSince(SINCE) : days;
-    try {
-      var r = await fetch(FN + "?days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
-      var j = await r.json().catch(function () { return { error: "Bad answer (" + r.status + ")" }; });
-      if (!r.ok) throw new Error(j.error || ("Error " + r.status));
-      data = j; lastAt = Date.now(); $("#err").hidden = true;
-      render(j); $("#live").classList.add("on"); tick();
-    } catch (e) {
-      $("#err").hidden = false; $("#err").textContent = "Couldn't load the numbers: " + e.message;
-      $("#ago").textContent = "Not updated";
-    }
-  }
-  function tick() {
-    if (!lastAt) return;
-    var s = Math.round((Date.now() - lastAt) / 1000);
-    $("#ago").textContent = "Live · updated " + (s < 10 ? "just now" : s < 60 ? s + " sec ago" : Math.round(s / 60) + " min ago");
-  }
-  function start() { stop(); timer = setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS); }
-  function stop() { if (timer) clearInterval(timer); timer = null; }
-  setInterval(tick, 5000);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && session && Date.now() - lastAt > 30000) load(); });
-
-  $("#range").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
-    days = b.dataset.days === "since" ? "since" : +b.dataset.days; load();
-  });
-  $("#refresh").addEventListener("click", load);
-  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (data) render(data); }, 150); });
-
-  /* ---------- drawing ---------- */
-  function bars(vals, labels, opt) {
-    opt = opt || {};
-    var W = Math.max(240, opt.w || 640), H = opt.h || 200, pad = { t: 18, r: 4, b: 22, l: 4 };
-    var n = vals.length, max = Math.max(1, Math.max.apply(null, vals));
-    var bw = (W - pad.l - pad.r) / n, gap = Math.min(6, bw * 0.22);
-    var out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(opt.label || "") + '">';
-    var every = Math.ceil(n / Math.max(3, Math.min(opt.maxLabels || 10, Math.floor(W / 46))));
-    vals.forEach(function (v, i) {
-      var h = (H - pad.t - pad.b) * v / max, x = pad.l + i * bw + gap / 2, y = H - pad.b - h;
-      var hl = opt.hl && opt.hl(i);
-      out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw - gap).toFixed(1) + '" height="' + Math.max(v ? 2 : 0, h).toFixed(1) + '" rx="2" fill="' + (hl ? "var(--accent)" : "var(--accent2)") + '" opacity="' + (hl ? 1 : .8) + '"><title>' + esc(labels[i] + ": " + v) + "</title></rect>";
-      if (v && (n <= 16 || v === max)) out += '<text class="val" x="' + (x + (bw - gap) / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle">' + v + "</text>";
-      if (i % every === 0 || i === n - 1) out += '<text class="axis" x="' + (x + (bw - gap) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(opt.short ? opt.short(i) : labels[i]) + "</text>";
-    });
-    out += '<line x1="0" x2="' + W + '" y1="' + (H - pad.b + .5) + '" y2="' + (H - pad.b + .5) + '" stroke="var(--line)"/>';
-    return out + "</svg>";
-  }
-  function spark(vals) {
-    var W = 96, H = 24, max = Math.max(1, Math.max.apply(null, vals)), n = vals.length;
-    if (n < 2) return "";
-    var pts = vals.map(function (v, i) { return (i * (W - 2) / (n - 1) + 1).toFixed(1) + "," + (H - 2 - (H - 4) * v / max).toFixed(1); });
-    return '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true"><polyline points="' + pts.join(" ") + '" fill="none" stroke="var(--accent2)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + pts[n - 1].split(",")[0] + '" cy="' + pts[n - 1].split(",")[1] + '" r="2" fill="var(--accent)"/></svg>';
-  }
-  function hbars(rows, opt) {
-    opt = opt || {};
-    if (!rows.length) return '<div class="empty">' + (opt.empty || "Nothing yet") + "</div>";
-    var max = Math.max.apply(null, rows.map(function (r) { return r.count; })) || 1;
-    return rows.slice(0, opt.limit || 8).map(function (r) {
-      return '<div class="hb"><div class="t"><span>' + esc(r.name) + (r.tag ? '<span class="tag ' + (r.tagCls || "") + '">' + esc(r.tag) + "</span>" : "") + "</span><span>" + fmt(r.count) + '</span></div><div class="f"><i style="width:' + (100 * r.count / max).toFixed(1) + '%"></i></div></div>';
-    }).join("");
-  }
-
-  function render(j) {
-    var today = j.range.end, daily = j.daily || [];
-    var vals = daily.map(function (d) { return d.n; });
-    var todayRow = daily.filter(function (d) { return d.day === today; })[0] || { n: 0, hourly: [] };
-    var full = daily.filter(function (d) { return d.day !== today; });
-    var avg = full.length ? full.reduce(function (a, d) { return a + d.n; }, 0) / full.length : todayRow.n;
-
-    $("#kTotal").textContent = fmt(j.total);
-    $("#kTotalD").textContent = j.range.days === 1 ? "today" : md(j.range.start) + " to " + md(today) + (j.totalEvents ? " · " + fmt(j.totalEvents) + " clicks" : "");
-    $("#kToday").textContent = fmt(todayRow.n);
-    var hourNow = +new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()) % 24;
-    var lastHour = (todayRow.hourly || [])[hourNow] || 0;
-    $("#kTodayD").textContent = lastHour ? lastHour + " this hour" : "quiet this hour";
-    $("#kAvg").textContent = full.length ? avg.toFixed(avg < 10 ? 1 : 0) : "–";
-    $("#kAvgD").innerHTML = full.length ? "a day over " + full.length + " full day" + (full.length > 1 ? "s" : "") : "pick a longer range";
-
-    var asu = (j.campaigns || []).filter(function (c) { return /^asu/i.test(c.name); });
-    var asuN = asu.reduce(function (a, c) { return a + c.count; }, 0);
-    $("#kAsu").textContent = fmt(asuN);
-    $("#kAsuCard").classList.toggle("hit", asuN > 0);
-    $("#kAsuD").textContent = asuN ? asu.map(function (c) { return c.name + " " + c.count; }).join(" · ") : "none in this range";
-
-    $("#dayNote").textContent = daily.length > 1 ? "today in gold" : "";
-    $("#dayChart").innerHTML = daily.length ? bars(vals, daily.map(function (d) { return md(d.day); }), {
-      w: $("#dayChart").clientWidth, h: $("#dayChart").clientWidth < 420 ? 170 : 210, label: "Visits by day", hl: function (i) { return daily[i].day === today; }, maxLabels: 8,
-      short: function (i) { var p = daily[i].day.split("-"); return daily.length > 10 ? (+p[2] === 1 || i === 0 ? MON[+p[1] - 1] + " " : "") + (+p[2]) : md(daily[i].day); }
-    }) : '<div class="empty">No data</div>';
-
-    var hrs = (todayRow.hourly && todayRow.hourly.length === 24) ? todayRow.hourly : new Array(24).fill(0);
-    $("#hourChart").innerHTML = bars(hrs, hrs.map(function (_, h) { return (h % 12 || 12) + (h < 12 ? " AM" : " PM"); }), {
-      w: $("#hourChart").clientWidth, h: 170, label: "Visits today by hour", hl: function (i) { return i === hourNow; }, maxLabels: 6,
-      short: function (h) { return h === 0 ? "12a" : h === 12 ? "12p" : h % 12 + (h < 12 ? "a" : "p"); }
-    });
-
-    // pages
-    var pages = (j.pages || []).slice().sort(function (a, b) { return b.count - a.count; });
-    $("#pageNote").textContent = pages.length + (j.morePages ? "+" : "") + " pages";
-    $("#pages").innerHTML = pages.length ? pages.slice(0, 18).map(function (p) {
-      var series = (p.daily || []).map(function (d) { return d.n; });
-      var isNew = series.length > 2 && series.slice(0, -1).every(function (v) { return v === 0; }) && series[series.length - 1] > 0;
-      return "<tr><td><span class=\"nm\">" + esc(pageName(p.path)) + (isNew ? '<span class="tag new">new today</span>' : "") + '</span><span class="pth">' + esc(p.path) + '</span></td><td class="spark">' + spark(series) + '</td><td class="num">' + fmt(p.count) + "</td></tr>";
-    }).join("") : '<tr><td class="empty">No page views in this range</td></tr>';
-
-    // events
-    var ev = (j.events || []).map(function (e) {
-      var nm = eventName(e.path), key = /email-click|contact-sent|download-/.test(e.path);
-      return { name: nm, count: e.count, tag: key ? "worth a look" : "", tagCls: key ? "new" : "" };
-    }).sort(function (a, b) { return (b.tag ? 1 : 0) - (a.tag ? 1 : 0) || b.count - a.count; });
-    $("#events").innerHTML = hbars(ev, { limit: 10, empty: "No clicks, downloads or form sends" });
-
-    // referrers, grouped
-    var g = {};
-    (j.referrers || []).forEach(function (r) { var k = refKind(r.name); g[k[0]] = g[k[0]] || { name: k[0], count: 0, kind: k[1] }; g[k[0]].count += r.count; });
-    var refs = Object.keys(g).map(function (k) { var r = g[k]; return { name: r.name, count: r.count, tag: { share: "shared", social: "social", search: "search" }[r.kind] || "" }; }).sort(function (a, b) { return b.count - a.count; });
-    $("#refs").innerHTML = hbars(refs, { limit: 9 });
-
-    $("#locs").innerHTML = hbars(j.locations || [], { limit: 10 });
-    var SZ = { "Phones": "Phones", "Tablets and large phones": "Tablets", "Computer monitors": "Computers", "Computer monitors larger than HD": "Large monitors" };
-    $("#sizes").innerHTML = hbars((j.sizes || []).filter(function (s) { return s.count; }).map(function (s) { return { name: SZ[s.name] || s.name, count: s.count }; }), { limit: 5 });
-    $("#systems").innerHTML = hbars(j.systems || [], { limit: 5 });
-    $("#browsers").innerHTML = hbars(j.browsers || [], { limit: 5 });
-    $("#missing").innerHTML = hbars((j.missing || []).map(function (m) { return { name: m.path, count: m.count }; }), { limit: 6, empty: "None in this range" });
-  }
-})();
-</script>
+<script src="stats.js"></script>
 </body>
 </html>
