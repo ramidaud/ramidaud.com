@@ -847,23 +847,6 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .rig-split .rig-c{margin: 0; padding: 20px 11px 24px;}
 }
 /* two filters + HDR compare */
-#story[data-e="eclipse"] .ecl-lab{background: #000; color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb); border-top: 1px solid #24272c;}
-#story[data-e="eclipse"] .lab-lede{max-width: 52ch; margin: 0 0 clamp(24px, 3vw, 40px); font: 400 18px/1.5 var(--body); color: #c9c5bb;}
-#story[data-e="eclipse"] .lab-grid{display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px;}
-#story[data-e="eclipse"] .lab-t{all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 18px 18px 20px; border: 1px solid #4a3d20; border-radius: 6px; background: #0d0c09; transition: border-color .2s, background .2s;}
-#story[data-e="eclipse"] .lab-t:hover{border-color: #8a6f33;}
-#story[data-e="eclipse"] .lab-t:focus-visible{outline: 2px solid #e0b85a; outline-offset: 3px;}
-#story[data-e="eclipse"] .lab-t[aria-expanded="true"]{border-color: #e0b85a; background: #1a170f;}
-#story[data-e="eclipse"] .lab-t .k{font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #e0b85a;}
-#story[data-e="eclipse"] .lab-t b{margin-top: auto; font: 600 20px/1.2 var(--body); color: #fff;}
-#story[data-e="eclipse"] .lab-t .d{font: 400 14px/1.45 var(--body); color: #a3a7ae;}
-#story[data-e="eclipse"] .lab-t[data-j] .k::after{content: " ↑";}
-#story[data-e="eclipse"] .lab-p{--ecl-st: clamp(48px, 6vw, 88px); margin: clamp(20px, 3vw, 36px) calc(-1 * var(--P)) 0;}
-#story[data-e="eclipse"] .lab-p .ecl-mega{padding-top: var(--ecl-st);}
-#story[data-e="eclipse"] .lab-back{margin: 0; padding: 0 var(--P) clamp(40px, 5vw, 72px); background: #000;}
-#story[data-e="eclipse"] .lab-x{all: unset; cursor: pointer; padding: 10px 16px; border: 1px solid #3a3d44; border-radius: 999px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #c9c5bb;}
-#story[data-e="eclipse"] .lab-x:hover{color: #fff; border-color: #8f939b;}
-#story[data-e="eclipse"] .lab-x:focus-visible{outline: 2px solid #f2f1ec; outline-offset: 3px;}
 #story[data-e="eclipse"] .ecl-rig.tabs .rig-c:not(.act){display: none;}
 #story[data-e="eclipse"] .rig-tabs{display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;}
 #story[data-e="eclipse"] .rig-tb{all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid #2c2c30; border-radius: 999px; font: 500 13px/1 var(--body); color: #a3a7ae;}
@@ -872,7 +855,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .rig-tb[aria-selected="true"]{color: #fff; border-color: #e0b85a;}
 #story[data-e="eclipse"] .rig-tb[aria-selected="true"] span{background: #e0b85a; border-color: #e0b85a; color: #000;}
 #story[data-e="eclipse"] .rig-tb:focus-visible{outline: 2px solid #e0b85a; outline-offset: 2px;}
-@media (max-width: 900px){#story[data-e="eclipse"] .lab-t{min-height: 0;} #story[data-e="eclipse"] .lab-t b{margin-top: 10px;} #story[data-e="eclipse"] .ecl-rig.tabs .rig-mapcol{position: static; box-shadow: none; margin: 0; padding-inline: 0; background: transparent;} #story[data-e="eclipse"] .rig-split > *{min-width: 0;} #story[data-e="eclipse"] .rig-tabs{flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;} #story[data-e="eclipse"] .rig-tb{flex: none;}}
+@media (max-width: 900px){#story[data-e="eclipse"] .ecl-rig.tabs .rig-mapcol{position: static; box-shadow: none; margin: 0; padding-inline: 0; background: transparent;} #story[data-e="eclipse"] .rig-split > *{min-width: 0;} #story[data-e="eclipse"] .rig-tabs{flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;} #story[data-e="eclipse"] .rig-tb{flex: none;}}
 #story[data-e="eclipse"] .ecl-ha{background: #000; color: #efebe2; padding: var(--ecl-st) var(--P) var(--ecl-sb);}
 #story[data-e="eclipse"] .ha-grid{display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: start;}
 #story[data-e="eclipse"] .ha-fig{margin: 0; min-width: 0;}
@@ -1094,7 +1077,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .cw figcaption{font-size: 14px;}
 }
 /* High-end pass: large type carries the data, full-bleed chapters hold still while cards rise over them */
-#story[data-e="eclipse"]{--P: max(var(--pad), calc((100vw - var(--col)) / 2)); --ecl-st: clamp(96px, 11vw, 168px); --ecl-sb: clamp(72px, 8vw, 120px);}
+#story[data-e="eclipse"]{--P: max(var(--pad), calc((100vw - var(--col)) / 2)); --ecl-st: clamp(72px, 8vw, 120px); --ecl-sb: clamp(56px, 6vw, 96px);}
 #story[data-e="eclipse"] .ecl-mega{background: #000; padding: clamp(110px, 15vw, 240px) var(--P) clamp(40px, 5vw, 80px);}
 #story[data-e="eclipse"] .big-k{margin: 0 0 clamp(18px, 2vw, 28px); padding-top: 18px; border-top: 1px solid #2c2c30; font: 500 11.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold);}
 #story[data-e="eclipse"] .big-h{margin: 0; font-weight: 400;}
@@ -1118,7 +1101,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="eclipse"] .fb.contain .fb-media > img, #story[data-e="eclipse"] .fb.contain .fb-media > video{object-fit: contain; padding: 0 0 24px; box-sizing: border-box; transform-origin: 50% 50%;}
 #story[data-e="eclipse"] section[aria-labelledby="ch-jc"] .fb-media > video{object-position: 50% 0;}
 #story[data-e="eclipse"] .fb-media::after{content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .5), transparent 40%); pointer-events: none;}
-#story[data-e="eclipse"] .fb-cards{position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; padding: 88vh var(--P) 36vh; padding: 88svh var(--P) 36svh; display: flex; flex-direction: column; align-items: flex-start; gap: 42vh; gap: 42svh;}
+#story[data-e="eclipse"] .fb-cards{position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; padding: 80vh var(--P) 26vh; padding: 80svh var(--P) 26svh; display: flex; flex-direction: column; align-items: flex-start; gap: 28vh; gap: 28svh;}
 #story[data-e="eclipse"] .fb-card{width: min(100%, 470px); box-sizing: border-box; margin: 0; padding: clamp(22px, 2.4vw, 34px); background: rgba(12, 12, 14, .74); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .1); border-radius: 20px; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); color: #e6e0cf;}
 #story[data-e="eclipse"] .fb-card.r{align-self: flex-end;}
 #story[data-e="eclipse"] .fb-card .t{margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold);}
@@ -2788,12 +2771,10 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .ecl-sky{position: fixed; inset: 0; z-index: 0; pointer-events: none; --s1: #1d4c79; --s2: #76a0c8;}
 #story[data-e="eclipse"] .ecl-sky .sk-bg{position: absolute; inset: 0; background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 100%);}
 #story[data-e="eclipse"] .ecl-sky .sk-st{position: absolute; inset: 0; opacity: var(--night, 0); background-image: radial-gradient(1.2px 1.2px at 18% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 81% 16%, #fff 50%, transparent 51%), radial-gradient(1.6px 1.6px at 27% 71%, #fff8e6 50%, transparent 51%), radial-gradient(1px 1px at 64% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 91% 58%, #dfe8ff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 9% 52%, #fff 50%, transparent 51%);}
-#story[data-e="eclipse"] .ecl-sky .sk-sun{position: absolute; left: 74%; top: 50%; width: min(34vh, 28vw); aspect-ratio: 1; transform: translate(-50%, -50%); mix-blend-mode: screen; opacity: 0; transition: opacity .8s ease; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%);}
-#story[data-e="eclipse"] .ecl-sky.sun .sk-sun{opacity: .95;}
 #story[data-e="eclipse"] .ecl-sky canvas{display: block; width: 100%; height: 100%;}
 #story[data-e="eclipse"]:has(.ecl-sky) .story > :not(.ecl-sky){position: relative; z-index: 1;}
-#story[data-e="eclipse"]:has(.ecl-sky) .ecl-kit, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-rig, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-yt, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-lab, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-ha, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-wx, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-mega, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-plan, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-rec2, #story[data-e="eclipse"]:has(.ecl-sky) .lab-back{background: rgba(3, 7, 16, .55);}
-#story[data-e="eclipse"]:has(.ecl-sky) .ecl-qa, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-next{background: rgba(0, 0, 0, .72);}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-kit, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-rig, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-yt, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-lab, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-ha, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-wx, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-mega, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-plan, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-rec2{background: transparent;}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-qa, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-next{background: transparent;}
 #story[data-e="eclipse"]:has(.ecl-sky) .cw-pin{background: transparent;}
 #story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun{mix-blend-mode: screen;}
 #story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun canvas{background: none;} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-sun{mix-blend-mode: normal;}
@@ -2818,9 +2799,9 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .ecl-next li span:last-child{color: #a3a7ae; font-size: 15px; line-height: 1.45;}
 #story[data-e="eclipse"] .ecl-next .tips{max-width: 70ch; margin-top: 28px; color: #d9d6ce; font-size: 17px; line-height: 1.6;}
 #story[data-e="eclipse"] .ecl-next .tips b{color: #fff;}
-@media (max-width: 900px){#story[data-e="eclipse"] .plan-grid, #story[data-e="eclipse"] .qa-l, #story[data-e="eclipse"] .ecl-next ol{grid-template-columns: 1fr;} #story[data-e="eclipse"] .plan-w{grid-column: auto; grid-row: auto;} #story[data-e="eclipse"] .ecl-sky .sk-sun{display: none;} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage, #story[data-e="eclipse"]:has(.ecl-sky) .rig-mapcol{background: rgba(3, 7, 16, .85);}}
+@media (max-width: 900px){#story[data-e="eclipse"] .plan-grid, #story[data-e="eclipse"] .qa-l, #story[data-e="eclipse"] .ecl-next ol{grid-template-columns: 1fr;} #story[data-e="eclipse"] .plan-w{grid-column: auto; grid-row: auto;} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage{background: #0a1424; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: var(--P); padding-right: var(--P);} #story[data-e="eclipse"]:has(.ecl-sky) .ecl-stage::after{background: linear-gradient(#0a1424, transparent);} #story[data-e="eclipse"]:has(.ecl-sky) .rig-mapcol{background: transparent;}}
 #story[data-e="eclipse"] .ecl-more{color: #efebe2; padding: clamp(56px, 7vw, 110px) var(--P);}
-#story[data-e="eclipse"]:has(.ecl-sky) .ecl-more{background: rgba(3, 7, 16, .6);}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-more{background: transparent;}
 #story[data-e="eclipse"] .mo-grid{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center;}
 #story[data-e="eclipse"] .mo-grid.rev > :first-child{order: 2;}
 #story[data-e="eclipse"] .mo-k{margin: 0 0 14px; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #e0b85a);}
@@ -2846,20 +2827,31 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .sn-card .sn-n{color: #e0b85a;}
 #story[data-e="eclipse"] .sn-card button{color: #c9c5bb;}
 @media (max-width: 900px){#story[data-e="eclipse"] .mo-grid{grid-template-columns: 1fr;} #story[data-e="eclipse"] .mo-grid.rev > :first-child{order: 0;}}
-#story[data-e="eclipse"] .lab-grid{grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));}
-#story[data-e="eclipse"] .lab-t{min-height: 0; padding: 10px 10px 14px; gap: 6px; transition: border-color .2s, background .2s, transform .2s;}
-#story[data-e="eclipse"] .lab-t:hover{transform: translateY(-3px); border-color: #e0b85a;}
-#story[data-e="eclipse"] .lab-i{display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; margin-bottom: 6px; background: #000;}
-#story[data-e="eclipse"] .lab-t b{margin-top: 2px;}
-#story[data-e="eclipse"] .lab-o{margin-top: 8px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #e0b85a;}
-#story[data-e="eclipse"] .lab-o::before{content: "Open ↓";}
-#story[data-e="eclipse"] .lab-t[aria-expanded="true"] .lab-o::before{content: "Close ↑";}
-#story[data-e="eclipse"] .ecl-lab.open .lab-grid{position: sticky; top: var(--lab-top, 110px); z-index: 6; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--P)); padding: 10px var(--P); background: rgba(5, 8, 16, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #2c2c30;}
-#story[data-e="eclipse"] .ecl-lab.open .lab-t{flex: none; flex-direction: row; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; transform: none;}
-#story[data-e="eclipse"] .ecl-lab.open .lab-i{width: 30px; height: 30px; aspect-ratio: 1; margin: 0; border-radius: 50%;}
-#story[data-e="eclipse"] .ecl-lab.open .lab-t .k, #story[data-e="eclipse"] .ecl-lab.open .lab-t .d, #story[data-e="eclipse"] .ecl-lab.open .lab-o{display: none;}
-#story[data-e="eclipse"] .ecl-lab.open .lab-t b{margin: 0; font-size: 14px; white-space: nowrap;}
-@media (max-width: 600px){#story[data-e="eclipse"] .ecl-lab:not(.open) .lab-grid{grid-template-columns: 1fr 1fr; gap: 8px;} #story[data-e="eclipse"] .ecl-lab:not(.open) .lab-t .d{display: none;} #story[data-e="eclipse"] .lab-t b{font-size: 15px;}}
+#story[data-e="eclipse"] .ecl-sky .sk-v{position: absolute; inset: 0; background: rgba(3, 7, 16, .64); transition: opacity .7s ease;}
+#story[data-e="eclipse"] .ecl-sky.clear .sk-v{opacity: 0;}
+#story[data-e="eclipse"] .ecl-lab{color: #efebe2; padding: clamp(40px, 5vw, 72px) 0 var(--ecl-sb);}
+#story[data-e="eclipse"] .lab-head{padding: 0 var(--P);}
+#story[data-e="eclipse"] .lab-head .kit-h{margin-bottom: 18px;}
+#story[data-e="eclipse"] .lab-lede{max-width: 56ch; margin: 0 0 clamp(22px, 2.6vw, 34px); font: 400 18px/1.5 var(--body); color: #c9c5bb;}
+#story[data-e="eclipse"] .lab-bar{position: sticky; top: var(--lab-top, 110px); z-index: 6; padding: 0 var(--P); transition: background-color .25s;}
+#story[data-e="eclipse"] .lab-bar.stuck{background: rgba(6, 10, 20, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);}
+#story[data-e="eclipse"] .lab-tabs{display: flex; gap: 0 clamp(18px, 2.4vw, 32px); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #2f3440;}
+#story[data-e="eclipse"] .lab-tabs::-webkit-scrollbar{display: none;}
+#story[data-e="eclipse"] .lab-t{all: unset; flex: none; cursor: pointer; min-height: 52px; display: inline-flex; align-items: center; font: 500 17px/1 var(--body); letter-spacing: -.01em; color: #9aa0a8; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; transition: color .2s, box-shadow .2s;}
+#story[data-e="eclipse"] .lab-t:hover{color: #f2f1ec;}
+#story[data-e="eclipse"] .lab-t[aria-selected="true"]{color: #f2f1ec; box-shadow: inset 0 -2px 0 var(--gold, #e0b85a);}
+#story[data-e="eclipse"] .lab-t:focus-visible{outline: 2px solid #f2f1ec; outline-offset: -4px;}
+#story[data-e="eclipse"] .lab-p{--ecl-st: clamp(32px, 4vw, 56px); --ecl-sb: clamp(24px, 3vw, 40px);}
+#story[data-e="eclipse"] .lab-p .ecl-mega{padding-top: var(--ecl-st);}
+#story[data-e="eclipse"] .lab-p > figure{margin: 0; padding: var(--ecl-st) var(--P) 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end;}
+#story[data-e="eclipse"] .lab-panes .lab-p > figure.ha-fig{max-width: none; margin: 0;}
+#story[data-e="eclipse"] .lab-panes .lab-p > figure .cmp, #story[data-e="eclipse"] .lab-panes .lab-p > figure .cmp.wide, #story[data-e="eclipse"] .lab-panes .lab-p > figure .ha-pgrid{max-width: none; width: 100%; margin: 0;}
+#story[data-e="eclipse"] .lab-panes .lab-p > figure .fig-cap{margin: 0; max-width: 46ch; align-self: start; font: 400 16px/1.55 var(--body); letter-spacing: 0; text-transform: none; color: #c9ccd1;}
+#story[data-e="eclipse"]:has(.ecl-sky) .keep, #story[data-e="eclipse"]:has(.ecl-sky) .story > nav.next{max-width: none; margin-left: 0; margin-right: 0; padding-left: var(--P); padding-right: var(--P);}
+#story[data-e="eclipse"]:has(.ecl-sky) .keep ul{grid-template-columns: repeat(3, minmax(0, 1fr));}
+@media (max-width: 900px){#story[data-e="eclipse"] .lab-p > figure{grid-template-columns: 1fr;} #story[data-e="eclipse"]:has(.ecl-sky) .keep ul{grid-template-columns: 1fr;} #story[data-e="eclipse"] .lab-t{font-size: 16px;}}
+#story[data-e="eclipse"]:has(.ecl-sky) .fb, #story[data-e="eclipse"]:has(.ecl-sky) .fb-media{background: transparent;}
+#story[data-e="eclipse"]:has(.ecl-sky) .fb.contain .fb-media{background: #000; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5149,7 +5141,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </template>
 <template id="tpl-eclipse" data-cls="ftc-dark" data-back="#story-cosmos|Framing the Cosmos">
 <article class="story">
-<div class="ecl-sky" aria-hidden="true"><i class="sk-bg"></i><i class="sk-st"></i><div class="sk-sun"><canvas width="720" height="720"></canvas></div></div>
+<div class="ecl-sky clear" aria-hidden="true"><i class="sk-bg"></i><i class="sk-st"></i><i class="sk-v"></i></div>
 
         <div class="sheet-head">
           <div class="sheet-no"><span class="label">Framing the Cosmos · From the field</span></div>
@@ -5298,11 +5290,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
         </section>
 <section class="ecl-lab" data-act="3" aria-labelledby="ch-lab">
-<p class="big-k">The Lab</p>
+<div class="lab-head"><p class="big-k">The Lab</p>
 <h2 id="ch-lab" class="kit-h" data-snow="The Lab">How the day was made</h2>
-<p class="lab-lede">Five tools behind the setup: every frame on one chart, the weather that almost ended it, and the red-filter work. Tap one to open it right here.</p>
-<div class="lab-grid"><button type="button" class="lab-t" data-p="lab-data" aria-controls="lab-data" aria-expanded="false"><img class="lab-i" src="assets/eclipse/lab-chart.jpg" alt="" loading="lazy" decoding="async"><span class="k">Chart</span><b>The day in data</b><span class="d">6,545 frames on one chart, each placed by time and shutter speed.</span><span class="lab-o" aria-hidden="true"></span></button><button type="button" class="lab-t" data-p="lab-wx" aria-controls="lab-wx" aria-expanded="false"><img class="lab-i" src="assets/eclipse/lab-weather.jpg" alt="" loading="lazy" decoding="async"><span class="k">Weather</span><b>The forecast and the sky</b><span class="d">Sunlight, air temperature and the Moon’s path, minute by minute.</span><span class="lab-o" aria-hidden="true"></span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false"><img class="lab-i" src="assets/eclipse/lab-filters.jpg" alt="" loading="lazy" decoding="async"><span class="k">Slider</span><b>Two filters</b><span class="d">White light against hydrogen-alpha through the whole afternoon.</span><span class="lab-o" aria-hidden="true"></span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false" data-f="#fig-hdr"><img class="lab-i" src="assets/eclipse/lab-corona.jpg" alt="" loading="lazy" decoding="async"><span class="k">Composite</span><b>The merged corona</b><span class="d">Seven exposures lined up on the Moon’s edge.</span><span class="lab-o" aria-hidden="true"></span></button><button type="button" class="lab-t" data-p="lab-ha" aria-controls="lab-ha" aria-expanded="false" data-f="#fig-prom"><img class="lab-i" src="assets/eclipse/lab-prom.jpg" alt="" loading="lazy" decoding="async"><span class="k">Pairs</span><b>Prominences</b><span class="d">The same two flares of gas, seen by two cameras.</span><span class="lab-o" aria-hidden="true"></span></button></div>
-<div class="lab-p" id="lab-data" hidden><section class="ecl-mega" aria-labelledby="ch-data">
+<p class="lab-lede">Five tools behind the setup: every frame on one chart, the weather that almost ended it, and the red-filter work.</p></div>
+<div class="lab-bar"><div class="lab-tabs" role="tablist" aria-label="Lab tools"><button type="button" class="lab-t" role="tab" id="t-lab-data" aria-controls="lab-data" aria-selected="true">The day in data</button><button type="button" class="lab-t" role="tab" id="t-lab-wx" aria-controls="lab-wx" aria-selected="false" tabindex="-1">Weather</button><button type="button" class="lab-t" role="tab" id="t-lab-ha" aria-controls="lab-ha" aria-selected="false" tabindex="-1">Two filters</button><button type="button" class="lab-t" role="tab" id="t-lab-hdr" aria-controls="lab-hdr" aria-selected="false" tabindex="-1">Merged corona</button><button type="button" class="lab-t" role="tab" id="t-lab-prom" aria-controls="lab-prom" aria-selected="false" tabindex="-1">Prominences</button></div></div>
+<div class="lab-panes"><div class="lab-p" id="lab-data" role="tabpanel" aria-labelledby="t-lab-data"><section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
           <div class="big-pair"><figure class="big-shot"><img decoding="async" src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I went back through all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> to see what was in there. The sequences on this page came out of that: the Sun found and re-centered in every telescope frame, holds on totality and the diamond ring, and my call on what was good enough to show.</p></div></div>
@@ -5328,8 +5320,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </figure>
         </div>
 
-        <p class="lab-back"><button type="button" class="lab-x">Close and return to the Lab</button></p></div>
-<div class="lab-p" id="lab-wx" hidden><section class="ecl-wx" aria-labelledby="ch-wx">
+        </div>
+<div class="lab-p" id="lab-wx" role="tabpanel" aria-labelledby="t-lab-wx" hidden><section class="ecl-wx" aria-labelledby="ch-wx">
           <p class="big-k">The weather, both kinds</p>
           <h2 id="ch-wx" class="wx-h" data-snow="The weather, both kinds">The forecast said storms. The Sun stayed quiet.</h2>
           <div class="wx-fc">
@@ -5371,8 +5363,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </details>
         </section>
 
-        <p class="lab-back"><button type="button" class="lab-x">Close and return to the Lab</button></p></div>
-<div class="lab-p" id="lab-ha" hidden><section class="ecl-ha" aria-labelledby="ch-ha">
+        </div>
+<div class="lab-p" id="lab-ha" role="tabpanel" aria-labelledby="t-lab-ha" hidden><section class="ecl-ha" aria-labelledby="ch-ha">
           <p class="big-k">Two filters, one afternoon</p>
           <h2 id="ch-ha" class="wx-h" data-snow="Two filters, one afternoon">The same Sun, two ways</h2>
           <div class="ha-grid">
@@ -5403,7 +5395,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <p>In totality the two filters split completely. White light shows the corona, millions of degrees and far fainter than the surface. The red filter blocks almost all of it and leaves only the prominences, loops of gas standing off the edge of the Sun.</p>
             </div>
           </div>
-          <figure id="fig-hdr" class="ha-fig ha-hdr">
+          
+        </section>
+
+        </div>
+<div class="lab-p" id="lab-hdr" role="tabpanel" aria-labelledby="t-lab-hdr" hidden><figure id="fig-hdr" class="ha-fig ha-hdr">
             <div class="ha-stage cmp wide" data-pos="50">
               <img class="cmp-a" src="assets/eclipse/corona-single.jpg" width="1600" height="1600" loading="lazy" alt="Totality in a single telescope frame: a bright white ring around the dark Moon fading into a gray sky." decoding="async">
               <img class="cmp-b" src="assets/eclipse/corona-hdr.jpg" width="1600" height="1600" loading="lazy" alt="The same totality merged from seven frames: fine streamers and polar plumes of the corona reach out in every direction, with pink prominences at the Moon’s right edge." decoding="async">
@@ -5412,7 +5408,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
             <figcaption class="fig-cap">Fig. 11 · Left: one telescope frame at 1/20 s, as the sensor recorded it. Right: all seven raw frames of one bracket, 1/320 s to 1/5 s, fired within a second at 1:15:14 p.m. Each frame was aligned on the Moon’s edge to within a few hundredths of a pixel, so nothing ghosts, then merged into one high dynamic range image and filtered to lift the corona’s structure against its own brightness falloff. The short frames hold the prominences; the long ones hold the outer streamers.</figcaption>
           </figure>
-          <figure class="ha-fig ha-prom" id="fig-prom">
+          </div>
+<div class="lab-p" id="lab-prom" role="tabpanel" aria-labelledby="t-lab-prom" hidden><figure class="ha-fig ha-prom" id="fig-prom">
             <div class="ha-pgrid">
               <img src="assets/eclipse/prom-n-white.jpg" width="560" height="560" loading="lazy" decoding="async" alt="Close-up of the Moon’s upper right edge in the merged corona, with a pink, hook-shaped prominence.">
               <img src="assets/eclipse/prom-n-red.jpg" width="560" height="560" loading="lazy" decoding="async" alt="The same stretch of the Sun’s edge through the red filter: a bright orange arc with the same hook-shaped prominence.">
@@ -5420,10 +5417,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <img src="assets/eclipse/prom-s-red.jpg" width="560" height="560" loading="lazy" decoding="async" alt="The same stretch through the red filter, with the same cluster standing off the bright arc.">
             </div>
             <figcaption class="fig-cap">Fig. 12 · The same two prominences, seen by two cameras. Left: the merged telescope frames from Fig. 11. Right: the red filter at third contact, 24 seconds later, turned to the telescope’s view. They sit side by side rather than layered, because two lenses never line up perfectly. The faint second arc in the red frames is a reflection inside the optics.</figcaption>
-          </figure>
-        </section>
-
-        <p class="lab-back"><button type="button" class="lab-x">Close and return to the Lab</button></p></div>
+          </figure></div>
+</div>
 </section>
 <section data-clock="45720" data-act="3" class="fb fb-video" aria-labelledby="ch-jc">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/day-to-night-poster.jpg" width="1620" height="1080" aria-label="Time-lapse looking up at a brick building with the Sun above it. The sky dims, goes dark for totality with the eclipsed Sun as a small ring, then brightens again. Silent."><source src="assets/eclipse/day-to-night-1080.mp4" type="video/mp4"></video></div>
@@ -5470,7 +5465,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <div class="fb-card"><p class="t">1:13:19 p.m. · Second contact</p><h2 id="ch-tot">Totality</h2><p>Fig. 4 · The corona, through the telescope.</p></div>
           </div>
         </section>
-<section class="ecl-more" data-act="5"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><p class="mo-l">What it felt like</p><blockquote class="mo-q">How dark it got, and how quiet. It was like the world stopped, and then the evening creatures came to life and the crickets turned into a cacophony. It was one of the most beautiful moments of my career at NASA, and of my life.</blockquote><p class="mo-l">What it sounded like</p><blockquote class="mo-q">A stunned silence as totality approached. Then, at the moment of totality, the crowd went wild.</blockquote></div><div class="mo-stack"><figure class="mo-f"><img src="assets/eclipse/prominences.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Totality up close: the black Moon with the white corona and a pink prominence at its edge."><figcaption>Prominences at the Moon’s edge.</figcaption></figure><button type="button" class="mo-go" data-tile="#fig-hdr">See the merged corona in the Lab →</button></div></div><figure class="mo-f mo-wide"><img src="assets/eclipse/totality-sequence.jpg" width="2576" height="691" loading="lazy" decoding="async" alt="Five telescope frames in a row, from totality to the first bead of sunlight at the Moon’s edge."><figcaption>From totality to the diamond ring, through the telescope.</figcaption></figure></section>
+<section class="ecl-more" data-act="5"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><p class="mo-l">What it felt like</p><blockquote class="mo-q">How dark it got, and how quiet. It was like the world stopped, and then the evening creatures came to life and the crickets turned into a cacophony. It was one of the most beautiful moments of my career at NASA, and of my life.</blockquote><p class="mo-l">What it sounded like</p><blockquote class="mo-q">A stunned silence as totality approached. Then, at the moment of totality, the crowd went wild.</blockquote></div><div class="mo-stack"><figure class="mo-f"><img src="assets/eclipse/prominences.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Totality up close: the black Moon with the white corona and a pink prominence at its edge."><figcaption>Prominences at the Moon’s edge.</figcaption></figure><button type="button" class="mo-go" data-tile="lab-hdr">See the merged corona in the Lab →</button></div></div><figure class="mo-f mo-wide"><img src="assets/eclipse/totality-sequence.jpg" width="2576" height="691" loading="lazy" decoding="async" alt="Five telescope frames in a row, from totality to the first bead of sunlight at the Moon’s edge."><figcaption>From totality to the diamond ring, through the telescope.</figcaption></figure></section>
 
 <section data-clock="47738" data-act="5" class="fb fb-ring" aria-labelledby="ch-ring">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/diamond-ring.jpg" width="2000" height="1764" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
@@ -5518,7 +5513,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <div class="fb-card"><p class="t">Fig. 1 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
           </div>
         </section>
-<section class="ecl-more" data-act="6"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</blockquote></div><div class="mo-stack"><p class="mo-note">Every one of the 6,545 frames from that day is plotted by time and shutter speed in the Lab.</p><button type="button" class="mo-go" data-tile=".lab-t[data-p=&quot;lab-data&quot;]">Open the chart →</button></div></div></section>
+<section class="ecl-more" data-act="6"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</blockquote></div><div class="mo-stack"><p class="mo-note">Every one of the 6,545 frames from that day is plotted by time and shutter speed in the Lab.</p><button type="button" class="mo-go" data-tile="lab-data">Open the chart →</button></div></div></section>
 
 <section data-act="7" class="ecl-coda" aria-labelledby="coda-h">
           <p class="big-k">Seven years later</p>
@@ -6457,13 +6452,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     addEventListener("resize", function () { if (lastT !== null && root.isConnected) { var t = lastT; lastT = null; draw(t); lastT = t; } });
     fetch("assets/eclipse/frames.json").then(function (r) { return r.json(); }).then(function (j) { D = j; keys.forEach(function (k) { j[k].forEach(function (a) { all.push(a[0]); }); }); all.sort(function (a, b) { return a - b; }); var t = lastT === null ? tOf(0) : lastT; lastT = null; draw(t); lastT = t; }).catch(function () {}); }
   /* Eclipse story: the Lab. Tiles open one instrument at a time below the grid. */
-  function eclLab(sec) { var tiles = Array.prototype.slice.call(sec.querySelectorAll(".lab-t")), panes = Array.prototype.slice.call(sec.querySelectorAll(".lab-p")), grid = sec.querySelector(".lab-grid");
-    function open(id, f) { panes.forEach(function (p) { p.hidden = p.id !== id; }); tiles.forEach(function (t) { if (t.hasAttribute("aria-expanded")) t.setAttribute("aria-expanded", String(!!id && t.getAttribute("data-p") === id)); });
-      sec.classList.toggle("open", !!id); if (!id) return; sec.style.setProperty("--lab-top", Math.round(snowEl.classList.contains("on") ? snowEl.getBoundingClientRect().bottom : 65) + "px"); dispatchEvent(new Event("resize")); var p = document.getElementById(id), tg = (f && p.querySelector(f)) || p;
-      requestAnimationFrame(function () { requestAnimationFrame(function () { var top = parseFloat(sec.style.getPropertyValue("--lab-top")) || 110, sh = grid.offsetHeight; scrollTo({ top: scrollY + tg.getBoundingClientRect().top - top - sh - 12, behavior: reduce ? "auto" : "smooth" }); }); }); }
-    tiles.forEach(function (t) { t.addEventListener("click", function () { var j = t.getAttribute("data-j"); if (j) { var el = storyBody.querySelector(j); if (el) scrollToStorySection(el); return; }
-      var id = t.getAttribute("data-p"), f = t.getAttribute("data-f"); open(t.getAttribute("aria-expanded") === "true" && !f ? null : id, f); }); });
-    Array.prototype.forEach.call(sec.querySelectorAll(".lab-x"), function (b) { b.addEventListener("click", function () { open(null); scrollToStorySection(grid); }); }); }
+  function eclLab(sec) { var tabs = Array.prototype.slice.call(sec.querySelectorAll(".lab-t")), panes = Array.prototype.slice.call(sec.querySelectorAll(".lab-p")), bar = sec.querySelector(".lab-bar"), row = sec.querySelector(".lab-tabs"), box = sec.querySelector(".lab-panes");
+    function open(id, jump) { panes.forEach(function (p) { p.hidden = p.id !== id; }); tabs.forEach(function (t) { var on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (on && (t.offsetLeft < row.scrollLeft || t.offsetLeft + t.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = t.offsetLeft - 20; });
+      dispatchEvent(new Event("resize")); var top = parseFloat(getComputedStyle(bar).top) || 110, stuck = bar.getBoundingClientRect().top <= top + 1;
+      if (jump || stuck) scrollTo({ top: scrollY + box.getBoundingClientRect().top - top - bar.offsetHeight, behavior: jump && !reduce ? "smooth" : "auto" }); }
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () { open(t.getAttribute("aria-controls")); });
+      t.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); n.click(); }); });
+    Array.prototype.forEach.call(sec.querySelectorAll(".lab-panes > .lab-p > figure .cmp"), eclCmp);
+    sec._open = function (id) { open(id, true); }; }
   /* Eclipse story: the chapter bar. Five acts and the Lab, plus a clock for eclipse day that follows the reading position and jumps to a chosen minute. */
   function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
     var acts = [["1", "I", "The job"], ["2", "II", "The plan"], ["3", "III", "The setup"], ["4", "IV", "The day"], ["5", "V", "Totality"], ["6", "VI", "After"], ["7", "VII", "2024"]];
@@ -6480,19 +6476,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function tOf(f) { return f <= 48 ? -7560 * (1 - f / 48) : f <= 60 ? (f - 48) / 12 * 130 : f <= 76 ? 130 + (f - 60) / 16 * 9 : 139 + (f - 76) / 13 * (46 * 60 - 139); }
     function inView(el, line) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line; }
     function show(t) { var lab = fmt(t), ph = phase(t); if (lab !== lastLab) { tEl.textContent = lab; lastLab = lab; } phEl.textContent = ph; box.classList.toggle("tot", t > C2 && t < C3); rg.setAttribute("aria-valuetext", lab + ", " + ph); }
-    var sky = root.querySelector(".ecl-sky"), sCv = sky && sky.querySelector("canvas"), sCx = sCv && sCv.getContext("2d"), sFr = [], sCur = null, sGoal = null, sAct = "1", sRaf = 0, sLastF = -1;
-    if (sky) for (var q = 0; q < 90; q++) { var im = new Image(); im.decoding = "async"; sFr.push(im); }
-    function sLoad() { sFr.forEach(function (im, q) { if (!im.src) im.src = "assets/eclipse/scroll/s" + (q < 10 ? "0" : "") + q + ".jpg"; }); }
+    var sky = root.querySelector(".ecl-sky"), sCur = null, sGoal = null, sAct = "1", sRaf = 0, labTop = 0, labBar = root.querySelector(".lab-bar");
     function light(t) { if (t >= C2 && t <= C3) return 0; if (t <= C1 || t >= C4) return 1; var tm = (C2 + C3) / 2, c = 1 - Math.abs(t - tm) / (t < tm ? tm - C1 : C4 - tm); return 1 - Math.pow(Math.max(0, c), 7) * .96; }
-    function fOf(t) { var d = t - C2; if (d <= -7560) return 0; if (d <= 0) return 48 * (1 + d / 7560); if (d <= 130) return 48 + d / 130 * 12; if (d <= 139) return 60 + (d - 130) / 9 * 16; if (d <= 2760) return 76 + (d - 139) / (2760 - 139) * 13; return 89; }
     function mixc(p, q, k) { return "rgb(" + [0, 1, 2].map(function (j) { return Math.round(p[j] + (q[j] - p[j]) * k); }).join(",") + ")"; }
     function sPaint() { sRaf = 0; if (!sky || !root.isConnected) return; var g = sGoal;
       sCur = sCur === null || reduce ? g : sCur + (g - sCur) * .16; if (Math.abs(g - sCur) < .5) sCur = g; else sRaf = requestAnimationFrame(sPaint);
       var L = sAct === "7" ? 0 : light(sCur), st = sky.style;
-      st.setProperty("--s1", mixc([0, 0, 3], [29, 76, 121], L)); st.setProperty("--s2", mixc([5, 7, 14], [118, 160, 200], L)); st.setProperty("--night", Math.pow(1 - L, 2.2).toFixed(3));
-      var showSun = sAct === "4"; sky.classList.toggle("sun", showSun);
-      if (showSun && sCx) { var fi = Math.round(sAct === "6" ? 0 : fOf(sCur)), im = sFr[fi]; if (fi !== sLastF && im.complete && im.naturalWidth) { sLastF = fi; sCx.drawImage(im, 0, 0, 720, 720); } } }
-    function skyTo(a, t) { if (!sky) return; sAct = a; sGoal = t !== null ? t : a === "2" ? T0 - 3600 : a === "6" ? C4 + 60 : a === "7" ? C2 + 60 : (lastT !== null ? lastT : T0); if (sFr.length && !sFr[0].src) sLoad(); if (!sRaf) sRaf = requestAnimationFrame(sPaint); }
+      st.setProperty("--s1", mixc([0, 0, 3], [29, 76, 121], L)); st.setProperty("--s2", mixc([5, 7, 14], [118, 160, 200], L)); st.setProperty("--night", Math.pow(1 - L, 2.2).toFixed(3)); }
+    function skyTo(a, t) { if (!sky) return; sAct = a; sGoal = t !== null ? t : a === "2" ? T0 - 3600 : a === "6" ? C4 + 60 : a === "7" ? C2 + 60 : (lastT !== null ? lastT : T0);
+      var sr = scr && scr.getBoundingClientRect(), cr = crowd && crowd.getBoundingClientRect(); sky.classList.toggle("clear", !!((sr && sr.bottom >= innerHeight * .98) || (cr && cr.top <= 130 && cr.bottom >= innerHeight)));
+      var lt = Math.round(snowEl.getBoundingClientRect().bottom); if (lt !== labTop) { labTop = lt; root.style.setProperty("--lab-top", lt + "px"); } if (labBar) labBar.classList.toggle("stuck", labBar.getBoundingClientRect().top <= lt + 1);
+      if (!sRaf) sRaf = requestAnimationFrame(sPaint); }
     function update() { if (!root.isConnected) { snowEl._ecl = null; return; } var line = snowEl.getBoundingClientRect().bottom + Math.min(120, innerHeight * .2), a = "1", i, t = null;
       for (i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < line) a = secs[i].getAttribute("data-act");
       if (a !== curA) { curA = a; lastT = null; btns.forEach(function (b) { var on = b.getAttribute("data-a") === a; if (on) { b.setAttribute("aria-current", "true"); if (b.offsetLeft < nav.scrollLeft || b.offsetLeft + b.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = b.offsetLeft - 8; } else b.removeAttribute("aria-current"); }); }
@@ -6526,7 +6520,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     function calc() { tick = false; if (!root.isConnected) { removeEventListener("scroll", on); removeEventListener("resize", on); return; }
       var y = innerHeight * (innerWidth <= 900 ? .68 : .5), f = keys[0], k;
       for (k = 0; k < steps.length; k++) { var r = steps[k].getBoundingClientRect(), c = r.top + Math.min(r.height / 2, innerHeight * .3); if (c > y) { if (k > 0) { var pr = steps[k - 1].getBoundingClientRect(), pc = pr.top + Math.min(pr.height / 2, innerHeight * .3), u = (y - pc) / (c - pc); f = reduce ? keys[u < .5 ? k - 1 : k] : keys[k - 1] + (keys[k] - keys[k - 1]) * u; } break; } f = keys[k]; if (k === steps.length - 1) { var e = root.getBoundingClientRect().bottom, u2 = Math.max(0, Math.min(1, (y - c) / Math.max(1, e - innerHeight * .4 - c))); if (!reduce) f = keys[k] + (N - 1 - keys[k]) * u2; } }
-      var pap = false; steps.forEach(function (s) { if (!s.hasAttribute("data-paper")) return; var r = s.getBoundingClientRect(); if (r.top < innerHeight * .62 && r.bottom > innerHeight * .38) pap = true; }); root.classList.toggle("ecl-paper", pap);
+      var pap = false; steps.forEach(function (s) { if (!s.hasAttribute("data-paper")) return; var r = s.getBoundingClientRect(); if (r.top < innerHeight * .62 && r.bottom > innerHeight * .38) pap = true; }); root.classList.toggle("ecl-paper", pap && !(root.closest(".story") && root.closest(".story").querySelector(".ecl-sky")));
       want = Math.max(0, Math.min(N - 1, Math.round(f))); draw(want); if (root._onf) root._onf(Math.max(0, Math.min(N - 1, f))); }
     function on() { if (!tick) { tick = true; requestAnimationFrame(calc); } }
     keys.concat([N - 1]).forEach(load); var q = 0; (function more() { for (var c = 0; c < 6 && q < N; q++) { if (!ims[q]) { load(q); c++; } } if (q < N) setTimeout(more, 120); })();
@@ -6827,7 +6821,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var sel = g.getAttribute("data-tile"), tile = sel.charAt(0) === "#" ? storyBody.querySelector('.lab-t[data-f="' + sel + '"]') : storyBody.querySelector(sel); if (tile) { if (tile.getAttribute("aria-expanded") === "true" && !tile.getAttribute("data-f")) { var p = document.getElementById(tile.getAttribute("data-p")); if (p) scrollToStorySection(p); } else tile.click(); } }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
