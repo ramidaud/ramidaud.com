@@ -251,3 +251,20 @@ h1 { margin: 18px 0 0; font: 600 clamp(64px, 12vw, 184px)/.9 var(--sans); letter
 @media (max-width: 640px) { .race.dk li { grid-template-columns: 30px minmax(0, 1fr) 56px; } }
 .hb .x { margin-left: 8px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); border: 1px solid currentColor; border-radius: 999px; padding: 1px 7px; }
 .note { margin-top: 20px; color: var(--muted); font-size: 15px; }
+
+/* ---------- the old site (light card) ---------- */
+.kpis.old .kpi { border-top-color: var(--hair); }
+.kpis.old .kpi .v { font-size: clamp(40px, 5vw, 72px); }
+.kpis.old .kpi .d { color: var(--ink-2); }
+.kpis.old .kpi .d b { color: var(--ink); }
+.sky.old .b { fill: #c4c4ca; }
+.sky.old .b.pk { fill: var(--ink); }
+.sky.old .b:hover { fill: #8d929a; }
+.sky.old text { fill: var(--ink-2); }
+.sky.old text.v { fill: var(--ink); }
+.sky.old .avg { stroke: var(--ink-2); stroke-dasharray: 4 5; stroke-width: 1.6; opacity: 0; }
+.in .sky.old .avg { opacity: .9; }
+.sky.old .tip { background: var(--ink); color: var(--paper); }
+.sky.old .yr { stroke: var(--hair); }
+.hb .n small.flag { color: var(--ink); border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; }
+.t1 .note { color: var(--ink-2); }
