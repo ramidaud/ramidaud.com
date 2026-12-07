@@ -3820,6 +3820,42 @@ html.ecl-snap{scroll-snap-type: y proximity;}
 #story[data-e="eclipse"] .ecl-rig.tabs .rig-split .rig-c:last-child{scroll-snap-align: end;}
 }
 #story[data-e="eclipse"] .ecl-hint .hint-ph{display: none;}
+/* phones, part 3: the chapter bar at the bottom, and the story map as a sheet */
+.ecl-bb{display: none;}
+@media (max-width: 1099px), (max-height: 639px){
+.snow .se-sub{display: none;}
+.ecl-bb{display: block; position: fixed; z-index: 150; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateY(calc(100% + 24px)); transition: transform .5s cubic-bezier(.19, 1, .22, 1);}
+.ecl-bb.on{transform: none;}
+.ecl-bb .bb-go{all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 7px; align-items: center; width: 100%; max-width: 560px; margin: 0 auto; padding: 10px 12px 11px 16px; border-radius: 18px; background: rgba(10, 12, 16, .84); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .7); color: #f2f1ec;}
+.ecl-bb .bb-go:focus-visible{outline: 2px solid #f2f1ec; outline-offset: 2px;}
+.ecl-bb .bb-a{grid-row: 1 / 3; min-width: 1.7em; font: 500 13px/1 var(--mono); letter-spacing: .08em; color: #a3a7ae; padding-right: 12px; border-right: 1px solid rgba(255, 255, 255, .14); align-self: stretch; display: grid; align-items: center;}
+.ecl-bb .bb-t{font: 600 15px/1.15 var(--body); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.ecl-bb .bb-d{grid-column: 2; display: flex; gap: 4px; min-height: 6px;}
+.ecl-bb .bb-d i{width: 6px; height: 6px; border-radius: 9px; background: rgba(255, 255, 255, .26); transition: width .35s cubic-bezier(.19, 1, .22, 1), background .3s;}
+.ecl-bb .bb-d i.done{background: rgba(255, 255, 255, .58);}
+.ecl-bb .bb-d i.cur{width: 18px; background: #f2f1ec;}
+.ecl-bb .bb-m{grid-column: 3; grid-row: 1 / 3; display: grid; justify-items: center; gap: 4px; padding: 6px 4px 4px 10px; font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
+.ecl-bb .bb-m svg{width: 16px; height: 16px; color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-next{padding-bottom: 110px;}
+.ecl-mapov{place-items: end stretch; padding: 0;}
+.ecl-mapov .mp{width: 100%; max-height: 86svh; border-radius: 26px 26px 0 0; padding: 10px 20px calc(26px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .5s cubic-bezier(.19, 1, .22, 1);}
+.ecl-mapov .mp::before{content: ""; display: block; width: 40px; height: 5px; border-radius: 9px; background: #c7c7cc; margin: 0 auto 16px;}
+.ecl-mapov.on .mp{transform: none;}
+.ecl-mapov .mp-h{margin-bottom: 14px;}
+.ecl-mapov .mp-h h2{font-size: 34px;}
+.ecl-mapov ol{grid-template-columns: 1fr; gap: 0;}
+.ecl-mapov .ma{display: grid; grid-template-columns: 3.4em minmax(0, 1fr); column-gap: 10px; padding: 12px 0 10px;}
+.ecl-mapov .ma.cur{padding-top: 10px;}
+.ecl-mapov .ma b{font-size: 26px;}
+.ecl-mapov .ma > button{grid-column: 1; grid-row: 1 / 3; align-self: start; padding-top: 2px;}
+#story[data-e="eclipse"] .fb .fb-cards{padding-bottom: 84px;}
+.ecl-mapov .ma span{font-size: 10px;}
+.ecl-mapov .ma ul{grid-column: 2; margin: 0;}
+.ecl-mapov .ma li button{padding: 10px 0; font-size: 15px;}
+.ecl-mapov .ma li:first-child button{border-top: 0; padding-top: 4px;}
+.ecl-mapov .mp-k{display: none;}
+}
+@media (prefers-reduced-motion: reduce){.ecl-bb, .ecl-mapov .mp{transition: none;}}
 /* stats language, closing pass */
 #story[data-e="eclipse"] .cw-spark{display: none;}
 #story[data-e="eclipse"] .st-num{font: 500 1em/1 var(--mono); letter-spacing: .1em; opacity: .6; margin-right: .6em;}
@@ -7574,25 +7610,26 @@ function eclSub(root) {
     row.style.transform = "translateX(" + Math.round(x) + "px)";
   }
   function flag(on) { document.documentElement.style.setProperty("--sub-h", bar.offsetHeight + "px"); document.documentElement.classList.toggle("ecl-subon", on); }
-  function show() { if (bar.classList.contains("one") || !snowEl.classList.contains("on")) return; shown = true; bar.classList.add("on"); flag(true); arm(); }
+  function show() { if (bar.classList.contains("one") || !snowEl.classList.contains("on") || !DQ2.matches) return; shown = true; bar.classList.add("on"); flag(true); arm(); }
   function hide() { if (hold) return; shown = false; bar.classList.remove("on"); flag(false); }
   function arm() { clearTimeout(timer); timer = setTimeout(function () { if (scrollY >= lastY - 2) hide(); }, 2200); }
   function mark() {
     var lim = innerHeight * 0.35, i = -1;
-    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz && (DQ2.matches || !hp._hz.classList.contains("ecl-scrolly")) ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= 0 ? hr.top - 110 : 1e9) : items[k].el.getBoundingClientRect().top; if (tp < lim) i = k; else break; }
+    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= 0 ? hr.top - 110 : 1e9) : items[k].el.getBoundingClientRect().top; if (tp < lim) i = k; else break; }
     if (i < 0) i = 0;
     var a = items[i].a;
     if (a !== curA) { curA = a; build(a); if (scrollY > 0) show(); }
     if (i !== curI) { curI = i; Array.prototype.forEach.call(row.children, function (b) { var on = +b.getAttribute("data-i") === i; b.classList.toggle("cur", on); if (on) { b.setAttribute("aria-current", "location"); var l = b.offsetLeft - 16, r = b.offsetLeft + b.offsetWidth + 16; if (l < inner.scrollLeft || r > inner.scrollLeft + inner.clientWidth) inner.scrollLeft = l; } else b.removeAttribute("aria-current"); });
       Array.prototype.forEach.call(box.querySelectorAll(".se-dots button"), function (b) { var k = +b.getAttribute("data-i"); b.classList.toggle("cur", k === i); b.classList.toggle("done", k < i); if (k === i) b.setAttribute("aria-current", "location"); else b.removeAttribute("aria-current"); });
-      var nw = box.querySelector(".se-now"); if (nw) nw.textContent = items[i].t; }
+      var nw = box.querySelector(".se-now"); if (nw) nw.textContent = items[i].t; bbPaint(); }
   }
   var tick = false;
   function onScroll() {
-    if (!root.isConnected) { removeEventListener("scroll", onScroll); document.documentElement.classList.remove("ecl-subon"); return; }
+    if (!root.isConnected) { removeEventListener("scroll", onScroll); document.documentElement.classList.remove("ecl-subon"); if (bb.parentNode) bb.parentNode.removeChild(bb); return; }
     if (tick) return; tick = true;
     requestAnimationFrame(function () {
       tick = false; var y = scrollY, dy = y - lastY; mark();
+      bb.classList.toggle("on", snowEl.classList.contains("on") && ov.hidden);
       if (!snowEl.classList.contains("on")) { if (shown) { bar.classList.remove("on"); shown = false; flag(false); } }
       else if (dy < -6) show();
       else if (dy > 4 && shown) arm();
@@ -7601,7 +7638,7 @@ function eclSub(root) {
   }
   function jump(i) {
     var it = items[i], top = snowEl.getBoundingClientRect().bottom + 12, hp = it.el.closest(".hzp");
-    if (hp && hp._hz && (DQ2.matches || !hp._hz.classList.contains("ecl-scrolly")) && root._hzGo) { root._hzGo(hp); hold = false; setTimeout(hide, 900); return; }
+    if (hp && hp._hz && root._hzGo) { root._hzGo(hp); hold = false; setTimeout(hide, 900); return; }
     var sc = DQ2.matches && it.el.closest(".scr");
     if (sc && root._scrGo) root._scrGo(sc); else scrollTo({ top: it.el.getBoundingClientRect().top + scrollY - top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     hold = false; setTimeout(hide, 900);
@@ -7620,12 +7657,22 @@ function eclSub(root) {
   ov = document.createElement("div"); ov.className = "ecl-mapov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Story map"); ov.hidden = true;
   ov.innerHTML = '<div class="mp"><div class="mp-h"><div><p>Eclipse Across America</p><h2>The whole <em>story</em></h2></div><button type="button" class="mp-x" aria-label="Close the story map">\u00d7</button></div><ol>' + acts.map(function (a) { var list = items.filter(function (it) { return it.a === a[0]; }); return '<li class="ma" data-a="' + a[0] + '"><button type="button" data-a="' + a[0] + '"><b>' + a[1] + '</b><span>' + a[2] + '</span></button><ul>' + list.map(function (it) { return '<li><button type="button" data-i="' + items.indexOf(it) + '">' + it.t.replace(/</g, "&lt;") + "</button></li>"; }).join("") + "</ul></li>"; }).join("") + '</ol><p class="mp-k">Keys: up and down for screens, left and right inside one, 1 to 7 for chapters, M for this map</p></div>';
   document.body.appendChild(ov);
+  /* phones: a slim bar at the bottom, in thumb reach. The chapter, the screen you're on and its dots; tap it for the story map, which rises as a sheet. */
+  var obb = document.querySelector(".ecl-bb"); if (obb) obb.parentNode.removeChild(obb);
+  var bb = document.createElement("nav"); bb.className = "ecl-bb"; bb.setAttribute("aria-label", "Where you are in the story");
+  bb.innerHTML = '<button type="button" class="bb-go" aria-haspopup="dialog"><b class="bb-a"></b><span class="bb-t"></span><span class="bb-d" aria-hidden="true"></span><span class="bb-m" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg>Map</span></button>';
+  document.body.appendChild(bb);
+  function bbPaint() { if (curI < 0) return; var it = items[curI], ac = acts.filter(function (x) { return x[0] === it.a; })[0], list = items.filter(function (x) { return x.a === it.a; }), k = list.indexOf(it);
+    bb.querySelector(".bb-a").textContent = ac ? ac[1] : ""; bb.querySelector(".bb-t").textContent = it.t;
+    bb.querySelector(".bb-d").innerHTML = list.length > 1 ? list.map(function (x, j) { return "<i" + (j === k ? ' class="cur"' : j < k ? ' class="done"' : "") + "></i>"; }).join("") : "";
+    bb.querySelector(".bb-go").setAttribute("aria-label", "Chapter " + (ac ? ac[1] + ", " + ac[2] : "") + ". " + it.t + (list.length > 1 ? ", " + (k + 1) + " of " + list.length : "") + ". Open the story map"); }
   var mb = document.createElement("button"); mb.type = "button"; mb.className = "se-map"; mb.setAttribute("aria-haspopup", "dialog"); mb.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg><span>Map</span>';
   var clkEl = box.querySelector(".se-clk"); box.insertBefore(mb, clkEl ? clkEl.nextSibling : null);
   var lastFocus = null;
-  function openMap() { lastFocus = document.activeElement; Array.prototype.forEach.call(ov.querySelectorAll(".ma"), function (m) { m.classList.toggle("cur", m.getAttribute("data-a") === curA); }); Array.prototype.forEach.call(ov.querySelectorAll("li button[data-i]"), function (b) { b.classList.toggle("cur", +b.getAttribute("data-i") === curI); }); ov.hidden = false; requestAnimationFrame(function () { ov.classList.add("on"); ov.querySelector(".mp-x").focus(); }); }
-  function closeMap() { ov.classList.remove("on"); setTimeout(function () { ov.hidden = true; }, 300); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function openMap() { lastFocus = document.activeElement; Array.prototype.forEach.call(ov.querySelectorAll(".ma"), function (m) { m.classList.toggle("cur", m.getAttribute("data-a") === curA); }); Array.prototype.forEach.call(ov.querySelectorAll("li button[data-i]"), function (b) { b.classList.toggle("cur", +b.getAttribute("data-i") === curI); }); ov.hidden = false; bb.classList.remove("on"); requestAnimationFrame(function () { ov.classList.add("on"); ov.querySelector(".mp-x").focus(); }); }
+  function closeMap() { ov.classList.remove("on"); setTimeout(function () { ov.hidden = true; bb.classList.toggle("on", snowEl.classList.contains("on")); }, 300); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   mb.addEventListener("click", openMap);
+  bb.querySelector(".bb-go").addEventListener("click", openMap);
   ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".mp-x")) { closeMap(); return; } var b = e.target.closest("button[data-i], .ma > button"); if (!b) return; closeMap(); if (b.hasAttribute("data-i")) jump(+b.getAttribute("data-i")); else { var ab2 = box.querySelector('.se-acts button[data-a="' + b.getAttribute("data-a") + '"]'); if (ab2) ab2.click(); } });
   function onKeyNav(e) {
     if (!root.isConnected) { removeEventListener("keydown", onKeyNav); if (ov.parentNode) ov.parentNode.removeChild(ov); return; }
