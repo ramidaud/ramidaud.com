@@ -2879,6 +2879,10 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .lab-t:hover{border-color: #f2f1ec; color: #fff;}
 #story[data-e="eclipse"] .lab-t[aria-selected="true"]{background: #f2f1ec; border-color: #f2f1ec; color: #0b0c0e; box-shadow: none;}
 #story[data-e="eclipse"] .lab-t[aria-selected="true"] i{background: #0b0c0e; color: #f2f1ec;}
+#story[data-e="eclipse"] .lab-p.lab-in{animation: labIn .55s cubic-bezier(.19, 1, .22, 1) both;}
+@keyframes labIn{from{opacity: 0; transform: translateX(var(--dx, 36px));} to{opacity: 1; transform: none;}}
+#story[data-e="eclipse"] .lab-panes{overflow-x: clip;}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .lab-p.lab-in{animation: none;}}
 #story[data-e="eclipse"] .lab-nx{display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: clamp(32px, 4vw, 56px) var(--P) 0; padding-top: 18px; border-top: 1px solid #2f3440;}
 #story[data-e="eclipse"] .lab-nx span{font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a3a7ae;}
 #story[data-e="eclipse"] .lab-go{appearance: none; cursor: pointer; min-height: 46px; padding: 0 20px; border: 1px solid #f2f1ec; border-radius: 10px; background: transparent; color: #f2f1ec; font: 500 16px/1 var(--body);}
@@ -6482,12 +6486,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     fetch("assets/eclipse/frames.json").then(function (r) { return r.json(); }).then(function (j) { D = j; keys.forEach(function (k) { j[k].forEach(function (a) { all.push(a[0]); }); }); all.sort(function (a, b) { return a - b; }); var t = lastT === null ? tOf(0) : lastT; lastT = null; draw(t); lastT = t; }).catch(function () {}); }
   /* Eclipse story: the Lab. Tiles open one instrument at a time below the grid. */
   function eclLab(sec) { var tabs = Array.prototype.slice.call(sec.querySelectorAll(".lab-t")), panes = Array.prototype.slice.call(sec.querySelectorAll(".lab-p")), bar = sec.querySelector(".lab-bar"), row = sec.querySelector(".lab-tabs"), box = sec.querySelector(".lab-panes");
-    function open(id, jump) { panes.forEach(function (p) { p.hidden = p.id !== id; }); tabs.forEach(function (t) { var on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (on && (t.offsetLeft < row.scrollLeft || t.offsetLeft + t.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = t.offsetLeft - 20; });
+    var curI = 0;
+    function open(id, jump) { var ni = 0; panes.forEach(function (p, k) { if (p.id === id) ni = k; }); var dir = ni === curI ? 0 : ((ni > curI) !== (Math.abs(ni - curI) > panes.length / 2) ? 1 : -1); curI = ni;
+      panes.forEach(function (p) { p.hidden = p.id !== id; p.classList.remove("lab-in"); if (p.id === id && dir && !reduce) { p.style.setProperty("--dx", (dir * 36) + "px"); void p.offsetWidth; p.classList.add("lab-in"); } }); tabs.forEach(function (t) { var on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (on && (t.offsetLeft < row.scrollLeft || t.offsetLeft + t.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = t.offsetLeft - 20; });
       dispatchEvent(new Event("resize")); var top = parseFloat(getComputedStyle(bar).top) || 110, stuck = bar.getBoundingClientRect().top <= top + 1;
       if (jump || stuck) scrollTo({ top: scrollY + box.getBoundingClientRect().top - top - bar.offsetHeight, behavior: jump && !reduce ? "smooth" : "auto" }); }
     tabs.forEach(function (t, i) { t.addEventListener("click", function () { open(t.getAttribute("aria-controls")); });
       t.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); n.click(); }); });
-    Array.prototype.forEach.call(sec.querySelectorAll(".lab-panes > .lab-p > figure .cmp"), eclCmp);
+    Array.prototype.forEach.call(sec.querySelectorAll(".lab-panes > .lab-p > figure .cmp"), eclCmp); panes.forEach(function (p) { p.addEventListener("animationend", function (e) { if (e.target === p) p.classList.remove("lab-in"); }); });
     Array.prototype.forEach.call(sec.querySelectorAll(".lab-go"), function (g) { g.addEventListener("click", function () { open(g.getAttribute("data-tile"), true); }); });
     sec._open = function (id) { open(id, true); }; }
   /* Eclipse story: the chapter bar. Five acts and the Lab, plus a clock for eclipse day that follows the reading position and jumps to a chosen minute. */
