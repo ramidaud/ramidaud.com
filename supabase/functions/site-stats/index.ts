@@ -114,11 +114,13 @@ Deno.serve(async (req) => {
 });
 
 /* ---------- GoatCounter ----------
-   GoatCounter's API allows only a few requests at a time, so calls go one by one, wait out a 429
-   using its X-Rate-Limit-Reset header, and results are kept in memory for a short while (the core
-   numbers 50 seconds, the lists 5 minutes). A list that still can't be read comes back empty and is
+   GoatCounter allows 500 API requests per key in a rolling window, so calls go one by one, results are kept in
+   memory (the core numbers 100 seconds, the lists 5 minutes), a short 429 is waited out, and a long
+   one (the allowance spent) stops all calls until its X-Rate-Limit-Reset passes. A list that still can't be read comes back empty and is
    named in "partial", so the page shows everything else. */
 const cache = new Map<string, { at: number; v: unknown }>();
+let blockedUntil = 0;
+const limitMsg = () => `GoatCounter's limit of 500 API requests is used up for now. It resets in about ${Math.max(1, Math.ceil((blockedUntil - Date.now()) / 60000))} min.`;
 async function cached<T>(key: string, ttl: number, fn: () => Promise<T>): Promise<T> {
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < ttl) return hit.v as T;
@@ -129,26 +131,30 @@ async function cached<T>(key: string, ttl: number, fn: () => Promise<T>): Promis
 }
 async function visits(base: string, token: string, start: string, end: string) {
   const day = start.slice(0, 10), tag = `${base}|${day}|${end.slice(0, 10)}`;
-  async function gc(path: string, params: Record<string, string | number> = {}, tries = 5) {
+  async function gc(path: string, params: Record<string, string | number> = {}, tries = 4) {
+    if (Date.now() < blockedUntil) throw new Error(limitMsg());
     const q = new URLSearchParams({ start, end, ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])) });
     let last = "";
     for (let attempt = 0; attempt < tries; attempt++) {
       const r = await fetch(`${base}${path}?${q}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
       if (r.status === 429) {
         const reset = parseFloat(r.headers.get("X-Rate-Limit-Reset") || r.headers.get("Retry-After") || "2");
-        last = `limit ${r.headers.get("X-Rate-Limit-Limit") || "?"}, reset ${reset}s`;
-        await r.body?.cancel();
-        await sleep(Math.min(12, Math.max(1, reset)) * 1000 + 250);
+        const body = (await r.text().catch(() => "")).slice(0, 160);
+        last = `limit ${r.headers.get("X-Rate-Limit-Limit") || "?"}, remaining ${r.headers.get("X-Rate-Limit-Remaining") || "?"}, reset ${reset}s`;
+        console.log("goatcounter 429", base, path, last, JSON.stringify(body));
+        // a long reset means the allowance is spent: stop asking until it resets
+        if (reset > 15) { blockedUntil = Date.now() + reset * 1000; throw new Error(limitMsg()); }
+        await sleep(Math.max(1, reset) * 1000 + 250);
         continue;
       }
-      if (!r.ok) throw new Error(`GoatCounter ${path} answered ${r.status}`);
+      if (!r.ok) { const body = (await r.text().catch(() => "")).slice(0, 160); console.log("goatcounter", r.status, base, path, JSON.stringify(body)); throw new Error(`GoatCounter ${path} answered ${r.status}`); }
       return await r.json();
     }
     throw new Error(`GoatCounter ${path} kept saying slow down (${last})`);
   }
   // core numbers: needed for the page to make sense, refreshed every minute
-  const total = await cached(`${tag}|total|${end.slice(0, 16)}`, 50_000, () => gc("/stats/total"));
-  const hits = await cached(`${tag}|hits|${end.slice(0, 16)}`, 50_000, () => gc("/stats/hits", { limit: 100 }));
+  const total = await cached(`${tag}|total`, 100_000, () => gc("/stats/total"));
+  const hits = await cached(`${tag}|hits`, 100_000, () => gc("/stats/hits", { limit: 100 }));
   // lists: change slowly, so a few minutes old is fine
   const partial: string[] = [];
   const opt = async (name: string, path: string, limit: number) => {
