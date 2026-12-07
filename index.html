@@ -3741,6 +3741,53 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .ecl-scrolly.sun-sw .ecl-snd .cr{margin: 0;}
 @media (min-width: 1100px) and (min-height: 640px){#story[data-e="eclipse"] .ecl-scrolly.hz:not([data-cur="0"]) .sun-snd .ss-l{opacity: 0; pointer-events: none;} #story[data-e="eclipse"] .ecl-scrolly.hz:not([data-cur="0"]) .sun-snd::before{animation: none; opacity: 0;}}
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .sun-snd::before{animation: none; opacity: .5;}}
+
+/* Phones and small windows follow the desktop rules in portrait: runs are strips you swipe, the crowd is one swipe strip from white to black, and the same white, dark and black frames with the same type. */
+@media (max-width: 1099px), (max-height: 639px){
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly){display: flex; flex-direction: column; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; transition: height .45s cubic-bezier(.19, 1, .22, 1); position: relative; z-index: 1;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly)::-webkit-scrollbar{display: none;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-track{display: flex; align-items: flex-start; width: max-content;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-track > *{flex: 0 0 var(--hzw, 100vw); width: var(--hzw, 100vw); max-width: none; margin-left: 0; margin-right: 0; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-nav{order: -1; display: flex; align-items: center; justify-content: center; gap: 4px; position: sticky; left: 0; width: var(--hzw, 100vw); box-sizing: border-box; padding: 10px var(--pad, 20px); background: transparent;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-side{display: none;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-d{appearance: none; border: 0; padding: 0; width: 22px; height: 30px; display: grid; place-items: center; background: none;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-d::before{content: ""; width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .35); transition: width .45s var(--slot), background .3s;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-d[aria-current]::before{width: 22px; background: #f2f1ec;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-n{font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae; padding: 0 6px;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-b{appearance: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); background: rgba(6, 10, 20, .5); color: #f2f1ec;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-b svg{width: 15px; height: 15px;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly) .hz-b:disabled{opacity: .25;}
+#story[data-e="eclipse"] .hz-card .hz-track > *{border-radius: var(--card-r, 22px);}
+
+/* the crowd: swipe through it; the frame goes white to black at totality and back */
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-pin, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-crowd.cw-phone .cw-pin{background: var(--pw, #f2f1ee); transition: background-color .5s ease; color: #1d1d1f; padding-bottom: 28px;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone.dk .cw-pin{color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-head .t{color: currentColor; opacity: .62;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-head h2{color: currentColor; text-shadow: none; font: 600 clamp(40px, 11vw, 64px)/.95 var(--body); letter-spacing: -.05em;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-hud, #story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-hud .cw-clock{color: inherit;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-clock{font: 600 clamp(32px, 9vw, 48px)/.9 var(--body); letter-spacing: -.05em; font-variant-numeric: tabular-nums; text-transform: none;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-bar{display: none;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-hud canvas.cw-spark{display: block; grid-column: 1 / -1; grid-row: 3; width: min(100%, 320px); height: 38px;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw-track{--h: min(52svh, 460px); padding-left: var(--pad, 20px); padding-right: 30vw;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw{scroll-snap-align: center;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw figcaption{color: currentColor;}
+#story[data-e="eclipse"] .ecl-crowd.cw-phone .cw .tm, #story[data-e="eclipse"] .ecl-crowd.cw-phone .cw .id{color: currentColor; opacity: .6;}
+
+/* the same frames and type as desktop */
+#story[data-e="eclipse"] .ecl-rig .kit-h, #story[data-e="eclipse"] .ecl-dtn .kit-h, #story[data-e="eclipse"] .wx-h, #story[data-e="eclipse"] .ecl-scrolly .ecl-step h2, #story[data-e="eclipse"] .ecl-journey .kit-h, #story[data-e="eclipse"] .ecl-next .kit-h{font-family: var(--body); font-weight: 600; letter-spacing: -.045em; line-height: .98;}
+#story[data-e="eclipse"] .ecl-rig .kit-h em, #story[data-e="eclipse"] .ecl-dtn .kit-h em, #story[data-e="eclipse"] .wx-h em, #story[data-e="eclipse"] .ecl-scrolly .ecl-step h2 em{font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.015em;}
+#story[data-e="eclipse"] .rig-hd, #story[data-e="eclipse"] .wx-s1{background: #f5f5f7; color: #1d1d1f; border-radius: 28px 28px 0 0; margin-left: calc(-1 * var(--pad, 20px)); margin-right: calc(-1 * var(--pad, 20px)); padding: 40px var(--pad, 20px) 36px;}
+#story[data-e="eclipse"] .rig-hd .kit-h, #story[data-e="eclipse"] .wx-s1 .wx-h, #story[data-e="eclipse"] .rig-hd .rig-lede, #story[data-e="eclipse"] .wx-s1 .lab-lede, #story[data-e="eclipse"] .rig-hd .rig-roll{color: #1d1d1f;}
+#story[data-e="eclipse"] .rig-hd .big-k, #story[data-e="eclipse"] .wx-s1 .big-k, #story[data-e="eclipse"] .rig-hd .rig-key, #story[data-e="eclipse"] .wx-s1 .wx-fc p, #story[data-e="eclipse"] .wx-s1 .wx-fc figcaption{color: #5d5d63;}
+#story[data-e="eclipse"] .rig-hd .rig-roll li{border-top-color: #d6d6d9;}
+#story[data-e="eclipse"] .wx-s1 .wx-fc img{border-color: #d6d6d9;}
+#story[data-e="eclipse"] .ecl-scrolly .ecl-step.st-paper{background: #f5f5f7; color: #1d1d1f; border-radius: var(--card-r, 22px); padding: 22px 20px;}
+#story[data-e="eclipse"] .ecl-scrolly .ecl-step.st-paper h2, #story[data-e="eclipse"] .ecl-scrolly .ecl-step.st-paper p, #story[data-e="eclipse"] .ecl-scrolly .ecl-step.st-paper a{color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-scrolly .ecl-step.st-paper p.st-k{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-scrolly .ecl-step.st-dark{background: #111215; border-radius: var(--card-r, 22px); padding: 22px 20px;}
+#story[data-e="eclipse"] .ecl-scrolly .st-kpis div:first-child dd{font-size: clamp(64px, 20vw, 110px);}
+#story[data-e="eclipse"] .wx-space{background: #000; margin-left: calc(-1 * var(--pad, 20px)); margin-right: calc(-1 * var(--pad, 20px)); padding: 28px var(--pad, 20px); border-radius: 28px;}
+}
 /* stats language, closing pass */
 #story[data-e="eclipse"] .cw-spark{display: none;}
 #story[data-e="eclipse"] .st-num{font: 500 1em/1 var(--mono); letter-spacing: .1em; opacity: .6; margin-right: .6em;}
@@ -7500,7 +7547,7 @@ function eclSub(root) {
   function arm() { clearTimeout(timer); timer = setTimeout(function () { if (scrollY >= lastY - 2) hide(); }, 2200); }
   function mark() {
     var lim = innerHeight * 0.35, i = -1;
-    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz && DQ2.matches ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= 0 ? hr.top - 110 : 1e9) : items[k].el.getBoundingClientRect().top; if (tp < lim) i = k; else break; }
+    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz && (DQ2.matches || !hp._hz.classList.contains("ecl-scrolly")) ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= 0 ? hr.top - 110 : 1e9) : items[k].el.getBoundingClientRect().top; if (tp < lim) i = k; else break; }
     if (i < 0) i = 0;
     var a = items[i].a;
     if (a !== curA) { curA = a; build(a); if (scrollY > 0) show(); }
@@ -7522,7 +7569,7 @@ function eclSub(root) {
   }
   function jump(i) {
     var it = items[i], top = snowEl.getBoundingClientRect().bottom + 12, hp = it.el.closest(".hzp");
-    if (hp && hp._hz && DQ2.matches && root._hzGo) { root._hzGo(hp); hold = false; setTimeout(hide, 900); return; }
+    if (hp && hp._hz && (DQ2.matches || !hp._hz.classList.contains("ecl-scrolly")) && root._hzGo) { root._hzGo(hp); hold = false; setTimeout(hide, 900); return; }
     var sc = DQ2.matches && it.el.closest(".scr");
     if (sc && root._scrGo) root._scrGo(sc); else scrollTo({ top: it.el.getBoundingClientRect().top + scrollY - top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     hold = false; setTimeout(hide, 900);
@@ -7638,7 +7685,7 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); calc(); requestAnimationFrame(on); setTimeout(on, 350); setTimeout(on, 1200); }
   /* Everyone looked up: vertical scroll drives the strip sideways. The time at the middle of the screen sets the clock, the little Sun and the color of the sky. */
   function eclCrowd(sec) { var pin = sec.querySelector(".cw-pin"), view = sec.querySelector(".cw-view"), track = sec.querySelector(".cw-track"), cards = Array.prototype.slice.call(sec.querySelectorAll(".cw")), cv = sec.querySelector(".cw-hud canvas"), cx = cv.getContext("2d"), clk = sec.querySelector(".cw-clock"), hud = sec.querySelector(".cw-hud"),
-      C1 = 11 * 3600 + 46 * 60 + 5, C2 = 13 * 3600 + 13 * 60 + 19, C3 = C2 + 139, C4 = 14 * 3600 + 41 * 60 + 27, TM = (C2 + C3) / 2, dist = 0, desk = matchMedia("(min-width: 1100px) and (min-height: 640px)").matches, live = !reduce && !desk, tick = false, last = "", ci = 0;
+      C1 = 11 * 3600 + 46 * 60 + 5, C2 = 13 * 3600 + 13 * 60 + 19, C3 = C2 + 139, C4 = 14 * 3600 + 41 * 60 + 27, TM = (C2 + C3) / 2, dist = 0, desk = matchMedia("(min-width: 1100px) and (min-height: 640px)").matches, live = false, tick = false, last = "", ci = 0;
     var PAPER = [242, 241, 238], INK = [2, 3, 8];
     var DAY = [52, 78, 104], NIGHT = [3, 5, 10];
     function light(t) { if (t >= C2 && t <= C3) return 0; if (t <= C1 || t >= C4) return 1; var c = 1 - Math.abs(t - TM) / (t < TM ? TM - C1 : C4 - TM); return 1 - Math.pow(Math.max(0, c), 7) * .92; }
@@ -7657,7 +7704,7 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
       for (k = 0; k < cards.length; k++) { var cc = cards[k].offsetLeft + cards[k].offsetWidth / 2, tk = +cards[k].getAttribute("data-t"); if (cc >= mid) { if (k > 0) { var pc = cards[k - 1].offsetLeft + cards[k - 1].offsetWidth / 2, pt = +cards[k - 1].getAttribute("data-t"); t = pt + (tk - pt) * Math.max(0, Math.min(1, (mid - pc) / (cc - pc))); } else t = tk; break; } t = tk; }
       if (live) cards.forEach(function (cd) { var d = Math.abs(cd.offsetLeft + cd.offsetWidth / 2 - mid) / vw; cd.style.setProperty("--s", (1 - .07 * Math.min(1, d)).toFixed(3)); cd.style.setProperty("--o", (1 - .35 * Math.min(1, Math.max(0, d - .15))).toFixed(3)); });
       sec._t = t; sparkDraw(t); var Lt = light(t), col = sky(Lt); pin.style.setProperty("--sky", col);
-      if (desk) { var k2 = Math.max(0, Math.min(1, (Lt - .08) / .92)), pw = "rgb(" + [0, 1, 2].map(function (q) { return Math.round(INK[q] + (PAPER[q] - INK[q]) * Math.pow(k2, .3)); }).join(",") + ")"; pin.style.setProperty("--pw", pw); sec.classList.toggle("dk", Math.pow(k2, .3) < .5); hud.style.setProperty("--p", Math.max(0, Math.min(1, (t - 44554) / (50400 - 44554))).toFixed(3)); cards.forEach(function (cd, q) { cd.classList.toggle("on", q === ci); }); } var lab = fmt(t); if (lab !== last) { clk.textContent = lab; last = lab; } sun(t, col); }
+      if (!reduce) { var k2 = Math.max(0, Math.min(1, (Lt - .08) / .92)), pw = "rgb(" + [0, 1, 2].map(function (q) { return Math.round(INK[q] + (PAPER[q] - INK[q]) * Math.pow(k2, .3)); }).join(",") + ")"; pin.style.setProperty("--pw", pw); sec.classList.toggle("dk", Math.pow(k2, .3) < .5); hud.style.setProperty("--p", Math.max(0, Math.min(1, (t - 44554) / (50400 - 44554))).toFixed(3)); cards.forEach(function (cd, q) { cd.classList.toggle("on", q === ci); }); } var lab = fmt(t); if (lab !== last) { clk.textContent = lab; last = lab; } sun(t, col); }
     function on() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
     var lastW = innerWidth; function rs() { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } on(); }
     if (live) sec.classList.add("live"); else view.addEventListener("scroll", on, { passive: true });
@@ -7667,8 +7714,9 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
       var col = getComputedStyle(sec).color, n = SB.length, bw = W / n, mx = Math.max.apply(null, SB) || 1, ci = Math.max(0, Math.min(n - 1, Math.floor((t - S0) / SW)));
       for (var q = 0; q < n; q++) { var bh = Math.max(1.5, SB[q] / mx * (H - 4)); c.fillStyle = col; c.globalAlpha = q === ci ? 1 : q < ci ? .42 : .16; c.fillRect(q * bw + 1, H - bh, Math.max(1, bw - 2), bh); }
       c.globalAlpha = .7; c.fillRect(Math.round((C2 - S0) / (S1 - S0) * W), 0, 1, H); c.globalAlpha = 1; }
-    if (desk && !reduce) { spark = document.createElement("canvas"); spark.className = "cw-spark"; spark.setAttribute("aria-hidden", "true"); hud.appendChild(spark);
+    if (!reduce) { spark = document.createElement("canvas"); spark.className = "cw-spark"; spark.setAttribute("aria-hidden", "true"); hud.appendChild(spark);
       fetch("assets/eclipse/frames.json").then(function (r) { return r.json(); }).then(function (j) { for (var q = 0; q < Math.ceil((S1 - S0) / SW); q++) SB.push(0); Object.keys(j).forEach(function (k) { j[k].forEach(function (f) { var ct = 47599 + f[0]; if (ct >= S0 && ct < S1) SB[Math.floor((ct - S0) / SW)]++; }); }); on(); }).catch(function () {}); }
+    if (!desk && !reduce) { sec.classList.add("cw-phone"); view.addEventListener("scroll", function () { var c = view.scrollLeft + view.clientWidth / 2, b = 0, bd = 1e9; cards.forEach(function (cd, q) { var dd = Math.abs(cd.offsetLeft + cd.offsetWidth / 2 - c); if (dd < bd) { bd = dd; b = q; } }); ci = b; }, { passive: true }); }
     if (desk && !reduce) { sec.classList.add("cw-screen");
       var mid0 = function (q) { return cards[q].offsetLeft + cards[q].offsetWidth / 2 - view.clientWidth / 2; };
       var toCard = function (q, anim) { ci = Math.max(0, Math.min(cards.length - 1, q)); view.scrollTo({ left: mid0(ci), behavior: anim ? "smooth" : "instant" }); on(); };
@@ -7770,10 +7818,16 @@ function eclScreens(root) {
     nav.innerHTML = '<button type="button" class="hz-b" data-d="-1" aria-label="Previous screen">' + arrow(-1) + "</button>" + ps.map(function (p, i) { return '<button type="button" class="hz-d" data-i="' + i + '" aria-label="' + (i + 1) + " of " + ps.length + ": " + (p.getAttribute("data-hzt") || "") + '"></button>'; }).join("") + '<span class="hz-n" aria-live="polite"></span><button type="button" class="hz-b" data-d="1" aria-label="Next screen">' + arrow(1) + "</button>";
     h.appendChild(nav);
     ["-1", "1"].forEach(function (d) { var b = document.createElement("button"); b.type = "button"; b.className = "hz-side"; b.setAttribute("data-d", d); b.setAttribute("aria-label", d < 0 ? "Previous screen" : "Next screen"); b.innerHTML = arrow(+d); h.appendChild(b); });
-    h.addEventListener("click", function (e) { var b = e.target.closest(".hz-b, .hz-side, .hz-d"); if (!b || busy) return; if (b.classList.contains("hz-d")) setIdx(h, +b.getAttribute("data-i"), true); else move(h, +b.getAttribute("data-d")); });
+    h.addEventListener("click", function (e) { var b = e.target.closest(".hz-b, .hz-side, .hz-d"); if (!b || (busy && mq.matches)) return; if (b.classList.contains("hz-d")) setIdx(h, +b.getAttribute("data-i"), true); else if (mq.matches) move(h, +b.getAttribute("data-d")); else setIdx(h, h._cur + +b.getAttribute("data-d"), true); });
+    /* phones: the run is a strip you swipe; it takes the height of the screen you're on */
+    if (!h.classList.contains("ecl-scrolly")) {
+      h.addEventListener("scroll", function () { if (mq.matches) return; var w = h.clientWidth || 1, i = Math.round(h.scrollLeft / w); if (i !== h._cur) setIdx(h, i, false, true); }, { passive: true });
+      if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { fitH(h); }); ps.forEach(function (p) { ro.observe(p); }); } }
     setIdx(h, 0, false);
   });
-  function setIdx(h, i, anim) {
+  function strip(h) { return !mq.matches && !h.classList.contains("ecl-scrolly"); }
+  function fitH(h) { if (!strip(h)) { h.style.height = ""; return; } var p = h._ps[h._cur], nv = h.querySelector(".hz-nav"); if (p) h.style.height = (p.offsetHeight + (nv ? nv.offsetHeight : 0)) + "px"; }
+  function setIdx(h, i, anim, fromScroll) {
     i = Math.max(0, Math.min(h._ps.length - 1, i)); var was = h._cur; h._cur = i; if (h.clientWidth) h.style.setProperty("--hzw", h.clientWidth + "px"); h.setAttribute("data-cur", i);
     h._tr.style.transition = anim && !reduce ? "transform 1.05s cubic-bezier(.65, 0, .35, 1)" : "none";
     h._tr.style.transform = mq.matches ? "translate3d(calc(" + (-i) + " * var(--hzw, 100vw)), 0, 0)" : "";
@@ -7782,12 +7836,13 @@ function eclScreens(root) {
     var n = h.querySelector(".hz-n"); if (n) n.textContent = (i + 1) + " of " + h._ps.length;
     Array.prototype.forEach.call(h.querySelectorAll("[data-d]"), function (b) { b.disabled = +b.getAttribute("data-d") < 0 ? i === 0 : i === h._ps.length - 1; });
     if (anim) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 260; }, reduce ? 0 : 1050); }
+    if (strip(h)) { if (!fromScroll && Math.abs(h.scrollLeft - i * h.clientWidth) > 2) h.scrollTo({ left: i * h.clientWidth, behavior: anim && !reduce ? "smooth" : "instant" }); fitH(h); }
     var pp = h._ps[i]; if (pp.classList.contains("pre")) setTimeout(function () { if (h._cur === i && h.getBoundingClientRect().top < innerHeight * .5 && h.getBoundingClientRect().bottom > innerHeight * .5) play(pp); }, anim ? 420 : 60);
     h.dispatchEvent(new CustomEvent("hzchange", { detail: { i: i, from: was, anim: !!anim } }));
     if (anim || was !== i) dispatchEvent(new Event("scroll")); /* runs move without scrolling: let the bars, the clock and the sound catch up */
   }
   function move(h, d) { var i = h._cur + d; if (i < 0 || i >= h._ps.length) return false; setIdx(h, i, true); return true; }
-  root._hzGo = function (p) { var h = p._hz; if (!h) return; go(h, 0, p._i); };
+  root._hzGo = function (p) { var h = p._hz; if (!h) return; if (strip(h)) { setIdx(h, p._i, false); scrollTo({ top: h.getBoundingClientRect().top + scrollY - 120, behavior: reduce ? "instant" : "smooth" }); return; } go(h, 0, p._i); };
   root._scrGo = function (sc) { if (secs.indexOf(sc) >= 0 && mq.matches) go(sc, 1); else scrollTo({ top: pos(sc), behavior: "smooth" }); };
   // play once: hidden until the screen is at least half in view, then its entry runs a single time
   var IN = ".fb-card, .mo-q, .mo-f, .mo-l, .rail-track, .kit-line, .rail-head, .big-h, .big-prose, .big-stats > div, .big-shot, .ecl-plot, .ecl-vbar, .pg-row, .plan-copy, .ecl-summary > div, .rec-h, .fb-wipe";
@@ -7858,7 +7913,7 @@ function eclScreens(root) {
     if (e.key === " " && el && el.closest && el.closest("button, a")) return;
     if (step(d)) e.preventDefault();
   }
-  function onResize() { Array.prototype.forEach.call(root.querySelectorAll(".hz"), function (h) { setIdx(h, h._cur, false); }); }
+  function onResize() { Array.prototype.forEach.call(root.querySelectorAll(".hz"), function (h) { if (!mq.matches && !strip(h)) { h._tr.style.transform = ""; return; } setIdx(h, h._cur, false); }); }
   addEventListener("wheel", onWheel, { passive: false });
   addEventListener("keydown", onKey);
   addEventListener("resize", onResize);
@@ -7899,11 +7954,11 @@ function eclTakeover(root) {
   function check() {
     tick = false; if (!root.isConnected) { html.classList.remove("ecl-dark", "ecl-tk"); removeEventListener("scroll", on); return; }
     var mid = innerHeight * .5, dark;
-    if (hz && DQ.matches) { var r = hz.getBoundingClientRect(); dark = r.top <= mid && r.bottom > mid && hz._cur < ri; }
+    if (hz && (DQ.matches || hz.scrollWidth > hz.clientWidth + 4)) { var r = hz.getBoundingClientRect(); dark = r.top <= mid && r.bottom > mid && hz._cur < ri; }
     else { var t = tot.getBoundingClientRect(), g = ring.getBoundingClientRect(); dark = t.top <= mid && g.top > mid; if (was && !dark && g.top <= mid && g.bottom > mid) flood(); }
     html.classList.toggle("ecl-dark", dark); was = dark;
   }
-  if (hz) hz.addEventListener("hzchange", function (e) { check(); if (DQ.matches && e.detail.i === ri && e.detail.from < ri) setTimeout(flood, e.detail.anim && !reduce ? 820 : 0); });
+  if (hz) hz.addEventListener("hzchange", function (e) { check(); if (e.detail.i === ri && e.detail.from < ri) setTimeout(flood, e.detail.anim && !reduce ? 820 : 0); });
   function on() { if (!tick) { tick = true; requestAnimationFrame(check); } }
   fl.addEventListener("animationend", function () { ring.classList.remove("flood"); });
   addEventListener("scroll", on, { passive: true }); check();
