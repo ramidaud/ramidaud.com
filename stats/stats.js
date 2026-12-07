@@ -96,10 +96,24 @@
 
   /* ---------- auth ---------- */
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  var site = location.hash === "#ms" ? "ms" : "rd", noun = "visit";
   var session = null, days = 7, timer = null, lastAt = 0, data = null, started = false, clockMode = "range", showAll = false, wantReplay = false;
 
   function showGate(msg) { $("#app").hidden = true; $("#gate").hidden = false; if (msg) $("#gmsg").textContent = msg; }
-  function showApp() { $("#gate").hidden = true; $("#app").hidden = false; if (!started) { started = true; watch(); } }
+  function showApp() { $("#gate").hidden = true; $("#app").hidden = false; applySite(); if (!started) { started = true; watch(); } }
+
+  /* ---------- which site ---------- */
+  function applySite() {
+    noun = site === "ms" ? "run" : "visit";
+    [].forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only") !== site; });
+    [].forEach.call(document.querySelectorAll("[data-ms]"), function (el) {
+      if (!el.hasAttribute("data-rd")) el.setAttribute("data-rd", el.innerHTML);
+      el.innerHTML = el.getAttribute(site === "ms" ? "data-ms" : "data-rd");
+    });
+    [].forEach.call(document.querySelectorAll("#site button"), function (b) { b.setAttribute("aria-pressed", b.dataset.site === site); });
+    $("#kActCard").classList.toggle("act", site === "rd");
+    document.title = (site === "ms" ? "Who's playing" : "Who's coming") + " · Rami Daud";
+  }
 
   $("#signin").addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -121,11 +135,11 @@
     $("#ago").textContent = "Updating";
     var d = days === "since" ? daysSince(SINCE) : days;
     try {
-      var r = await fetch(FN + "?days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
+      var r = await fetch(FN + "?site=" + site + "&days=" + d, { headers: { Authorization: "Bearer " + session.access_token, apikey: SB_KEY } });
       var j = await r.json().catch(function () { return { error: "Bad answer (" + r.status + ")" }; });
       if (!r.ok) throw new Error(j.error || ("Error " + r.status));
       data = j; lastAt = Date.now(); $("#err").hidden = true; $("#main").classList.remove("wait");
-      if (wantReplay) { prevAct = []; ["kTotal", "kToday", "kAvg", "kAct"].forEach(function (id) { $("#" + id).setAttribute("data-v", "0"); }); }
+      if (wantReplay) { prevAct = []; prevF = []; ["kTotal", "kToday", "kAvg", "kAct"].forEach(function (id) { $("#" + id).setAttribute("data-v", "0"); }); }
       render(j);
       if (wantReplay) { wantReplay = false; replay(); }
       var lv = $("#live"); lv.classList.add("on"); lv.classList.remove("pulse"); void lv.offsetWidth; lv.classList.add("pulse");
@@ -145,6 +159,11 @@
   setInterval(tick, 5000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && session && Date.now() - lastAt > 30000) load(); });
 
+  $("#site").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.dataset.site === site) return;
+    site = b.dataset.site; history.replaceState(null, "", location.pathname + (site === "ms" ? "#ms" : ""));
+    data = null; showAll = false; wantReplay = true; applySite(); $("#main").classList.add("wait"); load();
+  });
   $("#range").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
@@ -157,10 +176,11 @@
     clockMode = b.dataset.m; if (data) { drawClock(data); var s = $("#s-when"); s.classList.remove("in"); requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add("in"); }); }); }
   });
   $("#moreBtn").addEventListener("click", function () { showAll = !showAll; if (data) { drawPages(data); $("#s-read").classList.add("in"); } });
-  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (data) drawSky(data); }, 200); });
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (data) drawSky(data.site === "ms" ? { range: data.range, daily: data.game.daily } : data); }, 200); });
 
   /* ---------- render ---------- */
   function render(j) {
+    if (j.site === "ms") return renderGame(j);
     drawHero(j); drawSky(j); drawPages(j); drawClock(j); drawSources(j); drawPeople(j); drawActions(j);
   }
 
@@ -214,7 +234,7 @@
     box.onmousemove = function (e) {
       var r = e.target.closest && e.target.closest("rect"); if (!r) { tip.classList.remove("on"); return; }
       var bb = r.getBoundingClientRect(), pb = $("#sky").getBoundingClientRect();
-      tip.textContent = md(r.dataset.d) + ": " + r.dataset.n + " visit" + (r.dataset.n === "1" ? "" : "s");
+      tip.textContent = md(r.dataset.d) + ": " + r.dataset.n + " " + noun + (r.dataset.n === "1" ? "" : "s");
       tip.style.left = (bb.left + bb.width / 2 - pb.left) + "px"; tip.style.top = (bb.top - pb.top - 8) + "px"; tip.classList.add("on");
     };
     box.onmouseleave = function () { tip.classList.remove("on"); };
@@ -240,6 +260,7 @@
   }
 
   function drawClock(j) {
+    if (j.site === "ms") j = { range: j.range, daily: j.game.daily };
     var today = j.range.end, daily = j.daily || [], hours = new Array(24).fill(0);
     daily.forEach(function (d) { if (clockMode === "today" && d.day !== today) return; (d.hourly || []).forEach(function (v, h) { if (h < 24) hours[h] += v || 0; }); });
     var tot = sum(hours), max = Math.max(1, Math.max.apply(null, hours)), peak = hours.indexOf(Math.max.apply(null, hours)), now = etHour();
@@ -257,7 +278,7 @@
       var a = (q[0] * 15 - 90) * Math.PI / 180; s += '<text x="' + (C + (r0 - 22) * Math.cos(a)).toFixed(1) + '" y="' + (C + (r0 - 22) * Math.sin(a)).toFixed(1) + '">' + q[1] + "</text>";
     });
     s += '<line class="hand" style="--a:' + ((now + .5) * 15 - 90) + 'deg" x1="300" y1="300" x2="' + (300 + r0 - 34) + '" y2="300"/>';
-    s += '<text class="c1" x="300" y="292">' + fmt(tot) + '</text><text class="c2" x="300" y="330">' + (clockMode === "today" ? "TODAY" : "IN RANGE") + "</text></svg>";
+    s += '<text class="c1" x="300" y="292" style="font-size:' + (fmt(tot).length > 4 ? 44 : fmt(tot).length > 3 ? 52 : 64) + 'px">' + fmt(tot) + '</text><text class="c2" x="300" y="330">' + (clockMode === "today" ? "TODAY" : "IN RANGE") + "</text></svg>";
     $("#clockChart").innerHTML = s;
 
     // facts beside the clock
@@ -266,10 +287,10 @@
     }).sort(function (a, b) { return b.n - a.n; })[0];
     var work = 0; for (var h = 9; h < 17; h++) work += hours[h];
     $("#facts").innerHTML = tot ? [
-      '<div class="fact rv" style="--i:1"><span class="lbl">Busiest hour</span><span class="v">' + hr(peak).replace(" ", "&nbsp;") + '</span><span class="d">' + fmt(hours[peak]) + " visit" + (hours[peak] === 1 ? "" : "s") + " in that hour" + (clockMode === "range" ? " across the range" : " today") + ".</span></div>",
-      '<div class="fact rv" style="--i:2"><span class="lbl">Mostly</span><span class="v"><em>' + dayPart.name + '</em></span><span class="d">' + Math.round(100 * dayPart.n / tot) + "% of visits.</span></div>",
-      '<div class="fact rv" style="--i:3"><span class="lbl">Work hours, 9 to 5</span><span class="v">' + Math.round(100 * work / tot) + '%</span><span class="d">of visits land on the working day.</span></div>'
-    ].join("") : '<p class="empty">No visits ' + (clockMode === "today" ? "yet today." : "in this range.") + "</p>";
+      '<div class="fact rv" style="--i:1"><span class="lbl">Busiest hour</span><span class="v">' + hr(peak).replace(" ", "&nbsp;") + '</span><span class="d">' + fmt(hours[peak]) + " " + noun + (hours[peak] === 1 ? "" : "s") + " in that hour" + (clockMode === "range" ? " across the range" : " today") + ".</span></div>",
+      '<div class="fact rv" style="--i:2"><span class="lbl">Mostly</span><span class="v"><em>' + dayPart.name + '</em></span><span class="d">' + Math.round(100 * dayPart.n / tot) + "% of " + noun + "s.</span></div>",
+      '<div class="fact rv" style="--i:3"><span class="lbl">Work hours, 9 to 5</span><span class="v">' + Math.round(100 * work / tot) + '%</span><span class="d">of ' + noun + 's land on the working day.</span></div>'
+    ].join("") : '<p class="empty">No ' + noun + 's ' + (clockMode === "today" ? "yet today." : "in this range.") + "</p>";
   }
 
   var TONES = ["#f2f1ec", "#c9ccd1", "#8d929a", "#5f646c", "#3a3f47"];
@@ -299,7 +320,12 @@
   var INK = ["#1d1d1f", "#5d5d63", "#9a9aa1", "#c4c4ca"];
   function drawPeople(j) {
     var SZ = { "Phones": "Phones", "Tablets and large phones": "Tablets", "Computer monitors": "Computers", "Computer monitors larger than HD": "Large monitors" };
-    var rows = (j.sizes || []).filter(function (s) { return s.count && SZ[s.name]; }).map(function (s) { return { name: SZ[s.name], n: s.count }; }).sort(function (a, b) { return b.n - a.n; });
+    drawDots((j.sizes || []).filter(function (s) { return s.count && SZ[s.name]; }).map(function (s) { return { name: SZ[s.name], n: s.count }; }));
+    $("#systems").innerHTML = bars((j.systems || []).map(function (s) { return { name: s.name, count: s.count }; }), 5, "None yet.");
+    $("#browsers").innerHTML = bars((j.browsers || []).map(function (s) { return { name: s.name, count: s.count }; }), 5, "None yet.");
+  }
+  function drawDots(rows) {
+    rows = rows.slice().sort(function (a, b) { return b.n - a.n; });
     var tot = sum(rows.map(function (r) { return r.n; }));
     // largest remainder to 100 dots
     var alloc = rows.map(function (r) { var x = tot ? 100 * r.n / tot : 0; return { r: r, k: Math.floor(x), f: x - Math.floor(x) }; });
@@ -309,10 +335,8 @@
     alloc.forEach(function (a, i) { for (var k = 0; k < a.k; k++) dots.push(INK[Math.min(i, 3)]); });
     var d = $("#dots");
     d.setAttribute("aria-label", rows.map(function (r) { return r.name + " " + Math.round(100 * r.n / (tot || 1)) + "%"; }).join(", "));
-    d.innerHTML = tot ? dots.map(function (c, i) { return '<i style="--c:' + c + ";--i:" + i + '"></i>'; }).join("") : '<p class="empty" style="grid-column:1/-1">No screens yet.</p>';
+    d.innerHTML = tot ? dots.map(function (c, i) { return '<i style="--c:' + c + ";--i:" + i + '"></i>'; }).join("") : '<p class="empty" style="grid-column:1/-1">Nothing yet.</p>';
     $("#key").innerHTML = rows.map(function (r, i) { return '<div class="rv" style="--c:' + INK[Math.min(i, 3)] + ";--i:" + i + '"><i></i><span>' + esc(r.name) + '</span><b>' + Math.round(100 * r.n / (tot || 1)) + '%<small>' + fmt(r.n) + "</small></b></div>"; }).join("");
-    $("#systems").innerHTML = bars((j.systems || []).map(function (s) { return { name: s.name, count: s.count }; }), 5, "None yet.");
-    $("#browsers").innerHTML = bars((j.browsers || []).map(function (s) { return { name: s.name, count: s.count }; }), 5, "None yet.");
   }
 
   var prevAct = [];
@@ -324,5 +348,56 @@
     var other = (j.events || []).filter(function (e) { return !/email-click|contact-sent|download-/.test(e.path); }).map(function (e) { return { name: eventName(e.path), count: e.count }; }).sort(function (x, y) { return y.count - x.count; });
     $("#events").innerHTML = bars(other, 8, "No other clicks in this range.");
     $("#missing").innerHTML = bars((j.missing || []).map(function (m) { return { name: m.path, count: m.count }; }), 6, "None in this range.");
+  }
+  /* ---------- Midlife Survivors ---------- */
+  var prevF = [];
+  function renderGame(j) {
+    var g = j.game, today = j.range.end, daily = g.daily || [];
+    var t = daily.filter(function (d) { return d.day === today; })[0] || { n: 0, players: 0 };
+    count($("#kTotal"), g.runs);
+    $("#kTotalD").textContent = (j.range.days === 1 ? "today" : md(j.range.start) + " to " + md(today)) + " · " + fmt(g.allTime.runs) + " all time";
+    count($("#kToday"), t.n);
+    $("#kTodayD").textContent = t.players ? t.players + " player" + (t.players > 1 ? "s" : "") + " today" : "nobody yet today";
+    count($("#kAvg"), g.players);
+    $("#kAvgD").textContent = g.players ? g.newPlayers + " new, " + g.returning + " back" : "nobody in this range";
+    count($("#kAct"), g.retired);
+    $("#kActD").textContent = g.runs ? "made it to 65 · " + g.deaths + " died" : "no runs yet";
+    $("#asu").hidden = true;
+    drawSky({ range: j.range, daily: daily });
+
+    // funnel of ages: everyone starts at 40
+    var steps = [{ age: 40, pct: g.runs ? 100 : 0, n: g.runs }].concat(g.reach || []);
+    $("#reachNote").textContent = g.runs ? "Share of " + fmt(g.runs) + " runs that lived to each birthday. Everyone starts at 40." : "";
+    $("#funnel").innerHTML = steps.map(function (s, i) {
+      return '<div class="fc" style="--i:' + i + '"><span class="p num" id="fp' + i + '" data-v="' + (prevF[i] || 0) + '">' + (prevF[i] || 0) + '</span><span class="tk"><i style="--h:' + s.pct + '%"></i></span><span class="a">Age ' + s.age + "<b>" + fmt(s.n) + " run" + (s.n === 1 ? "" : "s") + "</b></span></div>";
+    }).join("");
+    steps.forEach(function (s, i) { var el = $("#fp" + i); count(el, s.pct); prevF[i] = s.pct; var tw = function () { el.innerHTML = el.textContent.replace(/%.*$/, "") + "<small>%</small>"; }; setTimeout(tw, reduce ? 0 : 1450); });
+    $("#gfacts").innerHTML = g.runs ? [
+      '<div class="fact rv" style="--i:1"><span class="lbl">Median run</span><span class="v">' + g.medianMin + ' min</span><span class="d">for runs that ended in death or retirement.</span></div>',
+      '<div class="fact rv" style="--i:2"><span class="lbl">Median age at the end</span><span class="v">' + g.medianAge + '</span><span class="d">Half of finished runs end before this birthday.</span></div>',
+      '<div class="fact rv" style="--i:3"><span class="lbl">Oldest in range</span><span class="v">' + g.oldest + '</span><span class="d">' + (g.best ? "Best score " + fmt(g.best.score) + ", reached at " + g.best.age + "." : "") + "</span></div>"
+    ].join("") : '<p class="empty">No runs in this range yet.</p>';
+
+    // what gets them
+    var kmax = g.killers.length ? g.killers[0].count : 1;
+    $("#killers").innerHTML = g.killers.length ? g.killers.map(function (k, i) {
+      return '<li style="--i:' + i + '"><span class="rk">' + String(i + 1).padStart(2, "0") + '</span><span class="nm">' + esc(k.name) + '<span class="pt">usually at ' + k.age + '</span></span><span class="ct">' + fmt(k.count) + '</span><span class="tr"><i style="--w:' + (100 * k.count / kmax).toFixed(1) + '%"></i></span></li>';
+    }).join("") : '<li><span></span><span class="empty">No deaths in this range.</span></li>';
+    $("#outcomes").innerHTML = bars(g.outcomes, 5, "No runs yet.");
+    $("#chars").innerHTML = bars(g.characters, 5, "No runs yet.");
+
+    drawClock(j);
+
+    // devices
+    drawDots((g.forms || []).map(function (f) { return { name: f.name, n: f.count }; }));
+    $("#systems").innerHTML = bars((g.lag || []).map(function (l) { return { name: l.name + " · " + l.fps + " fps", count: l.count, tag: l.fps && l.fps < 45 ? "slow" : "" }; }), 6, "Not enough runs to judge frame rate.");
+    $("#browsers").innerHTML = bars(g.modes, 4, "No runs yet.");
+
+    // visits to midlifesurvivors.com
+    if (j.visits) { drawSources(j.visits); $("#stack").hidden = false; }
+    else {
+      $("#stack").hidden = true; $("#refs").innerHTML = ""; $("#locs").innerHTML = "";
+      $("#legend").innerHTML = '<p class="note">Visits to midlifesurvivors.com aren’t available: ' + esc(j.visitsError || "unknown error") + ". The GoatCounter key may only cover ramidaud.com; a key made while viewing the midlifesurvivors site would fix it.</p>";
+    }
   }
 })();

@@ -1,19 +1,25 @@
-// site-stats: private, live GoatCounter numbers for ramidaud.com/stats/
+// site-stats: private, live numbers for ramidaud.com/stats/
 //
 // Lives in the Midlife Survivors Supabase project. The page signs Rami in with an
 // email magic link, then calls this function with his access token. The function
-// checks the token belongs to the allowed email, then reads GoatCounter's API with
-// a read-only key that never leaves Supabase.
+// checks the token belongs to the allowed email, then:
+//   ?site=rd (default)  ramidaud.com visits from GoatCounter
+//   ?site=ms            Midlife Survivors: play stats from public.runs (Rami's own
+//                       devices left out, per docs/stats-exclude.md in the game repo)
+//                       plus midlifesurvivors.com visits from GoatCounter
+// Only totals leave this function: no player IDs, no names.
 //
 // Secrets (set in Supabase > Edge Functions > Secrets, never in this file):
 //   GOATCOUNTER_TOKEN   GoatCounter API key with "Read statistics" permission only
 //   STATS_ALLOWED_EMAIL the one email address allowed to read the stats
+// SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 //
-// Query: ?days=1..90 (default 7), counted back from today in America/New_York.
+// Query: ?days=1..120 (default 7), counted back from today in America/New_York.
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const GC = "https://ramidaud.goatcounter.com/api/v0";
+const GC = { rd: "https://ramidaud.goatcounter.com/api/v0", ms: "https://midlifesurvivors.goatcounter.com/api/v0" };
+const EXCLUDE_URL = "https://raw.githubusercontent.com/ramidaud/midlife-survivors/main/docs/stats-exclude.md";
 const TZ = "America/New_York";
 const ORIGINS = ["https://ramidaud.com", "https://www.ramidaud.com", "https://ramidaud.github.io"];
 
@@ -41,12 +47,19 @@ function tzOffset(at: Date) {
   const m = /GMT([+-]\d{2}):?(\d{2})?/.exec(s);
   return m ? `${m[1]}:${m[2] || "00"}` : "-05:00";
 }
-
-function localDate(at: Date) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
-}
+const dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+const hourFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", hour12: false });
+const localDate = (at: Date) => dayFmt.format(at);
+const localHour = (at: Date) => (+hourFmt.format(at)) % 24;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const median = (a: number[]) => {
+  if (!a.length) return 0;
+  const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const round1 = (x: number) => Math.round(x * 10) / 10;
+const titleCase = (id: string) => String(id || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin");
@@ -56,84 +69,168 @@ Deno.serve(async (req) => {
   // 1. Who is asking?
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!jwt) return json({ error: "Sign in first." }, 401, origin);
-  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
-    auth: { persistSession: false },
-  });
-  const { data: who, error: whoErr } = await sb.auth.getUser(jwt);
+  const anon = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false } });
+  const { data: who, error: whoErr } = await anon.auth.getUser(jwt);
   if (whoErr || !who?.user?.email) return json({ error: "Your sign-in expired. Sign in again." }, 401, origin);
   const allowed = (Deno.env.get("STATS_ALLOWED_EMAIL") || "").trim().toLowerCase();
   if (!allowed || who.user.email.toLowerCase() !== allowed) {
     return json({ error: "This account can't see these stats." }, 403, origin);
   }
 
-  const token = Deno.env.get("GOATCOUNTER_TOKEN");
-  if (!token) return json({ error: "GOATCOUNTER_TOKEN isn't set in Supabase yet." }, 500, origin);
-
   // 2. Date range, in Rami's dashboard time zone.
   const url = new URL(req.url);
-  const days = Math.min(90, Math.max(1, parseInt(url.searchParams.get("days") || "7", 10) || 7));
+  const site = url.searchParams.get("site") === "ms" ? "ms" : "rd";
+  const days = Math.min(120, Math.max(1, parseInt(url.searchParams.get("days") || "7", 10) || 7));
   const now = new Date();
   const today = localDate(now);
   const startDay = localDate(new Date(now.getTime() - (days - 1) * 86400000));
   const start = `${startDay}T00:00:00${tzOffset(new Date(`${startDay}T12:00:00Z`))}`;
   const end = now.toISOString();
+  const range = { days, start: startDay, end: today, tz: TZ };
 
-  // 3. GoatCounter, politely (its API allows a few requests a second).
+  if (site === "rd") {
+    const token = Deno.env.get("GOATCOUNTER_TOKEN");
+    if (!token) return json({ error: "GOATCOUNTER_TOKEN isn't set in Supabase yet." }, 500, origin);
+    try {
+      return json({ site, range, fetched: now.toISOString(), ...(await visits(GC.rd, token, start, end)) }, 200, origin);
+    } catch (e) {
+      return json({ error: String((e as Error).message || e) }, 502, origin);
+    }
+  }
+
+  // Midlife Survivors: game stats first (they are the point), visits if the key reaches that site.
+  try {
+    const game = await gameStats(new Date(start), now, startDay, today);
+    let v: Record<string, unknown> | null = null, visitsError = "";
+    const token = Deno.env.get("GOATCOUNTER_TOKEN");
+    if (token) {
+      try { v = await visits(GC.ms, token, start, end); }
+      catch (e) { visitsError = String((e as Error).message || e); }
+    } else visitsError = "GOATCOUNTER_TOKEN isn't set.";
+    return json({ site, range, fetched: now.toISOString(), game, visits: v, visitsError }, 200, origin);
+  } catch (e) {
+    return json({ error: String((e as Error).message || e) }, 502, origin);
+  }
+});
+
+/* ---------- GoatCounter ---------- */
+async function visits(base: string, token: string, start: string, end: string) {
   async function gc(path: string, params: Record<string, string | number> = {}) {
     const q = new URLSearchParams({ start, end, ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])) });
     for (let attempt = 0; attempt < 3; attempt++) {
-      const r = await fetch(`${GC}${path}?${q}`, {
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      });
+      const r = await fetch(`${base}${path}?${q}`, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
       if (r.status === 429) { await sleep(1200); continue; }
       if (!r.ok) throw new Error(`GoatCounter ${path} answered ${r.status}`);
       return await r.json();
     }
     throw new Error(`GoatCounter ${path} kept saying slow down`);
   }
+  const [total, hits, refs, browsers] = await Promise.all([
+    gc("/stats/total"), gc("/stats/hits", { limit: 100 }), gc("/stats/toprefs", { limit: 100 }), gc("/stats/browsers", { limit: 20 }),
+  ]);
+  await sleep(1000);
+  const [systems, sizes, locations, campaigns] = await Promise.all([
+    gc("/stats/systems", { limit: 20 }), gc("/stats/sizes", { limit: 20 }), gc("/stats/locations", { limit: 100 }), gc("/stats/campaigns", { limit: 50 }),
+  ]);
+  const list = (x: any) => (x?.stats || []).map((s: any) => ({ name: s.name || "(unknown)", count: s.count || 0 }));
+  const rows = (hits?.hits || []).map((h: any) => ({
+    path: String(h.path || "").split("?")[0], title: h.title || "", event: !!h.event, count: h.count || 0,
+    daily: (h.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0 })),
+  }));
+  return {
+    total: total?.total ?? 0,
+    totalEvents: total?.total_events ?? 0,
+    daily: (total?.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0, hourly: d.hourly || [] })),
+    pages: rows.filter((r: any) => !r.event && !/^Page not found/.test(r.title)),
+    events: rows.filter((r: any) => r.event),
+    missing: rows.filter((r: any) => !r.event && /^Page not found/.test(r.title)),
+    morePages: !!hits?.more,
+    referrers: list(refs), browsers: list(browsers), systems: list(systems), sizes: list(sizes), locations: list(locations), campaigns: list(campaigns),
+  };
+}
 
-  try {
-    const [total, hits, refs, browsers] = await Promise.all([
-      gc("/stats/total"),
-      gc("/stats/hits", { limit: 100 }),
-      gc("/stats/toprefs", { limit: 100 }),
-      gc("/stats/browsers", { limit: 20 }),
-    ]);
-    await sleep(1000);
-    const [systems, sizes, locations, campaigns] = await Promise.all([
-      gc("/stats/systems", { limit: 20 }),
-      gc("/stats/sizes", { limit: 20 }),
-      gc("/stats/locations", { limit: 100 }),
-      gc("/stats/campaigns", { limit: 50 }),
-    ]);
+/* ---------- Midlife Survivors play stats ---------- */
+async function excludedIds(): Promise<Set<string>> {
+  const r = await fetch(EXCLUDE_URL);
+  if (!r.ok) throw new Error(`Couldn't read the game's stats-exclude list (${r.status}), so play stats are held back.`);
+  const ids = new Set<string>();
+  for (const m of (await r.text()).matchAll(/^\|\s*`([a-z0-9]{8,32})`\s*\|/gim)) ids.add(m[1]);
+  return ids;
+}
 
-    const list = (x: any) => (x?.stats || []).map((s: any) => ({ name: s.name || "(unknown)", count: s.count || 0 }));
-    const rows = (hits?.hits || []).map((h: any) => ({
-      path: String(h.path || "").split("?")[0],
-      title: h.title || "",
-      event: !!h.event,
-      count: h.count || 0,
-      daily: (h.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0 })),
-    }));
-
-    return json({
-      range: { days, start: startDay, end: today, tz: TZ },
-      fetched: now.toISOString(),
-      total: total?.total ?? 0,
-      totalEvents: total?.total_events ?? 0,
-      daily: (total?.stats || []).map((d: any) => ({ day: d.day, n: d.daily || 0, hourly: d.hourly || [] })),
-      pages: rows.filter((r: any) => !r.event && !/^Page not found/.test(r.title)),
-      events: rows.filter((r: any) => r.event),
-      missing: rows.filter((r: any) => !r.event && /^Page not found/.test(r.title)),
-      morePages: !!hits?.more,
-      referrers: list(refs),
-      browsers: list(browsers),
-      systems: list(systems),
-      sizes: list(sizes),
-      locations: list(locations),
-      campaigns: list(campaigns),
-    }, 200, origin);
-  } catch (e) {
-    return json({ error: String((e as Error).message || e) }, 502, origin);
+async function gameStats(from: Date, to: Date, startDay: string, today: string) {
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const skip = await excludedIds();
+  // Every run, a few columns, paged. Needed for first-seen dates and all-time bests; the table is small.
+  const cols = "created_at,player_id,mode,character,outcome,killer,age_reached,duration_sec,score,form,os,avg_fps,slow_frame_pct";
+  const all: any[] = [];
+  for (let off = 0; off < 50000; off += 1000) {
+    const { data, error } = await admin.from("runs").select(cols).order("id", { ascending: true }).range(off, off + 999);
+    if (error) throw new Error("Supabase runs: " + error.message);
+    all.push(...(data || []));
+    if (!data || data.length < 1000) break;
   }
-});
+  const runsAll = all.filter((r) => !skip.has(r.player_id));
+  const firstSeen = new Map<string, number>();
+  for (const r of runsAll) { const t = Date.parse(r.created_at); if (!firstSeen.has(r.player_id) || t < firstSeen.get(r.player_id)!) firstSeen.set(r.player_id, t); }
+  const t0 = from.getTime(), t1 = to.getTime();
+  const runs = runsAll.filter((r) => { const t = Date.parse(r.created_at); return t >= t0 && t <= t1; });
+
+  // by day and hour (Eastern)
+  const dayIdx = new Map<string, { day: string; n: number; players: Set<string>; hourly: number[] }>();
+  for (let d = new Date(`${startDay}T12:00:00Z`); localDate(d) <= today; d = new Date(d.getTime() + 86400000)) {
+    const k = localDate(d); dayIdx.set(k, { day: k, n: 0, players: new Set(), hourly: new Array(24).fill(0) });
+  }
+  const players = new Set<string>();
+  for (const r of runs) {
+    const at = new Date(r.created_at), k = localDate(at), row = dayIdx.get(k);
+    players.add(r.player_id);
+    if (row) { row.n++; row.players.add(r.player_id); row.hourly[localHour(at)]++; }
+  }
+  const newPlayers = [...players].filter((p) => (firstSeen.get(p) || 0) >= t0).length;
+  const ended = runs.filter((r) => r.outcome === "died" || r.outcome === "cleared");
+  const ages = runs.map((r) => +r.age_reached || 0).filter((a) => a > 0);
+  const reach = [45, 50, 55, 60, 65].map((age) => ({ age, pct: ages.length ? Math.round(100 * ages.filter((a) => a >= age).length / ages.length) : 0, n: ages.filter((a) => a >= age).length }));
+  const killers = new Map<string, { n: number; ages: number[] }>();
+  for (const r of runs.filter((r) => r.outcome === "died" && r.killer)) {
+    const k = killers.get(r.killer) || { n: 0, ages: [] }; k.n++; if (r.age_reached) k.ages.push(+r.age_reached); killers.set(r.killer, k);
+  }
+  const count = (key: string, label?: (v: string) => string) => {
+    const m = new Map<string, number>();
+    for (const r of runs) { const v = r[key] || "unknown"; m.set(v, (m.get(v) || 0) + 1); }
+    return [...m].map(([name, n]) => ({ name: label ? label(name) : name, count: n })).sort((a, b) => b.count - a.count);
+  };
+  const byOs = new Map<string, { n: number; fps: number[]; slow: number[] }>();
+  for (const r of runs) {
+    const k = byOs.get(r.os || "unknown") || { n: 0, fps: [], slow: [] }; k.n++;
+    if (r.avg_fps) k.fps.push(+r.avg_fps); if (r.slow_frame_pct != null) k.slow.push(+r.slow_frame_pct);
+    byOs.set(r.os || "unknown", k);
+  }
+  const avg = (a: number[]) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0;
+  const CHAR: Record<string, string> = { officeWorker: "The 9-to-5er", photographer: "The Soccer Dad", gradStudent: "The Grad Student at 45", coldWarCowboy: "The Cold War Cowboy" };
+  const OUT: Record<string, string> = { died: "Died", cleared: "Retired", quit: "Quit", restarted: "Restarted" };
+  const bestRun = runs.reduce((b, r) => (+r.score || 0) > (+b?.score || 0) ? r : b, null as any);
+
+  return {
+    runs: runs.length,
+    players: players.size,
+    newPlayers,
+    returning: players.size - newPlayers,
+    retired: runs.filter((r) => r.outcome === "cleared").length,
+    deaths: runs.filter((r) => r.outcome === "died").length,
+    medianMin: round1(median(ended.map((r) => (+r.duration_sec || 0) / 60))),
+    medianAge: round1(median(ended.map((r) => +r.age_reached || 0).filter((a) => a > 0))),
+    best: bestRun ? { score: +bestRun.score || 0, age: round1(+bestRun.age_reached || 0) } : null,
+    oldest: round1(Math.max(0, ...ages)),
+    reach,
+    daily: [...dayIdx.values()].map((d) => ({ day: d.day, n: d.n, players: d.players.size, hourly: d.hourly })),
+    killers: [...killers].map(([id, k]) => ({ name: titleCase(id), count: k.n, age: round1(avg(k.ages)) })).sort((a, b) => b.count - a.count).slice(0, 8),
+    outcomes: count("outcome", (v) => OUT[v] || titleCase(v)),
+    characters: count("character", (v) => CHAR[v] || titleCase(v)),
+    modes: count("mode", (v) => v === "full" ? "Full Life" : v === "midlife" ? "Midlife" : titleCase(v)),
+    forms: count("form", titleCase),
+    lag: [...byOs].filter(([, k]) => k.n >= 3).map(([os, k]) => ({ name: os, count: k.n, fps: Math.round(avg(k.fps)), slow: Math.round(avg(k.slow)) })).sort((a, b) => b.count - a.count).slice(0, 6),
+    allTime: { runs: runsAll.length, players: firstSeen.size, since: runsAll.length ? localDate(new Date(runsAll[0].created_at)) : null },
+    excluded: skip.size,
+  };
+}
