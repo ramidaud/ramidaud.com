@@ -47,7 +47,7 @@ CARDS=[
  ('cosmos','Essays','Framing the Cosmos','next/img/heart.jpg',.5,.45),
  ('proof','Case file · Proof','The caption was ridiculous.','assets/img/proof/draft.jpg',.62,.5),
  ('ace','Case file · ACE','One morning brief for a student’s scattered systems','assets/img/ace/flashline.jpg',.7,.5),
- ('eclipse','From the field · Aug. 21, 2017','Eclipse Across America','assets/eclipse/diamond-ring.jpg',.62,.5),
+ # eclipse has its own card: tools/og/make_og_eclipse.py
  ('splat','Feature','Gaussian splatting','assets/img/splat/14-camera-ring.jpg',.6,.5),
  ('prompt-to-publish','Field guide','Prompt to Publish',None),
  ('quote-kit','Workshop kit','Checking AI-generated quotes',None),
