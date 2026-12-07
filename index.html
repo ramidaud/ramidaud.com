@@ -2866,6 +2866,22 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .mo-sound video{aspect-ratio: 16 / 9;}
 #story[data-e="eclipse"] .mo-f figcaption a{color: inherit;}
 @media (max-width: 900px){#story[data-e="eclipse"] .mo-sound{grid-template-columns: 1fr;}}
+#story[data-e="eclipse"] .lab-pick{margin: 0 0 10px; font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #e0b85a);}
+#story[data-e="eclipse"] .lab-bar.stuck .lab-pick{display: none;}
+#story[data-e="eclipse"] .lab-tabs{gap: 8px; border-bottom: 0; padding: 0 0 12px;}
+#story[data-e="eclipse"] .lab-bar.stuck .lab-tabs{padding: 8px 0;}
+#story[data-e="eclipse"] .lab-t{min-height: 46px; padding: 0 16px 0 8px; gap: 10px; border: 1px solid #4a5162; border-radius: 10px; box-shadow: none; color: #d5d8de; font-size: 16px; transition: color .2s, background .2s, border-color .2s;}
+#story[data-e="eclipse"] .lab-t i{display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: rgba(255, 255, 255, .08); font: 500 12px/1 var(--mono); font-style: normal; color: var(--gold, #e0b85a);}
+#story[data-e="eclipse"] .lab-t:hover{border-color: #f2f1ec; color: #fff;}
+#story[data-e="eclipse"] .lab-t[aria-selected="true"]{background: #f2f1ec; border-color: #f2f1ec; color: #0b0c0e; box-shadow: none;}
+#story[data-e="eclipse"] .lab-t[aria-selected="true"] i{background: #0b0c0e; color: #f2f1ec;}
+#story[data-e="eclipse"] .lab-nx{display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: clamp(32px, 4vw, 56px) var(--P) 0; padding-top: 18px; border-top: 1px solid #2f3440;}
+#story[data-e="eclipse"] .lab-nx span{font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="eclipse"] .lab-go{appearance: none; cursor: pointer; min-height: 46px; padding: 0 20px; border: 1px solid #f2f1ec; border-radius: 10px; background: transparent; color: #f2f1ec; font: 500 16px/1 var(--body);}
+#story[data-e="eclipse"] .lab-go:hover{background: #f2f1ec; color: #0b0c0e;}
+#story[data-e="eclipse"] .lab-go:focus-visible{outline: 2px solid var(--gold, #e0b85a); outline-offset: 3px;}
+#story[data-e="eclipse"] .lab-p > figure + .lab-nx{margin-top: clamp(32px, 4vw, 56px);}
+@media (max-width: 900px){#story[data-e="eclipse"] .lab-t{font-size: 15px; padding-right: 14px;}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5294,7 +5310,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <div class="lab-head"><p class="big-k">The Lab</p>
 <h2 id="ch-lab" class="kit-h" data-snow="The Lab">How the day was made</h2>
 <p class="lab-lede">Five tools behind the setup: every frame on one chart, the weather that almost ended it, and the red-filter work.</p></div>
-<div class="lab-bar"><div class="lab-tabs" role="tablist" aria-label="Lab tools"><button type="button" class="lab-t" role="tab" id="t-lab-data" aria-controls="lab-data" aria-selected="true">The day in data</button><button type="button" class="lab-t" role="tab" id="t-lab-wx" aria-controls="lab-wx" aria-selected="false" tabindex="-1">Weather</button><button type="button" class="lab-t" role="tab" id="t-lab-ha" aria-controls="lab-ha" aria-selected="false" tabindex="-1">Two filters</button><button type="button" class="lab-t" role="tab" id="t-lab-hdr" aria-controls="lab-hdr" aria-selected="false" tabindex="-1">Merged corona</button><button type="button" class="lab-t" role="tab" id="t-lab-prom" aria-controls="lab-prom" aria-selected="false" tabindex="-1">Prominences</button></div></div>
+<div class="lab-bar"><p class="lab-pick" aria-hidden="true">Five tools. Pick one.</p><div class="lab-tabs" role="tablist" aria-label="Lab tools"><button type="button" class="lab-t" role="tab" id="t-lab-data" aria-controls="lab-data" aria-selected="true"><i>1</i>The day in data</button><button type="button" class="lab-t" role="tab" id="t-lab-wx" aria-controls="lab-wx" aria-selected="false" tabindex="-1"><i>2</i>Weather</button><button type="button" class="lab-t" role="tab" id="t-lab-ha" aria-controls="lab-ha" aria-selected="false" tabindex="-1"><i>3</i>Two filters</button><button type="button" class="lab-t" role="tab" id="t-lab-hdr" aria-controls="lab-hdr" aria-selected="false" tabindex="-1"><i>4</i>Merged corona</button><button type="button" class="lab-t" role="tab" id="t-lab-prom" aria-controls="lab-prom" aria-selected="false" tabindex="-1"><i>5</i>Prominences</button></div></div>
 <div class="lab-panes"><div class="lab-p" id="lab-data" role="tabpanel" aria-labelledby="t-lab-data"><section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
@@ -5321,7 +5337,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </figure>
         </div>
 
-        </div>
+        <p class="lab-nx"><span>1 of 5</span><button type="button" class="lab-go" data-tile="lab-wx">Next: Weather →</button></p></div>
 <div class="lab-p" id="lab-wx" role="tabpanel" aria-labelledby="t-lab-wx" hidden><section class="ecl-wx" aria-labelledby="ch-wx">
           <p class="big-k">The weather, both kinds</p>
           <h2 id="ch-wx" class="wx-h" data-snow="The weather, both kinds">The forecast said storms. The Sun stayed quiet.</h2>
@@ -5364,7 +5380,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </details>
         </section>
 
-        </div>
+        <p class="lab-nx"><span>2 of 5</span><button type="button" class="lab-go" data-tile="lab-ha">Next: Two filters →</button></p></div>
 <div class="lab-p" id="lab-ha" role="tabpanel" aria-labelledby="t-lab-ha" hidden><section class="ecl-ha" aria-labelledby="ch-ha">
           <p class="big-k">Two filters, one afternoon</p>
           <h2 id="ch-ha" class="wx-h" data-snow="Two filters, one afternoon">The same Sun, two ways</h2>
@@ -5399,7 +5415,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           
         </section>
 
-        </div>
+        <p class="lab-nx"><span>3 of 5</span><button type="button" class="lab-go" data-tile="lab-hdr">Next: Merged corona →</button></p></div>
 <div class="lab-p" id="lab-hdr" role="tabpanel" aria-labelledby="t-lab-hdr" hidden><figure id="fig-hdr" class="ha-fig ha-hdr">
             <div class="ha-stage cmp wide" data-pos="50">
               <img class="cmp-a" src="assets/eclipse/corona-single.jpg" width="1600" height="1600" loading="lazy" alt="Totality in a single telescope frame: a bright white ring around the dark Moon fading into a gray sky." decoding="async">
@@ -5409,7 +5425,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
             <figcaption class="fig-cap">Fig. 11 · Left: one telescope frame at 1/20 s, as the sensor recorded it. Right: all seven raw frames of one bracket, 1/320 s to 1/5 s, fired within a second at 1:15:14 p.m. Each frame was aligned on the Moon’s edge to within a few hundredths of a pixel, so nothing ghosts, then merged into one high dynamic range image and filtered to lift the corona’s structure against its own brightness falloff. The short frames hold the prominences; the long ones hold the outer streamers.</figcaption>
           </figure>
-          </div>
+          <p class="lab-nx"><span>4 of 5</span><button type="button" class="lab-go" data-tile="lab-prom">Next: Prominences →</button></p></div>
 <div class="lab-p" id="lab-prom" role="tabpanel" aria-labelledby="t-lab-prom" hidden><figure class="ha-fig ha-prom" id="fig-prom">
             <div class="ha-pgrid">
               <img src="assets/eclipse/prom-n-white.jpg" width="560" height="560" loading="lazy" decoding="async" alt="Close-up of the Moon’s upper right edge in the merged corona, with a pink, hook-shaped prominence.">
@@ -5418,7 +5434,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <img src="assets/eclipse/prom-s-red.jpg" width="560" height="560" loading="lazy" decoding="async" alt="The same stretch through the red filter, with the same cluster standing off the bright arc.">
             </div>
             <figcaption class="fig-cap">Fig. 12 · The same two prominences, seen by two cameras. Left: the merged telescope frames from Fig. 11. Right: the red filter at third contact, 24 seconds later, turned to the telescope’s view. They sit side by side rather than layered, because two lenses never line up perfectly. The faint second arc in the red frames is a reflection inside the optics.</figcaption>
-          </figure></div>
+          </figure><p class="lab-nx"><span>5 of 5</span><button type="button" class="lab-go" data-tile="lab-data">Back to: The day in data →</button></p></div>
 </div>
 </section>
 <section data-clock="45720" data-act="3" class="fb fb-video" aria-labelledby="ch-jc">
@@ -6466,6 +6482,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     tabs.forEach(function (t, i) { t.addEventListener("click", function () { open(t.getAttribute("aria-controls")); });
       t.addEventListener("keydown", function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); n.click(); }); });
     Array.prototype.forEach.call(sec.querySelectorAll(".lab-panes > .lab-p > figure .cmp"), eclCmp);
+    Array.prototype.forEach.call(sec.querySelectorAll(".lab-go"), function (g) { g.addEventListener("click", function () { open(g.getAttribute("data-tile"), true); }); });
     sec._open = function (id) { open(id, true); }; }
   /* Eclipse story: the chapter bar. Five acts and the Lab, plus a clock for eclipse day that follows the reading position and jumps to a chosen minute. */
   function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
