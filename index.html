@@ -3788,6 +3788,37 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .ecl-scrolly .st-kpis div:first-child dd{font-size: clamp(64px, 20vw, 110px);}
 #story[data-e="eclipse"] .wx-space{background: #000; margin-left: calc(-1 * var(--pad, 20px)); margin-right: calc(-1 * var(--pad, 20px)); padding: 28px var(--pad, 20px); border-radius: 28px;}
 }
+@media (max-width: 1099px), (max-height: 639px){
+/* phones, part 2. Every section takes the screen and settles into place, like the desktop screens. */
+html.ecl-snap{scroll-snap-type: y proximity;}
+#story[data-e="eclipse"] .scr:not(.hzp){scroll-snap-align: start; scroll-margin-top: 110px;}
+#story[data-e="eclipse"] .scr.fb:not(.hzp), #story[data-e="eclipse"] .scr.full:not(.hzp), #story[data-e="eclipse"] .scr.hz{scroll-margin-top: 0;}
+#story[data-e="eclipse"] .scr:not(.hzp):not(.hz):not(.fb):not(.full){min-height: calc(100svh - 110px); box-sizing: border-box; align-content: center;}
+/* Act I: the Sun stays at the top, the six steps swipe underneath it */
+#story[data-e="eclipse"] .night.ecl-scrolly.hz{display: block; --top: 104px;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .ecl-stage{grid-column: auto; grid-row: auto; position: sticky; top: 0; z-index: 2; box-sizing: border-box; padding: var(--top) var(--s3) 10px; height: calc(48svh + var(--top)); gap: 8px;}
+#story[data-e="eclipse"]:has(.ecl-sky) .ecl-scrolly.hz .ecl-stage{height: calc(40svh + var(--top)); min-height: calc(230px + var(--top));}
+#story[data-e="eclipse"] .ecl-scrolly.hz > .ecl-steps.hz-track{display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0; margin: 0; position: relative; z-index: 1; transition: height .45s cubic-bezier(.19, 1, .22, 1);}
+#story[data-e="eclipse"] .ecl-scrolly.hz > .ecl-steps.hz-track::-webkit-scrollbar{display: none;}
+#story[data-e="eclipse"] .ecl-scrolly.hz > .ecl-steps > .ecl-step, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-scrolly.hz > .ecl-steps > .ecl-step{flex: 0 0 100%; width: 100%; min-width: 0; max-width: none; box-sizing: border-box; margin: 0; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always;}
+#story[data-e="eclipse"] .ecl-scrolly.hz > .ecl-steps > .ecl-step.ecl-open, #story[data-e="eclipse"] .ecl-scrolly.hz > .ecl-steps > .ecl-step.ecl-tot{padding: 18px 2px 24px;}
+#story[data-e="eclipse"] .ecl-scrolly.hz > .hz-nav{position: relative; z-index: 1; left: auto; bottom: auto; transform: none; display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0 auto; padding: 12px 0 10px; width: auto; border: 0; border-radius: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;}
+#story[data-e="eclipse"] .ecl-scrolly.hz > .hz-side{display: none;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-d{appearance: none; border: 0; padding: 0; width: 22px; height: 30px; display: grid; place-items: center; background: none;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-d::before{content: ""; width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .35); transition: width .45s var(--slot), background .3s;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-d[aria-current]::before{width: 22px; background: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-n{font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae; padding: 0 6px;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-b{appearance: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); background: rgba(6, 10, 20, .5); color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-b svg{width: 15px; height: 15px;}
+#story[data-e="eclipse"] .ecl-scrolly.hz .hz-b:disabled{opacity: .25;}
+#story[data-e="eclipse"] .ecl-scrolly .ecl-hint .hint-ph{display: inline;} #story[data-e="eclipse"] .ecl-scrolly .ecl-hint .hint-dt{display: none;}
+/* the six cameras: swipe the cards; the chips and the map follow */
+#story[data-e="eclipse"] .ecl-rig.tabs .rig-split .rig-cards{display: flex; gap: 12px; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; position: relative; margin: 14px 0 0; padding: 0; height: auto; transition: height .45s cubic-bezier(.19, 1, .22, 1);}
+#story[data-e="eclipse"] .ecl-rig.tabs .rig-split .rig-cards::-webkit-scrollbar{display: none;}
+#story[data-e="eclipse"] .ecl-rig.tabs .rig-split .rig-c, #story[data-e="eclipse"] .ecl-rig.tabs .rig-split .rig-c:not(.act){display: grid; flex: 0 0 88%; min-width: 0; box-sizing: border-box; margin: 0; scroll-snap-align: start; animation: none;}
+#story[data-e="eclipse"] .ecl-rig.tabs .rig-split .rig-c:last-child{scroll-snap-align: end;}
+}
+#story[data-e="eclipse"] .ecl-hint .hint-ph{display: none;}
 /* stats language, closing pass */
 #story[data-e="eclipse"] .cw-spark{display: none;}
 #story[data-e="eclipse"] .st-num{font: 500 1em/1 var(--mono); letter-spacing: .1em; opacity: .6; margin-right: .6em;}
@@ -6191,7 +6222,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="ecl-steps hz-track">
             <div class="ecl-step ecl-open scr" data-f="0" data-hzt="Aug. 21, 2017">
               <p class="ecl-lede">NASA, Aug. 21, 2017. Six cameras, one photographer, about two and a half minutes of totality, and no second take.</p>
-              <p class="ecl-hint">Scroll, and the Moon crosses the Sun.</p>
+              <p class="ecl-hint"><span class="hint-dt">Scroll</span><span class="hint-ph">Swipe</span>, and the Moon crosses the Sun.</p>
             </div>
             <div class="ecl-step scr st-paper" data-f="10" data-hzt="The mount slips">
               <p class="st-k">The problem</p><h2>Then the mount <em>started slipping</em></h2>
@@ -7663,14 +7694,14 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
     function load(i) { if (ims[i] || i < 0 || i >= N) return; var im = new Image(); im.decoding = "async"; im.onload = function () { if (want === i || cur < 0) draw(want); }; im.src = "assets/eclipse/scroll/s" + (i < 10 ? "0" : "") + i + ".jpg"; ims[i] = im; }
     var want = 0;
     var HQ = matchMedia("(min-width: 1100px) and (min-height: 640px)"), fNow = 0, tw = 0;
-    function runMode() { return HQ.matches && root.classList.contains("hz"); }
+    function runMode() { return root.classList.contains("hz"); } /* desktop and phones alike: each step tweens the Sun to its phase */
     function tweenTo(f1) { cancelAnimationFrame(tw); var f0 = fNow, t0 = performance.now(), D = reduce ? 0 : Math.min(1400, 500 + Math.abs(f1 - f0) * 18);
       (function st(now) { var u = D ? Math.min(1, (now - t0) / D) : 1, e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; fNow = f0 + (f1 - f0) * e; want = Math.round(fNow); draw(want); if (root._onf) root._onf(fNow); if (u < 1) tw = requestAnimationFrame(st); })(t0); }
     var lp = 0;
     /* the last screen plays the whole eclipse on a loop, about ten seconds a pass, and rests while the screen is out of view */
     function loop() { cancelAnimationFrame(tw); cancelAnimationFrame(lp); var me = root._cur, P = 10000, t0 = performance.now() - fNow / (N - 1) * P;
       (function st(now) { if (!runMode() || root._cur !== me || !root.isConnected) return; var r = root.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && !document.hidden) { fNow = ((now - t0) % P) / P * (N - 1); want = Math.round(fNow); draw(want); if (root._onf) root._onf(fNow); } else t0 = now - fNow / (N - 1) * P; lp = requestAnimationFrame(st); })(t0); }
-    function onHz() { if (!runMode() || root._cur == null) return; var st = steps[root._cur]; if (!st) return; cancelAnimationFrame(lp); root.classList.toggle("ecl-paper", st.classList.contains("st-paper")); if (st.classList.contains("st-list") && !reduce) loop(); else tweenTo(+st.getAttribute("data-f")); }
+    function onHz() { if (!runMode() || root._cur == null) return; var st = steps[root._cur]; if (!st) return; cancelAnimationFrame(lp); root.classList.toggle("ecl-paper", HQ.matches && st.classList.contains("st-paper")); if (st.classList.contains("st-list") && !reduce) loop(); else tweenTo(+st.getAttribute("data-f")); }
     root.addEventListener("hzchange", onHz);
     function shh() { var hd = root.previousElementSibling; if (hd && hd.classList.contains("sheet-head")) root.style.setProperty("--shh", Math.round(hd.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 18) + "px"); }
     addEventListener("resize", shh); setTimeout(shh, 60); setTimeout(shh, 900);
@@ -7809,6 +7840,7 @@ function eclScreens(root) {
   var all = Array.prototype.slice.call(root.querySelectorAll(".scr")); if (!all.length) return;
   var mq = matchMedia("(min-width: 1100px) and (min-height: 640px)"), busy = false, cool = 0, raf = 0;
   var secs = all.filter(function (s) { return !s.parentElement.closest(".hz"); });
+  document.documentElement.classList.add("ecl-snap"); addEventListener("scroll", function sn() { if (!root.isConnected) { document.documentElement.classList.remove("ecl-snap"); removeEventListener("scroll", sn); } }, { passive: true });
   var arrow = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3 5 8l5 5" : "m6 3 5 5-5 5") + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
   Array.prototype.forEach.call(root.querySelectorAll(".hz"), function (h) {
     var tr = h.querySelector(".hz-track"), ps = Array.prototype.slice.call(tr.children).filter(function (p) { return p.classList.contains("scr"); });
@@ -7816,19 +7848,20 @@ function eclScreens(root) {
     ps.forEach(function (p, i) { p._hz = h; p._i = i; p.classList.add("hzp"); });
     var nav = document.createElement("div"); nav.className = "hz-nav";
     nav.innerHTML = '<button type="button" class="hz-b" data-d="-1" aria-label="Previous screen">' + arrow(-1) + "</button>" + ps.map(function (p, i) { return '<button type="button" class="hz-d" data-i="' + i + '" aria-label="' + (i + 1) + " of " + ps.length + ": " + (p.getAttribute("data-hzt") || "") + '"></button>'; }).join("") + '<span class="hz-n" aria-live="polite"></span><button type="button" class="hz-b" data-d="1" aria-label="Next screen">' + arrow(1) + "</button>";
-    h.appendChild(nav);
+    if (h.classList.contains("ecl-scrolly")) h.insertBefore(nav, tr); else h.appendChild(nav);
     ["-1", "1"].forEach(function (d) { var b = document.createElement("button"); b.type = "button"; b.className = "hz-side"; b.setAttribute("data-d", d); b.setAttribute("aria-label", d < 0 ? "Previous screen" : "Next screen"); b.innerHTML = arrow(+d); h.appendChild(b); });
     h.addEventListener("click", function (e) { var b = e.target.closest(".hz-b, .hz-side, .hz-d"); if (!b || (busy && mq.matches)) return; if (b.classList.contains("hz-d")) setIdx(h, +b.getAttribute("data-i"), true); else if (mq.matches) move(h, +b.getAttribute("data-d")); else setIdx(h, h._cur + +b.getAttribute("data-d"), true); });
-    /* phones: the run is a strip you swipe; it takes the height of the screen you're on */
-    if (!h.classList.contains("ecl-scrolly")) {
-      h.addEventListener("scroll", function () { if (mq.matches) return; var w = h.clientWidth || 1, i = Math.round(h.scrollLeft / w); if (i !== h._cur) setIdx(h, i, false, true); }, { passive: true });
-      if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { fitH(h); }); ps.forEach(function (p) { ro.observe(p); }); } }
+    /* phones: the run is a strip you swipe; it takes the height of the screen you're on. In Act I only the steps swipe, under the Sun. */
+    var sxe = sx(h);
+    sxe.addEventListener("scroll", function () { if (mq.matches) return; var w = sxe.clientWidth || 1, i = Math.round(sxe.scrollLeft / w); if (i !== h._cur) setIdx(h, i, false, true); }, { passive: true });
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { fitH(h); }); ps.forEach(function (p) { ro.observe(p); }); }
     setIdx(h, 0, false);
   });
-  function strip(h) { return !mq.matches && !h.classList.contains("ecl-scrolly"); }
-  function fitH(h) { if (!strip(h)) { h.style.height = ""; return; } var p = h._ps[h._cur], nv = h.querySelector(".hz-nav"); if (p) h.style.height = (p.offsetHeight + (nv ? nv.offsetHeight : 0)) + "px"; }
+  function sx(h) { return h.classList.contains("ecl-scrolly") ? h.querySelector(".hz-track") : h; }
+  function strip(h) { return !mq.matches; }
+  function fitH(h) { var one = h.classList.contains("ecl-scrolly"), el = one ? h._tr : h; if (!strip(h)) { el.style.height = ""; return; } var p = h._ps[h._cur], nv = h.querySelector(".hz-nav"); if (p) el.style.height = (p.offsetHeight + (nv && !one ? nv.offsetHeight : 0)) + "px"; }
   function setIdx(h, i, anim, fromScroll) {
-    i = Math.max(0, Math.min(h._ps.length - 1, i)); var was = h._cur; h._cur = i; if (h.clientWidth) h.style.setProperty("--hzw", h.clientWidth + "px"); h.setAttribute("data-cur", i);
+    i = Math.max(0, Math.min(h._ps.length - 1, i)); var was = h._cur; h._cur = i; var hw = h.classList.contains("ecl-scrolly") && !mq.matches ? h._tr.clientWidth : h.clientWidth; if (hw) h.style.setProperty("--hzw", hw + "px"); h.setAttribute("data-cur", i);
     h._tr.style.transition = anim && !reduce ? "transform 1.05s cubic-bezier(.65, 0, .35, 1)" : "none";
     h._tr.style.transform = mq.matches ? "translate3d(calc(" + (-i) + " * var(--hzw, 100vw)), 0, 0)" : "";
     h._ps.forEach(function (p, k) { p.classList.toggle("on", k === i); p.setAttribute("aria-hidden", mq.matches && k !== i ? "true" : "false"); if (mq.matches) p.inert = k !== i; else p.inert = false; });
@@ -7836,7 +7869,7 @@ function eclScreens(root) {
     var n = h.querySelector(".hz-n"); if (n) n.textContent = (i + 1) + " of " + h._ps.length;
     Array.prototype.forEach.call(h.querySelectorAll("[data-d]"), function (b) { b.disabled = +b.getAttribute("data-d") < 0 ? i === 0 : i === h._ps.length - 1; });
     if (anim) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 260; }, reduce ? 0 : 1050); }
-    if (strip(h)) { if (!fromScroll && Math.abs(h.scrollLeft - i * h.clientWidth) > 2) h.scrollTo({ left: i * h.clientWidth, behavior: anim && !reduce ? "smooth" : "instant" }); fitH(h); }
+    if (strip(h)) { var se = sx(h); if (!fromScroll && Math.abs(se.scrollLeft - i * se.clientWidth) > 2) se.scrollTo({ left: i * se.clientWidth, behavior: anim && !reduce ? "smooth" : "instant" }); fitH(h); } else fitH(h);
     var pp = h._ps[i]; if (pp.classList.contains("pre")) setTimeout(function () { if (h._cur === i && h.getBoundingClientRect().top < innerHeight * .5 && h.getBoundingClientRect().bottom > innerHeight * .5) play(pp); }, anim ? 420 : 60);
     h.dispatchEvent(new CustomEvent("hzchange", { detail: { i: i, from: was, anim: !!anim } }));
     if (anim || was !== i) dispatchEvent(new Event("scroll")); /* runs move without scrolling: let the bars, the clock and the sound catch up */
@@ -8027,10 +8060,18 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     Array.prototype.forEach.call(sec.querySelectorAll(".rig-c, .rig-pin"), function (el) { var k = el.getAttribute("data-k");
       el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hov = k; paint(); } });
       el.addEventListener("pointerleave", function () { hov = null; paint(); });
-      if (el.classList.contains("rig-pin")) el.addEventListener("click", function () { cur = k; hov = null; paint(); if (tabs && DD) strips(DD); var c = card(k); if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: tabs ? "nearest" : "center" }); }); });
+      if (el.classList.contains("rig-pin")) el.addEventListener("click", function () { cur = k; hov = null; paint(); if (tabs && DD) strips(DD); var c = card(k); if (tabs && sec._rigTo && matchMedia("(max-width: 1099px), (max-height: 639px)").matches) { sec._rigTo(k); return; } if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: tabs ? "nearest" : "center" }); }); });
     if (tabs) { var tl = document.createElement("div"); tl.className = "rig-tabs"; tl.setAttribute("role", "tablist"); tl.setAttribute("aria-label", "Cameras");
       Array.prototype.forEach.call(sec.querySelectorAll(".rig-c"), function (c) { var k = c.getAttribute("data-k"), b = document.createElement("button"); b.type = "button"; b.className = "rig-tb"; b.setAttribute("role", "tab"); b.setAttribute("data-k", k); b.innerHTML = "<span>" + k + "</span>" + c.querySelector("b").textContent; b.addEventListener("click", function () { cur = k; hov = null; paint(); if (DD) strips(DD); }); tl.appendChild(b); });
       sec.querySelector(".rig-mapcol").appendChild(tl); all = sec.querySelectorAll("[data-k]"); cur = "A"; paint();
+      /* phones: the cards are a strip you swipe; the chips, the map pins and the strip stay in step */
+      var RQ = matchMedia("(max-width: 1099px), (max-height: 639px)"), rc = sec.querySelector(".rig-split .rig-cards"), rcl = Array.prototype.slice.call(sec.querySelectorAll(".rig-c"));
+      var fitR = function () { if (!rc) return; if (!RQ.matches) { rc.style.height = ""; return; } var c = card(cur); if (c) rc.style.height = c.offsetHeight + "px"; };
+      var toCard = function (k) { if (!rc || !RQ.matches) return; var c = card(k); if (c) rc.scrollTo({ left: Math.min(c.offsetLeft, rc.scrollWidth - rc.clientWidth), behavior: reduce ? "instant" : "smooth" }); };
+      sec._rigTo = toCard;
+      if (rc) { rc.addEventListener("scroll", function () { if (!RQ.matches) return; var mid = rc.scrollLeft + 8, best = rcl[0], end = rc.scrollLeft >= rc.scrollWidth - rc.clientWidth - 4; rcl.forEach(function (c) { if (c.offsetLeft <= mid) best = c; }); if (end) best = rcl[rcl.length - 1]; var k = best.getAttribute("data-k"); if (k !== cur) { cur = k; hov = null; paint(); if (DD) strips(DD); fitR(); var tb = tl.querySelector('[data-k="' + k + '"]'); if (tb) tl.scrollTo({ left: tb.offsetLeft - tl.offsetLeft - 20, behavior: reduce ? "instant" : "smooth" }); } }, { passive: true });
+        if ("ResizeObserver" in window) { var rro = new ResizeObserver(fitR); rcl.forEach(function (c) { rro.observe(c); }); } addEventListener("resize", fitR); setTimeout(fitR, 400); }
+      Array.prototype.forEach.call(tl.querySelectorAll(".rig-tb"), function (b) { b.addEventListener("click", function () { toCard(b.getAttribute("data-k")); fitR(); }); });
       /* desktop screen: down or right walks the cameras A to F, then the page moves on */
       var keys = Array.prototype.map.call(sec.querySelectorAll(".rig-c"), function (c) { return c.getAttribute("data-k"); });
       var pick = function (k) { cur = k; hov = null; paint(); if (DD) strips(DD); };
