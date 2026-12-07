@@ -2946,6 +2946,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .fb-pause:focus-visible, #story[data-e="eclipse"] .fb-badge:focus-visible{outline-color: #f2f1ec;}
 #story[data-e="eclipse"] .lab-go:focus-visible{outline-color: #f2f1ec;}
 .snow-ecl .se-acts button i{color: inherit; opacity: .6;} .snow-ecl.tot .se-ph{color: #f2f1ec;} .snow-ecl .se-tot{background: #f2f1ec;}
+#story[data-e="eclipse"] .lab-lede{font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.15rem); line-height: 1.2; color: #f2f1ec; max-width: calc(34ch + 2 * var(--P)); margin: 0; padding: var(--ecl-st) var(--P) 0; text-wrap: balance;}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5376,7 +5377,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <h2 id="ch-lab" class="kit-h" data-snow="The Lab">How the day was made</h2>
 <p class="lab-lede">Five tools behind the setup: every frame on one chart, the weather that almost ended it, and the red-filter work.</p></div>
 <div class="lab-bar"><p class="lab-pick" aria-hidden="true">Five tools. Pick one.</p><div class="lab-tabs" role="tablist" aria-label="Lab tools"><button type="button" class="lab-t" role="tab" id="t-lab-data" aria-controls="lab-data" aria-selected="true"><i>1</i>The day in data</button><button type="button" class="lab-t" role="tab" id="t-lab-wx" aria-controls="lab-wx" aria-selected="false" tabindex="-1"><i>2</i>Weather</button><button type="button" class="lab-t" role="tab" id="t-lab-ha" aria-controls="lab-ha" aria-selected="false" tabindex="-1"><i>3</i>Two filters</button><button type="button" class="lab-t" role="tab" id="t-lab-hdr" aria-controls="lab-hdr" aria-selected="false" tabindex="-1"><i>4</i>Merged corona</button><button type="button" class="lab-t" role="tab" id="t-lab-prom" aria-controls="lab-prom" aria-selected="false" tabindex="-1"><i>5</i>Prominences</button></div></div>
-<div class="lab-panes"><div class="lab-p" id="lab-data" role="tabpanel" aria-labelledby="t-lab-data"><section class="ecl-mega" aria-labelledby="ch-data">
+<div class="lab-panes"><div class="lab-p" id="lab-data" role="tabpanel" aria-labelledby="t-lab-data"><p class="lab-lede">Totality lasted 2 minutes and 19 seconds, and I made 229 frames inside it.</p><section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
           <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
           <div class="big-pair"><figure class="big-shot"><img decoding="async" src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I went back through all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> to see what was in there. The sequences on this page came out of that: the Sun found and re-centered in every telescope frame, holds on totality and the diamond ring, and my call on what was good enough to show.</p></div></div>
@@ -5403,7 +5404,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </div>
 
         <p class="lab-nx"><span>1 of 5</span><button type="button" class="lab-go" data-tile="lab-wx">Next: Weather →</button></p></div>
-<div class="lab-p" id="lab-wx" role="tabpanel" aria-labelledby="t-lab-wx" hidden><section class="ecl-wx" aria-labelledby="ch-wx">
+<div class="lab-p" id="lab-wx" role="tabpanel" aria-labelledby="t-lab-wx" hidden><p class="lab-lede">The forecast called for storms, but the sky cleared and the air dropped three degrees as the light went.</p><section class="ecl-wx" aria-labelledby="ch-wx">
           <p class="big-k">The weather, both kinds</p>
           <h2 id="ch-wx" class="wx-h" data-snow="The weather, both kinds">The forecast said storms. The Sun stayed quiet.</h2>
           <div class="wx-fc">
@@ -5446,7 +5447,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </section>
 
         <p class="lab-nx"><span>2 of 5</span><button type="button" class="lab-go" data-tile="lab-ha">Next: Two filters →</button></p></div>
-<div class="lab-p" id="lab-ha" role="tabpanel" aria-labelledby="t-lab-ha" hidden><section class="ecl-ha" aria-labelledby="ch-ha">
+<div class="lab-p" id="lab-ha" role="tabpanel" aria-labelledby="t-lab-ha" hidden><p class="lab-lede">In totality, the red filter loses the corona entirely and keeps only the prominences.</p><section class="ecl-ha" aria-labelledby="ch-ha">
           <p class="big-k">Two filters, one afternoon</p>
           <h2 id="ch-ha" class="wx-h" data-snow="Two filters, one afternoon">The same Sun, two ways</h2>
           <div class="ha-grid">
@@ -5481,7 +5482,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </section>
 
         <p class="lab-nx"><span>3 of 5</span><button type="button" class="lab-go" data-tile="lab-hdr">Next: Merged corona →</button></p></div>
-<div class="lab-p" id="lab-hdr" role="tabpanel" aria-labelledby="t-lab-hdr" hidden><figure id="fig-hdr" class="ha-fig ha-hdr">
+<div class="lab-p" id="lab-hdr" role="tabpanel" aria-labelledby="t-lab-hdr" hidden><p class="lab-lede">Seven exposures fired within one second hold what no single frame could: the prominences and the outer streamers at once.</p><figure id="fig-hdr" class="ha-fig ha-hdr">
             <div class="ha-stage cmp wide" data-pos="50">
               <img class="cmp-a" src="assets/eclipse/corona-single.jpg" width="1600" height="1600" loading="lazy" alt="Totality in a single telescope frame: a bright white ring around the dark Moon fading into a gray sky." decoding="async">
               <img class="cmp-b" src="assets/eclipse/corona-hdr.jpg" width="1600" height="1600" loading="lazy" alt="The same totality merged from seven frames: fine streamers and polar plumes of the corona reach out in every direction, with pink prominences at the Moon’s right edge." decoding="async">
@@ -5491,7 +5492,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <figcaption class="fig-cap">Fig. 11 · Left: one telescope frame at 1/20 s, as the sensor recorded it. Right: all seven raw frames of one bracket, 1/320 s to 1/5 s, fired within a second at 1:15:14 p.m. Each frame was aligned on the Moon’s edge to within a few hundredths of a pixel, so nothing ghosts, then merged into one high dynamic range image and filtered to lift the corona’s structure against its own brightness falloff. The short frames hold the prominences; the long ones hold the outer streamers.</figcaption>
           </figure>
           <p class="lab-nx"><span>4 of 5</span><button type="button" class="lab-go" data-tile="lab-prom">Next: Prominences →</button></p></div>
-<div class="lab-p" id="lab-prom" role="tabpanel" aria-labelledby="t-lab-prom" hidden><figure class="ha-fig ha-prom" id="fig-prom">
+<div class="lab-p" id="lab-prom" role="tabpanel" aria-labelledby="t-lab-prom" hidden><p class="lab-lede">Two cameras, 24 seconds apart, caught the same two loops of gas on the Sun’s edge.</p><figure class="ha-fig ha-prom" id="fig-prom">
             <div class="ha-pgrid">
               <img src="assets/eclipse/prom-n-white.jpg" width="560" height="560" loading="lazy" decoding="async" alt="Close-up of the Moon’s upper right edge in the merged corona, with a pink, hook-shaped prominence.">
               <img src="assets/eclipse/prom-n-red.jpg" width="560" height="560" loading="lazy" decoding="async" alt="The same stretch of the Sun’s edge through the red filter: a bright orange arc with the same hook-shaped prominence.">
