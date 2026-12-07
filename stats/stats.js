@@ -6,7 +6,9 @@
   var SB_URL = "https://pgxmvhabcgxvdnjtiect.supabase.co";
   var SB_KEY = "sb_publishable_zkBwMyrwywrriq0lJWTXTg_pIos5d5s";
   var FN = SB_URL + "/functions/v1/site-stats";
-  var SINCE = "2026-11-24";
+  /* "All time" starts where each site's records start: GoatCounter on ramidaud.com from Nov 24,
+     the game's first counted run on Nov 1 (Eastern). */
+  var SINCE = { rd: "2026-11-24", ms: "2026-11-01" };
   var REFRESH_MS = 120000;
   var TZ = "America/New_York";
   var NS = "http://www.w3.org/2000/svg";
@@ -146,7 +148,7 @@
   var stale = false;
   async function load() {
     if (!session) return;
-    var d = days === "since" ? daysSince(SINCE) : days, st = site, rangeKey = days;
+    var d = days === "since" ? daysSince(SINCE[site]) : days, st = site, rangeKey = days;
     var keep = saved(st, d);
     if (keep && (!data || wantReplay)) { show(keep.j, keep.at); stale = true; }
     $("#ago").textContent = "Updating";

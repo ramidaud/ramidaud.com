@@ -14,7 +14,7 @@
 //   STATS_ALLOWED_EMAIL the one email address allowed to read the stats
 // SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 //
-// Query: ?days=1..120 (default 7), counted back from today in America/New_York.
+// Query: ?days=1..730 (default 7), counted back from today in America/New_York.
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
   // 2. Date range, in Rami's dashboard time zone.
   const url = new URL(req.url);
   const site = url.searchParams.get("site") === "ms" ? "ms" : "rd";
-  const days = Math.min(120, Math.max(1, parseInt(url.searchParams.get("days") || "7", 10) || 7));
+  const days = Math.min(730, Math.max(1, parseInt(url.searchParams.get("days") || "7", 10) || 7));
   const now = new Date();
   const today = localDate(now);
   const startDay = localDate(new Date(now.getTime() - (days - 1) * 86400000));
