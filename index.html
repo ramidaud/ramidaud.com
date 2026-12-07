@@ -3118,9 +3118,9 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 /* desktop screens: each section is one screen under the bars; down moves between sections, sideways within one. Phones and small windows keep the stacked layout. */
 #story[data-e="eclipse"] .stg-view, #story[data-e="eclipse"] .stg-strip, #story[data-e="eclipse"] .stg-foot{display: none;}
 @media (min-width: 1100px) and (min-height: 640px){
-html:has(#story[data-e="eclipse"] .scr){scroll-snap-type: y proximity;}
-#story[data-e="eclipse"]{--scr: calc(100svh - 110px);}
-#story[data-e="eclipse"] .scr{scroll-snap-align: start; scroll-margin-top: 110px; box-sizing: border-box;}
+
+#story[data-e="eclipse"]{--scr: calc(100svh - 156px);}
+#story[data-e="eclipse"] .scr{scroll-margin-top: 156px; box-sizing: border-box;}
 #story[data-e="eclipse"] .fb.scr{scroll-margin-top: 0;}
 /* A: stage and filmstrip */
 #story[data-e="eclipse"] .has-stg.scr{height: var(--scr); min-height: 560px; padding-top: 28px; padding-bottom: 24px; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 16px clamp(28px, 3.4vw, 56px);}
@@ -3146,7 +3146,7 @@ html:has(#story[data-e="eclipse"] .scr){scroll-snap-type: y proximity;}
 #story[data-e="eclipse"] .stg-nav .rail-n{margin: 0; min-width: 58px; text-align: center;}
 /* B: the picture is the screen; cards sit in its corners, nothing scrolls over it */
 #story[data-e="eclipse"] .fb.scr{height: 100svh;}
-#story[data-e="eclipse"] .fb.scr .fb-cards{margin-top: -100svh; height: 100svh; box-sizing: border-box; padding: 134px var(--P) 32px; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px;}
+#story[data-e="eclipse"] .fb.scr .fb-cards{margin-top: -100svh; height: 100svh; box-sizing: border-box; padding: 180px var(--P) 32px; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px;}
 #story[data-e="eclipse"] .fb.scr .fb-card{width: min(100%, 420px);}
 #story[data-e="eclipse"] .fb.scr .fb-card h2{font-size: clamp(36px, 3.6vw, 60px);}
 #story[data-e="eclipse"] .fb.scr .fb-inset{width: min(34vw, 400px); align-self: flex-end;}
@@ -3154,9 +3154,24 @@ html:has(#story[data-e="eclipse"] .scr){scroll-snap-type: y proximity;}
 /* C: a deck of tall cards */
 #story[data-e="eclipse"] .ecl-kit.scr{min-height: var(--scr); padding-top: 28px; padding-bottom: 22px; display: flex; flex-direction: column; justify-content: center;}
 #story[data-e="eclipse"] .ecl-kit.scr .kit-h{font-size: clamp(36px, 3.6vw, 60px); max-width: none;}
-#story[data-e="eclipse"] .ecl-kit.scr .kit-line img{height: clamp(240px, calc(100svh - 470px), 620px);}
+#story[data-e="eclipse"] .ecl-kit.scr .kit-line img{height: clamp(200px, calc(100svh - 500px), 620px);}
 #story[data-e="eclipse"] .ecl-more.scr{min-height: var(--scr); display: grid; align-content: center; padding-top: 28px; padding-bottom: 28px;}
 }
+/* each desktop screen sits on a quiet card, and locks in when the page steps to it */
+@media (min-width: 1100px) and (min-height: 640px){
+#story[data-e="eclipse"] .scr{position: relative; isolation: isolate;}
+#story[data-e="eclipse"] .scr::before{content: ""; position: absolute; z-index: -1; left: calc(var(--P) - 30px); right: calc(var(--P) - 30px); top: 8px; bottom: 8px; border-radius: 30px; background: rgba(6, 10, 20, .34); border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .8); pointer-events: none;}
+#story[data-e="eclipse"] .fb.scr::before{top: 164px; z-index: 0; background: none; box-shadow: none;}
+#story[data-e="eclipse"] .fb.scr .fb-media{-webkit-mask-image: none; mask-image: none; background: transparent;}
+#story[data-e="eclipse"] .fb.scr .fb-media::after{display: none;} #story[data-e="eclipse"]:has(.ecl-sky) .fb.scr, #story[data-e="eclipse"]:has(.ecl-sky) .fb.contain.scr .fb-media{background: transparent; -webkit-mask-image: none; mask-image: none;}
+#story[data-e="eclipse"] .fb.scr.contain .fb-media > video, #story[data-e="eclipse"] .fb.scr.contain .fb-media > img{left: calc(var(--P) - 30px); right: calc(var(--P) - 30px); width: auto; top: 164px; bottom: 8px; height: auto; padding: 0; border-radius: 30px; background: #05070c; transform: none;}
+#story[data-e="eclipse"] .fb.scr .fb-cards{padding-bottom: 36px;}
+@keyframes scrLock{0%{transform: scale(.972); border-color: rgba(255, 255, 255, .5);} 55%{border-color: rgba(255, 255, 255, .32);} 100%{transform: none; border-color: rgba(255, 255, 255, .09);}}
+#story[data-e="eclipse"] .scr.lock::before{animation: scrLock .8s var(--slot) both;}
+@keyframes scrIn{0%{transform: scale(.985);} 100%{transform: none;}}
+#story[data-e="eclipse"] .scr.lock > *{animation: scrIn .8s var(--slot) both;}
+}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .scr.lock::before, #story[data-e="eclipse"] .scr.lock > *{animation: none;}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -6984,6 +6999,43 @@ function eclStage(sec) {
   sec.addEventListener("keydown", function (e) { if (!e.target.closest(".stg-strip, .stg-nav")) return; if (e.key === "ArrowRight") { show(cur + 1, 1); e.preventDefault(); } if (e.key === "ArrowLeft") { show(cur - 1, -1); e.preventDefault(); } var sel = strip.querySelector('[aria-selected="true"]'); if (sel && e.target.closest(".stg-strip") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) sel.focus(); });
   show(0, 1);
 }
+/* Eclipse story, desktop screens: the page steps one screen at a time through the sections marked .scr, eased slowly, and each one locks into place. Everywhere else, and with reduced motion or on small windows, scrolling is the browser's own. */
+function eclScreens(root) {
+  var secs = Array.prototype.slice.call(root.querySelectorAll(".scr")); if (!secs.length) return;
+  var mq = matchMedia("(min-width: 1100px) and (min-height: 640px)"), busy = false, cool = 0, raf = 0;
+  function pos(s) { return Math.round(s.getBoundingClientRect().top + scrollY - (s.classList.contains("fb") ? 0 : 156)); }
+  function lock(s) { s.classList.remove("lock"); void s.offsetWidth; s.classList.add("lock"); setTimeout(function () { s.classList.remove("lock"); }, 900); }
+  function go(s) {
+    var y0 = scrollY, y1 = pos(s), t0 = performance.now(), dur = Math.max(700, Math.min(1150, 520 + Math.abs(y1 - y0) * .55)); busy = true;
+    (function st(now) {
+      var u = Math.min(1, (now - t0) / dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      scrollTo({ top: y0 + (y1 - y0) * e, behavior: "instant" });
+      if (u < 1) raf = requestAnimationFrame(st); else { busy = false; cool = performance.now() + 320; lock(s); }
+    })(t0);
+  }
+  function target(dir) {
+    var y = scrollY, ps = secs.map(pos), i, n = ps.length;
+    if (dir > 0) { if (y < ps[0] - 8) return ps[0] - y < innerHeight * .7 ? secs[0] : null; for (i = 0; i < n; i++) if (ps[i] > y + 8) return secs[i]; return null; }
+    if (y > ps[n - 1] + 8) return y - ps[n - 1] < innerHeight * .7 ? secs[n - 1] : null; for (i = n - 1; i >= 0; i--) if (ps[i] < y - 8) return secs[i]; return null;
+  }
+  function onWheel(e) {
+    if (!root.isConnected) { removeEventListener("wheel", onWheel); removeEventListener("keydown", onKey); return; }
+    if (!mq.matches || reduce || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (busy || performance.now() < cool) { var y = scrollY, ps = secs.map(pos); if (busy || (y >= ps[0] - 4 && y <= ps[ps.length - 1] + 4)) e.preventDefault(); return; }
+    if (Math.abs(e.deltaY) < 4) return;
+    var t = target(e.deltaY > 0 ? 1 : -1); if (!t) return;
+    e.preventDefault(); go(t);
+  }
+  function onKey(e) {
+    if (!mq.matches || reduce || busy || e.altKey || e.metaKey || e.ctrlKey) return;
+    var el = e.target; if (el && el.closest && el.closest("input, textarea, select, [contenteditable], .rail-track, .kit-line, video")) return;
+    var d = (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) ? 1 : (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) ? -1 : 0; if (!d) return;
+    if (e.key === " " && el && el.closest && el.closest("button, a")) return;
+    var t = target(d); if (!t) return; e.preventDefault(); go(t);
+  }
+  addEventListener("wheel", onWheel, { passive: false });
+  addEventListener("keydown", onKey);
+}
 function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root.classList.add("ecl-rv");
     var els = root.querySelectorAll(".ecl-ch figure, .ecl-chh, .ecl-prose, .ecl-tiles > div, .ecl-summary > div, .ecl-vbar, .ecl-plot, .fb-card, .big-h, .big-prose, .big-stats > div, .rec-h, .big-shot, .rail-track, .kit-line, .plan-copy, .pg-row, .fb-wipe, .ecl-more .mo-q, .ecl-more .mo-f, .ecl-more .mo-l, .rail-head");
     Array.prototype.forEach.call(root.querySelectorAll(".ecl-row, .ecl-tiles, .ecl-summary, .big-stats"), function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--d", (i * 110) + "ms"); }); });
@@ -7241,7 +7293,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); eclTilt(storyBody); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); eclTilt(storyBody); eclScreens(storyBody); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
