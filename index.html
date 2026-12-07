@@ -3350,15 +3350,15 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .lp-ha .ha-fig .fig-cap{grid-column: 2; grid-row: 6; margin: 10px 0 0; font-size: 11px; line-height: 1.5; max-width: none;}
 
 /* 19 merged corona and prominences (black): three squares at one height */
-#story[data-e="eclipse"] .lp-res.scr{--sq: calc(var(--scr) - 290px); height: var(--scr); padding: 34px var(--P) 22px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) var(--sq); grid-template-rows: auto var(--sq) auto; gap: 16px clamp(28px, 3.6vw, 60px); align-content: center;}
+#story[data-e="eclipse"] .lp-res.scr{--gx: clamp(40px, 5vw, 96px); --col: calc((var(--hzw, 100vw) - 2 * var(--P) - var(--gx)) / 2); --sq: min(calc(var(--scr) - 290px), var(--col)); height: var(--scr); padding: 26px var(--P) 70px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, var(--col)); grid-template-rows: auto var(--sq) auto; gap: 18px var(--gx); align-content: center; justify-content: center;}
 #story[data-e="eclipse"] .lp-res.scr > .lab-p, #story[data-e="eclipse"] .lp-res.scr > .lab-p > figure{display: contents;}
-#story[data-e="eclipse"] .lp-res.scr > .lab-p > .lab-lede{grid-row: 1; padding: 0; margin: 0; font-size: clamp(19px, 1.6vw, 27px); max-width: 30ch; align-self: end;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > .lab-lede{grid-row: 1; padding: 0; margin: 0; font-size: clamp(19px, 1.6vw, 27px); max-width: none; align-self: end; text-wrap: balance;}
 #story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(1) > .lab-lede, #story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(1) > figure > *{grid-column: 1;}
 #story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(2) > .lab-lede, #story[data-e="eclipse"] .lp-res.scr > .lab-p:nth-child(2) > figure > *{grid-column: 2;}
 #story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .cmp.wide{grid-row: 2; width: var(--sq); height: var(--sq); max-width: none; aspect-ratio: 1; border-radius: var(--pic-r); justify-self: start;}
 #story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .ha-pgrid{grid-row: 2; display: grid; grid-template-columns: repeat(2, calc((var(--sq) - 10px) / 2)); gap: 10px; max-width: none; width: auto;}
 #story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .ha-pgrid img{width: calc((var(--sq) - 10px) / 2); height: calc((var(--sq) - 10px) / 2); object-fit: cover; border-radius: var(--pic-r);}
-#story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .fig-cap{grid-row: 3; font: 400 11px/1.5 var(--body); max-width: none; margin: 0; align-self: start;}
+#story[data-e="eclipse"] .lp-res.scr > .lab-p > figure > .fig-cap{grid-row: 3; font: 400 11.5px/1.5 var(--body); max-width: none; margin: 4px 0 0; align-self: start; color: #a3a7ae;}
 
 /* 20 live from our stage (card) */
 #story[data-e="eclipse"] .ecl-yt.scr{height: var(--scr); padding: 64px var(--P) 26px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: clamp(28px, 3.6vw, 64px); align-content: start;}
@@ -3715,9 +3715,10 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .wx-space .fig-cap{grid-column: 2; grid-row: 2; margin: 0; font-size: 11px;}
 #story[data-e="eclipse"] .wx-space .wx-prose{grid-column: 2; grid-row: 3; margin-top: 16px;}
 #story[data-e="eclipse"] .wx-space .wx-prose p{font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55;}
-#story[data-e="eclipse"] .wx-space .wx-stats{grid-column: 2; grid-row: 4; margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr));}
-#story[data-e="eclipse"] .wx-space .wx-stats div{padding-top: 12px; opacity: 1; transform: none;}
-#story[data-e="eclipse"] .wx-space .wx-stats dd{font: 600 clamp(34px, 3.4vw, 60px)/.9 var(--body); letter-spacing: -.05em;}
+#story[data-e="eclipse"] .wx-space .wx-stats{grid-column: 2; grid-row: 4; margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); border-top: 0;}
+#story[data-e="eclipse"] .wx-space .wx-stats div{padding: 12px 0 18px; border-top: 1px solid #2c2c30; border-left: 0; margin: 0; opacity: 1; transform: none; min-width: 0;}
+#story[data-e="eclipse"] .wx-space .wx-stats dt{white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+#story[data-e="eclipse"] .wx-space .wx-stats dd{margin-top: 10px; font: 600 clamp(34px, 3.2vw, 56px)/.9 var(--body); letter-spacing: -.05em; white-space: nowrap;}
 }
 
 
@@ -6241,7 +6242,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
             <div class="ecl-step scr st-list" data-f="85" data-hzt="Do differently">
               <p class="st-k">Lessons</p><h2>What I’d do <em>differently</em></h2>
-              <ol class="st-ol"><li>I’d make the case for a second photographer.</li><li>With more astrophotography experience now, I’d also trust the main time-lapse camera enough to walk away from it.</li><li>And I’d put the solar filter back on the lens the moment totality ended; I didn’t, and I won’t make that mistake again.<span class="sn">The files show the opposite mistake too. The filter was still on when totality began, so the diamond ring on the way in is seven black frames.</span></li></ol>
+              <ol class="st-ol"><li><span class="st-li">I’d make the case for a second photographer.</span></li><li><span class="st-li">With more astrophotography experience now, I’d also trust the main time-lapse camera enough to walk away from it.</span></li><li><span class="st-li">And I’d put the solar filter back on the lens the moment totality ended; I didn’t, and I won’t make that mistake again.<span class="sn">The files show the opposite mistake too. The filter was still on when totality began, so the diamond ring on the way in is seven black frames.</span></span></li></ol>
             </div>
           </div>
         </section>
@@ -7862,13 +7863,13 @@ function eclScreens(root) {
   function fitH(h) { var one = h.classList.contains("ecl-scrolly"), el = one ? h._tr : h; if (!strip(h)) { el.style.height = ""; return; } var p = h._ps[h._cur], nv = h.querySelector(".hz-nav"); if (p) el.style.height = (p.offsetHeight + (nv && !one ? nv.offsetHeight : 0)) + "px"; }
   function setIdx(h, i, anim, fromScroll) {
     i = Math.max(0, Math.min(h._ps.length - 1, i)); var was = h._cur; h._cur = i; var hw = h.classList.contains("ecl-scrolly") && !mq.matches ? h._tr.clientWidth : h.clientWidth; if (hw) h.style.setProperty("--hzw", hw + "px"); h.setAttribute("data-cur", i);
-    h._tr.style.transition = anim && !reduce ? "transform 1.05s cubic-bezier(.65, 0, .35, 1)" : "none";
+    h._tr.style.transition = anim && !reduce ? "transform .72s cubic-bezier(.65, 0, .35, 1)" : "none";
     h._tr.style.transform = mq.matches ? "translate3d(calc(" + (-i) + " * var(--hzw, 100vw)), 0, 0)" : "";
     h._ps.forEach(function (p, k) { p.classList.toggle("on", k === i); p.setAttribute("aria-hidden", mq.matches && k !== i ? "true" : "false"); if (mq.matches) p.inert = k !== i; else p.inert = false; });
     Array.prototype.forEach.call(h.querySelectorAll(".hz-d"), function (d, k) { if (k === i) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
     var n = h.querySelector(".hz-n"); if (n) n.textContent = (i + 1) + " of " + h._ps.length;
     Array.prototype.forEach.call(h.querySelectorAll("[data-d]"), function (b) { b.disabled = +b.getAttribute("data-d") < 0 ? i === 0 : i === h._ps.length - 1; });
-    if (anim) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 260; }, reduce ? 0 : 1050); }
+    if (anim) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 120; }, reduce ? 0 : 640); }
     if (strip(h)) { var se = sx(h); if (!fromScroll && Math.abs(se.scrollLeft - i * se.clientWidth) > 2) se.scrollTo({ left: i * se.clientWidth, behavior: anim && !reduce ? "smooth" : "instant" }); fitH(h); } else fitH(h);
     var pp = h._ps[i]; if (pp.classList.contains("pre")) setTimeout(function () { if (h._cur === i && h.getBoundingClientRect().top < innerHeight * .5 && h.getBoundingClientRect().bottom > innerHeight * .5) play(pp); }, anim ? 420 : 60);
     h.dispatchEvent(new CustomEvent("hzchange", { detail: { i: i, from: was, anim: !!anim } }));
@@ -7892,12 +7893,12 @@ function eclScreens(root) {
   function go(s, dir, idx) {
     if (s._ps) setIdx(s, idx !== undefined ? idx : (dir < 0 ? s._ps.length - 1 : 0), false);
     if (s._enter) s._enter(dir);
-    var y0 = scrollY, y1 = pos(s), t0 = performance.now(), dur = Math.max(700, Math.min(1150, 520 + Math.abs(y1 - y0) * .55)); busy = true;
+    var y0 = scrollY, y1 = pos(s), t0 = performance.now(), dur = Math.max(460, Math.min(760, 360 + Math.abs(y1 - y0) * .35)); busy = true;
     if (reduce || Math.abs(y1 - y0) < 2) { scrollTo({ top: y1, behavior: "instant" }); busy = false; return; }
     (function st(now) {
       var u = Math.min(1, (now - t0) / dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       scrollTo({ top: y0 + (y1 - y0) * e, behavior: "instant" });
-      if (u < 1) raf = requestAnimationFrame(st); else { busy = false; cool = performance.now() + 320; }
+      if (u < 1) raf = requestAnimationFrame(st); else { busy = false; cool = performance.now() + 120; }
     })(t0);
   }
   function geo() { return secs.map(function (s) { var r = s.getBoundingClientRect(); return { p: pos(s), t: r.top + scrollY, b: r.bottom + scrollY }; }); }
@@ -7911,19 +7912,19 @@ function eclScreens(root) {
   function inRun(y) { var g = geo(); for (var i = 0; i < g.length; i++) if (y >= g[i].p - 4 && y <= g[i].b - innerHeight + 4) return true; return false; }
   function step(dir) {
     var a = at(); if (a >= 0 && secs[a]._ps && move(secs[a], dir)) { if (Math.abs(scrollY - pos(secs[a])) > 2) scrollTo({ top: pos(secs[a]), behavior: "smooth" }); return true; }
-    if (a >= 0 && secs[a]._step && secs[a]._step(dir)) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 220; }, reduce ? 0 : 720); if (Math.abs(scrollY - pos(secs[a])) > 2) scrollTo({ top: pos(secs[a]), behavior: "instant" }); return true; }
+    if (a >= 0 && secs[a]._step && secs[a]._step(dir)) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 100; }, reduce ? 0 : 440); if (Math.abs(scrollY - pos(secs[a])) > 2) scrollTo({ top: pos(secs[a]), behavior: "instant" }); return true; }
     var t = target(dir); if (!t) return false; go(t, dir); return true;
   }
   /* one gesture, one step: a trackpad flick keeps sending wheel events as it coasts, so after a step nothing moves until the wheel has been quiet for a moment. Inside a screen, small deltas add up instead of scrolling the page out from under it. */
   var gLock = false, gFree = false, gT = 0, acc = 0, accT = 0, lastAbs = 0, lastTs = 0, wasLock = false;
-  function quiet() { clearTimeout(gT); gT = setTimeout(function () { if (busy) { quiet(); return; } gLock = false; gFree = false; acc = 0; }, 240); }
+  function quiet() { clearTimeout(gT); gT = setTimeout(function rel() { if (busy) { gT = setTimeout(rel, 40); return; } gLock = false; gFree = false; acc = 0; }, 150); }
   function held(y) { return at() >= 0 || inRun(y); }
   function onWheel(e) {
     if (!root.isConnected) { removeEventListener("wheel", onWheel); removeEventListener("keydown", onKey); removeEventListener("resize", onResize); return; }
     if (!mq.matches || reduce || e.ctrlKey) return;
     var side = Math.abs(e.deltaX) > Math.abs(e.deltaY), a = at(), d = side ? e.deltaX : e.deltaY;
     if (side) { if (a < 0 || !(secs[a]._ps || secs[a]._step)) return; if (e.target.closest && e.target.closest(".rail-track, .kit-line, .stg-strip")) return; }
-    var now0 = performance.now(), ad = Math.abs(d), coast = wasLock && now0 - lastTs < 320 && ad <= lastAbs + 1; lastTs = now0; lastAbs = ad;
+    var now0 = performance.now(), ad = Math.abs(d), coast = wasLock && now0 - lastTs < 200 && ad <= lastAbs + 1; lastTs = now0; lastAbs = ad;
     if (gFree) { quiet(); return; }
     var inside = side || busy || held(scrollY);
     if (coast && !gLock) gLock = true; /* still the tail of the last flick */
@@ -7932,7 +7933,7 @@ function eclScreens(root) {
     var now = performance.now(); if (now - accT > 220) acc = 0; accT = now; acc += d;
     if (Math.abs(acc) < 24) { if (inside) e.preventDefault(); return; }
     var dir = acc > 0 ? 1 : -1, ok = false; acc = 0;
-    if (side) { if (secs[a]._ps) ok = move(secs[a], dir); else if (secs[a]._step(dir)) { ok = true; busy = true; setTimeout(function () { busy = false; }, 720); } }
+    if (side) { if (secs[a]._ps) ok = move(secs[a], dir); else if (secs[a]._step(dir)) { ok = true; busy = true; setTimeout(function () { busy = false; }, 440); } }
     else ok = step(dir);
     if (ok) { e.preventDefault(); gLock = true; quiet(); } else { gFree = true; quiet(); } /* no screen to step to: the rest of this gesture scrolls the page */
   }
@@ -8045,12 +8046,15 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       rT.textContent = fmt(now); rC.textContent = now >= C2 && now <= C3 ? "Totality" : Math.round(cov * 100) + "% covered"; }
     function set(t) { now = Math.max(X0, Math.min(X1, t)); chart(); sun(); }
     function at(e) { var r = cv.getBoundingClientRect(); return X0 + (e.clientX - r.left - L.pl) / (L.W - L.pl - L.pr) * (X1 - X0); }
-    function show(e) { var t = at(e); played = true; set(t); var tp = tempAt(now), r = cv.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = "<b>" + fmt(now) + "</b>" + Math.round(lit(now) * 100) + "% of the Sun showing<br>" + tp[1] + "°F at the airport"; var x = e.clientX - r.left, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - w, x + 14 > r.width - w ? x - w - 14 : x + 14)) + "px"; tip.style.top = "8px"; }
-    function drag(e) { if (e.type === "pointermove" && !e.buttons && e.pointerType !== "mouse") return; var r = sc.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); played = true; set(C4 + 900 - u * (C4 - C1 + 1800)); }
+    function show(e) { var t = at(e); pausedTo = performance.now() + 2500; set(t); var tp = tempAt(now), r = cv.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = "<b>" + fmt(now) + "</b>" + Math.round(lit(now) * 100) + "% of the Sun showing<br>" + tp[1] + "°F at the airport"; var x = e.clientX - r.left, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - w, x + 14 > r.width - w ? x - w - 14 : x + 14)) + "px"; tip.style.top = "8px"; }
+    function drag(e) { if (e.type === "pointermove" && !e.buttons && e.pointerType !== "mouse") return; var r = sc.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); played = true; held = true; set(C4 + 900 - u * (C4 - C1 + 1800)); }
     sc.addEventListener("pointermove", drag); sc.addEventListener("pointerdown", drag);
     cv.addEventListener("pointermove", show); cv.addEventListener("pointerdown", show); cv.addEventListener("pointerleave", function () { tip.hidden = true; });
-    function play() { if (played || reduce) return; var t0 = performance.now(), from = C1 - 900, to = C4 + 900, start = now; (function f() { if (played || !sec.isConnected) return; var u = Math.min(1, (performance.now() - t0) / 6000), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(from + (to - from) * e); if (u < 1) requestAnimationFrame(f); else set(start); })(); }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === sec) { if (e.isIntersecting) sec.classList.add("in"); } else if (e.intersectionRatio >= .35) { play(); io.unobserve(e.target); } }); }, { threshold: [0, .35] }); io.observe(sec); io.observe(cv);
+    /* the Moon crosses the Sun by itself, on every screen size, over and over while Fig. 9 is in view, until someone drags it */
+    var held = false, seen = false, pausedTo = 0, running = false;
+    function play() { if (held || reduce || running) return; running = true; var from = C1 - 900, to = C4 + 900, D = 7000, t0 = performance.now();
+      (function f(n) { if (held || !sec.isConnected) { running = false; return; } if (!seen) { running = false; set(12 * 3600 + 40 * 60); return; } if (n < pausedTo) { t0 += 16; requestAnimationFrame(f); return; } var u = ((n - t0) % (D + 1400)) / D; u = Math.min(1, u); var e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(from + (to - from) * e); requestAnimationFrame(f); })(t0); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === sec) { if (e.isIntersecting) sec.classList.add("in"); } else { seen = e.intersectionRatio >= .35; if (seen) play(); } }); }, { threshold: [0, .35] }); io.observe(sec); io.observe(sc);
     addEventListener("resize", function () { if (sec.isConnected) chart(); }); set(now); }
   /* Setup diagram: hover a camera card or pin to light its sightline. Kit strip: drag to scroll. */
   function eclRig(sec) { var fig = sec.querySelector(".rig-fig"), split = sec.querySelector(".rig-split"), all = sec.querySelectorAll("[data-k]"), cur = null, hov = null;
