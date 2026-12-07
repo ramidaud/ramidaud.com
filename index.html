@@ -272,6 +272,53 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .se-snd:focus-visible{outline:2px solid #f2f1ec;outline-offset:2px}
 @media (max-width:700px){.se-snd span{display:none}.se-snd{padding:0 9px}}
 @media (max-width:1500px){.snow-ecl .se-trk{width:130px}.snow-ecl .se-ph{min-width:0}}
+/* one bar on desktop: the other acts fold to their numerals, the current act opens to show its screens as dots and the one you're on by name */
+.se-dots,.se-now,.se-map{display:none}
+@media (min-width:1100px) and (min-height:640px){
+.snow-ecl .se-sub{display:none}
+.snow-ecl .se-acts{align-items:center}
+.snow-ecl .se-acts button:not([aria-current]) .lb{display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;opacity:0;transition:max-width .4s cubic-bezier(.19,1,.22,1),opacity .25s}
+.snow-ecl .se-acts:hover button .lb,.snow-ecl .se-acts button:focus-visible .lb{max-width:9em;opacity:1}
+.se-dots{display:inline-flex;align-items:center;gap:0;flex:none;margin:0 2px 0 4px}
+.se-acts .se-dots button,.se-acts .se-dots button[aria-current]{all:unset;cursor:pointer;display:grid;place-items:center;width:16px;height:28px;position:relative;background:none;padding:0}
+.se-dots button::before{content:"";width:5px;height:5px;border-radius:999px;background:#5a5e66;transition:width .45s cubic-bezier(.2,1.55,.36,1),background .25s}
+.se-dots button:hover::before{background:#c9ccd1}
+.se-acts .se-dots button.cur{width:26px}.se-dots button.cur::before{width:18px;background:#f2f1ec}
+.se-dots button.done::before{background:#9a9ea6}
+.se-dots button:focus-visible{outline:2px solid #f2f1ec;outline-offset:1px;border-radius:6px}
+.se-dots button::after{content:attr(data-t);position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-4px);padding:6px 9px;border-radius:8px;background:#f2f1ec;color:#0b0c0e;font:600 12px/1.2 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s}
+.se-dots button:hover::after{opacity:1;transform:translate(-50%,0)}
+.se-now{display:inline-block;flex:0 1 auto;min-width:0;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px;font:500 13px/1 var(--body);color:#f2f1ec;transition:opacity .25s}
+.se-map{display:inline-flex;flex:none;all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid #3a3d44;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae}
+.se-map:hover{color:#f2f1ec;border-color:#6b6f77}.se-map:focus-visible{outline:2px solid #f2f1ec;outline-offset:2px}
+.se-map svg{width:13px;height:13px}
+}
+/* the story map: every act and screen on one panel */
+.ecl-mapov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(4,6,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ecl-mapov.on{opacity:1;visibility:visible}
+.ecl-mapov .mp{width:min(1240px,100%);max-height:calc(100svh - 48px);overflow:auto;box-sizing:border-box;padding:28px 32px 32px;border-radius:28px;background:#f5f5f7;color:#1d1d1f;box-shadow:0 40px 100px -30px rgba(0,0,0,.8);transform:translateY(18px) scale(.98);transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.ecl-mapov.on .mp{transform:none}
+.ecl-mapov .mp-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 22px}
+.ecl-mapov .mp-h p{margin:0 0 8px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5d5d63}
+.ecl-mapov .mp-h h2{margin:0;font:600 clamp(34px,3.6vw,56px)/.95 var(--body);letter-spacing:-.045em}
+.ecl-mapov .mp-h h2 em{font:italic 400 1em/1 var(--serif);letter-spacing:-.015em}
+.ecl-mapov .mp-x{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #d6d6d9;font:400 22px/1 var(--body)}
+.ecl-mapov .mp-x:hover{background:#1d1d1f;color:#f5f5f7}.ecl-mapov .mp-x:focus-visible{outline:2px solid #1d1d1f;outline-offset:2px}
+.ecl-mapov ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 14px}
+.ecl-mapov .ma{border-top:1px solid #d6d6d9;padding-top:12px;min-width:0}
+.ecl-mapov .ma.cur{border-top:3px solid #1d1d1f;padding-top:10px}
+.ecl-mapov .ma > button{all:unset;cursor:pointer;display:block;width:100%}
+.ecl-mapov .ma b{display:block;font:600 clamp(28px,2.6vw,40px)/1 var(--body);letter-spacing:-.04em}
+.ecl-mapov .ma span{display:block;margin-top:6px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5d5d63}
+.ecl-mapov .ma ul{list-style:none;margin:14px 0 0;padding:0}
+.ecl-mapov .ma li button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 0;border-top:1px solid #e4e4e7;font:400 13.5px/1.3 var(--body);color:#3a3a3e}
+.ecl-mapov .ma li button:hover{color:#1d1d1f;text-decoration:underline;text-underline-offset:3px}
+.ecl-mapov .ma li button.cur{color:#1d1d1f;font-weight:600}
+.ecl-mapov .ma li button.cur::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#1d1d1f;vertical-align:1px}
+.ecl-mapov button:focus-visible{outline:2px solid #1d1d1f;outline-offset:2px;border-radius:4px}
+.ecl-mapov .mp-k{margin:22px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5d5d63}
+@media (max-width:900px){.ecl-mapov ol{grid-template-columns:1fr 1fr;gap:18px 14px}}
+@media (prefers-reduced-motion:reduce){.ecl-mapov,.ecl-mapov .mp,.se-dots button::before{transition:none}}
 .se-acts{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
 .se-acts::-webkit-scrollbar{display:none}
 .se-acts button{all:unset;flex:none;cursor:pointer;padding:7px 11px;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae;white-space:nowrap;transition:color .2s,background .2s}
@@ -7316,7 +7363,12 @@ function eclSound(root) {
   }
   function mk(src, vol, zone, restart) { var a = new Audio(); a.preload = "none"; a.src = src; a.volume = 0; return { a: a, vol: vol, zone: zone, restart: restart, want: 0, raf: 0, armed: true }; }
   function inView(top, bot) { var h = innerHeight, t = top.getBoundingClientRect(), r = bot.getBoundingClientRect(); if (t.top > h * 0.6) return -1; if (r.bottom < h * 0.4) return 1; return 0; }
-  var tracks = [mk("assets/eclipse/lawn-sound.m4a", 0.9, function () { return inView(tot, ring); }, true)];
+  var actEls = Array.prototype.slice.call(root.querySelectorAll("[data-act]"));
+  function actNow() { var a = "1", mid = innerHeight * .5; for (var i = 0; i < actEls.length; i++) { var r = actEls[i].getBoundingClientRect(); if (r.top <= mid && r.height) a = actEls[i].getAttribute("data-act"); } return a; }
+  function lawnOn() { return inView(tot, ring) === 0; }
+  /* beds: the lawn before, the crowd building, the crowd after. Each loops quietly under its acts and gives way to the totality track. */
+  function bed(src, vol, acts) { var k = mk(src, vol, function () { if (lawnOn()) return 1; return acts.indexOf(actNow()) >= 0 ? 0 : 1; }, false); k.a.loop = true; return k; }
+  var tracks = [mk("assets/eclipse/lawn-sound.m4a", 0.9, function () { return inView(tot, ring); }, true), bed("assets/eclipse/bed-before.m4a", 0.4, ["2", "3"]), bed("assets/eclipse/bed-crowd.m4a", 0.55, ["4"]), bed("assets/eclipse/bed-after.m4a", 0.45, ["6"])];
   if (scr) tracks.unshift(mk("assets/eclipse/nasa-intro.m4a", 0.35, function () { var r = scr.getBoundingClientRect(); return r.bottom < innerHeight * 0.5 ? 1 : 0; }, false));
   var on = false;
   function step(k) { var v = k.a.volume + (k.want - k.a.volume) * 0.08; if (Math.abs(k.want - v) < 0.01) v = k.want; k.a.volume = Math.max(0, Math.min(1, v)); if (k.a.volume === 0 && k.want === 0) { k.a.pause(); k.raf = 0; return; } k.raf = requestAnimationFrame(function () { step(k); }); }
@@ -7340,6 +7392,8 @@ function eclSound(root) {
   if (b2) b2.addEventListener("click", function () { set(!on); });
   addEventListener("scroll", check, { passive: true });
   document.addEventListener("visibilitychange", check);
+  /* sideways runs change the screen without scrolling the page, so check on a slow tick too */
+  var tickT = setInterval(function () { if (!root.isConnected) { clearInterval(tickT); return; } if (on) check(); }, 600);
 }
 /* Eclipse story: the section row. A third level under the chapter bar listing the current act's sections. It slides in when a new act starts or when the reader scrolls up, tucks away after about 2 s of reading down, and lines up under the act button that owns it. */
 function eclSub(root) {
@@ -7365,6 +7419,12 @@ function eclSub(root) {
     row.innerHTML = list.map(function (it) { return '<button type="button" data-i="' + items.indexOf(it) + '">' + it.t.replace(/</g, "&lt;") + (it.c ? '<span class="tm">' + fmt(it.c) + "</span>" : "") + "</button>"; }).join("");
     bar.classList.toggle("one", list.length < 2);
     place(a);
+    var od = box.querySelector(".se-dots"); if (od) od.parentNode.removeChild(od);
+    var ab = box.querySelector('.se-acts button[data-a="' + a + '"]'); if (!ab) return;
+    var dots = document.createElement("span"); dots.className = "se-dots"; dots.setAttribute("role", "group"); dots.setAttribute("aria-label", "Screens in this chapter");
+    dots.innerHTML = (list.length > 1 ? list.map(function (it) { var t = it.t.replace(/"/g, "&quot;").replace(/</g, "&lt;"); return '<button type="button" data-i="' + items.indexOf(it) + '" data-t="' + t + '" aria-label="' + t + '"></button>'; }).join("") : "") + '<span class="se-now" aria-live="polite"></span>';
+    ab.parentNode.insertBefore(dots, ab.nextSibling);
+    dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) jump(+b.getAttribute("data-i")); });
   }
   function place(a) {
     var btn = box.querySelector('.se-acts button[data-a="' + a + '"]'); if (!btn) return;
@@ -7380,11 +7440,13 @@ function eclSub(root) {
   function arm() { clearTimeout(timer); timer = setTimeout(function () { if (scrollY >= lastY - 2) hide(); }, 2200); }
   function mark() {
     var lim = innerHeight * 0.35, i = -1;
-    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), tp = hp && hp._hz && DQ2.matches ? (hp._i <= hp._hz._cur ? hp._hz.getBoundingClientRect().top - 110 : 1e9) : items[k].el.getBoundingClientRect().top; if (tp < lim) i = k; else break; }
+    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz && DQ2.matches ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= 0 ? hr.top - 110 : 1e9) : items[k].el.getBoundingClientRect().top; if (tp < lim) i = k; else break; }
     if (i < 0) i = 0;
     var a = items[i].a;
     if (a !== curA) { curA = a; build(a); if (scrollY > 0) show(); }
-    if (i !== curI) { curI = i; Array.prototype.forEach.call(row.children, function (b) { var on = +b.getAttribute("data-i") === i; b.classList.toggle("cur", on); if (on) { b.setAttribute("aria-current", "location"); var l = b.offsetLeft - 16, r = b.offsetLeft + b.offsetWidth + 16; if (l < inner.scrollLeft || r > inner.scrollLeft + inner.clientWidth) inner.scrollLeft = l; } else b.removeAttribute("aria-current"); }); }
+    if (i !== curI) { curI = i; Array.prototype.forEach.call(row.children, function (b) { var on = +b.getAttribute("data-i") === i; b.classList.toggle("cur", on); if (on) { b.setAttribute("aria-current", "location"); var l = b.offsetLeft - 16, r = b.offsetLeft + b.offsetWidth + 16; if (l < inner.scrollLeft || r > inner.scrollLeft + inner.clientWidth) inner.scrollLeft = l; } else b.removeAttribute("aria-current"); });
+      Array.prototype.forEach.call(box.querySelectorAll(".se-dots button"), function (b) { var k = +b.getAttribute("data-i"); b.classList.toggle("cur", k === i); b.classList.toggle("done", k < i); if (k === i) b.setAttribute("aria-current", "location"); else b.removeAttribute("aria-current"); });
+      var nw = box.querySelector(".se-now"); if (nw) nw.textContent = items[i].t; }
   }
   var tick = false;
   function onScroll() {
@@ -7398,13 +7460,14 @@ function eclSub(root) {
       lastY = y;
     });
   }
-  row.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    var it = items[+b.getAttribute("data-i")], top = snowEl.getBoundingClientRect().bottom + 12, hp = it.el.closest(".hzp");
+  function jump(i) {
+    var it = items[i], top = snowEl.getBoundingClientRect().bottom + 12, hp = it.el.closest(".hzp");
     if (hp && hp._hz && DQ2.matches && root._hzGo) { root._hzGo(hp); hold = false; setTimeout(hide, 900); return; }
-    scrollTo({ top: it.el.getBoundingClientRect().top + scrollY - top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    var sc = DQ2.matches && it.el.closest(".scr");
+    if (sc && root._scrGo) root._scrGo(sc); else scrollTo({ top: it.el.getBoundingClientRect().top + scrollY - top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     hold = false; setTimeout(hide, 900);
-  });
+  }
+  row.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) jump(+b.getAttribute("data-i")); });
   bar.addEventListener("pointerenter", function () { hold = true; clearTimeout(timer); });
   bar.addEventListener("pointerleave", function () { hold = false; arm(); });
   bar.addEventListener("focusin", function () { hold = true; show(); });
@@ -7412,6 +7475,28 @@ function eclSub(root) {
   box.querySelector(".se-acts").addEventListener("click", function () { setTimeout(function () { mark(); show(); }, 650); });
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", function () { if (curA) place(curA); });
+  /* 1 to 7 jump to an act; M opens the story map */
+  var acts = [["1", "I", "The job"], ["2", "II", "The plan"], ["3", "III", "The setup"], ["4", "IV", "The day"], ["5", "V", "Totality"], ["6", "VI", "After"], ["7", "VII", "2024"]];
+  var ov = document.querySelector(".ecl-mapov"); if (ov) ov.parentNode.removeChild(ov);
+  ov = document.createElement("div"); ov.className = "ecl-mapov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Story map"); ov.hidden = true;
+  ov.innerHTML = '<div class="mp"><div class="mp-h"><div><p>Eclipse Across America</p><h2>The whole <em>story</em></h2></div><button type="button" class="mp-x" aria-label="Close the story map">\u00d7</button></div><ol>' + acts.map(function (a) { var list = items.filter(function (it) { return it.a === a[0]; }); return '<li class="ma" data-a="' + a[0] + '"><button type="button" data-a="' + a[0] + '"><b>' + a[1] + '</b><span>' + a[2] + '</span></button><ul>' + list.map(function (it) { return '<li><button type="button" data-i="' + items.indexOf(it) + '">' + it.t.replace(/</g, "&lt;") + "</button></li>"; }).join("") + "</ul></li>"; }).join("") + '</ol><p class="mp-k">Keys: up and down for screens, left and right inside one, 1 to 7 for chapters, M for this map</p></div>';
+  document.body.appendChild(ov);
+  var mb = document.createElement("button"); mb.type = "button"; mb.className = "se-map"; mb.setAttribute("aria-haspopup", "dialog"); mb.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg><span>Map</span>';
+  var clkEl = box.querySelector(".se-clk"); box.insertBefore(mb, clkEl ? clkEl.nextSibling : null);
+  var lastFocus = null;
+  function openMap() { lastFocus = document.activeElement; Array.prototype.forEach.call(ov.querySelectorAll(".ma"), function (m) { m.classList.toggle("cur", m.getAttribute("data-a") === curA); }); Array.prototype.forEach.call(ov.querySelectorAll("li button[data-i]"), function (b) { b.classList.toggle("cur", +b.getAttribute("data-i") === curI); }); ov.hidden = false; requestAnimationFrame(function () { ov.classList.add("on"); ov.querySelector(".mp-x").focus(); }); }
+  function closeMap() { ov.classList.remove("on"); setTimeout(function () { ov.hidden = true; }, 300); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  mb.addEventListener("click", openMap);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".mp-x")) { closeMap(); return; } var b = e.target.closest("button[data-i], .ma > button"); if (!b) return; closeMap(); if (b.hasAttribute("data-i")) jump(+b.getAttribute("data-i")); else { var ab2 = box.querySelector('.se-acts button[data-a="' + b.getAttribute("data-a") + '"]'); if (ab2) ab2.click(); } });
+  function onKeyNav(e) {
+    if (!root.isConnected) { removeEventListener("keydown", onKeyNav); if (ov.parentNode) ov.parentNode.removeChild(ov); return; }
+    if (!ov.hidden && e.key === "Escape") { closeMap(); e.preventDefault(); return; }
+    if (!ov.hidden && e.key === "Tab") { var f = ov.querySelectorAll("button"), fst = f[0], lst = f[f.length - 1]; if (e.shiftKey && document.activeElement === fst) { lst.focus(); e.preventDefault(); } else if (!e.shiftKey && document.activeElement === lst) { fst.focus(); e.preventDefault(); } return; }
+    if (e.altKey || e.metaKey || e.ctrlKey || !ov.hidden) return; var el = e.target; if (el && el.closest && el.closest("input, textarea, select, [contenteditable]")) return;
+    if (/^[1-7]$/.test(e.key)) { var ab3 = box.querySelector('.se-acts button[data-a="' + e.key + '"]'); if (ab3) { ab3.click(); e.preventDefault(); } return; }
+    if ((e.key === "m" || e.key === "M") && DQ2.matches) { openMap(); e.preventDefault(); }
+  }
+  addEventListener("keydown", onKeyNav);
   mark();
 }
 function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
@@ -7419,7 +7504,7 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
     var old = snowEl.querySelector(".snow-ecl"); if (old) old.parentNode.removeChild(old);
     var box = document.createElement("div"); box.className = "snow-ecl";
     function pc(t) { return ((t - T0) / (T1 - T0) * 100).toFixed(2) + "%"; }
-    box.innerHTML = '<nav class="se-acts" aria-label="Chapters">' + acts.map(function (a) { return '<button type="button" data-a="' + a[0] + '">' + (a[1] ? "<i>" + a[1] + "</i> " : "") + a[2] + "</button>"; }).join("") + '</nav><div class="se-clk off"><span class="se-t"></span><span class="se-ph"></span><span class="se-trk"><i class="se-tk" style="left:' + pc(C1) + '"></i><i class="se-tot" style="left:' + pc(C2) + '"></i><i class="se-tk" style="left:' + pc(C4) + '"></i><input type="range" min="' + T0 + '" max="' + T1 + '" step="60" aria-label="Jump to a time on eclipse day"></span></div>';
+    box.innerHTML = '<nav class="se-acts" aria-label="Chapters">' + acts.map(function (a) { return '<button type="button" data-a="' + a[0] + '" aria-label="' + a[1] + ", " + a[2] + '">' + (a[1] ? "<i>" + a[1] + "</i>" : "") + '<span class="lb">&nbsp;' + a[2] + "</span></button>"; }).join("") + '</nav><div class="se-clk off"><span class="se-t"></span><span class="se-ph"></span><span class="se-trk"><i class="se-tk" style="left:' + pc(C1) + '"></i><i class="se-tot" style="left:' + pc(C2) + '"></i><i class="se-tk" style="left:' + pc(C4) + '"></i><input type="range" min="' + T0 + '" max="' + T1 + '" step="60" aria-label="Jump to a time on eclipse day"></span></div>';
     snowEl.querySelector(".in").appendChild(box);
     var secs = Array.prototype.slice.call(root.querySelectorAll("[data-act]")), first = {}, btns = Array.prototype.slice.call(box.querySelectorAll("button")), nav = box.querySelector(".se-acts"), clk = box.querySelector(".se-clk"), tEl = box.querySelector(".se-t"), phEl = box.querySelector(".se-ph"), rg = box.querySelector("input"),
       scr = root.querySelector(".ecl-scrolly"), crowd = root.querySelector(".ecl-crowd"), stat = Array.prototype.slice.call(root.querySelectorAll("[data-clock]")), drag = false, curA = null, lastT = null, lastLab = "";
@@ -7458,7 +7543,7 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
       else scrollToStorySection(best.el); }
     rg.addEventListener("input", function () { drag = true; show(+rg.value); });
     rg.addEventListener("change", function () { go(+rg.value); setTimeout(function () { drag = false; }, 900); });
-    btns.forEach(function (b) { b.addEventListener("click", function () { var s = first[b.getAttribute("data-a")]; if (!s) return; var hp = s.closest(".hzp"), rb = hp && hp.parentElement; while (rb && !rb._hzGo) rb = rb.parentElement; if (rb && matchMedia("(min-width: 1100px) and (min-height: 640px)").matches) rb._hzGo(hp); else scrollToStorySection(s); }); });
+    btns.forEach(function (b) { b.addEventListener("click", function () { var s = first[b.getAttribute("data-a")]; if (!s) return; var hp = s.closest(".hzp"), rb = hp && hp.parentElement; while (rb && !rb._hzGo) rb = rb.parentElement; var DM = matchMedia("(min-width: 1100px) and (min-height: 640px)").matches; if (rb && DM) rb._hzGo(hp); else { var sc = DM && (s.classList.contains("scr") ? s : s.querySelector(".scr")), rr = s.parentElement; while (rr && !rr._scrGo) rr = rr.parentElement; if (sc && rr) rr._scrGo(sc); else scrollToStorySection(s); } }); });
     snowEl._ecl = update; }
   /* Eclipse story: 90 frames of the centered Sun, tied to the reading position. Each text step names the frame it belongs to; the Sun moves between them. */
   /* Turn a frame's black sky see-through: brightness becomes opacity, so the Sun sits on whatever is behind it. */
@@ -7631,9 +7716,11 @@ function eclScreens(root) {
     if (anim) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 260; }, reduce ? 0 : 1050); }
     var pp = h._ps[i]; if (pp.classList.contains("pre")) setTimeout(function () { if (h._cur === i && h.getBoundingClientRect().top < innerHeight * .5 && h.getBoundingClientRect().bottom > innerHeight * .5) play(pp); }, anim ? 420 : 60);
     h.dispatchEvent(new CustomEvent("hzchange", { detail: { i: i, from: was, anim: !!anim } }));
+    if (anim || was !== i) dispatchEvent(new Event("scroll")); /* runs move without scrolling: let the bars, the clock and the sound catch up */
   }
   function move(h, d) { var i = h._cur + d; if (i < 0 || i >= h._ps.length) return false; setIdx(h, i, true); return true; }
   root._hzGo = function (p) { var h = p._hz; if (!h) return; go(h, 0, p._i); };
+  root._scrGo = function (sc) { if (secs.indexOf(sc) >= 0 && mq.matches) go(sc, 1); else scrollTo({ top: pos(sc), behavior: "smooth" }); };
   // play once: hidden until the screen is at least half in view, then its entry runs a single time
   var IN = ".fb-card, .mo-q, .mo-f, .mo-l, .rail-track, .kit-line, .rail-head, .big-h, .big-prose, .big-stats > div, .big-shot, .ecl-plot, .ecl-vbar, .pg-row, .plan-copy, .ecl-summary > div, .rec-h, .fb-wipe";
   function play(s) { if (s._played) return; s._played = true; s.classList.remove("pre"); s.classList.add("lock"); setTimeout(function () { s.classList.remove("lock"); s.classList.add("done"); }, 2200); }
@@ -7985,7 +8072,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var top = navEl ? navEl.getBoundingClientRect().bottom : 56, h1 = storyBody.querySelector("h1"), r = storyBody.getBoundingClientRect();
     snowEl.style.top = top + "px";
     var line = top + Math.min(160, innerHeight * .25), k = -1; snowHs.forEach(function (h, j) { if (h.getBoundingClientRect().top < line) k = j; });
-    var past = h1 ? h1.getBoundingClientRect().bottom < top : true;
+    var past = h1 ? h1.getBoundingClientRect().bottom < top : true, run1 = storyBody.querySelector(".ecl-scrolly.hz[data-cur]"); if (run1 && +run1.getAttribute("data-cur") > 0 && matchMedia("(min-width: 1100px) and (min-height: 640px)").matches && run1.getBoundingClientRect().bottom > top) past = true;
     var end = r.bottom < top + 80 || scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
     snowEl.classList.toggle("on", past && !end);
     var span = r.height - innerHeight, done = span > 0 ? Math.min(1, Math.max(0, (top - r.top) / span)) : 1; snowP.style.transform = "scaleX(" + done.toFixed(4) + ")";
