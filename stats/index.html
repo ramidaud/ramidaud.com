@@ -36,6 +36,10 @@
     <div class="col">
       <a class="me" href="../">Rami Daud<span>Stats · private</span></a>
       <div class="tools">
+        <div class="seg site" role="group" aria-label="Site" id="site">
+          <button type="button" data-site="rd" aria-pressed="true">ramidaud.com</button>
+          <button type="button" data-site="ms">Midlife Survivors</button>
+        </div>
         <div class="seg" role="group" aria-label="Range" id="range">
           <button type="button" data-days="1">Today</button>
           <button type="button" data-days="2">2 days</button>
@@ -54,16 +58,16 @@
     <section class="sec t5 hero" id="s-hero" aria-labelledby="h-hero">
       <div class="col">
         <span class="lbl live rv" id="live"><i></i><span id="ago">Loading</span></span>
-        <h1 id="h-hero" class="rv" style="--i:1">Who's <em>coming</em></h1>
+        <h1 id="h-hero" class="rv" style="--i:1" data-ms="Who's <em>playing</em>">Who's <em>coming</em></h1>
         <div id="asu" class="asu rv" style="--i:2" hidden><i></i><span></span></div>
         <div class="kpis">
-          <div class="kpi big rv" style="--i:2"><span class="lbl">Visits</span><span class="v" id="kTotal">0</span><span class="d" id="kTotalD">&nbsp;</span></div>
-          <div class="kpi rv" style="--i:3"><span class="lbl">Today so far</span><span class="v" id="kToday">0</span><span class="d" id="kTodayD">&nbsp;</span></div>
-          <div class="kpi rv" style="--i:4"><span class="lbl">Daily average</span><span class="v" id="kAvg">0</span><span class="d" id="kAvgD">&nbsp;</span></div>
-          <div class="kpi act rv" style="--i:5" id="kActCard"><span class="lbl">Reached out</span><span class="v" id="kAct">0</span><span class="d" id="kActD">&nbsp;</span></div>
+          <div class="kpi big rv" style="--i:2"><span class="lbl" data-ms="Runs">Visits</span><span class="v" id="kTotal">0</span><span class="d" id="kTotalD">&nbsp;</span></div>
+          <div class="kpi rv" style="--i:3"><span class="lbl" data-ms="Runs today">Today so far</span><span class="v" id="kToday">0</span><span class="d" id="kTodayD">&nbsp;</span></div>
+          <div class="kpi rv" style="--i:4"><span class="lbl" data-ms="Players">Daily average</span><span class="v" id="kAvg">0</span><span class="d" id="kAvgD">&nbsp;</span></div>
+          <div class="kpi act rv" style="--i:5" id="kActCard"><span class="lbl" data-ms="Retired">Reached out</span><span class="v" id="kAct">0</span><span class="d" id="kActD">&nbsp;</span></div>
         </div>
         <div class="sky" id="sky">
-          <div class="lbl"><span>Visits by day</span><span id="skyNote"></span></div>
+          <div class="lbl"><span data-ms="Runs by day">Visits by day</span><span id="skyNote"></span></div>
           <div id="skyChart"></div>
           <div class="tip" id="skyTip"></div>
         </div>
@@ -72,7 +76,7 @@
     </section>
 
     <!-- 2. What they read -->
-    <section class="sec t1" id="s-read" aria-labelledby="h-read">
+    <section class="sec t1" id="s-read" data-only="rd" aria-labelledby="h-read">
       <div class="col">
         <div class="head rv"><div><span class="lbl">01 · Pages</span><h2 id="h-read">What they <em>read</em></h2></div><p id="readNote"></p></div>
         <ol class="race" id="race"></ol>
@@ -80,10 +84,30 @@
       </div>
     </section>
 
+    <!-- Midlife Survivors: how far they get -->
+    <section class="sec t1" id="g-reach" data-only="ms" aria-labelledby="h-reach" hidden>
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">01 · Ages reached</span><h2 id="h-reach">How far they <em>get</em></h2></div><p id="reachNote"></p></div>
+        <div class="funnel" id="funnel"></div>
+        <div class="facts row" id="gfacts"></div>
+      </div>
+    </section>
+
+    <!-- Midlife Survivors: what gets them -->
+    <section class="sec t4" id="g-kill" data-only="ms" aria-labelledby="h-kill" hidden>
+      <div class="col">
+        <div class="head rv"><div><span class="lbl">02 · Causes of death</span><h2 id="h-kill">What <em>gets</em> them</h2></div><p>The age each one usually strikes, plus how runs end and who people pick.</p></div>
+        <div class="cols wide">
+          <ol class="race dk" id="killers"></ol>
+          <div class="bars" style="margin-top:0"><span class="lbl">How runs end</span><div id="outcomes"></div><span class="lbl" style="margin-top:28px">Who they play</span><div id="chars"></div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. When they come -->
     <section class="sec t3" id="s-when" aria-labelledby="h-when">
       <div class="col">
-        <div class="head rv"><div><span class="lbl">02 · Hours, Eastern time</span><h2 id="h-when">When they <em>come</em></h2></div>
+        <div class="head rv"><div><span class="lbl" data-ms="03 · Hours, Eastern time">02 · Hours, Eastern time</span><h2 id="h-when" data-ms="When they <em>play</em>">When they <em>come</em></h2></div>
           <div class="toggle" role="group" aria-label="Clock shows" id="clockMode"><button type="button" data-m="range" aria-pressed="true">This range</button><button type="button" data-m="today">Today</button></div></div>
         <div class="clock">
           <div id="clockChart"></div>
@@ -95,7 +119,7 @@
     <!-- 4. Where they come from -->
     <section class="sec t4" id="s-from" aria-labelledby="h-from">
       <div class="col">
-        <div class="head rv"><div><span class="lbl">03 · Sources</span><h2 id="h-from">Where they <em>come from</em></h2></div><p>Shared links are your own share pages opened from LinkedIn, Instagram or a message.</p></div>
+        <div class="head rv"><div><span class="lbl" data-ms="04 · midlifesurvivors.com">03 · Sources</span><h2 id="h-from">Where they <em>come from</em></h2></div><p id="fromNote" data-ms="Visits to midlifesurvivors.com, from its own GoatCounter site.">Shared links are your own share pages opened from LinkedIn, Instagram or a message.</p></div>
         <div class="stack" id="stack" role="img"></div>
         <div class="legend" id="legend"></div>
         <div class="cols">
@@ -108,18 +132,18 @@
     <!-- 5. Who they are -->
     <section class="sec t2" id="s-who" aria-labelledby="h-who">
       <div class="col">
-        <div class="head rv"><div><span class="lbl">04 · Screens</span><h2 id="h-who">What they <em>hold</em></h2></div><p>Each dot is one in a hundred visits. Computers during work hours often mean colleagues or recruiters.</p></div>
+        <div class="head rv"><div><span class="lbl" data-ms="05 · Devices">04 · Screens</span><h2 id="h-who" data-ms="What they <em>play on</em>">What they <em>hold</em></h2></div><p data-ms="Each dot is one in a hundred runs. The frame rate list flags anything under 45 frames a second.">Each dot is one in a hundred visits. Computers during work hours often mean colleagues or recruiters.</p></div>
         <div class="units">
           <div><div class="dots" id="dots" role="img"></div></div>
           <div><div class="key" id="key"></div>
-            <div class="cols" style="margin-top:40px"><div class="bars"><span class="lbl">Systems</span><div id="systems"></div></div><div class="bars"><span class="lbl">Browsers</span><div id="browsers"></div></div></div>
+            <div class="cols" style="margin-top:40px"><div class="bars"><span class="lbl" data-ms="Frame rate by system">Systems</span><div id="systems"></div></div><div class="bars"><span class="lbl" data-ms="Mode">Browsers</span><div id="browsers"></div></div></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 6. What they did -->
-    <section class="sec t5" id="s-did" aria-labelledby="h-did">
+    <section class="sec t5" id="s-did" data-only="rd" aria-labelledby="h-did">
       <div class="col">
         <div class="head rv"><div><span class="lbl">05 · Actions</span><h2 id="h-did">What they <em>did</em></h2></div><p>Red marks a visitor's decision to reach you: an email, the form, your résumé, an ASU link.</p></div>
         <div class="acts" id="acts"></div>
