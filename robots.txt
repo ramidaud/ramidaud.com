@@ -3,5 +3,7 @@ Allow: /
 Disallow: /next/
 Disallow: /versions/
 Disallow: /tools/
+Disallow: /stats/
+Disallow: /supabase/
 
 Sitemap: https://ramidaud.com/sitemap.xml
