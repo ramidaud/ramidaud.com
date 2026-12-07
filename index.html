@@ -250,6 +250,20 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion:reduce){.snow{transition:none}}
 .snow:not(.ecl) .snow-ecl,.snow.ecl .snow-h,.snow.ecl .snow-n{display:none}
 .snow-ecl{flex:1;min-width:0;display:flex;align-items:center;gap:20px}
+.se-sub{position:absolute;left:0;right:0;top:100%;z-index:-1;background:rgba(11,12,14,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #24272c;transform:translateY(-100%);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.19,1,.22,1),opacity .2s,visibility 0s .32s}
+.se-sub.on{transform:none;opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.19,1,.22,1),opacity .2s}
+.se-sub-in{padding:0 max(var(--pad),calc((100vw - var(--col)) / 2));overflow-x:auto;scrollbar-width:none}
+.se-sub-in::-webkit-scrollbar{display:none}
+.se-sub-row{display:flex;gap:2px;width:max-content;padding:5px 0 6px;margin-left:-11px}
+.se-sub-row button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;min-height:36px;padding:9px 11px;border-radius:8px;font:500 14px/1.2 var(--body);color:#a3a7ae;white-space:nowrap;position:relative;transition:color .2s,background .2s}
+.se-sub-row button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+.se-sub-row button .tm{font:400 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6b6f77}
+.se-sub-row button:hover{color:#f2f1ec;background:rgba(255,255,255,.06)}
+.se-sub-row button.cur{color:#f2f1ec}
+.se-sub-row button.cur::before{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:1.5px;background:#f2f1ec}
+.se-sub-row button:focus-visible{outline:2px solid #f2f1ec;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.se-sub,.se-sub.on{transition:none}}
+@media (max-width:700px){.se-sub-row button{font-size:13px;padding:9px 10px}.se-sub-row{margin-left:-10px}}
 .se-snd{all:unset;flex:none;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid #3a3d44;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae;transition:color .2s,border-color .2s,background .2s;position:relative}
 .se-snd::after{content:"";position:absolute;inset:-6px}
 .se-snd svg{width:14px;height:14px}.se-snd .w{opacity:.25}
@@ -2973,6 +2987,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .ecl-six-ph{position: relative; z-index: 1; padding: 0 var(--P) var(--ecl-sb);}
 #story[data-e="eclipse"] .ecl-six-ph .pg-row{max-width: 900px;}
 @media (max-width: 560px){#story[data-e="eclipse"] .fb.fb-six .fb-media > video{padding: 12px 0 24px;}}
+#story[data-e="eclipse"] .lab-bar{transition: background-color .25s, transform .32s cubic-bezier(.19, 1, .22, 1);} html.ecl-subon #story[data-e="eclipse"] .lab-bar.stuck{transform: translateY(var(--sub-h, 46px));}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -6597,6 +6612,77 @@ function eclSound(root) {
   addEventListener("scroll", check, { passive: true });
   document.addEventListener("visibilitychange", check);
 }
+/* Eclipse story: the section row. A third level under the chapter bar listing the current act's sections. It slides in when a new act starts or when the reader scrolls up, tucks away after about 2 s of reading down, and lines up under the act button that owns it. */
+function eclSub(root) {
+  var box = snowEl.querySelector(".snow-ecl"); if (!box) return;
+  var old = snowEl.querySelector(".se-sub"); if (old) old.parentNode.removeChild(old);
+  var items = [];
+  Array.prototype.forEach.call(root.querySelectorAll("[data-act]"), function (s) {
+    var a = s.getAttribute("data-act");
+    if (s.classList.contains("ecl-scrolly")) { Array.prototype.forEach.call(s.querySelectorAll(".ecl-step h2"), function (h) { items.push({ a: a, el: h.closest(".ecl-step") || h, t: h.textContent.trim() }); }); return; }
+    var h = s.querySelector("h2"); if (!h || s.classList.contains("ecl-more")) return;
+    var t = (h.innerText || h.textContent).trim().replace(/\s*\n\s*/g, " and ");
+    items.push({ a: a, el: s, t: t, c: s.getAttribute("data-clock") });
+  });
+  function fmt(t) { t = +t; var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " a.m." : " p.m."); }
+  var bar = document.createElement("nav"); bar.className = "se-sub"; bar.setAttribute("aria-label", "Sections in this chapter");
+  bar.innerHTML = '<div class="se-sub-in"><div class="se-sub-row"></div></div>';
+  snowEl.appendChild(bar);
+  var row = bar.querySelector(".se-sub-row"), inner = bar.querySelector(".se-sub-in");
+  var curA = null, curI = -1, shown = false, timer = 0, lastY = scrollY, hold = false;
+  function build(a) {
+    var list = items.filter(function (it) { return it.a === a; });
+    row.innerHTML = list.map(function (it) { return '<button type="button" data-i="' + items.indexOf(it) + '">' + it.t.replace(/</g, "&lt;") + (it.c ? '<span class="tm">' + fmt(it.c) + "</span>" : "") + "</button>"; }).join("");
+    bar.classList.toggle("one", list.length < 2);
+    place(a);
+  }
+  function place(a) {
+    var btn = box.querySelector('.se-acts button[data-a="' + a + '"]'); if (!btn) return;
+    var ib = snowEl.querySelector(".in").getBoundingClientRect(), bb = btn.getBoundingClientRect(), pad = parseFloat(getComputedStyle(snowEl.querySelector(".in")).paddingLeft) || 0;
+    row.style.transform = "none";
+    var x = bb.left - ib.left - pad, room = ib.width - 2 * pad, w = row.scrollWidth;
+    if (w >= room) x = 0; else x = Math.max(0, Math.min(x, room - w));
+    row.style.transform = "translateX(" + Math.round(x) + "px)";
+  }
+  function flag(on) { document.documentElement.style.setProperty("--sub-h", bar.offsetHeight + "px"); document.documentElement.classList.toggle("ecl-subon", on); }
+  function show() { if (bar.classList.contains("one") || !snowEl.classList.contains("on")) return; shown = true; bar.classList.add("on"); flag(true); arm(); }
+  function hide() { if (hold) return; shown = false; bar.classList.remove("on"); flag(false); }
+  function arm() { clearTimeout(timer); timer = setTimeout(function () { if (scrollY >= lastY - 2) hide(); }, 2200); }
+  function mark() {
+    var lim = innerHeight * 0.35, i = -1;
+    for (var k = 0; k < items.length; k++) { if (items[k].el.getBoundingClientRect().top < lim) i = k; else break; }
+    if (i < 0) i = 0;
+    var a = items[i].a;
+    if (a !== curA) { curA = a; build(a); if (scrollY > 0) show(); }
+    if (i !== curI) { curI = i; Array.prototype.forEach.call(row.children, function (b) { var on = +b.getAttribute("data-i") === i; b.classList.toggle("cur", on); if (on) { b.setAttribute("aria-current", "location"); var l = b.offsetLeft - 16, r = b.offsetLeft + b.offsetWidth + 16; if (l < inner.scrollLeft || r > inner.scrollLeft + inner.clientWidth) inner.scrollLeft = l; } else b.removeAttribute("aria-current"); }); }
+  }
+  var tick = false;
+  function onScroll() {
+    if (!root.isConnected) { removeEventListener("scroll", onScroll); document.documentElement.classList.remove("ecl-subon"); return; }
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () {
+      tick = false; var y = scrollY, dy = y - lastY; mark();
+      if (!snowEl.classList.contains("on")) { if (shown) { bar.classList.remove("on"); shown = false; flag(false); } }
+      else if (dy < -6) show();
+      else if (dy > 4 && shown) arm();
+      lastY = y;
+    });
+  }
+  row.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var it = items[+b.getAttribute("data-i")], top = snowEl.getBoundingClientRect().bottom + 12;
+    scrollTo({ top: it.el.getBoundingClientRect().top + scrollY - top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    hold = false; setTimeout(hide, 900);
+  });
+  bar.addEventListener("pointerenter", function () { hold = true; clearTimeout(timer); });
+  bar.addEventListener("pointerleave", function () { hold = false; arm(); });
+  bar.addEventListener("focusin", function () { hold = true; show(); });
+  bar.addEventListener("focusout", function () { hold = false; arm(); });
+  box.querySelector(".se-acts").addEventListener("click", function () { setTimeout(function () { mark(); show(); }, 650); });
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", function () { if (curA) place(curA); });
+  mark();
+}
 function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 = 39600, T1 = 53100;
     var acts = [["1", "I", "The job"], ["2", "II", "The plan"], ["3", "III", "The setup"], ["4", "IV", "The day"], ["5", "V", "Totality"], ["6", "VI", "After"], ["7", "VII", "2024"]];
     var old = snowEl.querySelector(".snow-ecl"); if (old) old.parentNode.removeChild(old);
@@ -6957,7 +7043,7 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
-    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+    var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
