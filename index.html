@@ -7363,7 +7363,11 @@ function eclActs(root) { var C1 = 42365, C2 = 47599, C3 = 47738, C4 = 52887, T0 
     function runMode() { return HQ.matches && root.classList.contains("hz"); }
     function tweenTo(f1) { cancelAnimationFrame(tw); var f0 = fNow, t0 = performance.now(), D = reduce ? 0 : Math.min(1400, 500 + Math.abs(f1 - f0) * 18);
       (function st(now) { var u = D ? Math.min(1, (now - t0) / D) : 1, e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; fNow = f0 + (f1 - f0) * e; want = Math.round(fNow); draw(want); if (root._onf) root._onf(fNow); if (u < 1) tw = requestAnimationFrame(st); })(t0); }
-    function onHz() { if (!runMode() || root._cur == null) return; var st = steps[root._cur]; if (!st) return; root.classList.toggle("ecl-paper", st.classList.contains("st-paper")); tweenTo(+st.getAttribute("data-f")); }
+    var lp = 0;
+    /* the last screen plays the whole eclipse on a loop, about ten seconds a pass, and rests while the screen is out of view */
+    function loop() { cancelAnimationFrame(tw); cancelAnimationFrame(lp); var me = root._cur, P = 10000, t0 = performance.now() - fNow / (N - 1) * P;
+      (function st(now) { if (!runMode() || root._cur !== me || !root.isConnected) return; var r = root.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && !document.hidden) { fNow = ((now - t0) % P) / P * (N - 1); want = Math.round(fNow); draw(want); if (root._onf) root._onf(fNow); } else t0 = now - fNow / (N - 1) * P; lp = requestAnimationFrame(st); })(t0); }
+    function onHz() { if (!runMode() || root._cur == null) return; var st = steps[root._cur]; if (!st) return; cancelAnimationFrame(lp); root.classList.toggle("ecl-paper", st.classList.contains("st-paper")); if (st.classList.contains("st-list") && !reduce) loop(); else tweenTo(+st.getAttribute("data-f")); }
     root.addEventListener("hzchange", onHz);
     function shh() { var hd = root.previousElementSibling; if (hd && hd.classList.contains("sheet-head")) root.style.setProperty("--shh", Math.round(hd.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 18) + "px"); }
     addEventListener("resize", shh); setTimeout(shh, 60); setTimeout(shh, 900);
@@ -7553,14 +7557,27 @@ function eclScreens(root) {
     if (a >= 0 && secs[a]._step && secs[a]._step(dir)) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 220; }, reduce ? 0 : 720); if (Math.abs(scrollY - pos(secs[a])) > 2) scrollTo({ top: pos(secs[a]), behavior: "instant" }); return true; }
     var t = target(dir); if (!t) return false; go(t, dir); return true;
   }
+  /* one gesture, one step: a trackpad flick keeps sending wheel events as it coasts, so after a step nothing moves until the wheel has been quiet for a moment. Inside a screen, small deltas add up instead of scrolling the page out from under it. */
+  var gLock = false, gFree = false, gT = 0, acc = 0, accT = 0, lastAbs = 0, lastTs = 0, wasLock = false;
+  function quiet() { clearTimeout(gT); gT = setTimeout(function () { if (busy) { quiet(); return; } gLock = false; gFree = false; acc = 0; }, 240); }
+  function held(y) { return at() >= 0 || inRun(y); }
   function onWheel(e) {
     if (!root.isConnected) { removeEventListener("wheel", onWheel); removeEventListener("keydown", onKey); removeEventListener("resize", onResize); return; }
     if (!mq.matches || reduce || e.ctrlKey) return;
-    var side = Math.abs(e.deltaX) > Math.abs(e.deltaY), a = at();
-    if (side) { if (a < 0 || !(secs[a]._ps || secs[a]._step)) return; if (e.target.closest && e.target.closest(".rail-track, .kit-line, .stg-strip")) return; e.preventDefault(); if (busy || performance.now() < cool || Math.abs(e.deltaX) < 6) return; var dx = e.deltaX > 0 ? 1 : -1; if (secs[a]._ps) move(secs[a], dx); else if (secs[a]._step(dx)) { busy = true; setTimeout(function () { busy = false; cool = performance.now() + 220; }, 720); } return; }
-    if (busy || performance.now() < cool) { if (busy || inRun(scrollY)) e.preventDefault(); return; }
-    if (Math.abs(e.deltaY) < 4) return;
-    if (step(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
+    var side = Math.abs(e.deltaX) > Math.abs(e.deltaY), a = at(), d = side ? e.deltaX : e.deltaY;
+    if (side) { if (a < 0 || !(secs[a]._ps || secs[a]._step)) return; if (e.target.closest && e.target.closest(".rail-track, .kit-line, .stg-strip")) return; }
+    var now0 = performance.now(), ad = Math.abs(d), coast = wasLock && now0 - lastTs < 320 && ad <= lastAbs + 1; lastTs = now0; lastAbs = ad;
+    if (gFree) { quiet(); return; }
+    var inside = side || busy || held(scrollY);
+    if (coast && !gLock) gLock = true; /* still the tail of the last flick */
+    if (gLock || busy) { wasLock = true; if (inside) e.preventDefault(); quiet(); return; }
+    wasLock = false;
+    var now = performance.now(); if (now - accT > 220) acc = 0; accT = now; acc += d;
+    if (Math.abs(acc) < 24) { if (inside) e.preventDefault(); return; }
+    var dir = acc > 0 ? 1 : -1, ok = false; acc = 0;
+    if (side) { if (secs[a]._ps) ok = move(secs[a], dir); else if (secs[a]._step(dir)) { ok = true; busy = true; setTimeout(function () { busy = false; }, 720); } }
+    else ok = step(dir);
+    if (ok) { e.preventDefault(); gLock = true; quiet(); } else { gFree = true; quiet(); } /* no screen to step to: the rest of this gesture scrolls the page */
   }
   function onKey(e) {
     if (!mq.matches || reduce || busy || e.altKey || e.metaKey || e.ctrlKey) return;
