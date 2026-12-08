@@ -4278,6 +4278,27 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .rig-run.rig-rail .rr-h{font-size: 32px;}
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .rig-run.rig-rail .rig-c{transition: none;}}
+
+/* Photo galleries on phones (Dec 8): one photo at nearly full width, one per swipe, neighbours peeking at half strength;
+   chapters ride above the photo; full captions with the GRC number on its own line; the gallery line sits under the tabs. */
+#wp-photography .rows.story figcaption .grc i{font-style: normal;}
+#wp-photography .rows.story .sp[data-ch]::before{display: none;}
+@media (max-width: 640px){
+#wp-photography > .gdesc{order: 1; margin: 14px 0 0; font-size: 15px; line-height: 1.45; color: #c9ccd1;}
+#work.light #wp-photography > .gdesc{color: var(--ink-2);}
+#wp-photography .rows.story{--H: clamp(420px, calc(100svh - 290px), 660px); --cap: 88px; --g: 10px; --fit: calc(100vw - 48px); --pb: 6px; align-items: flex-start; padding-top: 34px; box-sizing: content-box;}
+#wp-photography .rows.story .sb{align-self: flex-start; align-items: flex-start;}
+#wp-photography .rows.story .sb-note{display: none;}
+#wp-photography .rows.story .sb .sp{position: relative; scroll-snap-align: center !important; scroll-snap-stop: always; transition: opacity .3s ease;}
+#wp-photography .rows.story .sp button{box-shadow: none;}
+#wp-photography .rows.story figcaption{height: auto; display: block; -webkit-line-clamp: unset; overflow: visible; padding-top: 12px; font-size: 15px; line-height: 1.45; color: #f2f1ec;}
+#wp-photography .rows.story figcaption .grc{display: block; margin-top: 4px; font: 400 11px/1.4 var(--mono); letter-spacing: .1em; color: #9aa0a8;}
+#wp-photography .rows.story figcaption .grc i{display: none;}
+#wp-photography .rows.story .sp.side figcaption, #wp-photography .rows.story .sp.side::before{visibility: hidden;}
+#wp-photography .rows.story .sp[data-ch]::before{content: attr(data-ch); display: block; position: absolute; left: 0; top: -24px; padding-left: 28px; font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #c9ccd1; background: linear-gradient(#c9ccd1, #c9ccd1) left center / 18px 1px no-repeat;}
+#work.light #wp-photography .rows.story figcaption{color: var(--ink);} #work.light #wp-photography .rows.story .sp[data-ch]::before{color: var(--ink-2); background-image: linear-gradient(var(--ink-2), var(--ink-2));}
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce){#wp-photography .rows.story .sb .sp{transition: none;}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -8935,9 +8956,14 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
   /* story view: spreads ride a shallow arc. The one nearest the middle of the window is full size and level;
      the others shrink, drop and tilt as they move away, and close up so they still touch their neighbours. */
   var gU = [], gFxOn = false, gPhone = matchMedia("(max-width: 640px)");
+  /* phones (Dec 8): the gallery line moves up under the gallery tabs and shows once */
+  (function () { var gb = gdesc.parentNode; function spot() { if (gPhone.matches) { if (gdesc.parentNode !== photography) photography.insertBefore(gdesc, $("gstage")); } else if (gdesc.parentNode !== gb) gb.insertBefore(gdesc, gb.firstChild); }
+    setTimeout(spot, 0); if (gPhone.addEventListener) gPhone.addEventListener("change", spot); else if (gPhone.addListener) gPhone.addListener(spot); })();
   function gUnits() { var mob = gPhone.matches;
-    gU = Array.prototype.map.call(mob ? rows.querySelectorAll(".sp, .sb-note") : rows.children, function (el) { var x = 0; for (var e = el; e && e !== rows; e = e.offsetParent) x += e.offsetLeft; return { el: el, x: x, w: el.offsetWidth }; }); }
-  function gFx() { gFxOn = false; if (!isStory() || reduce || !gU.length) return;
+    gU = Array.prototype.map.call(mob ? rows.querySelectorAll(".sp") : rows.children, function (el) { var x = 0; for (var e = el; e && e !== rows; e = e.offsetParent) x += e.offsetLeft; return { el: el, x: x, w: el.offsetWidth }; }); }
+  function gFx() { gFxOn = false; if (!isStory() || !gU.length) return;
+    if (gPhone.matches) { var pm = rows.scrollLeft + rows.clientWidth / 2, pc = null, pd = 1e9; gU.forEach(function (u) { var dx = Math.abs(u.x + u.w / 2 - pm); if (dx < pd) { pd = dx; pc = u; } }); gU.forEach(function (u) { u.el.style.transform = ""; u.el.style.opacity = u === pc ? "1" : ".5"; u.el.classList.toggle("side", u !== pc); }); return; } /* phones (Dec 8): no arc, one photo at a time */
+    if (reduce) return;
     var cw = rows.clientWidth, mid = rows.scrollLeft + cw / 2, n = gU.length, sc = [], c = 0, cd = 1e9, i;
     for (i = 0; i < n; i++) { var u = gU[i], d = (u.x + u.w / 2 - mid) / (cw * .62); u.d = d; var a = Math.min(1, Math.abs(d)); sc[i] = 1 - .2 * Math.pow(a, 1.15); var ad = Math.abs(u.x + u.w / 2 - mid); if (ad < cd) { cd = ad; c = i; } }
     var sh = []; sh[c] = 0;
@@ -8999,16 +9025,16 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     b.addEventListener("click", function () { from = b; openBox(n); });
     if (!withCap) return b;
     var f = document.createElement("figure"); f.className = "sp"; f.style.setProperty("--r", (p[1] / p[2]).toFixed(3)); f.appendChild(b);
-    var c = document.createElement("figcaption"); c.textContent = p[3] || ""; f.appendChild(c); return f; }
+    var c = document.createElement("figcaption"), cp = p[3] || "", gm = cp.match(/^(.*) · (GRC-[\w-]+)$/); if (gm) { c.appendChild(document.createTextNode(gm[1])); var gs = document.createElement("span"); gs.className = "grc"; var gi = document.createElement("i"); gi.textContent = " · "; gs.appendChild(gi); gs.appendChild(document.createTextNode(gm[2])); c.appendChild(gs); } else c.textContent = cp; f.appendChild(c); return f; }
   function showGal(G) { cur = G; gOn = -1; gKeep = 0; rows._n = 0; rows.innerHTML = ""; rows.scrollLeft = 0; gdesc.textContent = G.d; if (G.l) { var gl = document.createElement("a"); gl.href = G.l[1]; gl.textContent = G.l[0]; gdesc.appendChild(document.createTextNode(" ")); gdesc.appendChild(gl); }
     Array.prototype.forEach.call(gtabs.children, function (b) { b.setAttribute("aria-selected", String(b._g === G)); });
     var lay = LAY[G.id], used = {};
     if (isStory() && lay) {
       var seq = lay.slice(); G.p.forEach(function (p, n) { var hit = lay.some(function (L) { return L.indexOf(n, 1) > 0; }); if (!hit) seq.push(["full", n]); });
       var nb = seq.length; rows._n = nb;
-      [0, 1, 2].forEach(function (copy) { seq.forEach(function (L) { var d = document.createElement("div"); d.className = "sb sb-" + L[0]; d._main = copy === 1; if (copy !== 1) d.setAttribute("aria-hidden", "true");
-        if (L[0] === "note") { var k = document.createElement("span"); k.className = "mono"; k.textContent = L[1]; d.appendChild(k); }
-        else { L.slice(1).forEach(function (n) { if (typeof n === "number" && G.p[n]) { var ph = gPhoto(G.p[n], n, true); if (copy !== 1) ph.querySelector("button").tabIndex = -1; d.appendChild(ph); } }); if (L[0] === "off") d.classList.add(L[2] === "t" ? "at-top" : "at-bottom"); }
+      [0, 1, 2].forEach(function (copy) { var chap = ""; seq.forEach(function (L) { var d = document.createElement("div"); d.className = "sb sb-" + L[0]; d._main = copy === 1; if (copy !== 1) d.setAttribute("aria-hidden", "true");
+        if (L[0] === "note") { var k = document.createElement("span"); k.className = "mono"; k.textContent = L[1]; d.appendChild(k); chap = L[1]; }
+        else { L.slice(1).forEach(function (n) { if (typeof n === "number" && G.p[n]) { var ph = gPhoto(G.p[n], n, true); if (chap) { ph.setAttribute("data-ch", chap); chap = ""; } if (copy !== 1) ph.querySelector("button").tabIndex = -1; d.appendChild(ph); } }); if (L[0] === "off") d.classList.add(L[2] === "t" ? "at-top" : "at-bottom"); }
         rows.appendChild(d); }); });
       gKeep = nb + (seq[0] && seq[0][0] === "note" ? 1 : 0);
     } else {
