@@ -9035,7 +9035,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
   function endReel() { if (box.dataset.mode !== "video") return; try { boxV.pause(); } catch (e) {} boxV.removeAttribute("src"); boxV.load(); boxV.hidden = true; boxI.hidden = false; delete box.dataset.mode; box.setAttribute("aria-label", "Photograph"); }
   /* Motion: the reel autoplays muted inside its card while it is on screen (not with reduced motion). Sound and full screen are buttons on the card. */
   (function () { var R = $("reel"), V = $("reelV"); if (!R || !V) return;
-    var small = Math.min(screen.width, screen.height) < 760 || (navigator.connection && navigator.connection.saveData), src = small ? "assets/motion/sizzle-2026-720.mp4" : "assets/motion/sizzle-2026-1080.mp4", seen = false, held = false;
+    var small = Math.min(screen.width, screen.height) < 760 || (navigator.connection && navigator.connection.saveData), src = small ? "assets/motion/sizzle-2026-720.mp4?v=strip" : "assets/motion/sizzle-2026-1080.mp4?v=strip", seen = false, held = false;
     function load() { if (!V.getAttribute("src")) { V.preload = "auto"; V.src = src; } }
     function play() { load(); var p = V.play(); if (p && p.catch) p.catch(function () { R.classList.remove("playing"); }); }
     V.addEventListener("playing", function () { R.classList.add("playing"); }); V.addEventListener("pause", function () { R.classList.remove("playing"); });
