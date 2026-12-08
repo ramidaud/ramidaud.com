@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://ramidaud.com/creating-a-star-trail-time-lapse/">
 <meta property="og:type" content="article">
+<meta property="og:video" content="https://ramidaud.com/assets/motion/pieces/star-trail-1080.mp4">
 <meta property="og:title" content="Creating a star trail time-lapse">
 <meta property="og:description" content="About 500 frames, one night at Observatory Park, three finished pieces. Settings, planning, software and what I'd change.">
 <meta property="og:image" content="https://ramidaud.com/next/ph/sky-05.jpg">
@@ -38,9 +39,11 @@
   .st-spec div { padding: 18px 20px; background: var(--bg); }
   .st-spec dt { font: 500 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .st-spec dd { margin: 6px 0 0; font-size: 16px; line-height: 1.4; }
-  .st-film { margin: clamp(28px, 3vw, 40px) 0 0; }
+  .st-film { margin: clamp(48px, 6vw, 80px) 0 0; }
+  .st-film figure { margin: 0; }
+  .st-film figcaption a { color: var(--text); text-underline-offset: 3px; }
   .st-film .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--film); }
-  .st-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .st-film video, .st-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .st-body { max-width: 720px; margin: clamp(56px, 7vw, 96px) auto 0; }
   .st-body p { margin: 0 0 1.1em; }
   .st h2 { margin: 0 0 20px; font: 600 clamp(30px, 4.4vw, 48px)/1.02 var(--sans); letter-spacing: -.035em; }
@@ -93,7 +96,10 @@
 
   <section class="st-film" aria-labelledby="h-film">
     <h2 id="h-film" class="sr">The time-lapse</h2>
-    <a class="btn" href="https://ramidaud.myportfolio.com/creating-a-star-trail-time-lapse" rel="noopener">Watch the time-lapse on my old portfolio</a>
+    <figure>
+      <div class="frame"><video src="../assets/motion/pieces/star-trail-1080.mp4" poster="../assets/motion/pieces/star-trail-poster.jpg" width="1920" height="1080" muted loop playsinline autoplay controls preload="metadata" aria-label="Time-lapse of the night sky turning behind the weathervane at Observatory Park, then the same frames stacked so the stars draw circles around Polaris."></video></div>
+      <figcaption>The time-lapse, then the StarStaX version where the trails build. Cut from <a href="../#work-motion">Night sky, an obsession</a>. <a href="https://ramidaud.myportfolio.com/creating-a-star-trail-time-lapse" rel="noopener">Full original on my old portfolio</a>.</figcaption>
+    </figure>
   </section>
 
   <div class="st-body">
