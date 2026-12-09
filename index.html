@@ -2668,6 +2668,11 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .intro.typefirst .pin { min-height: calc(100vh + 28px); min-height: calc(100svh + 28px); padding-bottom: calc(8vh + 28px); }
 .intro.typefirst .cue { bottom: 56px; } .oscap { bottom: 74px; }
 .oslides img.deep { filter: contrast(1.22) brightness(.7); }
+/* Dec 8, evening (Rami): the opening stays put and the Latest sheet scrolls up over the top of it, like a card covering it.
+   --itop (set in the page script) lets an opening taller than the window scroll to its last line before it holds.
+   Once the sheet has covered it, the opening is hidden so it never shows behind the footer or costs paint further down. */
+.intro.typefirst { position: sticky; top: var(--itop, 0px); }
+html.pastintro .intro.typefirst { visibility: hidden; }
 @media (max-width: 760px) { .oscap { left: var(--pad); right: var(--pad); bottom: 36px; max-width: none; text-align: left; font-size: 10.5px; line-height: 1.38; color: rgba(242, 241, 236, .55); } .oscap .grc { display: none; } .intro.typefirst .orow { margin-bottom: 58px; } }
 @media (max-width: 760px) { .intro.typefirst .pin { min-height: calc(100svh + 20px); padding-bottom: calc(8vh + 20px); } .oscap { bottom: 56px; } .intro.typefirst .cue { bottom: 48px; } }
 
@@ -8957,7 +8962,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
   /* keep a deep-linked section in place while images and fonts above it finish layout */
   var settleOff = null;
-  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el) el.scrollIntoView(); else window.scrollTo(0, y); }, done = false, ro = null;
+  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el && el.id === "top") window.scrollTo(0, 0); else if (el) el.scrollIntoView(); else window.scrollTo(0, y); }, done = false, ro = null;
     var stop = function () { if (done) return; done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { removeEventListener(ev, stop, true); }); settleOff = null; };
     settleOff = stop; go(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, stop, true); });
     if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!done) go(); }); ro.observe(document.body); }
@@ -8981,6 +8986,14 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(vs, set); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } }); }, { rootMargin: "800px 0px" });
     Array.prototype.forEach.call(vs, function (v) { io.observe(v); }); })();
+  /* the opening holds while the Latest sheet scrolls over it (Rami, Dec 8) */
+  (function () { var it = document.getElementById("top"), la = document.getElementById("latest"), de = document.documentElement; if (!it || !la) return; var past = null;
+    function size() { de.style.setProperty("--itop", Math.min(0, innerHeight - it.offsetHeight) + "px"); }
+    function chk() { var p = !it.hidden && la.getBoundingClientRect().top <= 0; if (p !== past) { past = p; de.classList.toggle("pastintro", p); } }
+    size(); chk(); addEventListener("resize", function () { size(); chk(); }); addEventListener("scroll", chk, { passive: true }); addEventListener("load", function () { size(); chk(); });
+    /* a held opening already counts as "in view", so links to #top need sending to the very top by hand */
+    document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href="#top"]'); if (!l || it.hidden) return; if (location.hash === "#top") e.preventDefault(); past = false; de.classList.remove("pastintro"); window.scrollTo(0, 0); }, true);
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(it); })();
   (function () { var lc = document.querySelector("#latest .lc"); if (!lc) return; if (!("IntersectionObserver" in window)) { lc.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { lc.classList.add("inview"); io.disconnect(); } }, { threshold: .3 }); io.observe(lc); })();
   (function () { var pg = document.querySelector("#proof .pgrid"); if (!pg) return; if (!("IntersectionObserver" in window)) { pg.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pg.classList.add("inview"); io.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }); io.observe(pg); setTimeout(function () { if (pg.getBoundingClientRect().top < innerHeight) pg.classList.add("inview"); }, 1200); })();
   $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
