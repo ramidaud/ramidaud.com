@@ -4870,7 +4870,7 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 </header>
 
 <main>
-<aside id="latest" aria-labelledby="latestH"><div class="lw">
+<aside id="latest" aria-labelledby="latestH" data-label="Home"><div class="lw">
   <div class="lhead"><span class="mono">Latest writing</span><span class="lcnt mono" aria-hidden="true">01 / 05</span><a href="#work-writing">All writing <span aria-hidden="true">→</span></a></div>
   <a class="lc" href="#story-snowflake"><span class="im"><img src="assets/ftc/snowflake-draft/latest-card.jpg" width="1040" height="800" loading="lazy" alt=""></span><span class="tx"><span class="k"><i>New</i> · Framing the Cosmos, Part 7 · Dec 5</span><b id="latestH">A Universe in a Snowflake</b><span class="d">Notes from seeing Brian Cox live, on the art of science communication.</span><span class="go">Read the essay</span><span class="cr">Image: NSF–DOE Vera C. Rubin Observatory</span></span></a>
   <div class="lnav" hidden><div class="lseg" role="group" aria-label="Choose a piece"></div><button type="button" class="lpause" aria-pressed="false">Pause</button></div>
@@ -8952,7 +8952,7 @@ function eclScreens(root) {
     cancelAnimationFrame(gl); var y0 = scrollY; y1 = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, y1));
     if (reduce || Math.abs(y1 - y0) < 2) { scrollTo({ top: y1, behavior: "instant" }); return; }
     dur = dur || Math.max(380, Math.min(620, 300 + Math.abs(y1 - y0) * .3)); var t0 = performance.now(); gling = true;
-    (function st(now) { var u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 3); scrollTo({ top: y0 + (y1 - y0) * e, behavior: "instant" }); if (u < 1) gl = requestAnimationFrame(st); else { gling = false; if (el && (n || 0) < 4) { var y2 = pos(el); if (Math.abs(y2 - scrollY) > 3) { glide(y2, 260, el, (n || 0) + 1); return; } } setTimeout(function () { dispatchEvent(new Event("scroll")); }, 0); } })(t0);
+    (function st(now) { if (!root.isConnected) { gling = false; return; } var u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 3); scrollTo({ top: y0 + (y1 - y0) * e, behavior: "instant" }); if (u < 1) gl = requestAnimationFrame(st); else { gling = false; if (el && (n || 0) < 4) { var y2 = pos(el); if (Math.abs(y2 - scrollY) > 3) { glide(y2, 260, el, (n || 0) + 1); return; } } setTimeout(function () { dispatchEvent(new Event("scroll")); }, 0); } })(t0);
   }
   /* which screen of a stacked run is in view drives the same hzchange as a sideways move: the camera map, the photo backdrops, the sound cues */
   function runCur() { if (mq.matches) return; var mid = innerHeight * .5; Array.prototype.forEach.call(root.querySelectorAll(".hz"), function (h) { if (strip(h) || !h._ps) return; for (var k = 0; k < h._ps.length; k++) { var r = h._ps[k].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { if (k !== h._cur) setIdx(h, k, false, true); return; } } }); }
@@ -9518,7 +9518,17 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
      arrow keys and the home page would not scroll (Rami, Dec 9). Swap in a fresh, empty #storyBody instead. */
   function freshBody() { var nb = storyBody.cloneNode(false); storyBody.parentNode.replaceChild(nb, storyBody); storyBody = nb; storyBody.addEventListener("click", onBodyClick); }
   snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; scrollToStorySection(h); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
-  function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
+  /* Story scripts add window and document listeners that only remove themselves the next time that event fires.
+     After Back, the Eclipse touch pager, key pager and pointer drags stayed on the home page, one more set per visit (Rami, Dec 9).
+     Every listener a story adds while it opens now carries one signal, and closeStory() cuts them all at once. */
+  var storyAC = null;
+  function openStory(id) { if (storyAC) { storyAC.abort(); storyAC = null; }
+    var ac = typeof AbortController === "function" ? new AbortController() : null, ok = false;
+    function scoped(tgt) { var orig = tgt.addEventListener; return function (type, fn, o) { var op = o && typeof o === "object" ? Object.assign({}, o) : { capture: !!o }; if (!op.signal) op.signal = ac.signal; return orig.call(tgt, type, fn, op); }; }
+    if (ac) { window.addEventListener = scoped(window); document.addEventListener = scoped(document); }
+    try { ok = openStoryInner(id); } finally { if (ac) { delete window.addEventListener; delete document.addEventListener; } }
+    if (ok) storyAC = ac; else if (ac) ac.abort(); return ok; }
+  function openStoryInner(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     freshBody(); storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
       Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
       Array.prototype.forEach.call(storyBody.querySelectorAll('[aria-labelledby="' + o + '"], [aria-controls="' + o + '"], label[for="' + o + '"]'), function (x) { ["aria-labelledby", "aria-controls", "for"].forEach(function (at) { if (x.getAttribute(at) === o) x.setAttribute(at, n); }); }); } }); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
@@ -9536,7 +9546,12 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
-  function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); snClose(); freshBody(); }
+  function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); snClose(); freshBody();
+    /* let each story script see its root has gone and tidy up (sound off, page classes off), then cut whatever is left */
+    try { dispatchEvent(new Event("scroll")); dispatchEvent(new Event("resize")); } catch (e) {}
+    if (storyAC) { storyAC.abort(); storyAC = null; }
+    document.documentElement.classList.remove("ecl-snap", "ecl-subon", "ecl-tk", "ecl-dark");
+    Array.prototype.forEach.call(document.querySelectorAll("body > .ecl-bb, body > .ecl-mapov, body > .cw-lb"), function (el) { el.parentNode.removeChild(el); }); }
   /* links into the old home page’s sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
   var LEGACY = { camera: "#top", panel: "#top", cosmos: "#story-cosmos", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
   function legacy() { if (location.hash === "#story-contact") { history.replaceState(null, "", "#contact"); return false; } var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
@@ -9559,13 +9574,17 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
   function fromHash() { route(); addr(); }
   function route() { if (legacy()) return; var h = location.hash, m = /^#story-([\w-]+)$/.exec(h), id = m ? m[1] : "", leaving = !!storyOn && !id;
     if (!m && storyOn && h.length > 1) { var inside = null; try { inside = storyBody.querySelector("[id='" + h.slice(1).replace(/'/g, "") + "']"); } catch (e) {} if (inside) { scrollToStorySection(inside); return; } }
-    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); }
+    if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); kick(); }
     if (!id && !leaving) origin = null;
     if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
     var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
+  /* Scroll-driven parts of the home page (menu colour, the opening hold, Cover and dim, the Latest deck) only update on scroll.
+     Coming back from a story, or measuring with the holds switched off, can leave them computed for a page that is no longer there
+     (Rami, Dec 9: light menu over the dark Latest card, wrong section lit). Nudge them once the layout has settled. */
+  function kick() { var f = function () { try { dispatchEvent(new Event("scroll")); } catch (e) {} }; requestAnimationFrame(function () { requestAnimationFrame(f); }); setTimeout(f, 350); }
   /* keep a deep-linked section in place while images and fonts above it finish layout */
   var settleOff = null;
-  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el && el.id === "top") window.scrollTo(0, 0); else if (el) { /* held sections are measured in normal flow, or the target lands short */ var de0 = document.documentElement; de0.classList.add("nohold"); el.scrollIntoView(); requestAnimationFrame(function () { de0.classList.remove("nohold"); }); } else window.scrollTo(0, y); }, done = false, ro = null;
+  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el && el.id === "top") window.scrollTo(0, 0); else if (el) { /* held sections are measured in normal flow, or the target lands short */ var de0 = document.documentElement; de0.classList.add("nohold"); el.scrollIntoView(); requestAnimationFrame(function () { de0.classList.remove("nohold"); kick(); }); } else window.scrollTo(0, y); }, done = false, ro = null;
     var stop = function () { if (done) return; done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { removeEventListener(ev, stop, true); }); settleOff = null; };
     settleOff = stop; go(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, stop, true); });
     if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!done) go(); }); ro.observe(document.body); }
@@ -9642,7 +9661,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
   $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
   /* remember where a story was opened from, so its back link, Escape and Back return there */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#story-"]'); if (!a || storyOn || !mainEl.contains(a)) return;
-    var sec = a.closest(".sect, section[id], [id='work'], [id='about'], [id='contact']"), sid = sec ? sec.id : "", label = "", href = "";
+    var sec = a.closest(".sect, section[id], [id='latest'], [id='work'], [id='about'], [id='contact']"), sid = sec ? sec.id : "", label = "", href = "";
     if (a.closest("#work")) { var tb = document.querySelector('#wtabs [aria-selected="true"]'); var k = tb ? tb.id.slice(3) : "projects"; href = "#work-" + k; label = tb ? tb.textContent.trim() : "Work"; }
     else if (sid) { href = "#" + sid; var st = sec.querySelector(".st"); label = sec.getAttribute("data-label") || (st ? st.textContent.trim() : sid); }
     origin = href ? { href: href, label: label, y: scrollY } : null; }, true);
@@ -10128,7 +10147,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
     if (ok !== sm) { sm = ok; box.classList.toggle("run", ok); if (ok) buildDeck(); if (!ok) { dropDeck(); if (pr) pr.classList.remove("peek"); btns.forEach(function (x) { x.firstChild.style.transform = ""; }); marks(); t0 = performance.now(); held = 0; } }
     if (!sm) return; S = Math.round(Math.max(340, vh * .85)); /* each story gets most of a screen so it can settle before the next one comes (Rami, Dec 9: too fast) */ room = Math.max(0, vh - (n + pt + natH) - 20); box.style.setProperty("--lwtop", (n + pt) + "px"); box.style.setProperty("--lwh", avail + "px"); box.style.setProperty("--lrun", Math.max(0, S * items.length - room) + "px"); if (pr) pr.style.setProperty("--ph", pr.offsetHeight + "px"); sync(); }
   function base() { return box.getBoundingClientRect().top + scrollY - navH(); }
-  function sync() { if (!sm) return; var y = scrollY - base(), f = Math.max(0, y / S), i = Math.min(items.length - 1, Math.floor(f)), part = i === items.length - 1 ? Math.min(1, f - i) : f - i;
+  function sync() { if (!sm || !box.getClientRects().length) return; /* hidden while a story is open: measuring then parks the deck on its last card */ var y = scrollY - base(), f = Math.max(0, y / S), i = Math.min(items.length - 1, Math.floor(f)), part = i === items.length - 1 ? Math.min(1, f - i) : f - i;
     wantI = i; place(Math.min(items.length - .0001, f));
     /* AI in practice rises once as the card pins, then holds at one height through every story (Rami, Dec 9: creeping felt disjointed) */
     if (pr) { var ar = S * .35, on = y > -ar && y < S * items.length + innerHeight, /* only while the stories run: left on further down, a stale height would pin AI in practice and freeze the page */ q = on ? Math.min(1, (y + ar) / ar) : 0; q = 1 - Math.pow(1 - q, 3); pr.classList.toggle("peek", on); pr.style.setProperty("--peek", (q * room).toFixed(1) + "px"); }
@@ -10136,7 +10155,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   function goTo(i) { var y = base() + i * S + Math.min(40, S * .1); window.scrollTo({ top: y, behavior: still ? "instant" : "smooth" }); }
   var lastW = innerWidth, lastH = innerHeight;
   /* if the scroll stops partway through a flick, ease to the nearer story */
-  addEventListener("scroll", function () { if (!sm) return; sync(); clearTimeout(idleT); idleT = setTimeout(function () { if (!sm) return; var y = scrollY - base(), f = y / S, i = Math.floor(f), u = f - i; if (y < 0 || i >= items.length - 1) return;
+  addEventListener("scroll", function () { if (!sm || !box.getClientRects().length) return; sync(); clearTimeout(idleT); idleT = setTimeout(function () { if (!sm) return; var y = scrollY - base(), f = y / S, i = Math.floor(f), u = f - i; if (y < 0 || i >= items.length - 1) return;
     if (u > .7 && u < .98) window.scrollTo({ top: base() + (u < .85 ? i + .42 : i + 1.14) * S, behavior: "smooth" }); }, 170); }, { passive: true });
   addEventListener("resize", function () { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return; lastW = innerWidth; lastH = innerHeight; fit(); });
   addEventListener("load", fit);
