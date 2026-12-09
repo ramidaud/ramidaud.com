@@ -374,6 +374,11 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story .series h2{font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0; padding-bottom: var(--s2); border-bottom: 2px solid var(--ink);}
 #story .series ol{list-style: none; margin: 0; padding: 0;}
 #story .series li{display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s3); padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: baseline;}
+/* the details block and the series (Rami, Dec 9): more room above the details, set on a faint panel; the series in two columns where there is room */
+#story .col > .credit-line{margin-top: calc(var(--s6) * 1.6); padding: var(--s4) var(--s4) calc(var(--s4) + 2px); border: 0; border-radius: 14px; background: color-mix(in srgb, var(--ink, #111) 6%, transparent);}
+#story .series{container-type: inline-size;}
+@container (min-width: 560px){#story .series ol{columns: 2; column-gap: clamp(28px, 5cqi, 56px);} #story .series li{break-inside: avoid; grid-template-columns: 1fr; gap: 3px;}}
+#story[data-e="eclipse"] .hz-end + .col, #story[data-e="eclipse"] .col:has(> .credit-line){padding-top: 72px;}
 #story .series .code{font: 400 11px var(--mono); letter-spacing: .06em; color: var(--ink-2);}
 #story .series .t{font: 400 20px/1.15 var(--serif); text-decoration: none;}
 #story .series a.t:hover{color: var(--red);}
@@ -2960,7 +2965,7 @@ html.rv #story[data-e="prologue"] figure.wall.cut:not(.in) img{scale: .97;}
 #story[data-e="eclipse"] .sn-card .sn-n{color: #e0b85a;}
 #story[data-e="eclipse"] .sn-card button{color: #c9c5bb;}
 @media (max-width: 900px){#story[data-e="eclipse"] .mo-grid{grid-template-columns: 1fr;} #story[data-e="eclipse"] .mo-grid.rev > :first-child{order: 0;}}
-#story[data-e="eclipse"] .ecl-sky .sk-v{position: absolute; inset: 0; background: rgba(3, 7, 16, .64); transition: opacity .7s ease;}
+#story[data-e="eclipse"] .ecl-sky .sk-v{position: absolute; inset: 0; background: #0b0c0e; transition: opacity .7s ease;} /* past the opening, the page behind every card is the bars' black (Rami, Dec 9) */
 #story[data-e="eclipse"] .ecl-sky.clear .sk-v{opacity: 0;}
 #story[data-e="eclipse"] .ecl-lab{color: #efebe2; padding: clamp(40px, 5vw, 72px) 0 var(--ecl-sb);}
 #story[data-e="eclipse"] .lab-head{padding: 0 var(--P);}
@@ -4209,6 +4214,12 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 @keyframes expArw{0%, 100%{translate: 0 -4px; opacity: .5;} 50%{translate: 0 1px; opacity: 1;}}
 @media (max-width: 1099px), (max-height: 639px){#story[data-e="eclipse"] .ecl-exp .exp-keys{display: none;} #story[data-e="eclipse"] .ecl-exp .exp-hint{bottom: 14px;}}
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-exp .exp-arw{animation: none;}}
+/* cards fill the height they have (Rami, Dec 9): the plan and weather panels run from the bars to the bottom of the window, like the camera run */
+@media (min-width: 1100px) and (min-height: 640px){
+#story[data-e="eclipse"] .hz-plan .hz-track > .ecl-plan.scr{height: calc(100svh - 110px); box-sizing: border-box;}
+#story[data-e="eclipse"] .hz-plan .hz-track > .ecl-plan.scr::before{inset: 0; border-radius: 0; border: 0;}
+#story[data-e="eclipse"] .ecl-wx .hz-track > .wx-s1.scr::before, #story[data-e="eclipse"] .ecl-wx .hz-track > .wx-fig.scr::before{top: 0; bottom: -40px; border-radius: 0;}
+}
 /* the large view of one wall photo */
 .cw-lb{position: fixed; inset: 0; z-index: 205; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; background: rgba(4, 6, 10, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f2f1ec; opacity: 0; transition: opacity .3s ease;}
 .cw-lb.on{opacity: 1;}
