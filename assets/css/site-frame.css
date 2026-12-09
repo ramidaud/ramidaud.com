@@ -72,3 +72,6 @@ body.sf a { color: inherit; }
 .sf-name { display: inline-flex; align-items: center; min-height: 44px; }
 .sf-ask .askw { display: none; }
 @media (max-width: 600px) { .sf-ask { width: auto; grid-auto-flow: column; gap: 6px; padding-right: 2px; } .sf-ask { text-decoration: none; } .sf-ask .badge { display: none; } .sf-ask .askw { display: inline; font: 600 13px/1 var(--sans, inherit); color: #c9ccd1; } }
+
+/* keyboard focus rings on videos and embedded viewers (Dec 9) */
+video:focus-visible, iframe:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

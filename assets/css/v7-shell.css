@@ -295,3 +295,6 @@ html.rv .rv-i:not(.rv-on) img, html.rv img.rv-i:not(.rv-on) { filter: brightness
 
 /* Design review follow-up: try the sheet without the plus-mark grid behind it. The border, zone labels and the drawing panel stay. */
 .app::before { display: none; }
+
+/* keyboard focus rings on videos and embedded viewers (Dec 9) */
+video:focus-visible, iframe:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
