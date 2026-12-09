@@ -20,9 +20,62 @@ function savedFavorites() {
   }
 }
 
-const sharedIds = new URLSearchParams(location.hash.slice(1)).get('shortlist');
+const sharedOptions = new URLSearchParams(location.hash.slice(1));
+const sharedIds = sharedOptions.get('shortlist');
 const favorites = new Set((sharedIds === null ? savedFavorites() : sharedIds.split(',')).filter(id => ids.has(id)));
 let showFavorites = sharedIds !== null;
+
+const colorKey = 'nutcracker-2026-apparel-color';
+const customColor = document.querySelector('#custom-color');
+const swatches = document.querySelector('#swatches');
+const presets = [
+  ['Neutral', '#dfdcd4'], ['White', '#ffffff'], ['Black', '#111111'],
+  ['Heather gray', '#929396'], ['Navy', '#182644'], ['Red', '#bd192d'],
+  ['Gold', '#f2bc32'], ['Transparency', 'checkerboard'],
+];
+const colorButtons = new Map();
+
+function validColor(value) {
+  return value === 'checkerboard' || (typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value));
+}
+
+function savedColor() {
+  try { return localStorage.getItem(colorKey); } catch { return null; }
+}
+
+let background;
+function applyBackground(value, remember = false) {
+  background = validColor(value) ? value.toLowerCase() : presets[0][1];
+  const checkerboard = background === 'checkerboard';
+  document.documentElement.toggleAttribute('data-checkerboard', checkerboard);
+  if (!checkerboard) document.documentElement.style.setProperty('--art-background', background);
+  for (const [color, button] of colorButtons) {
+    button.setAttribute('aria-pressed', String(background === color));
+  }
+  const isCustom = !colorButtons.has(background);
+  customColor.parentElement.classList.toggle('active', isCustom);
+  if (isCustom) customColor.value = background;
+  if (remember && !sharedOptions.has('color')) {
+    try { localStorage.setItem(colorKey, background); } catch {}
+  }
+}
+
+for (const [label, value] of presets) {
+  const button = document.createElement('button');
+  const chip = document.createElement('span');
+  button.type = 'button';
+  button.className = 'swatch';
+  chip.className = value === 'checkerboard' ? 'swatch-chip checkerboard' : 'swatch-chip';
+  chip.setAttribute('aria-hidden', 'true');
+  if (value !== 'checkerboard') chip.style.setProperty('--swatch', value);
+  button.append(chip, label);
+  button.addEventListener('click', () => applyBackground(value, true));
+  colorButtons.set(value, button);
+  swatches.append(button);
+}
+
+customColor.addEventListener('input', () => applyBackground(customColor.value, true));
+applyBackground(sharedOptions.get('color') ?? savedColor());
 
 function render() {
   allView.setAttribute('aria-pressed', String(!showFavorites));
@@ -82,7 +135,7 @@ allView.addEventListener('click', () => { showFavorites = false; render(); });
 favoritesView.addEventListener('click', () => { showFavorites = true; render(); });
 share.addEventListener('click', async () => {
   const url = new URL(location.href);
-  url.hash = 'shortlist=' + [...favorites].join(',');
+  url.hash = new URLSearchParams({shortlist: [...favorites].join(','), color: background}).toString();
   try {
     await navigator.clipboard.writeText(url.href);
     status.textContent = 'Shortlist link copied. Paste it into a message to Rami.';

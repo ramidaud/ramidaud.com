@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#17181a">
 <title>2026 Nutcracker Hockey Tournament | Design Review</title>
-<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="gallery.css?v=apparel">
 <script defer src="concepts.js"></script>
-<script defer src="gallery.js"></script>
+<script defer src="gallery.js?v=apparel"></script>
 </head>
 <body>
 <header class="hero">
@@ -27,6 +27,15 @@
     </div>
     <button type="button" id="share" disabled>Copy shortlist link</button>
   </div>
+  <fieldset class="apparel">
+    <legend>Apparel color</legend>
+    <div class="swatches" id="swatches"></div>
+    <label class="custom-color" for="custom-color">
+      <input type="color" id="custom-color" value="#526581">
+      Custom color
+    </label>
+    <p class="apparel-note">Applies to every concept and enlarged preview. Downloads retain their transparency.</p>
+  </fieldset>
   <p id="status" role="status"></p>
   <p id="empty" hidden>Select a heart on any concept to add it here.</p>
   <section id="gallery" aria-label="Logo concepts"></section>
