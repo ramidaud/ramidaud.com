@@ -2778,6 +2778,10 @@ html.rv #latest .lc.tied .im { transform: translateX(calc((1 - var(--lp, 0)) * -
 @media (min-width: 761px) { #latest .lc { min-height: clamp(360px, 30vw, 420px); } #latest .lc b { font-size: clamp(30px, 3vw, 46px); } }
 @media (max-width: 760px) { #latest .lc .tx { min-height: clamp(300px, calc(445px - 24vw), 372px); justify-content: flex-start; } #latest .lc b { font-size: 30px; } #latest .lc .im { aspect-ratio: 40 / 21; } }
 /* swipe: the card follows a finger sideways, then moves to the next or previous piece */
+/* Scroll through Latest (Rami, Dec 9): the card pins under the menu and each stretch of scroll moves one story sideways, then the section holds and AI in practice covers it. The page script adds .run and sizes the runway; never under reduced motion or when the card can't fit the window. */
+#latest.run .lw { position: sticky; top: var(--lwtop, 108px); min-height: var(--lwh, 0px); }
+#latest.run .lpause { display: none; } #latest .lrun { display: none; } #latest.run .lrun { display: block; height: var(--lrun, 0px); }
+html.nohold #latest.run .lw { position: relative; top: auto; }
 #latest .lc { touch-action: pan-y; } html.rv #latest .lc.drag .im, html.rv #latest .lc.drag .tx, #latest .lc.drag .im, #latest .lc.drag .tx { transition: none; } #latest .lc .im, #latest .lc .tx { will-change: transform; }
 
 /* paper: the senior paper, laid out like its PDF (tools/paper/paper.html): title block, light sheet, margin captions */
@@ -4581,7 +4585,7 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
   <div class="lhead"><span class="mono">Latest writing</span><a href="#work-writing">All writing <span aria-hidden="true">→</span></a></div>
   <a class="lc" href="#story-snowflake"><span class="im"><img src="assets/ftc/snowflake-draft/latest-card.jpg" width="1040" height="800" loading="lazy" alt=""></span><span class="tx"><span class="k"><i>New</i> · Framing the Cosmos, Part 7 · Dec 5</span><b id="latestH">A Universe in a Snowflake</b><span class="d">Notes from seeing Brian Cox live, on the art of science communication.</span><span class="go">Read the essay</span><span class="cr">Image: NSF–DOE Vera C. Rubin Observatory</span></span></a>
   <div class="lnav" hidden><div class="lseg" role="group" aria-label="Choose a piece"></div><button type="button" class="lpause" aria-pressed="false">Pause</button></div>
-</div></aside>
+</div><div class="lrun" aria-hidden="true"></div></aside>
 <div class="sect light" id="practice">
 <div class="sechead" data-spy><div class="in"><h2 class="st">AI in practice</h2><nav class="subs" aria-label="In AI in practice"><a href="#proof">Proof</a><a href="#more">More AI work</a><a href="#approach">How I lead change</a></nav></div></div>
 <div class="light">
@@ -9651,7 +9655,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   var img = lc.querySelector(".im img"), k = lc.querySelector(".k"), b = lc.querySelector("b"), d = lc.querySelector(".d"), go = lc.querySelector(".go"), cr = lc.querySelector(".cr");
   var nav = box.querySelector(".lnav"), seg = box.querySelector(".lseg"), pb = box.querySelector(".lpause"); nav.hidden = false; seg.style.setProperty("--n", items.length);
   var DUR = 7000, cur = 0, t0 = 0, held = 0, userPaused = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), hover = false, onscreen = false, raf = 0;
-  var btns = items.map(function (it, i) { var x = document.createElement("button"); x.type = "button"; x.innerHTML = "<i></i>"; x.setAttribute("aria-label", (i + 1) + " of " + items.length + ": " + it.title); x.addEventListener("click", function () { show(i, true); }); seg.appendChild(x); return x; });
+  var btns = items.map(function (it, i) { var x = document.createElement("button"); x.type = "button"; x.innerHTML = "<i></i>"; x.setAttribute("aria-label", (i + 1) + " of " + items.length + ": " + it.title); x.addEventListener("click", function () { if (sm) goTo(i); else show(i, true); }); seg.appendChild(x); return x; });
   function paint(i) { var it = items[i]; if (!busy) img.src = it.img; k.innerHTML = it.k; b.textContent = it.title; d.textContent = it.line; d.hidden = !it.line; go.textContent = it.go; cr.textContent = it.cr; cr.hidden = !it.cr;
     lc.href = it.href; if (it.ext) { lc.target = "_blank"; lc.rel = "noopener"; } else { lc.removeAttribute("target"); lc.removeAttribute("rel"); } }
   function marks() { btns.forEach(function (x, j) { x.classList.toggle("done", j < cur); x.setAttribute("aria-current", j === cur ? "true" : "false"); x.firstChild.style.transform = j < cur ? "" : "scaleX(0)"; }); }
@@ -9671,9 +9675,9 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
     set(imgEl, "translateX(" + -dir * W + "px)", null, 620, SLIDE); set(ghost, "translateX(0)", 1, 620, SLIDE);
     set(txEl, "translateX(" + (f * .4 - dir * 36) + "px)", 0, 200, OUT);
     setTimeout(function () { done(); set(txEl, "translateX(" + dir * 48 + "px)", 0, 0); void txEl.offsetWidth; set(txEl, "translateX(0)", 1, 700, IN); }, 210);
-    setTimeout(function () { imgEl.src = items[cur].img; set(imgEl, "none", 1, 0); clear(imgEl); var fin = function () { ghost.style.visibility = "hidden"; set(ghost, "none", null, 0); busy = false; }; if (imgEl.decode) imgEl.decode().then(fin, fin); else requestAnimationFrame(function () { requestAnimationFrame(fin); }); }, 640);
+    setTimeout(function () { imgEl.src = items[cur].img; set(imgEl, "none", 1, 0); clear(imgEl); var fin = function () { ghost.style.visibility = "hidden"; set(ghost, "none", null, 0); busy = false; if (sm) sync(); }; if (imgEl.decode) imgEl.decode().then(fin, fin); else requestAnimationFrame(function () { requestAnimationFrame(fin); }); }, 640);
     setTimeout(function () { if (!busy) clear(txEl); }, 960); }
-  function running() { return !userPaused && !hover && onscreen && !document.hidden; }
+  function running() { return !sm && !userPaused && !hover && onscreen && !document.hidden; }
   function tick(now) { raf = requestAnimationFrame(tick); var fill = btns[cur].firstChild;
     if (!running()) { t0 = now - held; return; } held = now - t0; fill.style.transform = "scaleX(" + Math.min(1, held / DUR) + ")"; if (held >= DUR) { held = 0; t0 = now; show((cur + 1) % items.length, false, 1); } }
   function setPaused(p) { userPaused = p; pb.textContent = p ? "Play" : "Pause"; pb.setAttribute("aria-pressed", String(p)); pb.setAttribute("aria-label", p ? "Play the latest writing" : "Pause the latest writing"); }
@@ -9687,7 +9691,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   function settle() { var W = lc.querySelector(".im").clientWidth || 400, d = dx < 0 ? 1 : -1;
     set(imgEl, "translateX(0)", null, 480, IN); set(ghost, "translateX(" + d * W + "px)", 1, 480, IN); set(txEl, "translateX(0)", 1, 480, IN);
     setTimeout(function () { if (busy) return; ghost.style.visibility = "hidden"; clear(imgEl); clear(txEl); set(ghost, "none", null, 0); }, 520); }
-  lc.addEventListener("touchstart", function (e) { if (e.touches.length !== 1 || busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = false; swiped = false; hover = true; }, { passive: true });
+  lc.addEventListener("touchstart", function (e) { if (sm || e.touches.length !== 1 || busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = false; swiped = false; hover = true; }, { passive: true });
   lc.addEventListener("touchmove", function (e) { if (busy) return; var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
     if (!swiping && Math.abs(x) > 10 && Math.abs(x) > Math.abs(y) * 1.2) { swiping = true; lc.classList.add("drag"); }
     if (swiping && !still) { dx = x; follow(x); } else if (swiping) dx = x; }, { passive: true });
@@ -9695,11 +9699,27 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
     var W = lc.clientWidth || 400; if (Math.abs(dx) > Math.min(60, W * .18)) { swiped = true; var d = dx < 0 ? 1 : -1; show((cur + d + items.length) % items.length, true, d, dx); } else if (!still) settle(); });
   lc.addEventListener("touchcancel", function () { hover = false; swiping = false; lc.classList.remove("drag"); if (!still) settle(); });
   lc.addEventListener("click", function (e) { if (swiped) { e.preventDefault(); swiped = false; } }, true);
-  box.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); var d = e.key === "ArrowRight" ? 1 : -1; show((cur + d + items.length) % items.length, true, d); });
+  box.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); var d = e.key === "ArrowRight" ? 1 : -1; if (sm) { goTo(Math.max(0, Math.min(items.length - 1, cur + d))); return; } show((cur + d + items.length) % items.length, true, d); });
   lc.addEventListener("mouseenter", function () { hover = true; }); lc.addEventListener("mouseleave", function () { hover = false; });
   box.addEventListener("focusin", function () { hover = true; }); box.addEventListener("focusout", function () { hover = false; });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; }, { threshold: .4 }).observe(lc); else onscreen = true;
-  setPaused(userPaused); paint(0); marks(); raf = requestAnimationFrame(tick);
+  /* scroll mode: the card pins and the scroll picks the story (see the #latest.run rules) */
+  var sm = false, navEl = document.getElementById("nav"), lw = box.querySelector(".lw"), lrun = box.querySelector(".lrun"), S = 0, natH = 0, wantI = 0;
+  function navH() { return navEl ? navEl.offsetHeight : 64; }
+  function fit() { if (still || !lrun) return; var vh = innerHeight, cs = getComputedStyle(box), pt = parseFloat(cs.paddingTop) || 0, pb2 = parseFloat(cs.paddingBottom) || 0, n = navH();
+    if (!sm) natH = lw.offsetHeight; var avail = vh - n - pt - pb2, ok = natH <= avail && innerWidth > 0;
+    if (ok !== sm) { sm = ok; box.classList.toggle("run", ok); if (!ok) { btns.forEach(function (x) { x.firstChild.style.transform = ""; }); marks(); t0 = performance.now(); held = 0; } }
+    if (!sm) return; S = Math.round(Math.max(260, vh * .5)); box.style.setProperty("--lwtop", (n + pt) + "px"); box.style.setProperty("--lwh", avail + "px"); box.style.setProperty("--lrun", (S * items.length) + "px"); sync(); }
+  function base() { return box.getBoundingClientRect().top + scrollY - navH(); }
+  function sync() { if (!sm) return; var y = scrollY - base(), f = Math.max(0, y / S), i = Math.min(items.length - 1, Math.floor(f)), part = i === items.length - 1 ? Math.min(1, f - i) : f - i;
+    wantI = i; if (i !== cur && !busy) show(i, true, i > cur ? 1 : -1);
+    btns.forEach(function (x, j) { x.firstChild.style.transform = j < cur ? "" : j === cur ? "scaleX(" + Math.max(0, part).toFixed(3) + ")" : "scaleX(0)"; }); }
+  function goTo(i) { var y = base() + i * S + Math.min(40, S * .1); window.scrollTo({ top: y, behavior: still ? "instant" : "smooth" }); }
+  var lastW = innerWidth, lastH = innerHeight;
+  addEventListener("scroll", function () { if (sm) sync(); }, { passive: true });
+  addEventListener("resize", function () { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return; lastW = innerWidth; lastH = innerHeight; fit(); });
+  addEventListener("load", fit);
+  setPaused(userPaused); paint(0); marks(); fit(); raf = requestAnimationFrame(tick);
 })();
 </script>
 </body>
