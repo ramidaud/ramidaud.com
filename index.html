@@ -4091,6 +4091,23 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .hz-desk .fb-video .fb-card:first-child .fb-pause{grid-column: 4; grid-row: 1; margin: 0; align-self: center;}
 #story[data-e="eclipse"] .hz-desk .fb-video.scr.lock .fb-cards > .fb-card:first-child{animation: moonText .9s ease .35s both;}
 }
+/* Going back in 2026 (Rami, Dec 9): the reason leads, the number answers it. One 12-column grid, three type roles, no card. */
+#story[data-e="eclipse"] .lp-data .mx-q{margin: 18px 0 0; padding: 0; border: 0; font: 400 clamp(22px, 2.2vw, 30px)/1.22 var(--serif); color: #fff; text-wrap: pretty;}
+@media (min-width: 1100px) and (min-height: 640px){
+#story[data-e="eclipse"] .lp-data.scr::before{display: none;}
+#story[data-e="eclipse"] .lp-data.scr{grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 24px; row-gap: 0; padding: 56px var(--P) 40px; align-content: stretch;}
+#story[data-e="eclipse"] .lp-data.scr .ecl-mega > .big-k{grid-column: 1 / -1; grid-row: 1; margin: 0;}
+#story[data-e="eclipse"] .lp-data.scr .mx-q{grid-column: 1 / 10; grid-row: 2; margin: 18px 0 32px; font-size: clamp(26px, min(2.6vw, 4.4vh), 46px); line-height: 1.14; letter-spacing: -.005em;}
+#story[data-e="eclipse"] .lp-data.scr .big-h{grid-column: 1 / 7; grid-row: 3; align-self: end; margin: 0 0 30px;}
+#story[data-e="eclipse"] .lp-data.scr .big-h .mega{display: block; font: 600 clamp(110px, min(10vw, 17vh), 180px)/.82 var(--body); letter-spacing: -.065em;}
+#story[data-e="eclipse"] .lp-data.scr .big-h .mega-l{display: block; margin-top: 20px; max-width: 26ch; font: 400 clamp(16px, 1.1vw, 18px)/1.4 var(--body); color: #d5d8de;}
+#story[data-e="eclipse"] .lp-data.scr .big-prose{grid-column: 8 / 13; grid-row: 3; align-self: end; margin: 0 0 30px; overflow: visible;}
+#story[data-e="eclipse"] .lp-data.scr .big-prose p{margin: 0; font-size: clamp(15px, 1vw, 17px); line-height: 1.6; color: #c3c7ce; max-width: none;}
+#story[data-e="eclipse"] .lp-data.scr .big-stats{grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; margin: 0; padding-top: 14px; border-top: 1px solid rgba(242, 241, 236, .28);}
+#story[data-e="eclipse"] .lp-data.scr .big-stats div{border: 0; padding: 0;}
+#story[data-e="eclipse"] .lp-data.scr .big-stats dd{margin-top: 8px; font-size: clamp(40px, min(3.6vw, 6vh), 64px);}
+#story[data-e="eclipse"] .lp-data.scr.lock .mx-q{animation: scrWord .9s var(--slot) .1s both;}
+}
 /* the large view of one wall photo */
 .cw-lb{position: fixed; inset: 0; z-index: 205; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; background: rgba(4, 6, 10, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f2f1ec; opacity: 0; transition: opacity .3s ease;}
 .cw-lb.on{opacity: 1;}
@@ -7153,18 +7170,19 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         </section>
 <section data-act="6" class="ecl-team ecl-rail scr" data-hzt="The team" aria-labelledby="ch-team"><div class="rail-head"><div><p class="big-k">2018 · GRC-2018-C-08700</p><h2 id="ch-team" class="kit-h">The team</h2></div></div><div class="rail-track tm-track"><figure class="prt " style="--ar:1.4286"><img decoding="async" src="assets/eclipse/more/team.jpg" width="2400" height="1680" loading="lazy" alt="About thirty people in eclipse T-shirts pose in rows between two Eclipse Across America banners, one of them holding a framed award."><figcaption>The Glenn eclipse team with its NASA Group Achievement Award. I’m in the second row.</figcaption></figure><figure class="prt pb" style="--ar:0.7500"><img decoding="async" src="assets/eclipse/more/load-in.jpg" width="1050" height="1400" loading="lazy" alt="Two men push a cart stacked high with equipment cases across a crosswalk on a downtown street at dusk."><figcaption>Load-in: Bryan and Jim, and a very full cart.</figcaption></figure><figure class="prt pc" style="--ar:1.3311"><img decoding="async" src="assets/eclipse/phone/shuttle.jpg" width="1600" height="1202" loading="lazy" alt="A selfie on a shuttle bus: five men grinning and giving thumbs-up."><figcaption>Aug. 22, 2017: the shuttle home.</figcaption></figure></div></section></div></div>
 
-<div class="hz hz-after scr" data-hz="after" role="region" aria-label="The day in one frame and looking back, five screens. Use the arrows to move between them."><div class="hz-track"><section data-act="6" class="fb contain fb-wipe scr" aria-labelledby="fb-arc" data-hzt="The day in one frame">
+<div class="hz hz-after scr" data-hz="after" role="region" aria-label="The day in one frame and looking back, four screens. Use the arrows to move between them."><div class="hz-track"><section data-act="6" class="fb contain fb-wipe scr" aria-labelledby="fb-arc" data-hzt="The day in one frame">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/sequence-arc.jpg" width="2400" height="1350" loading="lazy" alt="Eleven views of the Sun arranged in an arc on black: five partial phases rising on the left, totality with the corona at the center, the diamond ring, and four partial phases descending on the right."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">Fig. 1 · 11:07 a.m. to 1:59 p.m.</p><h2 id="fb-arc">The day in one frame</h2><p>Five phases in, totality, the diamond ring and four phases out, all at the same scale.</p></div>
           </div>
         </section>
-<section class="ecl-more scr mo-floor" data-act="6" data-hzt="Looking back"><div class="mo-grid"><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</blockquote></div><div class="mo-pair"><figure class="mo-f"><img src="assets/eclipse/more/lightroom-screen.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="A laptop screen of thumbnails, DSC_7387 to DSC_7418: the eclipsed Sun with its corona, then the diamond ring as sunlight returns, then overexposed frames. Three frames carry a small lock icon."><figcaption>The telescope frames from totality to the diamond ring, photographed off the laptop screen. DSC_7413 to 7419 is the bracket the Image of the Day came from.</figcaption></figure><figure class="mo-f"><img src="assets/eclipse/more/capitol-trailer.jpg" width="1500" height="2000" loading="lazy" decoding="async" alt="The Missouri State Capitol in warm low light, seen past the side of a trailer lettered with the NASA Glenn Research Center name."><figcaption>The Capitol, beside NASA Glenn’s trailer.</figcaption></figure></div></div></section><div class="lab-panes solo lp-data scr" data-act="6" data-hzt="Going back in 2026"><div class="lab-p"><p class="lab-lede">Totality lasted 2 minutes and 19 seconds, and I made 229 frames inside it.</p><section class="ecl-mega" aria-labelledby="ch-data">
+<div class="lab-panes solo lp-data scr" data-act="6" data-hzt="Going back in 2026"><div class="lab-p"><section class="ecl-mega" aria-labelledby="ch-data">
           <p class="big-k">Going back in 2026</p>
-          <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon. Every one has a time stamp and a shutter speed.</span></h2>
+          <h2 id="ch-data" class="big-h" data-snow="The day in 6,545 frames"><span class="mega" data-count="6545">6,545</span> <span class="mega-l">raw frames from one afternoon, each with a time stamp and a shutter speed.</span></h2>
+          <blockquote class="mx-q">How much I left on the cutting room floor. The day after an eclipse, a lot fewer people care about the eclipse, so I’m really glad I got the chance to revisit the work.</blockquote>
           <div class="big-pair"><div class="big-prose"><p>I never made a video from that day. At the time I was too overwhelmed to try. In December 2026 I went back through all 6,545 raw files from eclipse day<span class="sn">Another 4,871 came from the day before.</span> to see what was in there. The sequences on this page came out of that: the Sun found and re-centered in every telescope frame, holds on totality and the diamond ring, and my call on what was good enough to show.</p></div></div>
           <dl class="big-stats">
-            <div><dt>Made between second and third contact</dt><dd data-count="229">229</dd></div>
+            <div><dt>Frames in 2 min 19 s of totality</dt><dd data-count="229">229</dd></div>
             <div><dt>Fastest telescope frame</dt><dd>1/4,000<small> s</small></dd></div>
             <div><dt>Slowest, for the outer corona</dt><dd>1/5<small> s</small></dd></div>
           </dl>
