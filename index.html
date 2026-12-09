@@ -10097,7 +10097,9 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   box.addEventListener("focusin", function () { hover = true; }); box.addEventListener("focusout", function () { hover = false; });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; }, { threshold: .4 }).observe(lc); else onscreen = true;
   /* scroll mode: the card pins and the scroll picks the story (see the #latest.run rules) */
-  var pr = document.getElementById("practice"), room = 0, sm = false, navEl = document.getElementById("nav"), lw = box.querySelector(".lw"), lrun = box.querySelector(".lrun"), S = 0, natH = 0, wantI = 0;
+  /* keep AI in practice's height current: its images load as you scroll, and the peek uses its height (Rami, Dec 9: the page froze on an iPhone) */
+  var pr = document.getElementById("practice"); if (pr && window.ResizeObserver) new ResizeObserver(function () { pr.style.setProperty("--ph", pr.offsetHeight + "px"); }).observe(pr);
+  var room = 0, sm = false, navEl = document.getElementById("nav"), lw = box.querySelector(".lw"), lrun = box.querySelector(".lrun"), S = 0, natH = 0, wantI = 0;
   function navH() { return navEl ? navEl.offsetHeight : 64; }
   var deck = null, dcs = [], cnt = box.querySelector(".lcnt"), idleT = 0;
   function buildDeck() { if (deck) return; deck = document.createElement("div"); deck.className = "ldeck"; lc.parentNode.insertBefore(deck, lc);
@@ -10129,7 +10131,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   function sync() { if (!sm) return; var y = scrollY - base(), f = Math.max(0, y / S), i = Math.min(items.length - 1, Math.floor(f)), part = i === items.length - 1 ? Math.min(1, f - i) : f - i;
     wantI = i; place(Math.min(items.length - .0001, f));
     /* AI in practice rises once as the card pins, then holds at one height through every story (Rami, Dec 9: creeping felt disjointed) */
-    if (pr) { var ar = S * .35, on = y > -ar, q = on ? Math.min(1, (y + ar) / ar) : 0; q = 1 - Math.pow(1 - q, 3); pr.classList.toggle("peek", on); pr.style.setProperty("--peek", (q * room).toFixed(1) + "px"); }
+    if (pr) { var ar = S * .35, on = y > -ar && y < S * items.length + innerHeight, /* only while the stories run: left on further down, a stale height would pin AI in practice and freeze the page */ q = on ? Math.min(1, (y + ar) / ar) : 0; q = 1 - Math.pow(1 - q, 3); pr.classList.toggle("peek", on); pr.style.setProperty("--peek", (q * room).toFixed(1) + "px"); }
   }
   function goTo(i) { var y = base() + i * S + Math.min(40, S * .1); window.scrollTo({ top: y, behavior: still ? "instant" : "smooth" }); }
   var lastW = innerWidth, lastH = innerHeight;
