@@ -2697,6 +2697,14 @@ html.pastintro .intro.typefirst { visibility: hidden; }
 /* every slide screened a little darker (same day) */
 .oslides::after { background: linear-gradient(90deg, rgba(11,12,14,.93) 0%, rgba(11,12,14,.87) 45%, rgba(11,12,14,.79) 100%), linear-gradient(0deg, #0b0c0e 0%, rgba(11,12,14,0) 30%); }
 @media (max-width: 760px) { .oslides::after { background: linear-gradient(0deg, rgba(11,12,14,.94), rgba(11,12,14,.81)); } }
+/* Cover and dim (Rami, Dec 8): every home section holds at its last screen and dims while the next card rides up over it, the way the opening does.
+   The page script adds .hold, sets --stop (window height minus the section's height, so a tall section scrolls to its end before it holds),
+   marks a section .cov while the next card is climbing over it and .off once it is covered. An .off section goes back to normal flow,
+   so anchors and the menu always measure true positions. Never under reduced motion. */
+#latest.hold, #practice.hold, #work.hold, #about.hold { position: sticky; top: var(--stop, 0px); }
+#latest.hold.off, #practice.hold.off, #work.hold.off, #about.hold.off, html.nohold #latest.hold, html.nohold #practice.hold, html.nohold #work.hold, html.nohold #about.hold { position: relative; top: auto; }
+#latest.hold.cov, #practice.hold.cov, #work.hold.cov, #about.hold.cov { z-index: 0; }
+.sdim { position: absolute; left: 0; right: 0; bottom: 0; height: 100vh; height: 100lvh; z-index: 25; background: #0b0c0e; opacity: 0; pointer-events: none; }
 /* Proof block: its two halves close in with the scroll (--pp, 0 to 1) and meet as the block settles; after that they stay put */
 #proof.split .pgrid.tied > #pfd, #proof.split .pgrid.tied > .pl { transition: none; opacity: calc(.1 + .9 * var(--pp, 0)); }
 #proof.split .pgrid.tied > #pfd { transform: translateX(calc((1 - var(--pp, 0)) * -84px)); } #proof.split .pgrid.tied > .pl { transform: translateX(calc((1 - var(--pp, 0)) * 84px)); }
@@ -9061,7 +9069,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
   /* keep a deep-linked section in place while images and fonts above it finish layout */
   var settleOff = null;
-  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el && el.id === "top") window.scrollTo(0, 0); else if (el) el.scrollIntoView(); else window.scrollTo(0, y); }, done = false, ro = null;
+  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el && el.id === "top") window.scrollTo(0, 0); else if (el) { /* held sections are measured in normal flow, or the target lands short */ var de0 = document.documentElement; de0.classList.add("nohold"); el.scrollIntoView(); requestAnimationFrame(function () { de0.classList.remove("nohold"); }); } else window.scrollTo(0, y); }, done = false, ro = null;
     var stop = function () { if (done) return; done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { removeEventListener(ev, stop, true); }); settleOff = null; };
     settleOff = stop; go(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, stop, true); });
     if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!done) go(); }); ro.observe(document.body); }
@@ -9098,7 +9106,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       if (tied && !it.hidden) { var end = (vh - navH()) / vh, q = Math.max(0, Math.min(1, (c - .18) / (end - .18))); q = 1 - Math.pow(1 - q, 3); lcd.style.setProperty("--lp", q.toFixed(3)); if (q >= 1) { tied = false; lcd.classList.add("inview"); lcd.classList.remove("tied"); } }
       var y = scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; } }
     /* soft lock: stop just short of the sheet's resting place while heading toward it and the page eases it home. Never pulls back someone scrolling away. */
-    function lock() { if (rmo || touching || it.hidden) return; var rest = Math.round(la.getBoundingClientRect().top + scrollY - navH()), d = rest - scrollY; if (Math.abs(d) < 2 || Math.abs(d) > innerHeight * .24 || d * dir <= 0) return; window.scrollTo({ top: rest, behavior: "smooth" }); }
+    function lock() { if (rmo || touching || it.hidden) return; var lt = la.getBoundingClientRect().top; if (lt <= 1) return; var rest = Math.round(lt + scrollY - navH()), d = rest - scrollY; if (Math.abs(d) < 2 || Math.abs(d) > innerHeight * .24 || d * dir <= 0) return; window.scrollTo({ top: rest, behavior: "smooth" }); }
     addEventListener("scroll", function () { clearTimeout(lockT); lockT = setTimeout(lock, 160); }, { passive: true });
     addEventListener("touchstart", function () { touching = true; clearTimeout(lockT); }, { passive: true }); addEventListener("touchend", function () { touching = false; clearTimeout(lockT); lockT = setTimeout(lock, 260); }, { passive: true });
     size(); chk(); addEventListener("resize", function () { size(); chk(); }); addEventListener("scroll", chk, { passive: true }); addEventListener("load", function () { size(); chk(); });
@@ -9118,6 +9126,14 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     addEventListener("scroll", function () { chk(); clearTimeout(lockT); lockT = setTimeout(lock, 160); }, { passive: true }); addEventListener("resize", function () { size(); chk(); });
     addEventListener("touchstart", function () { touching = true; clearTimeout(lockT); }, { passive: true }); addEventListener("touchend", function () { touching = false; clearTimeout(lockT); lockT = setTimeout(lock, 260); }, { passive: true });
     function soon() { setTimeout(chk, 0); setTimeout(function () { size(); chk(); }, 400); } addEventListener("hashchange", soon); addEventListener("popstate", soon); addEventListener("load", soon); soon(); })();
+  /* Cover and dim for the home sections: see the .hold rules */
+  (function () { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; var de = document.documentElement, secs = ["latest", "practice", "work", "about"].map(function (i) { return document.getElementById(i); }).filter(Boolean);
+    secs.forEach(function (sx) { var d = document.createElement("div"); d.className = "sdim"; d.setAttribute("aria-hidden", "true"); sx.appendChild(d); sx._dim = d; sx.classList.add("hold"); });
+    function size() { var vh = innerHeight, n = navEl ? navEl.offsetHeight : 64; /* a short section holds under the menu; a tall one holds with its last line at the bottom of the window */ secs.forEach(function (sx) { sx.style.setProperty("--stop", Math.min(n, vh - sx.offsetHeight) + "px"); }); }
+    function chk() { if (mainEl.hidden) return; var vh = innerHeight || 1, n = navEl ? navEl.offsetHeight : 64; secs.forEach(function (sx) { var nx = sx.nextElementSibling; if (!nx) return; var t = nx.getBoundingClientRect().top, off = t <= n, cov = !off && t < vh;
+      if (sx._off !== off) { sx._off = off; sx.classList.toggle("off", off); } if (sx._cov !== cov) { sx._cov = cov; sx.classList.toggle("cov", cov); } sx._dim.style.opacity = cov ? (Math.min(1, (vh - t) / vh) * .5).toFixed(3) : "0"; }); }
+    size(); chk(); addEventListener("scroll", chk, { passive: true }); addEventListener("resize", function () { size(); chk(); }); addEventListener("load", function () { size(); chk(); });
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { size(); chk(); }); secs.forEach(function (sx) { ro.observe(sx); }); } })();
   /* Proof block follows the scroll (Rami, Dec 8): see the --pp rules */
   (function () { var pg = document.querySelector("#proof.split .pgrid"), de = document.documentElement; if (!pg || !de.classList.contains("rv") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; var live = true; pg.classList.add("tied");
     function f() { if (!live || !pg.offsetParent) return; var vh = innerHeight || 1, q = Math.max(0, Math.min(1, (vh - pg.getBoundingClientRect().top) / (vh * .62))); q = 1 - Math.pow(1 - q, 3); pg.style.setProperty("--pp", q.toFixed(3)); if (q >= 1) { live = false; pg.classList.add("inview"); pg.classList.remove("tied"); removeEventListener("scroll", f); } }
