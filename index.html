@@ -2679,7 +2679,19 @@ html.pastintro .intro.typefirst { visibility: hidden; }
 /* The arrival (Rami picked option D, Dec 8): the opening recedes as it dims, the sheet carries a soft shadow, the card's halves close in with the scroll
    (--lp runs 0 to 1 and reaches 1 as the sheet lands under the menu), and the page eases the sheet into place if you stop just short of it. */
 #latest { box-shadow: 0 -1px 0 rgba(255,255,255,.08), 0 -14px 36px rgba(0,0,0,.3), 0 -40px 90px rgba(0,0,0,.24); }
-.intro.typefirst { transform-origin: 50% 38%; will-change: transform; }
+/* Recede without edges (Rami, Dec 8, late): the photo frame never shrinks. The slides sit 6 percent oversize and ease back to full size as the sheet covers them,
+   so no slide ever shows its edges; only the type and caption shrink and drift up. */
+.oslides img { scale: calc(1.06 - .06 * var(--cov, 0)); }
+.intro.typefirst .pin, .intro.typefirst .oscap { transform: translateY(calc(var(--cov, 0) * -26px)) scale(calc(1 - .06 * var(--cov, 0))); transform-origin: 50% 38%; }
+.intro.typefirst .oscap { transform-origin: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .oslides img { scale: none; } .intro.typefirst .pin, .intro.typefirst .oscap { transform: none; } }
+/* every slide screened a little darker (same day) */
+.oslides::after { background: linear-gradient(90deg, rgba(11,12,14,.93) 0%, rgba(11,12,14,.87) 45%, rgba(11,12,14,.79) 100%), linear-gradient(0deg, #0b0c0e 0%, rgba(11,12,14,0) 30%); }
+@media (max-width: 760px) { .oslides::after { background: linear-gradient(0deg, rgba(11,12,14,.94), rgba(11,12,14,.81)); } }
+/* Proof block: its two halves close in with the scroll (--pp, 0 to 1) and meet as the block settles; after that they stay put */
+#proof.split .pgrid.tied > #pfd, #proof.split .pgrid.tied > .pl { transition: none; opacity: calc(.1 + .9 * var(--pp, 0)); }
+#proof.split .pgrid.tied > #pfd { transform: translateX(calc((1 - var(--pp, 0)) * -84px)); } #proof.split .pgrid.tied > .pl { transform: translateX(calc((1 - var(--pp, 0)) * 84px)); }
+@media (max-width: 900px) { #proof.split .pgrid.tied > #pfd, #proof.split .pgrid.tied > .pl { transform: translateY(calc((1 - var(--pp, 0)) * 40px)); } }
 html.rv #latest .lc.tied .im, html.rv #latest .lc.tied .tx { transition: none; opacity: calc(.15 + .85 * var(--lp, 0)); }
 html.rv #latest .lc.tied .im { transform: translateX(calc((1 - var(--lp, 0)) * -72px)); } html.rv #latest .lc.tied .tx { transform: translateX(calc((1 - var(--lp, 0)) * 72px)); }
 @media (max-width: 760px) { html.rv #latest .lc.tied .im, html.rv #latest .lc.tied .tx { transform: translateY(calc((1 - var(--lp, 0)) * 36px)); } }
@@ -9060,7 +9072,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     function navH() { return navEl ? navEl.offsetHeight : 64; }
     function chk() { var t = la.getBoundingClientRect().top, vh = innerHeight || 1, p = !it.hidden && t <= 0; if (p !== past) { past = p; de.classList.toggle("pastintro", p); }
       var c = Math.max(0, Math.min(1, (vh - t) / vh));
-      if (!p) { it.style.setProperty("--cov", c.toFixed(3)); it.style.transform = rmo || c <= 0 ? "" : "translateY(" + (-c * 26).toFixed(1) + "px) scale(" + (1 - c * .06).toFixed(4) + ")"; }
+      if (!p) it.style.setProperty("--cov", c.toFixed(3));
       /* the card's halves follow the sheet's climb until it first lands, then stay put and hand over to the carousel */
       if (tied && !it.hidden) { var end = (vh - navH()) / vh, q = Math.max(0, Math.min(1, (c - .18) / (end - .18))); q = 1 - Math.pow(1 - q, 3); lcd.style.setProperty("--lp", q.toFixed(3)); if (q >= 1) { tied = false; lcd.classList.add("inview"); lcd.classList.remove("tied"); } }
       var y = scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; } }
@@ -9073,6 +9085,10 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href="#top"]'); if (!l || it.hidden) return; if (location.hash === "#top") e.preventDefault(); past = false; de.classList.remove("pastintro"); window.scrollTo(0, 0); }, true);
     if ("ResizeObserver" in window) new ResizeObserver(size).observe(it); })();
   (function () { var lc = document.querySelector("#latest .lc"); if (!lc) return; if (!("IntersectionObserver" in window)) { lc.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { lc.classList.add("inview"); io.disconnect(); } }, { threshold: .3 }); io.observe(lc); })();
+  /* Proof block follows the scroll (Rami, Dec 8): see the --pp rules */
+  (function () { var pg = document.querySelector("#proof.split .pgrid"), de = document.documentElement; if (!pg || !de.classList.contains("rv") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; var live = true; pg.classList.add("tied");
+    function f() { if (!live || !pg.offsetParent) return; var vh = innerHeight || 1, q = Math.max(0, Math.min(1, (vh - pg.getBoundingClientRect().top) / (vh * .62))); q = 1 - Math.pow(1 - q, 3); pg.style.setProperty("--pp", q.toFixed(3)); if (q >= 1) { live = false; pg.classList.add("inview"); pg.classList.remove("tied"); removeEventListener("scroll", f); } }
+    addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); addEventListener("load", f); f(); })();
   (function () { var pg = document.querySelector("#proof .pgrid"); if (!pg) return; if (!("IntersectionObserver" in window)) { pg.classList.add("inview"); return; } var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pg.classList.add("inview"); io.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }); io.observe(pg); setTimeout(function () { if (pg.getBoundingClientRect().top < innerHeight) pg.classList.add("inview"); }, 1200); })();
   $("skipLink").addEventListener("click", function (e) { e.preventDefault(); var t = storyOn ? storyBody.querySelector("h1") : $("top"); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); t.focus(); } });
   /* remember where a story was opened from, so its back link, Escape and Back return there */
