@@ -3984,6 +3984,29 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > .fig-cap{animation: wxWord .55s ease .5s both;}
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > *, #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > *{animation: none !important;}}
+/* The weather set on phones and small windows (Rami, Dec 8): the chart and the Sun are white cards too, one sheet with the forecast */
+@media (max-width: 1099px), (max-height: 639px){
+#story[data-e="eclipse"] .ecl-wx.hz > .hz-track > .wx-fig.scr, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-wx.hz > .hz-track > .wx-fig.scr{--wxl: 1; background: #f5f5f7; color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-wx.hz > .hz-track > .wx-space.scr{border-radius: 0 0 28px 28px; padding-bottom: 36px;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-k{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-h{color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-prose{color: #3a3a3e;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .fig-cap{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-n{color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-temps > div:last-child .wx-n{color: #a8740f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-l{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-arrow{background: linear-gradient(90deg, #1d1d1f, #a8740f);}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-arrow::after{border-left-color: #a8740f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table{color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table summary, #story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table thead th, #story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table p{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table th, #story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table td{border-bottom-color: #d6d6d9;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-sun{background: #000; border-radius: 22px; overflow: hidden; padding-bottom: 14px;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-read span:first-child{color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats{border-top-color: #c9c9cd;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats div{border-color: #c9c9cd;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats dt, #story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats small{color: #5d5d63; opacity: 1;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats dd{color: #1d1d1f;}
+}
 /* the closing quote sits over a boy watching totality on the Capitol lawn */
 #story[data-e="eclipse"] .ecl-more.mo-2024.scr{background: linear-gradient(90deg, #04060a 0%, #04060a 50%, rgba(4, 6, 10, .6) 64%, rgba(4, 6, 10, 0) 82%), url("assets/eclipse/crowd/05672.jpg") right center / auto 100% no-repeat, #04060a; border-radius: 30px;}
 @media (min-width: 1100px) and (min-height: 640px){
