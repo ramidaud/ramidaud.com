@@ -4057,6 +4057,14 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 @keyframes moonText{0%{opacity: 0;} 100%{opacity: 1;}}
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .fb.scr.moon.lock .fb-media > img, #story[data-e="eclipse"] .fb.scr.moon.lock .fb-cards > .fb-card:first-child{animation: none;}}
+@media (min-width: 1100px) and (min-height: 640px){
+/* 2017 and 2026: the red-filter frame of third contact as a faint arc across the quote (Rami, Dec 9) */
+#story[data-e="eclipse"] .ecl-more.scr.mo-cmpq{isolation: isolate;}
+#story[data-e="eclipse"] .ecl-more.scr.mo-cmpq::after{content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("assets/eclipse/third-contact-red.jpg") calc(34vw - 1.342 * var(--scr)) 46% / auto 190% no-repeat; opacity: .62; -webkit-mask-image: radial-gradient(80% 90% at 45% 50%, #000 45%, transparent 100%); mask-image: radial-gradient(80% 90% at 45% 50%, #000 45%, transparent 100%);}
+#story[data-e="eclipse"] .ecl-more.scr.mo-cmpq.lock::after{animation: arcIn 1.6s ease .2s both;}
+@keyframes arcIn{0%{opacity: 0;} 100%{opacity: .62;}}
+}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-more.scr.mo-cmpq.lock::after{animation: none;}}
 /* the large view of one wall photo */
 .cw-lb{position: fixed; inset: 0; z-index: 205; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; background: rgba(4, 6, 10, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f2f1ec; opacity: 0; transition: opacity .3s ease;}
 .cw-lb.on{opacity: 1;}
@@ -6980,7 +6988,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <p>Air temperature: Jefferson City Memorial Airport (KJEF) one-minute data from NOAA, through the Iowa Environmental Mesonet. Contact times for Jefferson City from Fred Espenak, EclipseWise. Sunspot regions: NOAA, via SpaceWeatherLive.</p>
           </details></div>
               <div class="wx-plot"><canvas role="img" aria-label="Two charts on one time line from 11 a.m. to 3:25 p.m. Top: the share of the Sun left uncovered, falling from 100 percent at 11:46 a.m. to zero at totality, 1:13 p.m., and back to 100 percent at 2:41 p.m. Bottom: air temperature at Jefferson City airport, 88 to 89 degrees through midday, down to 86 from 1:12 to about 1:39 p.m., then up to 91 by 3:20. The table below has the readings."></canvas><div class="ecl-tip" hidden></div></div>
-              <figcaption class="fig-cap">Fig. 7 · Sunlight left and air temperature, minute by minute. The airport sensor reads in whole degrees. Hover or tap for a reading.</figcaption></figure>
+              <figcaption class="fig-cap">Fig. 6 · Sunlight left and air temperature, minute by minute. The airport sensor reads in whole degrees. Hover or tap for a reading.</figcaption></figure>
             <figure class="wx-fig wx-space scr" data-hzt="On the Sun">
               <div class="wx-txt"><p class="wx-k">On the Sun · north up, as seen from Missouri</p>
               <h3 class="wx-h">Up on the Sun, <em>a mild day.</em></h3>
@@ -6992,7 +7000,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             <div><dt>Solar wind</dt><dd>600<small>km/s</small></dd></div>
           </dl></div>
               <div class="wx-sun"><canvas width="760" height="760" role="img" aria-label="The Sun’s disk with two sunspot groups: region 2671, about 20 spots just above the center, and region 2672 at the left edge. The Moon crosses from upper right to lower left and covers region 2671 at totality."></canvas><p class="wx-read" aria-live="off"><span data-wx-time>1:00 p.m.</span><span data-wx-cov>90% covered</span></p></div>
-              <figcaption class="fig-cap">Fig. 8 · The Moon’s path across the Sun that afternoon, with the day’s sunspot regions. Drawn from NOAA region positions, not a photograph. Drag across the Sun to move the Moon.</figcaption></figure>
+              <figcaption class="fig-cap">Fig. 7 · The Moon’s path across the Sun that afternoon, with the day’s sunspot regions. Drawn from NOAA region positions, not a photograph. Drag across the Sun to move the Moon.</figcaption></figure>
           </div>
           
           
@@ -7039,7 +7047,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           <div class="fb-media"><img decoding="async" src="assets/eclipse/diamond-ring.jpg" width="2000" height="1764" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
           <div class="fb-cards">
             <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 4 · The first bead of sunlight reappears at the Moon’s edge.<span class="moon-x"> NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</span></p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
-            <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 5 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
           </div>
         </section>
 <section class="ecl-more scr mo-cmpq" data-hzt="2017 and 2026" data-act="5"><div class="mo-grid rev"><figure class="prt  mo-f"><div class="cmp mo-cmp" data-pos="50"><img class="cmp-a" src="assets/eclipse/diamond-ring-2017-cmp.jpg" width="1400" height="1400" loading="lazy" decoding="async" alt="The diamond ring as edited in 2017, with a brighter bead and a hazier sky."><img class="cmp-b" src="assets/eclipse/diamond-ring-2026-cmp.jpg" width="1400" height="1400" loading="lazy" decoding="async" alt="The same diamond ring merged in 2026 from five raw frames, with sharper prominences and corona."><span class="cmp-l l">2017 edit</span><span class="cmp-l r">2026 merge</span><div class="cmp-h" role="slider" tabindex="0" aria-label="Compare the 2017 edit and the 2026 merge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div><figcaption>Left: the 2017 edit. Right: 2026, five raw frames from 1/320 to 1/20 s, lined up on the Moon’s edge, with each frame’s glare taken out before the merge.</figcaption></figure><div><p class="mo-k">Looking back · 2026</p><blockquote class="mo-q">I had a pretty good inkling, but there was no time to check during the event. It wasn’t until I got to the laptop that I felt like I had something special. Little did I know it would get picked up by anyone outside NASA Glenn.</blockquote></div></div></section><div class="lab-panes solo lp-ha scr" data-hzt="Two filters" data-act="5"><div class="lab-p"><p class="lab-lede">In totality, the red filter loses the corona entirely and keeps only the prominences.</p><section class="ecl-ha" aria-labelledby="ch-ha">
@@ -7066,7 +7073,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
                 <div><dt>Red filter</dt><dd class="ha-b">1/50 s</dd></div>
                 <div><dt>Telescope</dt><dd class="ha-a">1/1,000 s</dd></div>
               </dl>
-              <figcaption class="fig-cap">Fig. 9 · 159 moments from 11:47 a.m. to 2:03 p.m. Drag the line to compare the two filters, and the slider to move through the afternoon. Both cameras are centered and scaled to the same Sun. The red camera sat on a fixed tripod, so its frames are turned to match the telescope’s view. In totality, the white-light side shows the merged corona from Fig. 10. Times are corrected for the red camera’s clock, which ran five minutes fast.</figcaption>
+              <figcaption class="fig-cap">Fig. 8 · 159 moments from 11:47 a.m. to 2:03 p.m. Drag the line to compare the two filters, and the slider to move through the afternoon. Both cameras are centered and scaled to the same Sun. The red camera sat on a fixed tripod, so its frames are turned to match the telescope’s view. In totality, the white-light side shows the merged corona from Fig. 9. Times are corrected for the red camera’s clock, which ran five minutes fast.</figcaption>
             </figure>
             <div class="ha-prose">
               <p>The telescope saw the Sun’s surface in ordinary white light. The second camera looked through a DayStar Quark tuned to hydrogen-alpha, the deep red glow of the Sun’s lower atmosphere, where prominences live. I set it up as a backup and never really used those frames. Nine years later, here they are side by side, minute by minute.</p>
@@ -7081,7 +7088,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <span class="cmp-l l">One frame</span><span class="cmp-l r">Merged</span>
               <div class="cmp-h" role="slider" tabindex="0" aria-label="Compare one frame and the merged corona" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
             </div>
-            <figcaption class="fig-cap">Fig. 10 · Left: one telescope frame at 1/20 s, as the sensor recorded it. Right: all seven raw frames of one bracket, 1/320 s to 1/5 s, fired within a second at 1:15:14 p.m. Each frame was aligned on the Moon’s edge to within a few hundredths of a pixel, so nothing ghosts, then merged into one high dynamic range image and filtered to lift the corona’s structure against its own brightness falloff. The short frames hold the prominences; the long ones hold the outer streamers.</figcaption>
+            <figcaption class="fig-cap">Fig. 9 · Left: one telescope frame at 1/20 s, as the sensor recorded it. Right: all seven raw frames of one bracket, 1/320 s to 1/5 s, fired within a second at 1:15:14 p.m. Each frame was aligned on the Moon’s edge to within a few hundredths of a pixel, so nothing ghosts, then merged into one high dynamic range image and filtered to lift the corona’s structure against its own brightness falloff. The short frames hold the prominences; the long ones hold the outer streamers.</figcaption>
           </figure></div><div class="lab-p"><p class="lab-lede">Two cameras, 24 seconds apart, caught the same two loops of gas on the Sun’s edge.</p><figure class="ha-fig ha-prom" id="fig-prom">
             <div class="ha-pgrid">
               <img src="assets/eclipse/prom-n-white.jpg" width="560" height="560" loading="lazy" decoding="async" alt="Close-up of the Moon’s upper right edge in the merged corona, with a pink, hook-shaped prominence.">
@@ -7089,7 +7096,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <img src="assets/eclipse/prom-s-white.jpg" width="560" height="560" loading="lazy" decoding="async" alt="Close-up of the Moon’s right edge in the merged corona, with a cluster of pink prominences.">
               <img src="assets/eclipse/prom-s-red.jpg" width="560" height="560" loading="lazy" decoding="async" alt="The same stretch through the red filter, with the same cluster standing off the bright arc.">
             </div>
-            <figcaption class="fig-cap">Fig. 11 · The same two prominences, seen by two cameras. Left: the merged telescope frames from Fig. 10. Right: the red filter at third contact, 24 seconds later, turned to the telescope’s view. They sit side by side rather than layered, because two lenses never line up perfectly. The faint second arc in the red frames is a reflection inside the optics.</figcaption>
+            <figcaption class="fig-cap">Fig. 10 · The same two prominences, seen by two cameras. Left: the merged telescope frames from Fig. 9. Right: the red filter at third contact, 24 seconds later, turned to the telescope’s view. They sit side by side rather than layered, because two lenses never line up perfectly. The faint second arc in the red frames is a reflection inside the optics.</figcaption>
           </figure></div></div></div></div>
 
 <div class="hz hz-card scr" data-hz="stage" role="region" aria-label="Live from our stage and the team, two screens."><div class="hz-track"><section data-clock="47400" data-act="5" class="ecl-yt scr" data-hzt="Live from our stage" aria-labelledby="ch-yt">
@@ -7128,7 +7135,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <p class="ecl-key"><span><i class="g"></i>Before and after</span><span><i class="w"></i>During totality</span><span class="up">Higher dot, longer exposure</span></p>
             </div>
             <div class="ecl-plot"><canvas role="img" aria-label="Five rows of dots, one per camera, from 9:28 a.m. to 2:37 p.m. Each dot is one exposure and sits higher when the shutter was open longer. In every row the exposures get much longer at totality. The table below has the numbers."></canvas><div class="ecl-tip" hidden></div></div>
-            <figcaption class="fig-cap">Fig. 6 · Every raw frame from eclipse day, one dot per exposure, one row per camera. Up close, each column of dots on the telescope row is one bracket of exposures fired in a second or two. Tap or hover a dot for its settings.</figcaption>
+            <figcaption class="fig-cap">Fig. 5 · Every raw frame from eclipse day, one dot per exposure, one row per camera. Up close, each column of dots on the telescope row is one bracket of exposures fired in a second or two. Tap or hover a dot for its settings.</figcaption>
             <details class="ecl-table"><summary>The numbers</summary>
               <div class="ecl-tw"><table><thead><tr><th scope="col">Camera</th><th scope="col">Frames</th><th scope="col">First frame</th><th scope="col">Last frame</th><th scope="col">Fastest</th><th scope="col">Slowest</th><th scope="col">In totality</th></tr></thead><tbody><tr><th scope="row">Telescope · the Sun</th><td>1,084</td><td>11:07 a.m.</td><td>1:59 p.m.</td><td>1/3,981 s</td><td>1/5 s</td><td>78</td></tr><tr><th scope="row">Red filter · the Sun</th><td>2,924</td><td>11:47 a.m.</td><td>2:11 p.m.</td><td>1/3,162 s</td><td>0.6 s</td><td>106</td></tr><tr><th scope="row">15mm · sky and crowd</th><td>1,858</td><td>9:28 a.m.</td><td>2:37 p.m.</td><td>1/1,259 s</td><td>1/126 s</td><td>15</td></tr><tr><th scope="row">17mm · day to night</th><td>589</td><td>12:42 p.m.</td><td>1:37 p.m.</td><td>1/7,943 s</td><td>1/30 s</td><td>28</td></tr><tr><th scope="row">Handheld</th><td>90</td><td>9:52 a.m.</td><td>7:14 p.m.</td><td>1/7,943 s</td><td>1/13 s</td><td>2</td></tr></tbody></table></div>
               <p>Local time, from the capture data in the raw files. The camera clocks were set to Eastern time. Totality runs from the telescope camera’s second-contact bracket to its third-contact bracket; the other cameras’ clocks may differ by a few seconds.</p>
