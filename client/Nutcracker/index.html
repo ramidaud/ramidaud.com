@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17181a">
+<title>2026 Nutcracker Hockey Tournament | Design Review</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="concepts.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="byline">Rami Daud <span> / </span> Design review</p>
+    <h1>Nutcracker <em>2026</em></h1>
+    <p class="subtitle">Hockey Tournament</p>
+    <p class="intro">Jim, tap the heart to shortlist your favorites. When you’re ready, copy your shortlist link and send it back to me.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar" aria-label="Gallery controls">
+    <div class="filters">
+      <button type="button" id="all" aria-pressed="true">All concepts</button>
+      <button type="button" id="favorites" aria-pressed="false">Favorites <span id="count">0</span></button>
+    </div>
+    <button type="button" id="share" disabled>Copy shortlist link</button>
+  </div>
+  <p id="status" role="status"></p>
+  <p id="empty" hidden>Select a heart on any concept to add it here.</p>
+  <section id="gallery" aria-label="Logo concepts"></section>
+  <noscript>Enable JavaScript to view the concepts and select favorites.</noscript>
+</main>
+<dialog id="preview" aria-labelledby="preview-title">
+  <div class="preview-controls">
+    <h2 id="preview-title"></h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </div>
+  <img id="preview-image" alt="">
+</dialog>
+<template id="card">
+  <article>
+    <div class="art">
+      <button type="button" class="zoom"><img width="1100" height="1100" loading="lazy" decoding="async" alt=""></button>
+      <button type="button" class="heart" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+    </div>
+    <div class="details"><h2></h2><p></p><a download>Download WebP</a></div>
+  </article>
+</template>
+</body>
+</html>
