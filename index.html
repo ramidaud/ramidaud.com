@@ -4011,6 +4011,45 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 /* seven years later: the Library composite takes the wider column */
 #story[data-e="eclipse"] .ecl-coda.scr{grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);} #story[data-e="eclipse"] .ecl-coda.scr .coda-h{font-size: clamp(38px, 3.1vw, 62px);} #story[data-e="eclipse"] .ecl-coda.scr .coda-h span{white-space: nowrap;}
 }
+@media (min-width: 1100px) and (min-height: 640px){
+/* Everyone looked up as a wall (Rami, Dec 9) */
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-view{overflow: visible; margin: 22px 0 0; height: calc(100% - 22px); min-height: 0; width: min(calc(100vw - 112px), 1780px); justify-self: center; box-sizing: border-box;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-track{position: relative; display: block; width: 100%; height: 100%; padding: 0; margin: 0;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw, #story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw.big{position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 120px); margin: 0; cursor: zoom-in; opacity: 0; transform: translateY(26px) rotate(var(--r, 0deg)) scale(.96); transition: transform .7s var(--slot), opacity .6s ease, filter .5s ease, box-shadow .4s; transition-delay: var(--d, 0ms);}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall.in .cw{opacity: 1; transform: rotate(var(--r, 0deg));}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall.in .cw.on{transform: rotate(0deg) scale(1.07); z-index: 3; transition-delay: 0ms;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall.in .cw:not(.on){filter: saturate(.9) brightness(.94);}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw:focus-visible{outline: 2px solid currentColor; outline-offset: 4px;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw img{border-radius: 8px; box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .6);}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw.on img{box-shadow: 0 34px 60px -24px rgba(0, 0, 0, .75);}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw figcaption{position: absolute; left: 8px; bottom: 8px; margin: 0; padding: 5px 9px 4px; border-radius: 999px; background: rgba(8, 10, 14, .72); color: #fff; font-size: 0; line-height: 0; opacity: 0; transform: none; transition: opacity .3s ease;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw.on figcaption{opacity: 1;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw figcaption .tm{margin: 0; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: #fff; opacity: 1;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw figcaption .id{display: none;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-head h2{font-size: clamp(44px, 4.2vw, 80px); white-space: nowrap;} #story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-clock{font-size: clamp(36px, 3.4vw, 64px);} #story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-hint{display: block; grid-column: 1 / -1; grid-row: 3; margin: 14px 0 0; color: currentColor; opacity: .62; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-pin, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-crowd.scr.cw-screen.cw-wall .cw-pin{grid-template-rows: auto minmax(0, 1fr) auto; padding-bottom: 96px;}
+}
+@media (min-width: 1100px) and (min-height: 640px) and (max-height: 840px){
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-pin, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-crowd.scr.cw-screen.cw-wall .cw-pin{padding-top: 124px; padding-bottom: 66px;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-head h2{font-size: 40px; margin-top: 4px;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-clock{font-size: 34px;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-hud canvas.cw-spark{height: 26px; margin-top: 0;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-hud::after{display: none;}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-view{margin-top: 12px; height: calc(100% - 12px);}
+#story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-hint{margin-top: 8px;}
+}
+/* the large view of one wall photo */
+.cw-lb{position: fixed; inset: 0; z-index: 205; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; background: rgba(4, 6, 10, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f2f1ec; opacity: 0; transition: opacity .3s ease;}
+.cw-lb.on{opacity: 1;}
+.cw-lb figure{grid-column: 2; margin: 0; display: grid; justify-items: center; gap: 14px; min-width: 0;}
+.cw-lb img{display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 170px); object-fit: contain; border-radius: 8px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);}
+.cw-lb figcaption{max-width: 60ch; text-align: center; font: 400 16px/1.45 var(--body); color: #f2f1ec;}
+.cw-lb figcaption .tm{display: block; margin: 0 0 4px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #aeb4bf;}
+.cw-lb figcaption .id{display: block; margin: 6px 0 0; font: 400 11px/1 var(--mono); letter-spacing: .08em; color: #8a9099;}
+.cw-lb button{width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(10, 14, 22, .6); color: #fff; font: 400 26px/1 var(--body); cursor: pointer; justify-self: center;}
+.cw-lb button:focus-visible{outline: 2px solid #fff; outline-offset: 3px;}
+.cw-lb .cwl-x{position: absolute; top: 22px; right: 22px;}
+.cw-lb .cwl-n{position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #aeb4bf;}
 /* opening card: the story map's white card on a dimmed page */
 .ecl-intro{position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 20px; background: rgba(4, 6, 10, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;}
 .ecl-intro.on{opacity: 1; visibility: visible;}
@@ -8335,6 +8374,7 @@ function eclActs(root) { var DQA = matchMedia("(min-width: 1100px) and (min-heig
       var mid = off + vw * .5, t = +cards[0].getAttribute("data-t"), k;
       for (k = 0; k < cards.length; k++) { var cc = cards[k].offsetLeft + cards[k].offsetWidth / 2, tk = +cards[k].getAttribute("data-t"); if (cc >= mid) { if (k > 0) { var pc = cards[k - 1].offsetLeft + cards[k - 1].offsetWidth / 2, pt = +cards[k - 1].getAttribute("data-t"); t = pt + (tk - pt) * Math.max(0, Math.min(1, (mid - pc) / (cc - pc))); } else t = tk; break; } t = tk; }
       if (live) cards.forEach(function (cd) { var d = Math.abs(cd.offsetLeft + cd.offsetWidth / 2 - mid) / vw; cd.style.setProperty("--s", (1 - .07 * Math.min(1, d)).toFixed(3)); cd.style.setProperty("--o", (1 - .35 * Math.min(1, Math.max(0, d - .15))).toFixed(3)); });
+      if (sec._wall) t = +cards[ci].getAttribute("data-t");
       sec._t = t; sparkDraw(t); var Lt = light(t), col = sky(Lt); pin.style.setProperty("--sky", col);
       if (!reduce) { var k2 = Math.max(0, Math.min(1, (Lt - .08) / .92)), pw = "rgb(" + [0, 1, 2].map(function (q) { return Math.round(INK[q] + (PAPER[q] - INK[q]) * Math.pow(k2, .3)); }).join(",") + ")"; pin.style.setProperty("--pw", pw); sec.classList.toggle("dk", Math.pow(k2, .3) < .5); hud.style.setProperty("--p", Math.max(0, Math.min(1, (t - 44554) / (50400 - 44554))).toFixed(3)); cards.forEach(function (cd, q) { cd.classList.toggle("on", q === ci); }); } var lab = fmt(t); if (lab !== last) { clk.textContent = lab; last = lab; } sun(t, col); }
     function on() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
@@ -8349,14 +8389,31 @@ function eclActs(root) { var DQA = matchMedia("(min-width: 1100px) and (min-heig
     if (!reduce) { spark = document.createElement("canvas"); spark.className = "cw-spark"; spark.setAttribute("aria-hidden", "true"); hud.appendChild(spark);
       fetch("assets/eclipse/frames.json").then(function (r) { return r.json(); }).then(function (j) { for (var q = 0; q < Math.ceil((S1 - S0) / SW); q++) SB.push(0); Object.keys(j).forEach(function (k) { j[k].forEach(function (f) { var ct = 47599 + f[0]; if (ct >= S0 && ct < S1) SB[Math.floor((ct - S0) / SW)]++; }); }); on(); }).catch(function () {}); }
     if (!desk && !reduce) { sec.classList.add("cw-phone"); view.addEventListener("scroll", function () { var c = view.scrollLeft + view.clientWidth / 2, b = 0, bd = 1e9; cards.forEach(function (cd, q) { var dd = Math.abs(cd.offsetLeft + cd.offsetWidth / 2 - c); if (dd < bd) { bd = dd; b = q; } }); ci = b; }, { passive: true }); }
-    if (desk && !reduce) { sec.classList.add("cw-screen");
-      var mid0 = function (q) { return cards[q].offsetLeft + cards[q].offsetWidth / 2 - view.clientWidth / 2; };
-      var toCard = function (q, anim) { ci = Math.max(0, Math.min(cards.length - 1, q)); view.scrollTo({ left: mid0(ci), behavior: anim ? "smooth" : "instant" }); on(); };
-      sec._step = function (d) { var q = ci + d; if (q < 0 || q >= cards.length) return false; toCard(q, true); return true; };
-      sec._enter = function (d) { toCard(d < 0 ? cards.length - 1 : 0, false); };
-      cards.forEach(function (cd, q) { cd.addEventListener("click", function () { toCard(q, true); }); });
-      view.addEventListener("scroll", function () { var c = view.scrollLeft + view.clientWidth / 2, b = 0, bd = 1e9; cards.forEach(function (cd, q) { var dd = Math.abs(cd.offsetLeft + cd.offsetWidth / 2 - c); if (dd < bd) { bd = dd; b = q; } }); ci = b; }, { passive: true });
-      setTimeout(function () { toCard(ci, false); }, 400); }
+    if (desk && !reduce) { sec.classList.add("cw-screen", "cw-wall"); sec._wall = true;
+      /* the wall (Rami, Dec 9): all the photos on one screen in time order, loosely overlapped. Pointing at one sets the sky, the clock and the Sun to its moment; a click opens it large. One scroll moves on. */
+      var rest = 0, lb = null, lbI = 0, swept = false, user = false;
+      var hint = sec.querySelector(".cw-hint"); if (hint) hint.textContent = "Point at a photo to set the time. Click to open it.";
+      var place = function () { var W = view.clientWidth, H = view.clientHeight; if (!W || !H) return; var ars = cards.map(function (cd) { return parseFloat(cd.style.getPropertyValue("--ar")) || 1.5; }), tot = ars.reduce(function (a, b) { return a + b; }, 0), R = [2, 3, 4].reduce(function (b, r) { var f = function (k) { return Math.min((H - 14 * (k - 1)) / k, W * .94 * k / tot); }; return f(r) > f(b) ? r : b; }, 2), rows = [], acc = 0, row = [];
+        ars.forEach(function (a, q) { row.push(q); acc += a; if (rows.length < R - 1 && acc >= tot * (rows.length + 1) / R - a * .35) { rows.push(row); row = []; } }); rows.push(row);
+        var gap = 14, rh0 = (H - gap * (R - 1)) / R, y = 0;
+        rows.forEach(function (rw, ri) { var sum = rw.reduce(function (a, q) { return a + ars[q]; }, 0), rh = Math.min(rh0, (W * .96 - gap * (rw.length - 1)) / sum), x = (W - (sum * rh + gap * (rw.length - 1))) / 2, y0 = ri * (rh0 + gap) + (rh0 - rh) / 2;
+          rw.forEach(function (q) { var w = ars[q] * rh, cd = cards[q], rot = Math.sin(q * 2.4 + 1) * 2.2, dy = Math.cos(q * 1.7) * 9; cd.style.setProperty("--x", x.toFixed(1) + "px"); cd.style.setProperty("--y", (y0 + dy).toFixed(1) + "px"); cd.style.setProperty("--w", w.toFixed(1) + "px"); cd.style.setProperty("--r", rot.toFixed(2) + "deg"); cd.style.setProperty("--d", (q * 45) + "ms"); x += w + gap; }); }); };
+      var pick = function (q) { ci = q; on(); };
+      cards.forEach(function (cd, q) { var cap = cd.querySelector("figcaption"), tm = cd.querySelector(".tm"); cd.tabIndex = 0; cd.setAttribute("role", "button"); cd.setAttribute("aria-label", "Open photo " + (q + 1) + " of " + cards.length + (tm ? ", " + tm.textContent : "") + (cap ? ": " + cap.childNodes[1].textContent.trim() : ""));
+        cd.addEventListener("pointerenter", function () { if (!lb) pick(q); }); cd.addEventListener("focus", function () { if (!lb) pick(q); });
+        cd.addEventListener("click", function () { open(q); }); cd.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); open(q); } }); });
+      track.addEventListener("pointermove", function () { user = true; }); track.addEventListener("pointerleave", function () { if (!lb) pick(rest); });
+      function stopEv(e) { if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
+      function lbKey(e) { if (e.key === "Escape") { stopEv(e); shut(); } else if (e.key === "ArrowRight" || e.key === "ArrowDown") { stopEv(e); show(lbI + 1); } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { stopEv(e); show(lbI - 1); } else if (e.key === "Tab") { stopEv(e); var bs = lb.querySelectorAll("button"), k = Array.prototype.indexOf.call(bs, document.activeElement); bs[(k + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); }
+      function show(q) { lbI = (q + cards.length) % cards.length; var cd = cards[lbI], im = cd.querySelector("img"), big = lb.querySelector("img"); big.src = im.currentSrc || im.src; big.alt = im.alt; big.width = im.naturalWidth || im.width; big.height = im.naturalHeight || im.height; lb.querySelector("figcaption").innerHTML = cd.querySelector("figcaption").innerHTML; lb.querySelector(".cwl-n").textContent = (lbI + 1) + " of " + cards.length; pick(lbI); }
+      function open(q) { if (lb) return; lb = document.createElement("div"); lb.className = "cw-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Everyone looked up, photo viewer");
+        lb.innerHTML = '<button type="button" class="cwl-x" aria-label="Close">×</button><button type="button" class="cwl-a" data-d="-1" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="cwl-a" data-d="1" aria-label="Next photo">›</button><span class="cwl-n" aria-live="polite"></span>';
+        document.body.appendChild(lb); lb.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.classList.contains("cwl-a")) show(lbI + +b.getAttribute("data-d")); else if (b || e.target === lb) shut(); });
+        addEventListener("keydown", lbKey, true); addEventListener("wheel", stopEv, { capture: true, passive: false }); show(q); requestAnimationFrame(function () { if (lb) { lb.classList.add("on"); lb.querySelector(".cwl-x").focus({ preventScroll: true }); } }); }
+      function shut() { if (!lb) return; var el = lb, back = cards[lbI]; lb = null; removeEventListener("keydown", lbKey, true); removeEventListener("wheel", stopEv, true); el.classList.remove("on"); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 300); try { back.focus({ preventScroll: true }); } catch (err) {} }
+      /* on first arrival the afternoon runs once across the wall, then it rests on the first photo */
+      new IntersectionObserver(function (es) { if (!es[0].isIntersecting) { if (lb) shut(); return; } place(); sec.classList.add("in"); if (swept) return; swept = true; var q = 0; (function go() { if (lb || user || !sec.isConnected) return; pick(q); q++; if (q < cards.length) setTimeout(go, 210); else setTimeout(function () { if (!lb && !user) pick(rest); }, 900); })(); }, { threshold: .55 }).observe(sec);
+      addEventListener("resize", place); if (window.ResizeObserver) new ResizeObserver(place).observe(view); setTimeout(place, 60); setTimeout(place, 900); }
     Array.prototype.forEach.call(track.querySelectorAll("img"), function (im) { im.loading = "eager"; });
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", rs); layout(); frame(); }
   /* Eclipse story: full-bleed chapters. The picture holds still and settles slightly as the cards pass over it; the living backgrounds play only while on screen and stop with one press. */
