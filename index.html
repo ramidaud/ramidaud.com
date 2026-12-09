@@ -2676,6 +2676,13 @@ html.pastintro .intro.typefirst { visibility: hidden; }
 /* the opening dims as the sheet covers it: --cov runs 0 to 1 with the sheet's climb (page script); off under reduced motion */
 .intro.typefirst::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #0b0c0e; opacity: calc(var(--cov, 0) * .6); }
 @media (prefers-reduced-motion: reduce) { .intro.typefirst::after { display: none; } }
+/* The arrival (Rami picked option D, Dec 8): the opening recedes as it dims, the sheet carries a soft shadow, the card's halves close in with the scroll
+   (--lp runs 0 to 1 and reaches 1 as the sheet lands under the menu), and the page eases the sheet into place if you stop just short of it. */
+#latest { box-shadow: 0 -1px 0 rgba(255,255,255,.08), 0 -14px 36px rgba(0,0,0,.3), 0 -40px 90px rgba(0,0,0,.24); }
+.intro.typefirst { transform-origin: 50% 38%; will-change: transform; }
+html.rv #latest .lc.tied .im, html.rv #latest .lc.tied .tx { transition: none; opacity: calc(.15 + .85 * var(--lp, 0)); }
+html.rv #latest .lc.tied .im { transform: translateX(calc((1 - var(--lp, 0)) * -72px)); } html.rv #latest .lc.tied .tx { transform: translateX(calc((1 - var(--lp, 0)) * 72px)); }
+@media (max-width: 760px) { html.rv #latest .lc.tied .im, html.rv #latest .lc.tied .tx { transform: translateY(calc((1 - var(--lp, 0)) * 36px)); } }
 @media (max-width: 760px) { .oscap { left: var(--pad); right: var(--pad); bottom: 36px; max-width: none; text-align: left; font-size: 10.5px; line-height: 1.38; color: rgba(242, 241, 236, .55); } .oscap .grc { display: none; } .intro.typefirst .orow { margin-bottom: 58px; } }
 @media (max-width: 760px) { .intro.typefirst .pin { min-height: calc(100svh + 20px); padding-bottom: calc(8vh + 20px); } .oscap { bottom: 56px; } .intro.typefirst .cue { bottom: 48px; } }
 
@@ -9048,7 +9055,19 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
   /* the opening holds while the Latest sheet scrolls over it (Rami, Dec 8) */
   (function () { var it = document.getElementById("top"), la = document.getElementById("latest"), de = document.documentElement; if (!it || !la) return; var past = null;
     function size() { de.style.setProperty("--itop", Math.min(0, innerHeight - it.offsetHeight) + "px"); }
-    function chk() { var t = la.getBoundingClientRect().top, vh = innerHeight || 1, p = !it.hidden && t <= 0; if (p !== past) { past = p; de.classList.toggle("pastintro", p); } if (!p) { var c = Math.max(0, Math.min(1, (vh - t) / vh)); it.style.setProperty("--cov", c.toFixed(3)); } }
+    var rmo = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), lcd = la.querySelector(".lc"), navEl = document.getElementById("nav"), tied = !rmo && !!lcd && de.classList.contains("rv"), lastY = scrollY, dir = 0, lockT = 0, touching = false;
+    if (tied) lcd.classList.add("tied");
+    function navH() { return navEl ? navEl.offsetHeight : 64; }
+    function chk() { var t = la.getBoundingClientRect().top, vh = innerHeight || 1, p = !it.hidden && t <= 0; if (p !== past) { past = p; de.classList.toggle("pastintro", p); }
+      var c = Math.max(0, Math.min(1, (vh - t) / vh));
+      if (!p) { it.style.setProperty("--cov", c.toFixed(3)); it.style.transform = rmo || c <= 0 ? "" : "translateY(" + (-c * 26).toFixed(1) + "px) scale(" + (1 - c * .06).toFixed(4) + ")"; }
+      /* the card's halves follow the sheet's climb until it first lands, then stay put and hand over to the carousel */
+      if (tied && !it.hidden) { var end = (vh - navH()) / vh, q = Math.max(0, Math.min(1, (c - .18) / (end - .18))); q = 1 - Math.pow(1 - q, 3); lcd.style.setProperty("--lp", q.toFixed(3)); if (q >= 1) { tied = false; lcd.classList.add("inview"); lcd.classList.remove("tied"); } }
+      var y = scrollY; if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; } }
+    /* soft lock: stop just short of the sheet's resting place while heading toward it and the page eases it home. Never pulls back someone scrolling away. */
+    function lock() { if (rmo || touching || it.hidden) return; var rest = Math.round(la.getBoundingClientRect().top + scrollY - navH()), d = rest - scrollY; if (Math.abs(d) < 2 || Math.abs(d) > innerHeight * .24 || d * dir <= 0) return; window.scrollTo({ top: rest, behavior: "smooth" }); }
+    addEventListener("scroll", function () { clearTimeout(lockT); lockT = setTimeout(lock, 160); }, { passive: true });
+    addEventListener("touchstart", function () { touching = true; clearTimeout(lockT); }, { passive: true }); addEventListener("touchend", function () { touching = false; clearTimeout(lockT); lockT = setTimeout(lock, 260); }, { passive: true });
     size(); chk(); addEventListener("resize", function () { size(); chk(); }); addEventListener("scroll", chk, { passive: true }); addEventListener("load", function () { size(); chk(); });
     /* a held opening already counts as "in view", so links to #top need sending to the very top by hand */
     document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href="#top"]'); if (!l || it.hidden) return; if (location.hash === "#top") e.preventDefault(); past = false; de.classList.remove("pastintro"); window.scrollTo(0, 0); }, true);
