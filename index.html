@@ -2673,6 +2673,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
    Once the sheet has covered it, the opening is hidden so it never shows behind the footer or costs paint further down. */
 .intro.typefirst { position: sticky; top: var(--itop, 0px); }
 html.pastintro .intro.typefirst { visibility: hidden; }
+/* the opening dims as the sheet covers it: --cov runs 0 to 1 with the sheet's climb (page script); off under reduced motion */
+.intro.typefirst::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #0b0c0e; opacity: calc(var(--cov, 0) * .6); }
+@media (prefers-reduced-motion: reduce) { .intro.typefirst::after { display: none; } }
 @media (max-width: 760px) { .oscap { left: var(--pad); right: var(--pad); bottom: 36px; max-width: none; text-align: left; font-size: 10.5px; line-height: 1.38; color: rgba(242, 241, 236, .55); } .oscap .grc { display: none; } .intro.typefirst .orow { margin-bottom: 58px; } }
 @media (max-width: 760px) { .intro.typefirst .pin { min-height: calc(100svh + 20px); padding-bottom: calc(8vh + 20px); } .oscap { bottom: 56px; } .intro.typefirst .cue { bottom: 48px; } }
 
@@ -9045,7 +9048,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
   /* the opening holds while the Latest sheet scrolls over it (Rami, Dec 8) */
   (function () { var it = document.getElementById("top"), la = document.getElementById("latest"), de = document.documentElement; if (!it || !la) return; var past = null;
     function size() { de.style.setProperty("--itop", Math.min(0, innerHeight - it.offsetHeight) + "px"); }
-    function chk() { var p = !it.hidden && la.getBoundingClientRect().top <= 0; if (p !== past) { past = p; de.classList.toggle("pastintro", p); } }
+    function chk() { var t = la.getBoundingClientRect().top, vh = innerHeight || 1, p = !it.hidden && t <= 0; if (p !== past) { past = p; de.classList.toggle("pastintro", p); } if (!p) { var c = Math.max(0, Math.min(1, (vh - t) / vh)); it.style.setProperty("--cov", c.toFixed(3)); } }
     size(); chk(); addEventListener("resize", function () { size(); chk(); }); addEventListener("scroll", chk, { passive: true }); addEventListener("load", function () { size(); chk(); });
     /* a held opening already counts as "in view", so links to #top need sending to the very top by hand */
     document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href="#top"]'); if (!l || it.hidden) return; if (location.hash === "#top") e.preventDefault(); past = false; de.classList.remove("pastintro"); window.scrollTo(0, 0); }, true);
