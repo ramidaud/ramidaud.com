@@ -4121,6 +4121,23 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 .ecl-intro button.eci-go{background: #1d1d1f; border-color: #1d1d1f; color: #f5f5f7;}
 .ecl-intro button:focus-visible{outline: 2px solid #1d1d1f; outline-offset: 3px;}
 @media (max-width: 640px){.ecl-intro .eci-g{grid-template-columns: 1fr;} .ecl-intro .eci-g div{padding: 12px 0 0;} .ecl-intro .eci-g div + div{border-left: 0; border-top: 1px solid #d6d6d9; margin-top: 12px;} .ecl-intro .eci-b button{flex: 1 1 auto;}}
+/* chapters inside the opening card: the story map's columns, same type, so the card and the map read as one thing */
+.ecl-intro .eci{overscroll-behavior: contain;}
+.ecl-intro.wide .eci{width: min(1240px, 100%);}
+.ecl-intro .eci-ch{margin: 34px 0 0; padding-top: 22px; border-top: 1px solid #d6d6d9;}
+.ecl-intro .eci-ch h3{margin: 0 0 16px;}
+.ecl-intro .eci-ch ol{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 14px;}
+.ecl-intro .eci-ch .ma{border-top: 1px solid #d6d6d9; padding-top: 12px; min-width: 0;}
+.ecl-intro .eci-ch button{all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0;}
+.ecl-intro .eci-ch .ma b{display: block; font: 600 clamp(26px, 2.4vw, 36px)/1 var(--body); letter-spacing: -.04em;}
+.ecl-intro .eci-ch .ma > button span{display: block; margin-top: 6px; font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #5d5d63;}
+.ecl-intro .eci-ch .ma > button:hover b{text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;}
+.ecl-intro .eci-ch ul{list-style: none; margin: 12px 0 0; padding: 0;}
+.ecl-intro .eci-ch ul button{padding: 7px 0; border-top: 1px solid #e4e4e7; font: 400 13.5px/1.3 var(--body); color: #3a3a3e;}
+.ecl-intro .eci-ch ul button:hover{color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px;}
+.ecl-intro .eci-ch button:focus-visible{outline: 2px solid #1d1d1f; outline-offset: 2px; border-radius: 4px;}
+@media (max-width: 900px){.ecl-intro .eci-ch ol{grid-template-columns: 1fr 1fr; gap: 18px 14px;}}
+@media (max-width: 640px){.ecl-intro .eci-ch ul{display: none;} .ecl-intro .eci-ch .ma{padding-top: 10px;} .ecl-intro .eci-ch ol{gap: 8px 14px;} .ecl-intro .eci-ch .ma > button{min-height: 44px;}}
 @media (prefers-reduced-motion: reduce){.ecl-intro, .ecl-intro .eci{transition: none;}}
 #story[data-e="eclipse"] .ecl-end .rec-dl{margin: 22px 0 0; font: 400 15px/1.5 var(--body); color: #d5d8de;} #story[data-e="eclipse"] .ecl-end .rec-dl a{color: #fff;}
 /* The weather set (Rami, Dec 8): the chart and the Sun carry their own headline on every screen size */
@@ -8198,13 +8215,20 @@ function eclSound(root) {
   /* opening card (Rami, Dec 9): what the story is, how to move through it, and the sound choice. Once per page load, and only when the story opens at its top. */
   if (!window._eclIntro && scrollY < 200) { window._eclIntro = 1; (function () {
     var ov = document.createElement("div"); ov.className = "ecl-intro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "eci-h");
-    ov.innerHTML = '<div class="eci"><p class="eci-k">Framing the Cosmos · Deep Field 01</p><h2 id="eci-h">Eclipse <em>Across America</em></h2><p class="eci-p">One afternoon in Jefferson City, Missouri, in photographs, sound, video and 6,545 raw frames, and how it prepared me for the next eclipse, seven years later in Kent.</p><dl class="eci-g"><div><dt>Screen</dt><dd>Best on a desktop or laptop. It works on a phone too.</dd></div><div><dt>Sound</dt><dd>The story has audio from the day. You can switch it off any time.</dd></div><div><dt>Moving</dt><dd>Scroll, use the arrow keys, or click the arrows on screen.</dd></div></dl><p class="eci-n">Scroll to the end to download the photograph as a desktop wallpaper.</p><p class="eci-b"><button type="button" class="eci-go" data-s="1">Start with sound</button><button type="button" data-s="0">Start silent</button></p></div>';
-    document.body.appendChild(ov); var btns = ov.querySelectorAll("button"), gone = false;
+    ov.innerHTML = '<div class="eci"><p class="eci-k">Framing the Cosmos · Deep Field 01</p><h2 id="eci-h">Eclipse <em>Across America</em></h2><p class="eci-p">One afternoon in Jefferson City, Missouri, in photographs, sound, video and 6,545 raw frames, and how it prepared me for the next eclipse, seven years later in Kent.</p><dl class="eci-g"><div><dt>Screen</dt><dd>Best on a desktop or laptop. It works on a phone too.</dd></div><div><dt>Sound</dt><dd>The story has audio from the day. You can switch it off any time.</dd></div><div><dt>Moving</dt><dd>Scroll, use the arrow keys, or click the arrows on screen.</dd></div></dl><p class="eci-n">Scroll to the end to download the photograph as a desktop wallpaper.</p><p class="eci-b"><button type="button" class="eci-go" data-s="1">Start with sound</button><button type="button" data-s="0">Start silent</button></p><section class="eci-ch" aria-labelledby="eci-chh" hidden><h3 id="eci-chh" class="eci-k">Chapters · or start anywhere, with sound on</h3><ol></ol></section></div>';
+    /* chapters (Rami, Dec 9): the story map's seven acts and their screens, so the reader can start anywhere */
+    var mapOl = document.querySelector(".ecl-mapov ol"), chS = ov.querySelector(".eci-ch");
+    if (mapOl) { chS.querySelector("ol").innerHTML = mapOl.innerHTML; Array.prototype.forEach.call(chS.querySelectorAll(".cur"), function (c) { c.classList.remove("cur"); }); chS.hidden = false; ov.classList.add("wide"); }
+    document.body.appendChild(ov); var btns = ov.querySelectorAll("button"), eci = ov.querySelector(".eci"), gone = false;
     function close(snd) { if (gone) return; gone = true; if (snd) set(true); ov.classList.remove("on"); removeEventListener("keydown", onK, true); removeEventListener("wheel", stopEv, true); removeEventListener("touchmove", stopEv, true); removeEventListener("hashchange", bail); removeEventListener("popstate", bail); setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 380); }
     function bail() { if (!root.isConnected) close(false); }
-    function stopEv(e) { if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
-    function onK(e) { if (!root.isConnected) { close(false); return; } if (e.key === "Escape") { stopEv(e); close(false); } else if (e.key === "Tab") { stopEv(e); (document.activeElement === btns[0] ? btns[1] : btns[0]).focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); else if (!ov.contains(document.activeElement)) { stopEv(e); close(true); } }
-    ov.addEventListener("click", function (e) { var t = e.target.closest("button"); if (t) close(t.getAttribute("data-s") === "1"); });
+    function stopEv(e) { if (e.type !== "keydown" && eci.contains(e.target) && eci.scrollHeight > eci.clientHeight + 2) return; if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
+    function onK(e) { if (!root.isConnected) { close(false); return; } if (e.key === "Escape") { stopEv(e); close(false); } else if (e.key === "Tab") { stopEv(e); var fi = Array.prototype.indexOf.call(btns, document.activeElement), nx = fi < 0 ? 0 : (fi + (e.shiftKey ? -1 : 1) + btns.length) % btns.length; btns[nx].focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); else if (!ov.contains(document.activeElement)) { stopEv(e); close(true); } }
+    ov.addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return;
+      if (t.hasAttribute("data-s")) { close(t.getAttribute("data-s") === "1"); return; }
+      /* a chapter or a screen: start with sound on and go there through the story map's own buttons */
+      var sel = t.hasAttribute("data-i") ? 'button[data-i="' + t.getAttribute("data-i") + '"]' : '.ma > button[data-a="' + t.getAttribute("data-a") + '"]', mb2 = document.querySelector(".ecl-mapov " + sel);
+      close(true); if (mb2) setTimeout(function () { mb2.click(); }, 60); });
     addEventListener("keydown", onK, true); addEventListener("wheel", stopEv, { capture: true, passive: false }); addEventListener("touchmove", stopEv, { capture: true, passive: false }); addEventListener("hashchange", bail); addEventListener("popstate", bail);
     requestAnimationFrame(function () { ov.classList.add("on"); try { btns[0].focus({ preventScroll: true }); } catch (err) {} });
   })(); }
