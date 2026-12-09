@@ -8455,8 +8455,8 @@ function eclSound(root) {
     if (mapOl) { chS.querySelector("ol").innerHTML = mapOl.innerHTML; Array.prototype.forEach.call(chS.querySelectorAll(".cur"), function (c) { c.classList.remove("cur"); }); chS.hidden = false; ov.classList.add("wide"); }
     document.body.appendChild(ov); var btns = ov.querySelectorAll("button"), eci = ov.querySelector(".eci"), gone = false;
     function close(snd) { if (gone) return; gone = true; if (snd) set(true); ov.classList.remove("on"); removeEventListener("keydown", onK, true); removeEventListener("wheel", stopEv, true); removeEventListener("touchmove", stopEv, true); removeEventListener("hashchange", bail); removeEventListener("popstate", bail); setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 380); }
-    function bail() { if (!root.isConnected) close(false); }
-    function stopEv(e) { if (e.type !== "keydown" && eci.contains(e.target) && eci.scrollHeight > eci.clientHeight + 2) return; if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
+    function bail() { if (!root.isConnected) close(false); else setTimeout(function () { if (!root.isConnected) close(false); }, 450); }
+    function stopEv(e) { if (!root.isConnected) { close(false); return; } if (e.type !== "keydown" && eci.contains(e.target) && eci.scrollHeight > eci.clientHeight + 2) return; if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
     function onK(e) { if (!root.isConnected) { close(false); return; } if (e.key === "Escape") { stopEv(e); close(false); } else if (e.key === "Tab") { stopEv(e); var fi = Array.prototype.indexOf.call(btns, document.activeElement), nx = fi < 0 ? 0 : (fi + (e.shiftKey ? -1 : 1) + btns.length) % btns.length; btns[nx].focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); else if (!ov.contains(document.activeElement)) { stopEv(e); close(true); } }
     ov.addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return;
       if (t.classList.contains("eci-sw")) { t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")); return; }
@@ -8713,8 +8713,8 @@ function eclActs(root) { var DQA = matchMedia("(min-width: 1100px) and (min-heig
         cd.addEventListener("pointerenter", function () { if (!lb) pick(q); }); cd.addEventListener("focus", function () { if (!lb) pick(q); });
         cd.addEventListener("click", function () { open(q); }); cd.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); open(q); } }); });
       track.addEventListener("pointermove", function () { user = true; }); track.addEventListener("pointerleave", function () { if (!lb) pick(rest); });
-      function stopEv(e) { if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
-      function lbKey(e) { if (e.key === "Escape") { stopEv(e); shut(); } else if (e.key === "ArrowRight" || e.key === "ArrowDown") { stopEv(e); show(lbI + 1); } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { stopEv(e); show(lbI - 1); } else if (e.key === "Tab") { stopEv(e); var bs = lb.querySelectorAll("button"), k = Array.prototype.indexOf.call(bs, document.activeElement); bs[(k + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); }
+      function stopEv(e) { if (!sec.isConnected) { shut(); return; } if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
+      function lbKey(e) { if (!sec.isConnected) { shut(); return; } if (e.key === "Escape") { stopEv(e); shut(); } else if (e.key === "ArrowRight" || e.key === "ArrowDown") { stopEv(e); show(lbI + 1); } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { stopEv(e); show(lbI - 1); } else if (e.key === "Tab") { stopEv(e); var bs = lb.querySelectorAll("button"), k = Array.prototype.indexOf.call(bs, document.activeElement); bs[(k + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); }
       function show(q) { lbI = (q + cards.length) % cards.length; var cd = cards[lbI], im = cd.querySelector("img"), big = lb.querySelector("img"); big.src = im.currentSrc || im.src; big.alt = im.alt; big.width = im.naturalWidth || im.width; big.height = im.naturalHeight || im.height; lb.querySelector("figcaption").innerHTML = cd.querySelector("figcaption").innerHTML; lb.querySelector(".cwl-n").textContent = (lbI + 1) + " of " + cards.length; pick(lbI); }
       function open(q) { if (lb) return; lb = document.createElement("div"); lb.className = "cw-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Everyone looked up, photo viewer");
         lb.innerHTML = '<button type="button" class="cwl-x" aria-label="Close">×</button><button type="button" class="cwl-a" data-d="-1" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="cwl-a" data-d="1" aria-label="Next photo">›</button><span class="cwl-n" aria-live="polite"></span>';
@@ -9486,17 +9486,22 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var margin = Math.max(stack + 12, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
     scrollTo({ top: scrollY + target.getBoundingClientRect().top - margin, behavior: reduce ? "auto" : "smooth" });
   }
-  storyBody.addEventListener("click", function (e) {
+  function onBodyClick(e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href^="#"]'), target = a && document.getElementById(a.hash.slice(1));
     if (!target || !storyBody.contains(target)) return;
     e.preventDefault();
     if (location.hash !== a.hash) history.pushState(null, "", a.hash); addr();
     scrollToStorySection(target);
-  });
+  }
+  storyBody.addEventListener("click", onBodyClick);
+  /* A story's scripts treat their root leaving the page as the story closing and remove their own window listeners.
+     Emptying #storyBody kept it on the page, so after Back the Eclipse page-snap handler kept taking the wheel and
+     arrow keys and the home page would not scroll (Rami, Dec 9). Swap in a fresh, empty #storyBody instead. */
+  function freshBody() { var nb = storyBody.cloneNode(false); storyBody.parentNode.replaceChild(nb, storyBody); storyBody = nb; storyBody.addEventListener("click", onBodyClick); }
   snowH.addEventListener("click", function () { var h = snowCur < 0 ? storyBody.querySelector("h1") : snowHs[snowCur]; if (!h) return; scrollToStorySection(h); h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} });
   function openStory(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
-    storyBody.innerHTML = ""; storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
+    freshBody(); storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
       Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
       Array.prototype.forEach.call(storyBody.querySelectorAll('[aria-labelledby="' + o + '"], [aria-controls="' + o + '"], label[for="' + o + '"]'), function (x) { ["aria-labelledby", "aria-controls", "for"].forEach(function (at) { if (x.getAttribute(at) === o) x.setAttribute(at, n); }); }); } }); storyEl.setAttribute("data-e", id); storyEl.setAttribute("data-k", t.getAttribute("data-kind") || "essay");
     var bk = (t.getAttribute("data-back") || "#work-writing|Writing").split("|"); if (origin && !storyOn) bk = [origin.href, origin.label]; $("storyBack").href = bk[0]; $("storyBack").textContent = "\u2190 " + bk[1];
@@ -9513,7 +9518,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
-  function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); snClose(); storyBody.innerHTML = ""; }
+  function closeStory() { var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling); snClose(); freshBody(); }
   /* links into the old home page’s sheets (#cosmos, #writing/..., #practice/case-splat) land somewhere real */
   var LEGACY = { camera: "#top", panel: "#top", cosmos: "#story-cosmos", writing: "#work-writing", photography: "#work-photography", projects: "#work-projects", record: "#story-record" };
   function legacy() { if (location.hash === "#story-contact") { history.replaceState(null, "", "#contact"); return false; } var lm = /^#([a-z]+)(\/[\w\/.-]*)?$/.exec(location.hash); if (lm && lm[1] === "practice" && lm[2] === "/case-splat") { history.replaceState(null, "", "#story-splat"); return false; } if (!lm || (!LEGACY[lm[1]] && !lm[2])) return false;
