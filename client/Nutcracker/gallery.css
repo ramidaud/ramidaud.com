@@ -51,8 +51,10 @@ button:active,.button:active { transform:scale(.98); }
 button:disabled { opacity:.48; cursor:default; }
 .hero-link { background:var(--text); color:var(--bg); border-color:var(--text); }
 .featured { margin:0; align-self:center; border:1px solid #292b30; border-radius:22px; background:radial-gradient(ellipse at center,#34302a,var(--surface) 68%); overflow:hidden; }
-.featured img { width:100%; height:auto; display:block; padding:9%; }
-.featured figcaption { border-top:1px solid #292b30; color:var(--muted); padding:.8rem 1rem; }
+.featured img { width:100%; height:auto; display:block; padding:2%; object-fit:contain; }
+.featured figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.35rem .7rem; border-top:1px solid #292b30; color:var(--muted); padding:.35rem .6rem .35rem .9rem; }
+.featured-controls { display:inline-flex; gap:.25rem; }
+.featured-controls button { border-color:#494b50; color:var(--text); font-size:.8rem; padding:.25rem .5rem; min-width:44px; }
 .review { background:var(--paper); color:var(--ink); position:relative; border-radius:28px 28px 0 0; margin-top:-26px; padding:clamp(34px,6vw,76px) 0 clamp(48px,7vw,90px); }
 .review .eyebrow,.sheet .eyebrow { color:var(--soft-ink); }
 .review h2,.shortlist h2 { font-size:clamp(2.5rem,6.3vw,5rem); }
@@ -89,8 +91,8 @@ article { display:grid; grid-template-rows:auto 1fr; background:var(--white); bo
 .details h3 { font-size:1.3rem; }
 .details p { color:var(--soft-ink); font-size:.9rem; margin:.5rem 0 .85rem; }
 .details a { margin-top:auto; font-size:.85rem; text-underline-offset:.22em; }
-.art,#preview-image { background:var(--art-background); }
-:root[data-checkerboard] .art,:root[data-checkerboard] #preview-image,.swatch-chip.checkerboard { background:repeating-conic-gradient(#eaeaea 0% 25%,#c6c6c6 0% 50%) 0 0 / 18px 18px; }
+.art,.preview-stage { background:var(--art-background); }
+:root[data-checkerboard] .art,:root[data-checkerboard] .preview-stage,.swatch-chip.checkerboard { background:repeating-conic-gradient(#eaeaea 0% 25%,#c6c6c6 0% 50%) 0 0 / 18px 18px; }
 .swatch-chip.checkerboard { background-size:8px 8px; }
 .shortlist { min-height:calc(100svh - var(--nav-height)); padding:clamp(40px,7vw,90px) 0; background:var(--bg); }
 .shortlist p:not(.eyebrow) { color:var(--muted); }
@@ -99,7 +101,7 @@ article { display:grid; grid-template-rows:auto 1fr; background:var(--white); bo
 dialog { color:var(--ink); background:var(--white); border:1px solid var(--hair); border-radius:18px; max-width:min(800px,94vw); padding:.7rem; }
 dialog::backdrop { background:#000b; }
 .preview-controls { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.25rem .25rem .65rem; }
-#preview-image { display:block; width:min(74vh,78vw); max-width:100%; padding:4%; border-radius:10px; }
+
 @media (max-width:800px) {
   .hero-layout { grid-template-columns:1fr 1fr; }
   .sheet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -114,4 +116,41 @@ dialog::backdrop { background:#000b; }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   *,*::before,*::after { transition:none !important; }
+}
+
+.preview-modes { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .6rem; }
+.preview-modes button { min-height:40px; font-size:.87rem; }
+.stage { display:grid; position:relative; aspect-ratio:1; place-items:center; width:100%; }
+.stage img { width:100%; height:auto; position:relative; }
+.preview-stage { width:min(61dvh,81vw,660px); min-width:min(180px,75vw); margin:auto; padding:4%; overflow:hidden; border-radius:10px; }
+#preview { max-height:96dvh; }
+.preview-navigation { display:flex; justify-content:space-between; align-items:center; gap:.4rem; padding-top:.6rem; }
+#preview-position { font:500 .75rem/1 var(--mono); color:var(--soft-ink); margin:0; white-space:nowrap; }
+.garment { display:none; }
+:root[data-garment="tee"] { --garment-image:url("art/garment-tee.webp"); --chest-y:42%; --print-width:30%; }
+:root[data-garment="hoodie"] { --garment-image:url("art/garment-hoodie.webp"); --chest-y:49%; --print-width:29%; }
+:root[data-garment] .art, :root[data-garment] .preview-stage { background:#ececef; }
+:root[data-garment] .zoom, :root[data-garment] .preview-stage { padding:0; }
+:root[data-garment] .garment {
+  display:block;
+  position:absolute;
+  inset:0;
+  isolation:isolate;
+  -webkit-mask:var(--garment-image) center / contain no-repeat;
+  mask:var(--garment-image) center / contain no-repeat;
+  background:var(--art-background);
+}
+:root[data-garment] .garment::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--garment-image) center / contain no-repeat;
+  mix-blend-mode:multiply;
+}
+:root[data-garment] .stage img {
+  position:absolute;
+  top:var(--chest-y);
+  left:50%;
+  width:var(--print-width);
+  transform:translate(-50%,-50%);
 }

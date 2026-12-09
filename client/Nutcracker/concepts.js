@@ -113,5 +113,30 @@ const concepts = [
     "id": "puck-drop",
     "title": "Puck Drop",
     "description": "Two sticks converge on a puck between the rival mascots."
+  },
+  {
+    "id": "cracked-ice",
+    "title": "Cracked Ice",
+    "description": "A slap shot bursts through a ring of fractured ice."
+  },
+  {
+    "id": "midnight-zamboni",
+    "title": "Midnight Ice Crew",
+    "description": "The Mouse King takes the wheel of an ice resurfacer beside a skating nutcracker."
+  },
+  {
+    "id": "kaiju-crease",
+    "title": "Kaiju at the Crease",
+    "description": "A towering nutcracker goalie looms over a miniature Pittsburgh bridge."
+  },
+  {
+    "id": "puck-planet",
+    "title": "Puck Planet",
+    "description": "A nutcracker astronaut sends the puck around a rink-shaped planet."
+  },
+  {
+    "id": "king-of-pucks",
+    "title": "King of Pucks",
+    "description": "A playing-card crest pairs the Nutcracker King with an upside-down Mouse King."
   }
 ];

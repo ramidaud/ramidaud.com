@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gallery.css?v=sheets">
-<script defer src="concepts.js"></script>
-<script defer src="gallery.js?v=sheets"></script>
+<link rel="stylesheet" href="gallery.css?v=garments">
+<script defer src="concepts.js?v=garments"></script>
+<script defer src="gallery.js?v=garments"></script>
 </head>
 <body>
 <a class="skip" href="#concepts">Skip to concepts</a>
@@ -31,9 +31,16 @@
       <p class="intro">Jim, browse the concepts, try them on different apparel colors, and heart the ones you’d like to move forward.</p>
       <a class="button hero-link" href="#concepts">Explore the concepts <span aria-hidden="true">↓</span></a>
     </div>
-    <figure class="featured">
-      <img src="art/art-deco.webp" width="1100" height="1100" alt="Art Deco Breakaway logo concept" fetchpriority="high">
-      <figcaption class="mono">Art Deco Breakaway</figcaption>
+    <figure class="featured" aria-label="Concept slideshow">
+      <img id="featured-image" src="art/art-deco.webp" width="1100" height="1100" alt="Art Deco Breakaway logo concept" fetchpriority="high">
+      <figcaption>
+        <span id="featured-title" class="mono">Art Deco Breakaway</span>
+        <span class="featured-controls" role="group" aria-label="Slideshow controls">
+          <button type="button" id="featured-prev" aria-label="Previous slide">←</button>
+          <button type="button" id="featured-play" aria-label="Pause slideshow">Pause</button>
+          <button type="button" id="featured-next" aria-label="Next slide">→</button>
+        </span>
+      </figcaption>
     </figure>
   </div>
 </header>
@@ -51,12 +58,17 @@
       </div>
       <fieldset class="apparel">
         <legend>Apparel color</legend>
-        <div class="swatches" id="swatches"></div>
+        <div class="preview-modes" role="group" aria-label="Preview view">
+          <button type="button" data-mode="flat" aria-pressed="true">Logo only</button>
+          <button type="button" data-mode="tee" aria-pressed="false">T-shirt</button>
+          <button type="button" data-mode="hoodie" aria-pressed="false">Hoodie</button>
+        </div>
+        <div class="swatches" id="swatches" role="group" aria-label="Preview color"></div>
         <label class="custom-color" for="custom-color">
           <input type="color" id="custom-color" value="#526581">
           Custom color
         </label>
-        <p class="apparel-note">Applies to every concept and enlarged preview. Downloads retain their transparency.</p>
+        <p class="apparel-note">Preview each logo on the same color, with centered chest placement in garment view. Downloads are transparent logo files.</p>
       </fieldset>
       <p id="status" role="status"></p>
       <p id="empty" hidden>Select a heart on any concept to add it here.</p>
@@ -83,12 +95,22 @@
     <h2 id="preview-title"></h2>
     <form method="dialog"><button type="submit">Close</button></form>
   </div>
-  <img id="preview-image" alt="">
+  <div class="preview-modes" role="group" aria-label="Enlarged preview view">
+    <button type="button" data-mode="flat" aria-pressed="true">Logo only</button>
+    <button type="button" data-mode="tee" aria-pressed="false">T-shirt</button>
+    <button type="button" data-mode="hoodie" aria-pressed="false">Hoodie</button>
+  </div>
+  <div class="stage preview-stage"><span class="garment" aria-hidden="true"></span><img id="preview-image" alt=""></div>
+  <div class="preview-navigation">
+    <button type="button" id="previous-preview">← Previous</button>
+    <p id="preview-position" aria-live="polite"></p>
+    <button type="button" id="next-preview">Next →</button>
+  </div>
 </dialog>
 <template id="card">
   <article>
     <div class="art">
-      <button type="button" class="zoom"><img width="1100" height="1100" loading="lazy" decoding="async" alt=""></button>
+      <button type="button" class="zoom"><span class="stage"><span class="garment" aria-hidden="true"></span><img width="1100" height="1100" loading="lazy" decoding="async" alt=""></span></button>
       <button type="button" class="heart" aria-pressed="false"><span aria-hidden="true">♡</span></button>
     </div>
     <div class="details"><h3></h3><p></p><a download>Download WebP</a></div>

@@ -25,6 +25,7 @@ const groups = new Map([
   ['wordmark', ['crest-and-wordmark', 'Crest and wordmark']],
   ['center-ice-original', ['rink-graphics', 'Rink graphics']],
   ['ticket', ['ticket-and-faceoff', 'Ticket and face-off']],
+  ['cracked-ice', ['wild-variations', 'Wild variations']],
 ]);
 
 function savedFavorites() {
@@ -50,6 +51,65 @@ const presets = [
   ['Gold', '#f2bc32'], ['Transparency', 'checkerboard'],
 ];
 const colorButtons = new Map();
+const modeButtons = [...document.querySelectorAll('[data-mode]')];
+const modes = new Set(['flat', 'tee', 'hoodie']);
+const modeKey = 'nutcracker-2026-preview-mode';
+const previewImage = document.querySelector('#preview-image');
+const previewTitle = document.querySelector('#preview-title');
+const previewPosition = document.querySelector('#preview-position');
+const previousPreview = document.querySelector('#previous-preview');
+const nextPreview = document.querySelector('#next-preview');
+let mode = 'flat';
+let previewIds = [];
+let previewIndex = 0;
+
+function storedMode() {
+  try { return localStorage.getItem(modeKey); } catch { return null; }
+}
+
+function applyMode(value, remember = false) {
+  mode = modes.has(value) ? value : 'flat';
+  if (mode === 'flat') document.documentElement.removeAttribute('data-garment');
+  else {
+    document.documentElement.setAttribute('data-garment', mode);
+    if (background === 'checkerboard') applyBackground(presets[0][1], remember);
+  }
+  for (const button of modeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+  if (remember && !sharedOptions.has('mode')) {
+    try { localStorage.setItem(modeKey, mode); } catch {}
+  }
+  if (preview.open) updatePreview();
+}
+
+function updatePreview() {
+  const item = cards.get(previewIds[previewIndex]);
+  if (!item) return;
+  previewTitle.textContent = item.title;
+  previewImage.src = item.art;
+  const garment = mode === 'tee' ? ' shown on a T-shirt' : mode === 'hoodie' ? ' shown on a hoodie' : '';
+  previewImage.alt = item.title + ' logo' + garment;
+  previewPosition.textContent = `${previewIndex + 1} / ${previewIds.length}`;
+  previousPreview.disabled = previewIndex === 0;
+  nextPreview.disabled = previewIndex === previewIds.length - 1;
+}
+
+function stepPreview(offset) {
+  const next = previewIndex + offset;
+  if (next < 0 || next >= previewIds.length) return;
+  previewIndex = next;
+  updatePreview();
+}
+
+previousPreview.addEventListener('click', () => stepPreview(-1));
+nextPreview.addEventListener('click', () => stepPreview(1));
+preview.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepPreview(event.key === 'ArrowLeft' ? -1 : 1);
+});
 
 function validColor(value) {
   return value === 'checkerboard' || (typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value));
@@ -63,6 +123,7 @@ let background;
 function applyBackground(value, remember = false) {
   background = validColor(value) ? value.toLowerCase() : presets[0][1];
   const checkerboard = background === 'checkerboard';
+  if (checkerboard && mode !== 'flat') applyMode('flat', remember);
   document.documentElement.toggleAttribute('data-checkerboard', checkerboard);
   if (!checkerboard) document.documentElement.style.setProperty('--art-background', background);
   for (const [color, button] of colorButtons) {
@@ -92,6 +153,10 @@ for (const [label, value] of presets) {
 
 customColor.addEventListener('input', () => applyBackground(customColor.value, true));
 applyBackground(sharedOptions.get('color') ?? savedColor());
+for (const button of modeButtons) {
+  button.addEventListener('click', () => applyMode(button.dataset.mode, true));
+}
+applyMode(sharedOptions.get('mode') ?? storedMode());
 
 function render() {
   allView.setAttribute('aria-pressed', String(!showFavorites));
@@ -155,16 +220,15 @@ for (const {id, title, description} of concepts) {
   card.querySelector('h3').textContent = title;
   card.querySelector('p').textContent = description;
   zoom.setAttribute('aria-label', 'View ' + title);
-  zoom.firstElementChild.src = art;
+  zoom.querySelector('img').src = art;
   heart.setAttribute('aria-label', 'Favorite ' + title);
   download.href = art;
   download.download = 'nutcracker-2026-' + id + '.webp';
 
   zoom.addEventListener('click', () => {
-    document.querySelector('#preview-title').textContent = title;
-    const image = document.querySelector('#preview-image');
-    image.src = art;
-    image.alt = title + ' logo mockup';
+    previewIds = [...cards].filter(([, item]) => !item.card.hidden).map(([key]) => key);
+    previewIndex = previewIds.indexOf(id);
+    updatePreview();
     preview.showModal();
   });
 
@@ -180,7 +244,7 @@ for (const {id, title, description} of concepts) {
     if (card.hidden) favoritesView.focus();
   });
 
-  cards.set(id, {card, heart});
+  cards.set(id, {card, heart, title, art});
   sheets.at(-1).grid.append(card);
 }
 
@@ -199,7 +263,7 @@ reviewPicks.addEventListener('click', () => {
 
 async function copyShortlist(output) {
   const url = new URL(location.href);
-  url.hash = new URLSearchParams({shortlist: [...favorites].join(','), color: background}).toString();
+  url.hash = new URLSearchParams({shortlist: [...favorites].join(','), color: background, mode}).toString();
   try {
     await navigator.clipboard.writeText(url.href);
     output.textContent = 'Shortlist link copied. Paste it into a message to Rami.';
@@ -245,3 +309,48 @@ window.addEventListener('resize', updateNavigation);
 
 render();
 if (sharedIds !== null) document.querySelector('#concepts').scrollIntoView({behavior: 'instant'});
+
+const featured = document.querySelector('.featured');
+const featuredImage = document.querySelector('#featured-image');
+const featuredTitle = document.querySelector('#featured-title');
+const featuredPlay = document.querySelector('#featured-play');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let featuredIndex = Math.max(0, concepts.findIndex(concept => concept.id === 'art-deco'));
+let featuredPlaying = !reducedMotion.matches;
+let featuredVisible = true;
+
+function moveFeatured(offset) {
+  featuredIndex = (featuredIndex + offset + concepts.length) % concepts.length;
+  const {id, title} = concepts[featuredIndex];
+  featuredImage.src = 'art/' + id + '.webp';
+  featuredImage.alt = title + ' logo concept';
+  featuredTitle.textContent = title;
+}
+
+function setFeaturedPlayback(playing) {
+  featuredPlaying = playing;
+  featuredPlay.textContent = playing ? 'Pause' : 'Play';
+  featuredPlay.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+}
+
+document.querySelector('#featured-prev').addEventListener('click', () => {
+  setFeaturedPlayback(false);
+  moveFeatured(-1);
+});
+document.querySelector('#featured-next').addEventListener('click', () => {
+  setFeaturedPlayback(false);
+  moveFeatured(1);
+});
+featuredPlay.addEventListener('click', () => setFeaturedPlayback(!featuredPlaying));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => { featuredVisible = entry.isIntersecting; }).observe(featured);
+}
+reducedMotion.addEventListener?.('change', event => {
+  if (event.matches) setFeaturedPlayback(false);
+});
+setFeaturedPlayback(featuredPlaying);
+setInterval(() => {
+  if (featuredPlaying && featuredVisible && !document.hidden && !featured.matches(':hover, :focus-within')) {
+    moveFeatured(1);
+  }
+}, 6500);
