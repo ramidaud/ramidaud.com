@@ -4042,6 +4042,21 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-view{margin-top: 12px; height: calc(100% - 12px);}
 #story[data-e="eclipse"] .ecl-crowd.scr.cw-screen.cw-wall .cw-hint{margin-top: 8px;}
 }
+@media (min-width: 1100px) and (min-height: 640px){
+/* Totality and the diamond ring: the title inside the Moon */
+#story[data-e="eclipse"] .fb.scr.moon .fb-media > img{transform: var(--mt); transform-origin: var(--mo);}
+#story[data-e="eclipse"] .fb.scr.moon.lock .fb-media > img{animation: moonIris 1.1s cubic-bezier(.2, .8, .2, 1) both;}
+#story[data-e="eclipse"] .fb.scr.moon .fb-cards > .fb-card:first-child{position: absolute; left: var(--mx); top: var(--my); transform: translate(-50%, -50%); width: calc(var(--mr) * 1.5); max-width: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; z-index: 2;}
+#story[data-e="eclipse"] .fb.scr.moon.lock .fb-cards > .fb-card:first-child{animation: moonText 1s ease .45s both;}
+#story[data-e="eclipse"] .fb.scr.moon .fb-card:first-child h2{font-size: calc(var(--mr) * var(--mf)); line-height: .95; margin: 12px 0 0; text-wrap: balance;}
+#story[data-e="eclipse"] .fb.scr.moon .fb-card:first-child .t{margin: 0; white-space: nowrap; font-size: 10.5px;}
+#story[data-e="eclipse"] .fb.scr.moon .fb-card:first-child > p:not(.t){margin: 14px auto 0; max-width: 32ch; font-size: 13px; line-height: 1.4; color: #c9ccd2;}
+#story[data-e="eclipse"] .fb.scr.moon .moon-x{display: none;}
+#story[data-e="eclipse"] .fb.scr.moon .fb-card:first-child .fb-badge{margin-top: 12px; white-space: nowrap; font-size: 10px; padding: 6px 12px;} #story[data-e="eclipse"] .fb.scr.moon.fb-ring .fb-cards > .fb-card:first-child{width: calc(var(--mr) * 1.62);} #story[data-e="eclipse"] .fb.scr.moon.fb-ring .fb-card:first-child > p:not(.t){margin-top: 10px; max-width: 30ch;}
+@keyframes moonIris{0%{clip-path: circle(8% at var(--mo)); transform: var(--mt) scale(1.06);} 100%{clip-path: circle(150% at var(--mo)); transform: var(--mt);}}
+@keyframes moonText{0%{opacity: 0;} 100%{opacity: 1;}}
+}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .fb.scr.moon.lock .fb-media > img, #story[data-e="eclipse"] .fb.scr.moon.lock .fb-cards > .fb-card:first-child{animation: none;}}
 /* the large view of one wall photo */
 .cw-lb{position: fixed; inset: 0; z-index: 205; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; background: rgba(4, 6, 10, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f2f1ec; opacity: 0; transition: opacity .3s ease;}
 .cw-lb.on{opacity: 1;}
@@ -7023,7 +7038,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <section data-clock="47738" data-act="5" class="fb fb-ring scr" data-hzt="The diamond ring" aria-labelledby="ch-ring">
           <div class="fb-media"><img decoding="async" src="assets/eclipse/diamond-ring.jpg" width="2000" height="1764" loading="lazy" alt="The diamond ring: a burst of sunlight at the right edge of the Moon, with the blue-white corona around it."></div>
           <div class="fb-cards">
-            <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 4 · The first bead of sunlight reappears at the Moon’s edge. NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
+            <div class="fb-card"><p class="t">1:15:38 p.m. · Third contact</p><h2 id="ch-ring">The diamond ring</h2><p>Fig. 4 · The first bead of sunlight reappears at the Moon’s edge.<span class="moon-x"> NASA ran it the next morning as “A Celestial Diamond Ring: Nature’s Gift to Humanity.”</span></p><a class="fb-badge" href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">NASA Image of the Day · Aug. 22, 2017<span class="sr"> (opens in a new window)</span></a></div>
             <figure class="fb-card fb-inset r"><img decoding="async" src="assets/eclipse/third-contact-red.jpg" width="2400" height="1624" loading="lazy" alt="A thin red crescent of the Sun on black, with small prominences along its edge."><figcaption>Fig. 5 · The same moment through a red filter, with prominences along the edge.</figcaption></figure>
           </div>
         </section>
@@ -8813,6 +8828,26 @@ function eclArc(tr) {
   if (mq.matches) requestAnimationFrame(function () { var f = items[0]; tr.scrollLeft = f.offsetLeft - tr.offsetLeft + f.offsetWidth / 2 - tr.clientWidth / 2; paint(); });
   setTimeout(paint, 600); setTimeout(paint, 2000);
 }
+/* Eclipse story, desktop: Totality and the diamond ring set their title inside the Moon (Rami, Dec 9). The photo is scaled about the Moon so the disc sits in the middle of the screen at the same size on both screens, and the card's three lines sit on the black. */
+function eclMoon(root) {
+  var DQ = matchMedia("(min-width: 1100px) and (min-height: 640px)"), list = [[root.querySelector(".scr-tot"), .5238, .4227, .0777, .43], [root.querySelector(".fb-ring"), .4813, .5009, .1153, .27]];
+  function fit() {
+    if (!root.isConnected) { removeEventListener("resize", fit); return; }
+    list.forEach(function (a) { var s = a[0]; if (!s) return; var img = s.querySelector(".fb-media > img"), card = s.querySelector(".fb-card"); if (!img || !card) return;
+      if (!DQ.matches) { s.classList.remove("moon"); return; }
+      if (!img.naturalWidth || !s.offsetHeight) return;
+      /* layout sizes, not screen rects: the sideways run may be mid-move or tilted when this runs */
+      var off = function (el) { var x = 0, y = 0; while (el && el !== s) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+      var ip = off(img), bw = img.offsetWidth, bh = img.offsetHeight, cs = getComputedStyle(img), iw = img.naturalWidth, ih = img.naturalHeight;
+      var k = Math.min(bw / iw, bh / ih), w = iw * k, h = ih * k, pp = cs.objectPosition.split(" "), ox = (parseFloat(pp[0]) || 50) / 100, oy = (parseFloat(pp[1]) || 50) / 100;
+      var mx = (bw - w) * ox + a[1] * w, my = (bh - h) * oy + a[2] * h, mr = a[3] * w, W = s.offsetWidth, H = s.offsetHeight, R = Math.min(Math.max(.215 * (H - 110), 150), .3 * (H - 110), .2 * W), z = R / mr, TX = W / 2, TY = (110 + H) / 2;
+      img.style.setProperty("--mo", mx.toFixed(1) + "px " + my.toFixed(1) + "px"); img.style.setProperty("--mt", "translate(" + (TX - ip[0] - mx).toFixed(1) + "px," + (TY - ip[1] - my).toFixed(1) + "px) scale(" + z.toFixed(4) + ")");
+      s.classList.add("moon"); var cp = off(card.offsetParent);
+      s.style.setProperty("--mx", (TX - cp[0]).toFixed(1) + "px"); s.style.setProperty("--my", (TY - cp[1]).toFixed(1) + "px"); s.style.setProperty("--mr", R.toFixed(1) + "px"); s.style.setProperty("--mf", a[4]); });
+  }
+  list.forEach(function (a) { var im = a[0] && a[0].querySelector(".fb-media > img"); if (im) { im.loading = "eager"; if (!im.complete) im.addEventListener("load", fit); } });
+  addEventListener("resize", fit); if (DQ.addEventListener) DQ.addEventListener("change", fit); fit(); setTimeout(fit, 300); setTimeout(fit, 1500);
+}
 /* Eclipse story: totality takes over the interface. From Totality until the diamond ring, the menu and the chapter bars fade nearly away (they come back on hover or focus). When the diamond ring arrives, light floods out from the bead on the Moon's right edge. */
 function eclTakeover(root) {
   var tot = root.querySelector(".scr-tot") || root.querySelector('[aria-labelledby="ch-tot"]'), ring = root.querySelector(".fb-ring"); if (!tot || !ring) return;
@@ -9141,7 +9176,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-dtn:not(.ecl-b24)"), eclDtn); var eb24 = storyBody.querySelector(".ecl-b24"); if (eb24) eclB24(eb24); var eexp = storyBody.querySelector(".ecl-exp"); if (eexp) eclExp(eexp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); if (!matchMedia("(min-width: 1100px) and (min-height: 640px)").matches) Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); /* desktop: the phone screens as a pinned-up collage instead */ (function () { /* number each screen's first label within its act, like the stats page: 01 · The problem */ var cnt = {}, KS = ".big-k, .st-k, .mo-k, .wx-k";
     function num(k, n) { if (!k || k.querySelector(".st-num")) return; var e = document.createElement("span"); e.className = "st-num"; e.setAttribute("aria-hidden", "true"); e.textContent = (n < 10 ? "0" : "") + n + " \u00b7"; k.insertBefore(e, k.firstChild); }
     Array.prototype.forEach.call(storyBody.querySelectorAll(".scr"), function (sc) { if (sc.classList.contains("hz")) return; var ae = sc.hasAttribute("data-act") ? sc : (sc.closest("[data-act]") || sc.querySelector("[data-act]")); if (!ae) return; var a = ae.getAttribute("data-act"); cnt[a] = (cnt[a] || 0) + 1; num(sc.querySelector(KS), cnt[a]); }); })();
-  eclTilt(storyBody); eclScreens(storyBody); eclTakeover(storyBody); Array.prototype.forEach.call(storyBody.querySelectorAll(".jr-row button"), function (b) { b.addEventListener("click", function () { var a = snowEl.querySelector('.se-acts button[data-a="' + b.getAttribute("data-a") + '"]'); if (a) a.click(); }); }); var esg = storyBody.querySelector(".ecl-chart .ecl-seg"); if (esg) esg.addEventListener("click", function () { esg.classList.add("tried"); }, { once: true }); var eka = storyBody.querySelector(".ecl-kit.scr .kit-line"); if (eka) eclArc(eka); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
+  eclTilt(storyBody); eclScreens(storyBody); eclMoon(storyBody); eclTakeover(storyBody); Array.prototype.forEach.call(storyBody.querySelectorAll(".jr-row button"), function (b) { b.addEventListener("click", function () { var a = snowEl.querySelector('.se-acts button[data-a="' + b.getAttribute("data-a") + '"]'); if (a) a.click(); }); }); var esg = storyBody.querySelector(".ecl-chart .ecl-seg"); if (esg) esg.addEventListener("click", function () { esg.classList.add("tried"); }, { once: true }); var eka = storyBody.querySelector(".ecl-kit.scr .kit-line"); if (eka) eclArc(eka); eclReveal(storyBody); eclFb(storyBody); } var ecw = storyBody.querySelector(".ecl-crowd"); if (ecw) eclCrowd(ecw);
     var rv = storyBody.querySelector(".ftx-reel"); if (rv) { if (reduce) { rv.removeAttribute("autoplay"); rv.pause(); } else { var pr = rv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     if (guideIO) { guideIO.disconnect(); guideIO = null; } if (t.getAttribute("data-kind") === "guide") guideFeat();
     sidenotes(storyBody); if (window.rdShareStory) rdShareStory(id); if (window.RDTour) RDTour.scan(storyBody); if (FEAT[id]) FEAT[id](); return true; }
