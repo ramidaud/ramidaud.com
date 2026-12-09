@@ -4065,6 +4065,18 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 @keyframes arcIn{0%{opacity: 0;} 100%{opacity: .62;}}
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-more.scr.mo-cmpq.lock::after{animation: none;}}
+@media (min-width: 1100px) and (min-height: 640px){
+/* Two filters without a card (Rami, Dec 9): the Sun as a round window, the text on the page like the quote screens around it */
+#story[data-e="eclipse"] .lp-ha.scr::before{display: none;}
+#story[data-e="eclipse"] .lp-ha.scr{--st: calc(var(--scr) - 70px); padding-top: 40px; padding-left: max(64px, calc(var(--P) - 170px)); padding-right: max(64px, calc(var(--P) - 170px)); grid-template-columns: var(--st) minmax(0, 560px); justify-content: center; grid-template-rows: auto auto auto auto auto minmax(0, 1fr) auto;}
+#story[data-e="eclipse"] .lp-ha .ha-stage{border-radius: 50%; overflow: hidden; box-shadow: 0 50px 120px -40px rgba(0, 0, 0, .9);}
+#story[data-e="eclipse"] .lp-ha .ha-stage .cmp-l{top: 50%; transform: translateY(-50%); writing-mode: vertical-rl;}
+#story[data-e="eclipse"] .lp-ha .ha-stage .cmp-l.l{left: 16px; transform: translateY(-50%) rotate(180deg);} #story[data-e="eclipse"] .lp-ha .ha-stage .cmp-l.r{right: 16px;}
+#story[data-e="eclipse"] .lp-ha .ha-stage .ha-none{left: 50%; bottom: 9%; transform: translateX(-50%); white-space: nowrap;}
+#story[data-e="eclipse"] .lp-ha .ha-jump{grid-column: 2; grid-row: 4; margin: 12px 0 0; max-width: none;}
+#story[data-e="eclipse"] .lp-ha .ha-read{grid-row: 5;} #story[data-e="eclipse"] .lp-ha .ha-prose{grid-row: 6;} #story[data-e="eclipse"] .lp-ha .ha-fig .fig-cap{grid-row: 7;}
+#story[data-e="eclipse"] .lp-ha .ha-stage .cmp-a, #story[data-e="eclipse"] .lp-ha .ha-stage .cmp-b{transition: opacity .25s ease;}
+}
 /* the large view of one wall photo */
 .cw-lb{position: fixed; inset: 0; z-index: 205; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; background: rgba(4, 6, 10, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f2f1ec; opacity: 0; transition: opacity .3s ease;}
 .cw-lb.on{opacity: 1;}
@@ -9025,12 +9037,13 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     function src(k, i) { return "assets/eclipse/ha/" + k + (i === "tot" ? "-tot" : ("00" + i).slice(-3)) + ".webp"; }
     var cur = -1, warm = false;
     function load(u) { if (!cache[u]) { var im = new Image(); im.decoding = "async"; im.src = u; cache[u] = (im.decode ? im.decode() : Promise.resolve()).then(function () { return u; }, function () { return u; }); } return cache[u]; }
-    function warmAll() { if (warm || !D) return; warm = true; var k = 0; (function next() { if (k >= D.length) return; var d = D[k]; var ps = [load(src("h", k))]; if (d.w !== null) ps.push(load(src("w", d.w))); k++; Promise.all(ps).then(function () { setTimeout(next, 30); }); })(); }
+    function warmAll() { if (warm || !D) return; warm = true; var k = 0; (function next() { if (k >= D.length) return; var d = D[k]; var ps = [load(src("h", k))], wk = d.w !== null ? d.w : d.wh; if (wk !== null && wk !== undefined) ps.push(load(src("w", d.k === "tot" ? "tot" : wk))); k++; Promise.all(ps).then(function () { setTimeout(next, 30); }); })(); }
     function show(i) { var d = D[i]; if (!d) return; cur = i;
       var s = sec2(d.t), ph = s < sec2("13:13:10") ? "Partial, before" : s <= sec2("13:15:38") ? "Totality" : "Partial, after";
-      sec.querySelector(".ha-t").textContent = clock(d.t); sec.querySelector(".ha-p").textContent = ph; sec.querySelector(".ha-b").textContent = sh(d.be) + ", ISO " + d.bi; sec.querySelector(".ha-a").textContent = d.k === "tot" ? "Merged, Fig. 11" : (d.ae ? sh(d.ae) : "No frame");
-      var hu = src("h", i), wu = d.w !== null ? src("w", d.w) : null, ps = [load(hu)]; if (wu) ps.push(load(wu));
-      return Promise.all(ps).then(function () { if (cur !== i) return; ib.src = hu; if (wu) { ia.src = wu; ia.style.visibility = ""; none.hidden = true; } else { ia.style.visibility = "hidden"; none.hidden = false; } });
+      sec.querySelector(".ha-t").textContent = clock(d.t); sec.querySelector(".ha-p").textContent = ph; sec.querySelector(".ha-b").textContent = sh(d.be) + ", ISO " + d.bi; sec.querySelector(".ha-a").textContent = d.k === "tot" ? "Merged, Fig. 9" : (d.ae ? sh(d.ae) : "No frame");
+      /* no telescope frame at this minute: hold the last one, dimmed, instead of blanking the side (blanking flashed during playback). Each frame's brightness is evened out against its neighbours so exposure changes don't flicker. */
+      var wk = d.w !== null ? d.w : d.wh, hold = d.w === null, hu = src("h", i), wu = wk !== null && wk !== undefined ? src("w", d.k === "tot" ? "tot" : wk) : null, ps = [load(hu)]; if (wu) ps.push(load(wu));
+      return Promise.all(ps).then(function () { if (cur !== i) return; ib.src = hu; ib.style.filter = d.hg && d.hg !== 1 ? "brightness(" + d.hg + ")" : ""; if (wu) { ia.src = wu; ia.style.visibility = ""; ia.style.opacity = hold ? ".45" : ""; ia.style.filter = d.wg && d.wg !== 1 ? "brightness(" + d.wg + ")" : ""; none.hidden = !hold; } else { ia.style.visibility = "hidden"; none.hidden = false; } });
     }
     function stop() { clearTimeout(timer); timer = null; pb.setAttribute("aria-pressed", "false"); pb.textContent = "Play"; }
     function play() { if (!D) return; if (+rg.value >= D.length - 1) rg.value = 0; pb.setAttribute("aria-pressed", "true"); pb.textContent = "Pause"; timer = setInterval(function () { var v = +rg.value + 1; if (v >= D.length) { stop(); return; } rg.value = v; show(v); }, 140); }
