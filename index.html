@@ -2782,7 +2782,7 @@ html.rv #latest .lc.tied .im { transform: translateX(calc((1 - var(--lp, 0)) * -
 #latest.run .lw { position: sticky; top: var(--lwtop, 108px); min-height: var(--lwh, 0px); }
 #latest.run .lpause { display: none; } #latest .lrun { display: none; } #latest.run .lrun { display: block; height: var(--lrun, 0px); }
 html.nohold #latest.run .lw { position: relative; top: auto; }
-/* While the stories run, AI in practice rides up from the bottom edge (--peek, growing with each story), so the screen under the card is never empty (Rami, Dec 9) */
+/* While the stories run, AI in practice rises from the bottom edge as the card pins and holds there (--peek), so the screen under the card is never empty (Rami, Dec 9) */
 html:not(.nohold) #practice.hold.peek:not(.off) { bottom: calc(var(--peek, 0px) - var(--ph, 0px)); }
 #latest .lc { touch-action: pan-y; } html.rv #latest .lc.drag .im, html.rv #latest .lc.drag .tx, #latest .lc.drag .im, #latest .lc.drag .tx { transition: none; } #latest .lc .im, #latest .lc .tx { will-change: transform; }
 
@@ -9805,7 +9805,8 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   function base() { return box.getBoundingClientRect().top + scrollY - navH(); }
   function sync() { if (!sm) return; var y = scrollY - base(), f = Math.max(0, y / S), i = Math.min(items.length - 1, Math.floor(f)), part = i === items.length - 1 ? Math.min(1, f - i) : f - i;
     wantI = i; if (i !== cur && !busy) show(i, true, i > cur ? 1 : -1);
-    if (pr) { var on = y > 0, pk = on ? Math.min(1, y / (S * .5)) * room * (.55 + .45 * Math.min(1, f / items.length)) : 0; pr.classList.toggle("peek", on); pr.style.setProperty("--peek", pk.toFixed(1) + "px"); }
+    /* AI in practice rises once as the card pins, then holds at one height through every story (Rami, Dec 9: creeping felt disjointed) */
+    if (pr) { var ar = S * .35, on = y > -ar, q = on ? Math.min(1, (y + ar) / ar) : 0; q = 1 - Math.pow(1 - q, 3); pr.classList.toggle("peek", on); pr.style.setProperty("--peek", (q * room).toFixed(1) + "px"); }
     btns.forEach(function (x, j) { x.firstChild.style.transform = j < cur ? "" : j === cur ? "scaleX(" + Math.max(0, part).toFixed(3) + ")" : "scaleX(0)"; }); }
   function goTo(i) { var y = base() + i * S + Math.min(40, S * .1); window.scrollTo({ top: y, behavior: still ? "instant" : "smooth" }); }
   var lastW = innerWidth, lastH = innerHeight;
