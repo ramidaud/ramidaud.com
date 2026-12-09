@@ -4004,6 +4004,33 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .ecl-rig .rig-run.rig-rail .rig-c .rig-ph img:nth-child(3){grid-column: 1; grid-row: 3;}
 #story[data-e="eclipse"] .ecl-rig .rig-run.rig-rail .rig-c .rig-ph img:nth-child(4){grid-column: 2; grid-row: 2 / span 2;}
 }
+@media (min-width: 1100px) and (min-height: 640px){
+/* a practice night: two landscape prints */
+#story[data-e="eclipse"] .ecl-more.scr.mo-prac .mo-pair .mo-f{width: 66%;}
+#story[data-e="eclipse"] .ecl-more.scr.mo-prac .mo-pair .mo-f img{aspect-ratio: 1.42; height: auto; max-height: none;}
+/* seven years later: the Library composite takes the wider column */
+#story[data-e="eclipse"] .ecl-coda.scr{grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);} #story[data-e="eclipse"] .ecl-coda.scr .coda-h{font-size: clamp(38px, 3.1vw, 62px);} #story[data-e="eclipse"] .ecl-coda.scr .coda-h span{white-space: nowrap;}
+}
+/* opening card: the story map's white card on a dimmed page */
+.ecl-intro{position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 20px; background: rgba(4, 6, 10, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;}
+.ecl-intro.on{opacity: 1; visibility: visible;}
+.ecl-intro .eci{width: min(880px, 100%); max-height: calc(100svh - 40px); overflow: auto; box-sizing: border-box; padding: clamp(26px, 4vw, 46px) clamp(22px, 4.4vw, 52px) clamp(24px, 3.4vw, 40px); border-radius: 28px; background: #f5f5f7; color: #1d1d1f; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8); transform: translateY(18px) scale(.98); transition: transform .5s cubic-bezier(.19, 1, .22, 1);}
+.ecl-intro.on .eci{transform: none;}
+.ecl-intro .eci-k, .ecl-intro dt{margin: 0; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #5d5d63;}
+.ecl-intro h2{margin: 14px 0 0; font: 600 clamp(36px, 5.2vw, 56px)/.98 var(--body); letter-spacing: -.02em; color: #1d1d1f;}
+.ecl-intro h2 em{font: italic 400 1.07em/1 var(--serif); letter-spacing: -.01em;}
+.ecl-intro .eci-p{margin: 18px 0 0; max-width: 58ch; font: 400 clamp(16px, 1.5vw, 18px)/1.5 var(--body); color: #3a3a3e;}
+.ecl-intro .eci-g{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 28px 0 0; border-top: 1px solid #d6d6d9;}
+.ecl-intro .eci-g div{padding: 16px 18px 0;} .ecl-intro .eci-g div:first-child{padding-left: 0;} .ecl-intro .eci-g div + div{border-left: 1px solid #d6d6d9;}
+.ecl-intro dd{margin: 6px 0 0; font: 400 14.5px/1.45 var(--body); color: #1d1d1f;}
+.ecl-intro .eci-n{margin: 22px 0 0; font: 400 14.5px/1.45 var(--body); color: #3a3a3e;}
+.ecl-intro .eci-b{display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0;}
+.ecl-intro button{min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid #b9b9be; background: transparent; color: #1d1d1f; font: 600 16px/1 var(--body); cursor: pointer;}
+.ecl-intro button.eci-go{background: #1d1d1f; border-color: #1d1d1f; color: #f5f5f7;}
+.ecl-intro button:focus-visible{outline: 2px solid #1d1d1f; outline-offset: 3px;}
+@media (max-width: 640px){.ecl-intro .eci-g{grid-template-columns: 1fr;} .ecl-intro .eci-g div{padding: 12px 0 0;} .ecl-intro .eci-g div + div{border-left: 0; border-top: 1px solid #d6d6d9; margin-top: 12px;} .ecl-intro .eci-b button{flex: 1 1 auto;}}
+@media (prefers-reduced-motion: reduce){.ecl-intro, .ecl-intro .eci{transition: none;}}
+#story[data-e="eclipse"] .ecl-end .rec-dl{margin: 22px 0 0; font: 400 15px/1.5 var(--body); color: #d5d8de;} #story[data-e="eclipse"] .ecl-end .rec-dl a{color: #fff;}
 /* The weather set (Rami, Dec 8): the chart and the Sun carry their own headline on every screen size */
 #story[data-e="eclipse"] .wx-fig .wx-h{margin: 0 0 clamp(16px, 2.4vw, 24px); max-width: 16ch; font-size: clamp(30px, 7vw, 46px);}
 /* small screens keep their reading order: label, headline, numbers or picture, caption, then the words */
@@ -4120,12 +4147,12 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 }
 @media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .hz-card .ecl-yt.scr.lock .yt-play, #story[data-e="eclipse"] .hz-card .ecl-yt.scr.lock .yt-card, #story[data-e="eclipse"] .hz-card .ecl-yt.scr.lock .yt-bts{animation: none;} #story[data-e="eclipse"] .hz-card .ecl-yt .yt-card, #story[data-e="eclipse"] .hz-card .ecl-yt .yt-bts{transition: none;}}
 /* the closing quote sits over a boy watching totality on the Capitol lawn */
-#story[data-e="eclipse"] .ecl-more.mo-2024.scr{background: linear-gradient(90deg, #04060a 0%, #04060a 50%, rgba(4, 6, 10, .6) 64%, rgba(4, 6, 10, 0) 82%), url("assets/eclipse/crowd/05672.jpg") right center / auto 100% no-repeat, #04060a; border-radius: 30px;}
+#story[data-e="eclipse"] .ecl-more.mo-2024.scr{background: linear-gradient(90deg, #04060a 0%, #04060a 50%, rgba(4, 6, 10, .6) 64%, rgba(4, 6, 10, 0) 82%), url("assets/eclipse/kent2024/00984.jpg") right center / auto 100% no-repeat, #04060a; border-radius: 30px;}
 @media (min-width: 1100px) and (min-height: 640px){
 #story[data-e="eclipse"] .hz-k24 .ecl-more.mo-2024.scr{border-radius: 0; background-size: auto, auto 100%, auto; background-position: 0 0, right center, 0 0;} #story[data-e="eclipse"] .hz-k24 .mo-2024 .mo-grid{max-width: min(560px, 46%); margin-left: 0; margin-right: auto;}
 }
 @media (max-width: 1099px), (max-height: 639px){
-#story[data-e="eclipse"] .ecl-more.mo-2024.scr{background: linear-gradient(180deg, rgba(4, 6, 10, 0) 0%, rgba(4, 6, 10, .2) 40%, #04060a 72%), url("assets/eclipse/crowd/05672.jpg") center top / 100% auto no-repeat, #04060a; padding-top: 92vw; border-radius: 24px;}
+#story[data-e="eclipse"] .ecl-more.mo-2024.scr{background: linear-gradient(180deg, rgba(4, 6, 10, 0) 0%, rgba(4, 6, 10, .2) 40%, #04060a 72%), url("assets/eclipse/kent2024/00984.jpg") center top / 100% auto no-repeat, #04060a; padding-top: 92vw; border-radius: 24px;}
 }
 #story[data-e="eclipse"] .yt-src{display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 12px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);}
 #story[data-e="eclipse"] .yt-src button{all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #a3a7ae;}
@@ -6799,7 +6826,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
             </div>
           </div>
         </section>
-<section class="ecl-plan ecl-rail scr" data-act="2" aria-labelledby="ch-plan"><div class="rail-head"><div><p class="big-k">Planning</p> <h2 id="ch-plan" class="kit-h" data-snow="Planned on a phone">Planned on a phone</h2></div></div><div class="plan-copy"><p>PhotoPills put the Sun over the Capitol lawn hour by hour, so I knew where each camera had to point and when the Sun would clear the buildings. The Smithsonian eclipse app had the contact times for Jefferson City.</p></div><div class="rail-track tm-track plan-track"><figure style="--ar:1.7778"><img src="assets/eclipse/phone/photopills.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="PhotoPills planner on the Capitol grounds: the Sun’s direction and height at 11:46 a.m. on Aug. 21, 2017."><figcaption><b>PhotoPills</b> The Sun’s direction and height over the lawn on eclipse day.</figcaption></figure><figure style="--ar:0.7500"><img src="assets/eclipse/phone/whiteboard.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A whiteboard sketch of a graph with a time axis."><figcaption><b>Whiteboard</b> Where the plan started.</figcaption></figure></div></section>
+<div class="hz hz-plan scr" data-hz="plan" role="region" aria-label="Planned on a phone and a practice night, two screens. Use the arrows to move between them."><div class="hz-track"><section class="ecl-plan ecl-rail scr" data-act="2" aria-labelledby="ch-plan" data-hzt="Planned on a phone"><div class="rail-head"><div><p class="big-k">Planning</p> <h2 id="ch-plan" class="kit-h" data-snow="Planned on a phone">Planned on a phone</h2></div></div><div class="plan-copy"><p>PhotoPills put the Sun over the Capitol lawn hour by hour, so I knew where each camera had to point and when the Sun would clear the buildings. The Smithsonian eclipse app had the contact times for Jefferson City.</p></div><div class="rail-track tm-track plan-track"><figure style="--ar:1.7778"><img src="assets/eclipse/phone/photopills.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="PhotoPills planner on the Capitol grounds: the Sun’s direction and height at 11:46 a.m. on Aug. 21, 2017."><figcaption><b>PhotoPills</b> The Sun’s direction and height over the lawn on eclipse day.</figcaption></figure><figure style="--ar:0.7500"><img src="assets/eclipse/phone/whiteboard.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A whiteboard sketch of a graph with a time axis."><figcaption><b>Whiteboard</b> Where the plan started.</figcaption></figure></div></section><section class="ecl-more scr mo-prac" data-act="2" data-hzt="A practice night"><div class="mo-grid"><div><p class="mo-k">Aug. 13, 2017 · Observatory Park</p><p class="mo-q">A week before, I took the mount out to Observatory Park. It was cloudy, so I practiced my exposures and got familiar with the Celestron mount. A physics PhD student was there with his telescope, and he walked me through setting mine up. I wish I remembered his name.</p></div><div class="mo-pair"><figure class="mo-f"><img src="assets/eclipse/prep/observatory-park-globe.jpg" width="1032" height="761" loading="lazy" decoding="async" alt="A wire globe sculpture between two wooden buildings lit red at night, under broken cloud with the Moon low behind it and a few stars."><figcaption>Observatory Park, under red lights and cloud.</figcaption></figure><figure class="mo-f"><img src="assets/eclipse/prep/observatory-park-clouds.jpg" width="1086" height="725" loading="lazy" decoding="async" alt="A long exposure of streaked cloud around a bright Moon over a field, with a boulder and a path in the foreground."><figcaption>The sky that night.</figcaption></figure></div></div></section></div></div>
 
 <div class="hz hz-desk scr" data-hz="prep" role="region" aria-label="Getting ready, five weeks, and looking back, three screens. Use the arrows to move between them."><div class="hz-track"><section data-act="2" class="fb contain fb-video scr" aria-labelledby="ch-prep" data-hzt="Getting ready">
           <div class="fb-media"><video muted loop playsinline preload="none" poster="assets/eclipse/prep-poster.jpg" width="1280" height="720" aria-label="Time-lapse through a circular fisheye lens of camera gear being laid out and packed in a studio. Silent."><source src="assets/eclipse/prep-fisheye-720.mp4" type="video/mp4"></video></div>
@@ -7053,7 +7080,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <div class="hz hz-k24 scr" data-hz="k24" role="region" aria-label="Seven years later and Kent State, two screens. Use the arrows to move between them."><div class="hz-track"><section data-act="7" class="ecl-coda scr" aria-labelledby="coda-h" data-hzt="Seven years later">
           <p class="big-k">Seven years later</p>
           <h2 id="coda-h" class="coda-h" data-snow="Seven years later"><span>Aug. 21, 2017</span> <span>April 8, 2024</span></h2>
-          <div class="coda-g"><div><p class="coda-p">The first time, getting the picture was my job. In 2024 it was my job again, this time at Kent State, and my son was there for it. I only brought two cameras along this time, and made sure to sit and take it in with my family. Something I didn’t get to do the first time around. Looking forward to the next one!</p></div><figure class="coda-f"><img decoding="async" src="assets/eclipse/phone/son.jpg" width="1600" height="1202" loading="lazy" alt="Rami, in a Total Eclipse T-shirt, smiles beside his young son, who grins and holds a metal pole."><figcaption>Aug. 27, 2017. Home, in the shirt, with my son.</figcaption></figure></div>
+          <div class="coda-g"><div><p class="coda-p">The first time, getting the picture was my job. In 2024 it was my job again, this time at Kent State, and my son was there for it. I only brought two cameras along this time, and made sure to sit and take it in with my family. Something I didn’t get to do the first time around. Looking forward to the next one!</p></div><figure class="coda-f"><img decoding="async" src="assets/eclipse/kent2024/library-totality.jpg" width="2400" height="1595" loading="lazy" alt="The top of the Kent State University Library against a dark blue sky, its windows lit, with the totally eclipsed Sun small and bright above it and a warm glow along the horizon."><figcaption>Totality over the University Library, April 8, 2024. Three frames from the wide camera, stacked.</figcaption></figure></div>
           
         </section><section class="ecl-k24 scr" data-act="7" aria-label="Kent State, April 8, 2024" data-hzt="Kent State"><div class="k24">
             <p class="wx-k">Kent State · April 8, 2024</p>
@@ -7091,8 +7118,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <div><dt>Result</dt><dd>NASA Image of the Day, Aug. 22, 2017; NASA eclipse imagery gallery; cover of NASA Glenn’s AeroSpace Frontiers, Sept. 2017; reused by the University of Chicago</dd></div>
       <div><dt>Credit</dt><dd>NASA/Rami Daud, Alcyon Technical Services</dd></div>
       </dl>
+    <p class="rec-dl"><a href="https://www.nasa.gov/image-article/celestial-diamond-ring-natures-gift-humanity/" target="_blank" rel="noopener">Download the photograph from NASA’s Image of the Day page<span class="sr"> (opens in a new window)</span></a>. It makes a good desktop wallpaper.</p>
   </aside>
-<p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. The crowd photos ran with NASA numbers, shown under each one; credit NASA/Rami Daud. The team photo ran as GRC-2018-C-08700. <span class="ai">The scrolling Sun, both day-to-night time-lapses, the full-day composite, the balcony readout and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
+<p class="credit-line"><span class="hu">Day-of details are my own account.</span> Facts come from NASA’s Group Achievement Award citation, the NASA.gov Image of the Day page, NASA’s 2017 eclipse imagery gallery, my CV and the photos’ own files. The crowd photos ran with NASA numbers, shown under each one; credit NASA/Rami Daud. The team photo ran as GRC-2018-C-08700. <span class="ai">The scrolling Sun, both day-to-night time-lapses, the full-day composite, the Library composite, the balcony readout and the frame chart were made with Claude in December 2026 from my original frames and their capture data. Copy drafted with Claude</span> <span class="hu">and checked by me.</span></p>
   <nav class="series" aria-labelledby="series-h">
     <h2 id="series-h">The series</h2>
     <ol>
@@ -8077,6 +8105,19 @@ function eclSound(root) {
     b3 = document.createElement("button"); b3.type = "button"; b3.className = "sun-snd"; b3.setAttribute("aria-pressed", "false"); b3.setAttribute("aria-label", "Sound from the Capitol lawn");
     b3.innerHTML = '<span class="ss-l">' + icon + '<span class="l">Sound on</span></span>'; sunEl.appendChild(b3); scr.classList.add("sun-sw");
     b3.addEventListener("click", function () { set(!on); }); }
+  /* opening card (Rami, Dec 9): what the story is, how to move through it, and the sound choice. Once per page load, and only when the story opens at its top. */
+  if (!window._eclIntro && scrollY < 200) { window._eclIntro = 1; (function () {
+    var ov = document.createElement("div"); ov.className = "ecl-intro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "eci-h");
+    ov.innerHTML = '<div class="eci"><p class="eci-k">Framing the Cosmos · Deep Field 01</p><h2 id="eci-h">Eclipse <em>Across America</em></h2><p class="eci-p">One afternoon in Jefferson City, Missouri, in photographs, sound, video and 6,545 raw frames, and how it prepared me for the next eclipse, seven years later in Kent.</p><dl class="eci-g"><div><dt>Screen</dt><dd>Best on a desktop or laptop. It works on a phone too.</dd></div><div><dt>Sound</dt><dd>The story has audio from the day. You can switch it off any time.</dd></div><div><dt>Moving</dt><dd>Scroll, use the arrow keys, or click the arrows on screen.</dd></div></dl><p class="eci-n">Scroll to the end to download the photograph as a desktop wallpaper.</p><p class="eci-b"><button type="button" class="eci-go" data-s="1">Start with sound</button><button type="button" data-s="0">Start silent</button></p></div>';
+    document.body.appendChild(ov); var btns = ov.querySelectorAll("button"), gone = false;
+    function close(snd) { if (gone) return; gone = true; if (snd) set(true); ov.classList.remove("on"); removeEventListener("keydown", onK, true); removeEventListener("wheel", stopEv, true); removeEventListener("touchmove", stopEv, true); removeEventListener("hashchange", bail); removeEventListener("popstate", bail); setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 380); }
+    function bail() { if (!root.isConnected) close(false); }
+    function stopEv(e) { if (e.cancelable) e.preventDefault(); e.stopPropagation(); }
+    function onK(e) { if (!root.isConnected) { close(false); return; } if (e.key === "Escape") { stopEv(e); close(false); } else if (e.key === "Tab") { stopEv(e); (document.activeElement === btns[0] ? btns[1] : btns[0]).focus(); } else if (e.key !== "Enter" && e.key !== " ") stopEv(e); else if (!ov.contains(document.activeElement)) { stopEv(e); close(true); } }
+    ov.addEventListener("click", function (e) { var t = e.target.closest("button"); if (t) close(t.getAttribute("data-s") === "1"); });
+    addEventListener("keydown", onK, true); addEventListener("wheel", stopEv, { capture: true, passive: false }); addEventListener("touchmove", stopEv, { capture: true, passive: false }); addEventListener("hashchange", bail); addEventListener("popstate", bail);
+    requestAnimationFrame(function () { ov.classList.add("on"); try { btns[0].focus({ preventScroll: true }); } catch (err) {} });
+  })(); }
   addEventListener("scroll", check, { passive: true });
   document.addEventListener("visibilitychange", check);
   /* sideways runs change the screen without scrolling the page, so check on a slow tick too */
@@ -9005,7 +9046,8 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     if (k !== snowCur) { snowCur = k; var t = k < 0 ? (h1 ? h1.textContent : "") : (snowHs[k].getAttribute("data-snow") || snowHs[k].textContent); snowH.textContent = t.replace(/\s+/g, " ").trim(); snowH.setAttribute("aria-label", "Back to the start of this section: " + snowH.textContent); snowN.textContent = k < 0 ? "Start" : (k + 1) + " of " + snowHs.length; }
     /* in a sideways run the bar names the screen in view, from its heading or, where it has none, its short name */
     if (matchMedia("(min-width: 1100px) and (min-height: 640px)").matches) { var ov = ""; Array.prototype.forEach.call(storyBody.querySelectorAll(".hz"), function (hz) { if (!hz._ps) return; var hr = hz.getBoundingClientRect(); if (!(hr.height > 0 && hr.top < line && hr.bottom > line)) return; var pp = hz._ps[hz._cur || 0], hh = pp && pp.querySelector("h2"); if (pp) ov = hh ? (hh.getAttribute("data-snow") || hh.textContent) : (pp.getAttribute("data-hzt") || ""); }); ov = ov.replace(/\s+/g, " ").trim(); if (ov && snowH.textContent !== ov) { snowH.textContent = ov; snowH.setAttribute("aria-label", "Back to the start of this section: " + ov); snowCur = -2; } }
-    if (snowEl._ecl) snowEl._ecl(); }
+    if (snowEl._ecl) snowEl._ecl();
+    if (typeof ov === "string" && ov) { var nw = snowEl.querySelector(".se-now"); if (nw && nw.textContent !== ov) nw.textContent = ov; } }
   addEventListener("scroll", function () { if (!snowTick && storyOn) { snowTick = true; requestAnimationFrame(snowUpdate); } }, { passive: true });
   addEventListener("resize", function () { if (storyOn) snowUpdate(); });
   function scrollToStorySection(target) {
