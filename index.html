@@ -240,8 +240,8 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story figure{margin: var(--s6) 0;}
 #story .fig-cap{font: 400 10.5px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--label); margin-top: var(--s2); overflow-wrap: anywhere;}
 /* stories: where am I. The current section sits in a bar under the menu, with reading progress along its bottom edge */
-.snow{position:fixed;left:0;right:0;z-index:29;background:#0b0c0e;border-bottom:1px solid #24272c;color:#f2f1ec;transform:translateY(-6px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
-.snow.on{opacity:1;transform:none;pointer-events:auto}
+.snow{position:fixed;left:0;right:0;z-index:29;background:#0b0c0e;border-bottom:1px solid #24272c;color:#f2f1ec;transform:translateY(-6px);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,transform .35s var(--ease),visibility 0s linear .35s}
+.snow.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
 .snow .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 max(var(--pad),calc((100vw - var(--col)) / 2))}
 .snow-h{all:unset;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 15px/1.2 var(--body);letter-spacing:-.005em}
 .snow-h:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -282,12 +282,16 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .se-dots{display:inline-flex;align-items:center;gap:0;flex:none;margin:0 2px 0 4px}
 .se-acts .se-dots button,.se-acts .se-dots button[aria-current]{all:unset;cursor:pointer;display:grid;place-items:center;width:16px;height:28px;position:relative;background:none;padding:0}
 .se-dots button::before{content:"";width:5px;height:5px;border-radius:999px;background:#5a5e66;transition:width .45s cubic-bezier(.2,1.55,.36,1),background .25s}
-.se-dots button:hover::before{background:#c9ccd1}
+.se-dots button:hover::before,.se-dots button:focus-visible::before{background:#c9ccd1}
+.se-acts .se-dots button:focus-visible{outline:2px solid #f2f1ec;outline-offset:1px;border-radius:4px}
+/* keyboard focus rings everywhere a reader can land (Rami, Dec 9) */
+video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.rig-pin{cursor:pointer}.rig-pin:focus{outline:none}.rig-pin:focus-visible circle{stroke:#f2f1ec;stroke-width:3}
 .se-acts .se-dots button.cur{width:26px}.se-dots button.cur::before{width:18px;background:#f2f1ec}
 .se-dots button.done::before{background:#9a9ea6}
 .se-dots button:focus-visible{outline:2px solid #f2f1ec;outline-offset:1px;border-radius:6px}
 .se-dots button::after{content:attr(data-t);position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,-4px);padding:6px 9px;border-radius:8px;background:#f2f1ec;color:#0b0c0e;font:600 12px/1.2 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s}
-.se-dots button:hover::after{opacity:1;transform:translate(-50%,0)}
+.se-dots button:hover::after,.se-dots button:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .se-now{display:inline-block;flex:0 1 auto;min-width:0;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px;font:500 13px/1 var(--body);color:#f2f1ec;transition:opacity .25s}
 .se-map{display:inline-flex;flex:none;all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid #3a3d44;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae}
 .se-map:hover{color:#f2f1ec;border-color:#6b6f77}.se-map:focus-visible{outline:2px solid #f2f1ec;outline-offset:2px}
@@ -8896,7 +8900,7 @@ function eclScreens(root) {
     var t = target(dir); if (!t) return false; go(t, dir); return true;
   }
   /* one gesture, one step: a trackpad flick keeps sending wheel events as it coasts, so after a step nothing moves until the wheel has been quiet for a moment. Inside a screen, small deltas add up instead of scrolling the page out from under it. */
-  var lAcc = 0, gLock = false, gFree = false, gT = 0, acc = 0, accT = 0, lastAbs = 0, lastTs = 0, wasLock = false, lastSg = 0;
+  var lAcc = 0, gLock = false, gFree = false, gT = 0, acc = 0, accT = 0, lastAbs = 0, lastTs = 0, wasLock = false, lastSg = 0, pushRun = 0, lockT = 0;
   function quiet() { clearTimeout(gT); gT = setTimeout(function rel() { if (busy) { gT = setTimeout(rel, 40); return; } gLock = false; gFree = false; acc = 0; lAcc = 0; }, 120); }
   function held(y) { return at() >= 0 || inRun(y); }
   function onWheel(e) {
@@ -8906,9 +8910,12 @@ function eclScreens(root) {
     if (side) { if (a < 0 || !(secs[a]._ps || secs[a]._step)) return; if (e.target.closest && e.target.closest(".rail-track, .kit-line, .stg-strip")) return; }
     var now0 = performance.now(), ad = Math.abs(d), sg = d > 0 ? 1 : d < 0 ? -1 : 0, flip = sg && lastSg && sg !== lastSg, fresh = !busy && ad >= 8 && ad > lastAbs * 1.8 + 6 && now0 - lastTs < 200, coast = wasLock && !flip && now0 - lastTs < 200 && ad <= lastAbs + 1, push = ad >= 4 && ad >= lastAbs - .5; lastTs = now0; lastAbs = ad; if (sg) lastSg = sg;
     if ((gLock || gFree) && !busy && ((flip && ad >= 2) || fresh)) { gLock = false; gFree = false; wasLock = false; acc = 0; lAcc = 0; clearTimeout(gT); } /* turning the wheel the other way, or a new flick on top of the last one, counts at once */
+    /* a wheel still turning at full strength after the step has landed is a reader asking for the next screen, not the coast of the last flick; coasting fades, a spin does not (Rami, Dec 9: a steady spin stuck after one screen) */
+    if (push) pushRun++; else pushRun = 0;
+    var rel = false; if (gLock && !busy && pushRun >= 6 && now0 - lockT > 650 && !(a >= 0 && secs[a]._step)) { gLock = false; wasLock = false; acc = 0; lAcc = 0; pushRun = 0; clearTimeout(gT); rel = true; }
     if (gFree) { quiet(); return; }
     var inside = side || busy || held(scrollY);
-    if (coast && !gLock) gLock = true; /* still the tail of the last flick */
+    if (coast && !gLock && !rel) gLock = true; /* still the tail of the last flick */
     if (gLock || busy) { wasLock = true; if (inside) e.preventDefault();
       /* a long, steady push keeps walking the photos inside a screen (the crowd, the cameras), one more each 520 px or so; a coasting flick still counts once */
       if (push && !busy && a >= 0 && secs[a]._step && !secs[a]._ps) { lAcc += d; if (Math.abs(lAcc) > 520) { var dd = lAcc > 0 ? 1 : -1; lAcc = 0; if (secs[a]._step(dd)) { busy = true; setTimeout(function () { busy = false; }, 300); } } } else if (!push) lAcc = 0;
@@ -8919,7 +8926,7 @@ function eclScreens(root) {
     var dir = acc > 0 ? 1 : -1, ok = false; acc = 0;
     if (side) { if (secs[a]._ps) ok = move(secs[a], dir); else if (secs[a]._step(dir)) { ok = true; busy = true; setTimeout(function () { busy = false; }, 440); } }
     else ok = step(dir);
-    if (ok) { e.preventDefault(); gLock = true; quiet(); } else { gFree = true; quiet(); } /* no screen to step to: the rest of this gesture scrolls the page */
+    if (ok) { e.preventDefault(); gLock = true; lockT = performance.now(); pushRun = 0; quiet(); } else { gFree = true; quiet(); } /* no screen to step to: the rest of this gesture scrolls the page */
   }
   function onKey(e) {
     if (!mq.matches || reduce || busy || e.altKey || e.metaKey || e.ctrlKey) return;
@@ -9286,6 +9293,9 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     if (run && run.classList.contains("rig-rail")) run.addEventListener("hzchange", function (e) { (run._ps || []).forEach(function (pp, k) { pp.classList.toggle("past", k < e.detail.i); }); Array.prototype.forEach.call(run.querySelectorAll(".rig-p.duo"), function (pp) { pp.classList.remove("duo"); var bb = pp.querySelector(".rig-fl"); if (bb) { bb.setAttribute("aria-pressed", "false"); bb.textContent = "Details"; } }); });
     Array.prototype.forEach.call(sec.querySelectorAll(".rig-c, .rig-pin"), function (el) { var k = el.getAttribute("data-k");
       el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hov = k; paint(); } });
+      if (el.classList.contains("rig-pin")) { el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-label", "Camera " + k);
+        el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); el.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+        el.addEventListener("focus", function () { hov = k; paint(); }); el.addEventListener("blur", function () { hov = null; paint(); }); }
       el.addEventListener("pointerleave", function () { hov = null; paint(); });
       if (el.classList.contains("rig-pin")) el.addEventListener("click", function () { if (run) { var pp = run.querySelector('.rig-p[data-cam="' + k + '"]'), rr = run; while (rr && !rr._hzGo) rr = rr.parentElement; if (pp && rr) rr._hzGo(pp); return; } cur = k; hov = null; paint(); if (tabs && DD) strips(DD); var c = card(k); if (tabs && sec._rigTo && matchMedia("(max-width: 1099px), (max-height: 639px)").matches) { sec._rigTo(k); return; } if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: tabs ? "nearest" : "center" }); }); });
     if (tabs) { var tl = document.createElement("div"); tl.className = "rig-tabs"; tl.setAttribute("role", "tablist"); tl.setAttribute("aria-label", "Cameras");
