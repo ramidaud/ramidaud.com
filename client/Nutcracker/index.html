@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gallery.css?v=garments">
-<script defer src="concepts.js?v=garments"></script>
-<script defer src="gallery.js?v=garments"></script>
+<link rel="stylesheet" href="gallery.css?v=vector">
+<script defer src="concepts.js?v=vector"></script>
+<script defer src="vector-downloads.js?v=vector"></script>
+<script defer src="gallery.js?v=vector"></script>
 </head>
 <body>
 <a class="skip" href="#concepts">Skip to concepts</a>
@@ -68,7 +69,7 @@
           <input type="color" id="custom-color" value="#526581">
           Custom color
         </label>
-        <p class="apparel-note">Preview each logo on the same color, with centered chest placement in garment view. Downloads are transparent logo files.</p>
+        <p class="apparel-note">Preview each logo on the same color, with centered chest placement in garment view. Use WebP for previews, SVG for editing, or CMYK PDF for print.</p>
       </fieldset>
       <p id="status" role="status"></p>
       <p id="empty" hidden>Select a heart on any concept to add it here.</p>
@@ -113,7 +114,15 @@
       <button type="button" class="zoom"><span class="stage"><span class="garment" aria-hidden="true"></span><img width="1100" height="1100" loading="lazy" decoding="async" alt=""></span></button>
       <button type="button" class="heart" aria-pressed="false"><span aria-hidden="true">♡</span></button>
     </div>
-    <div class="details"><h3></h3><p></p><a download>Download WebP</a></div>
+    <div class="details">
+      <h3></h3><p></p>
+      <div class="downloads" aria-label="Download formats">
+        <a download>WebP</a>
+        <button type="button" data-format="svg">SVG</button>
+        <button type="button" data-format="pdf">CMYK PDF</button>
+      </div>
+      <p class="download-status" role="status"></p>
+    </div>
   </article>
 </template>
 </body>

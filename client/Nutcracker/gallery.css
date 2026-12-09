@@ -154,3 +154,9 @@ dialog::backdrop { background:#000b; }
   width:var(--print-width);
   transform:translate(-50%,-50%);
 }
+
+.downloads { margin-top:auto; display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; }
+.downloads a,.downloads button { min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:.42rem .6rem; border:1px solid var(--hair); border-radius:8px; font-size:.83rem; text-decoration:none; }
+.downloads a:hover,.downloads button:hover { border-color:var(--ink); }
+.download-status { margin:0 !important; font-size:.8rem !important; }
+.download-status:not(:empty) { margin-top:.4rem !important; }

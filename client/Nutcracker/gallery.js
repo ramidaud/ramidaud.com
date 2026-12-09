@@ -224,6 +224,24 @@ for (const {id, title, description} of concepts) {
   heart.setAttribute('aria-label', 'Favorite ' + title);
   download.href = art;
   download.download = 'nutcracker-2026-' + id + '.webp';
+  download.setAttribute('aria-label', 'Download ' + title + ' as WebP');
+  for (const formatButton of card.querySelectorAll('[data-format]')) {
+    const format = formatButton.dataset.format;
+    const downloadStatus = card.querySelector('.download-status');
+    formatButton.setAttribute('aria-label', 'Download ' + title + ' as ' + formatButton.textContent);
+    formatButton.addEventListener('click', async () => {
+      formatButton.disabled = true;
+      downloadStatus.textContent = 'Preparing download…';
+      try {
+        await downloadVector(id, title, format);
+        downloadStatus.textContent = '';
+      } catch {
+        downloadStatus.textContent = 'Download unavailable. Please try again.';
+      } finally {
+        formatButton.disabled = false;
+      }
+    });
+  }
 
   zoom.addEventListener('click', () => {
     previewIds = [...cards].filter(([, item]) => !item.card.hidden).map(([key]) => key);
