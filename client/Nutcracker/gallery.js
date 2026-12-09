@@ -245,14 +245,13 @@ for (const {id, title, description} of concepts) {
   download.download = 'nutcracker-2026-' + id + '.webp';
   download.setAttribute('aria-label', 'Download ' + title + ' as WebP');
   for (const formatButton of card.querySelectorAll('[data-format]')) {
-    const format = formatButton.dataset.format;
     const downloadStatus = card.querySelector('.download-status');
     formatButton.setAttribute('aria-label', 'Download ' + title + ' as ' + formatButton.textContent);
     formatButton.addEventListener('click', async () => {
       formatButton.disabled = true;
       downloadStatus.textContent = 'Preparing download…';
       try {
-        await downloadVector(id, title, format);
+        await downloadVector(id, title);
         downloadStatus.textContent = '';
       } catch {
         downloadStatus.textContent = 'Download unavailable. Please try again.';
