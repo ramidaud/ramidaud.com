@@ -111,5 +111,16 @@
     "duration": "1:10",
     "caption": "Young Astronaut Day at NASA Glenn, November 2015: kids in the hangar on why they want to go to space. Archival footage courtesy of NASA.",
     "caption_status": "approved"
+  },
+  {
+    "id": "golden-record",
+    "title": "The Golden Record",
+    "src": "assets/motion/pieces/golden-record-720.mp4",
+    "poster": "assets/motion/pieces/golden-record-poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "duration": "1:34",
+    "caption": "An audio and video experiment I made after spending time with NASA Glenn's copy of the Voyager Golden Record, one of the duplicates made alongside the two that flew on the Voyager spacecraft.",
+    "caption_status": "draft"
   }
 ]
