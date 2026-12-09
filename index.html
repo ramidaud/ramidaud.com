@@ -3927,6 +3927,63 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 #story[data-e="eclipse"] .hz-after .fb-wipe.scr .fb-card h2{font-size: clamp(28px, 2.7vw, 44px); margin: 6px 0 8px;}
 #story[data-e="eclipse"] .hz-after .fb-wipe.scr .fb-card p:last-child{margin: 0;}
 }
+/* The weather set (Rami, Dec 8): the chart and the Sun carry their own headline on every screen size */
+#story[data-e="eclipse"] .wx-fig .wx-h{margin: 0 0 clamp(16px, 2.4vw, 24px); max-width: 16ch; font-size: clamp(30px, 7vw, 46px);}
+/* small screens keep their reading order: label, headline, numbers or picture, caption, then the words */
+#story[data-e="eclipse"] .wx-fig{display: flex; flex-direction: column;} #story[data-e="eclipse"] .wx-fig .wx-txt{display: contents;}
+#story[data-e="eclipse"] .wx-fig .wx-k{order: 1;} #story[data-e="eclipse"] .wx-fig .wx-h{order: 2;} #story[data-e="eclipse"] .wx-fig .wx-temps{order: 3;} #story[data-e="eclipse"] .wx-fig .wx-plot, #story[data-e="eclipse"] .wx-fig .wx-sun{order: 4;} #story[data-e="eclipse"] .wx-fig .fig-cap{order: 5;} #story[data-e="eclipse"] .wx-fig .wx-prose{order: 6;} #story[data-e="eclipse"] .wx-fig .wx-stats, #story[data-e="eclipse"] .wx-fig .wx-table{order: 7;}
+@media (min-width: 1100px) and (min-height: 640px){
+/* three matching white cards: label, headline and text on the left, the visual on the right, stats under the text */
+#story[data-e="eclipse"] .ecl-wx .wx-ground.scr, #story[data-e="eclipse"] .ecl-wx .wx-space.scr, #story[data-e="eclipse"]:has(.ecl-sky) .ecl-wx .wx-space.scr{--wxl: 1; --vh: min(calc(var(--scr) - 176px), 900px); background: transparent; color: #1d1d1f; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(32px, 5vw, 88px); align-content: start; border-radius: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground.scr::before, #story[data-e="eclipse"] .ecl-wx .wx-space.scr::before{content: ""; display: block; position: absolute; background: #f5f5f7; border: 0; box-shadow: none; left: 0; right: 0; top: 40px; bottom: 0; border-radius: 28px 28px 0 0; z-index: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr > *{position: relative; z-index: 1; order: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-txt{grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; min-width: 0; min-height: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-txt > *{order: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-k{margin: 0 0 12px; padding-top: 18px; border-top: 1px solid #2c2c30; font-size: 11.5px; line-height: 1.4; color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-h{margin: 0; max-width: 15ch; color: #1d1d1f; font-size: clamp(36px, 4vw, 76px);}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-prose{margin: 18px 0 0; max-width: 34em; color: #3a3a3e;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-prose p{font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig .fig-cap{grid-column: 2; grid-row: 2; margin: 10px 0 0; font-size: 11px; color: #5d5d63; max-width: 62ch;}
+/* on a wide window the visual grows past the column toward the right edge, as the phones on the forecast card do */
+#story[data-e="eclipse"] .ecl-wx .wx-fig .wx-plot, #story[data-e="eclipse"] .ecl-wx .wx-fig .wx-sun{grid-column: 2; grid-row: 1; align-self: start; justify-self: start; margin: 0;}
+/* 12 the forecast: the body now sits where the standfirst was */
+#story[data-e="eclipse"] .wx-s1 .wx-fc p{margin: 22px 0 0; max-width: 30ch; font: 400 clamp(19px, 1.6vw, 26px)/1.3 var(--serif); color: #1d1d1f;}
+/* 13 on the ground */
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-temps{margin: 26px 0 0; align-items: flex-end;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-n{font: 600 clamp(48px, 5vw, 92px)/.85 var(--body); letter-spacing: -.06em; color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-temps > div:last-child .wx-n{color: #a8740f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-l{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-arrow{margin-bottom: 34px; background: linear-gradient(90deg, #1d1d1f, #a8740f);}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-arrow::after{border-left-color: #a8740f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-plot{width: min(calc(100% + var(--P) - 96px), calc(var(--vh) * 1.2)); min-height: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-plot canvas{height: var(--vh);}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table{margin: auto 0 0; padding-top: 14px; color: #1d1d1f;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table summary{color: #5d5d63;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table[open]{position: absolute; z-index: 4; left: 0; bottom: 0; width: min(620px, 46vw); max-height: calc(var(--scr) - 130px); overflow: auto; margin: 0; padding: 4px 18px 16px; background: #fff; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45), 0 0 0 1px #d6d6d9;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table table{min-width: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table th, #story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table td{border-bottom-color: #d6d6d9; white-space: normal;}
+#story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table thead th, #story[data-e="eclipse"] .ecl-wx .wx-ground .wx-table p{color: #5d5d63;}
+/* 14 on the Sun: the drawing keeps its night sky, in a window on the white card */
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-sun{width: min(calc(100% + var(--P) - 96px), var(--vh)); aspect-ratio: 1; background: #000; border-radius: 22px; overflow: hidden;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-sun canvas{width: 100%; max-width: none; height: 100%;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-read{position: absolute; left: 0; right: 0; bottom: 14px; margin: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-read span:first-child{color: #f2f1ec;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats{margin: 26px 0 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(12px, 1.4vw, 22px); border-top: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats div{padding: 12px 0 0; margin: 0; border-left: 0; border-top: 1px solid #c9c9cd; opacity: 1; transform: none; min-width: 0;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats dt{white-space: normal; overflow: visible; text-overflow: clip; color: #5d5d63; font-size: 10.5px; line-height: 1.4; min-height: 2.8em;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats dd{margin-top: 8px; font: 600 clamp(26px, 2.5vw, 44px)/.95 var(--body); letter-spacing: -.05em; color: #1d1d1f; white-space: nowrap;}
+#story[data-e="eclipse"] .ecl-wx .wx-space .wx-stats small{color: #5d5d63; opacity: 1;}
+/* arriving: the words settle in place on the left, the visual comes in from the right */
+@keyframes wxWord{0%{opacity: 0; transform: translateY(12px);} 100%{opacity: 1; transform: none;}}
+@keyframes wxVis{0%{opacity: 0; transform: translateX(72px);} 100%{opacity: 1; transform: none;}}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > *{animation: none;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > *{animation: wxWord .55s ease both;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > .wx-h{animation-delay: .07s;} #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > .wx-prose{animation-delay: .14s;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > .wx-temps, #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > .wx-stats{animation-delay: .21s;} #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > .wx-table{animation-delay: .28s;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > .wx-plot, #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > .wx-sun{animation: wxVis .85s var(--slot) .1s both;}
+#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > .fig-cap{animation: wxWord .55s ease .5s both;}
+}
+@media (prefers-reduced-motion: reduce){#story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock > *, #story[data-e="eclipse"] .ecl-wx .wx-fig.scr.lock .wx-txt > *{animation: none !important;}}
 /* the closing quote sits over a boy watching totality on the Capitol lawn */
 #story[data-e="eclipse"] .ecl-more.mo-2024.scr{background: linear-gradient(90deg, #04060a 0%, #04060a 50%, rgba(4, 6, 10, .6) 64%, rgba(4, 6, 10, 0) 82%), url("assets/eclipse/crowd/05672.jpg") right center / auto 100% no-repeat, #04060a; border-radius: 30px;}
 @media (min-width: 1100px) and (min-height: 640px){
@@ -6671,7 +6728,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
         </section> <section class="ecl-dtn scr full" data-act="3" aria-labelledby="ch-dtn"><div class="dtn-hd"><p class="big-k">Four cameras on one clock · wide to tight</p><h2 id="ch-dtn" class="kit-h" data-snow="Day to night">Day to <em>night</em></h2></div><figure class="dtn-fig"><div class="dtn-v"><video controls muted loop playsinline preload="none" data-auto poster="assets/eclipse/day-to-night-data-poster.jpg" width="1620" height="1080" aria-label="Four cameras cut together on one clock, from 12:50 to 1:39 p.m. At seven moments the edit steps from wide to tight: the window camera over the lawn, the camera looking up past the roofline, the telescope on the Sun, and near totality the red filter on the Sun's edge. The light drops, totality comes with the corona and the diamond ring, and the light returns. Silent."><source src="assets/eclipse/day-to-night-data-1080.mp4" type="video/mp4"></video><p class="dtn-ph" aria-hidden="true"><span class="n"></span><span class="l"></span></p><p class="dtn-cl" aria-hidden="true"></p></div><div class="dtn-hud" aria-hidden="true"><div class="h-cam"><i></i><span><b></b><small></small></span></div><dl class="h-exp"><div><dt>Shutter</dt><dd data-k="sh"></dd></div><div><dt>ISO</dt><dd data-k="iso"></dd></div><div><dt>Aperture</dt><dd data-k="f"></dd></div><div><dt>Sun showing</dt><dd data-k="sun"></dd></div><div><dt>Air, airport</dt><dd data-k="tmp"></dd></div></dl><canvas class="h-strip"></canvas></div><figcaption>Four cameras on one clock, 12:50 to 1:39 p.m. At each moment the cut steps from wide to tight: the window over the lawn, the camera looking up past the roofline, the telescope, and near totality the red filter. The readout under the video comes from each frame’s raw file; sunlight is calculated from the contact times, temperature from the airport. Silent.</figcaption></figure></section>
 <div class="lab-panes solo lp-wx" data-act="3"><div class="lab-p"><section class="ecl-wx hz scr" data-hz="wx" aria-labelledby="ch-wx"><div class="wx-grid hz-track" data-t="660,86,665,87,670,87,675,87,680,87,685,88,690,88,695,88,700,88,705,88,710,88,715,88,720,88,725,89,730,88,735,88,740,88,745,88,750,88,755,89,760,89,765,89,770,89,771,88,772,88,773,88,774,88,775,88,776,88,777,88,778,88,779,88,780,88,781,87,782,88,783,88,784,88,785,88,786,88,787,88,788,88,789,87,790,87,791,87,792,86,793,87,794,86,795,87,796,86,797,86,798,86,799,86,800,86,801,87,802,87,803,86,804,86,805,86,806,86,807,86,808,86,809,86,810,86,811,87,812,86,813,86,814,87,815,86,816,86,817,86,818,86,819,86,820,87,821,87,822,87,823,87,824,87,825,87,826,87,827,88,828,88,829,88,830,88,835,88,840,89,845,89,850,89,855,89,860,89,865,89,870,89,875,90,880,90,885,90,890,90,895,90,900,90,905,90,910,90,915,90,920,91,925,91"><div class="wx-s1 scr" data-hzt="The forecast"><p class="big-k">The weather, both kinds</p>
-          <h2 id="ch-wx" class="wx-h" data-snow="The weather, both kinds">The forecast said storms. The Sun <em>stayed quiet.</em></h2><p class="lab-lede">The forecast called for storms, but the sky cleared and the air dropped three degrees as the light went.</p>
+          <h2 id="ch-wx" class="wx-h" data-snow="The weather, both kinds">The forecast said storms. The Sun <em>stayed quiet.</em></h2>
           <div class="wx-fc">
             <figure><img decoding="async" src="assets/eclipse/phone/radar.jpg" width="1242" height="1590" loading="lazy" alt="A phone radar map with green and red storm cells around Jefferson City, Missouri."><figcaption>Sunday, 10:20 a.m.</figcaption></figure>
             <figure><img decoding="async" src="assets/eclipse/phone/forecast.jpg" width="900" height="1600" loading="lazy" alt="The Smithsonian eclipse app for Jefferson City: total eclipse visible, 2 minutes 29.4 seconds, and today’s forecast, showers and thunderstorms likely."><figcaption>The eclipse app’s forecast</figcaption></figure>
@@ -6679,11 +6736,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
           </div></div>
           
             <figure class="wx-fig wx-ground scr" data-hzt="On the ground">
-              <p class="wx-k">On the ground · Jefferson City airport, across the river</p>
-              <div class="wx-temps"><div><span class="wx-n">89°</span><span class="wx-l">12:50 p.m.</span></div><div class="wx-arrow" aria-hidden="true"></div><div><span class="wx-n">86°</span><span class="wx-l">1:12 p.m., as the light went</span></div></div>
-              <div class="wx-plot"><canvas role="img" aria-label="Two charts on one time line from 11 a.m. to 3:25 p.m. Top: the share of the Sun left uncovered, falling from 100 percent at 11:46 a.m. to zero at totality, 1:13 p.m., and back to 100 percent at 2:41 p.m. Bottom: air temperature at Jefferson City airport, 88 to 89 degrees through midday, down to 86 from 1:12 to about 1:39 p.m., then up to 91 by 3:20. The table below has the readings."></canvas><div class="ecl-tip" hidden></div></div>
-              <figcaption class="fig-cap">Fig. 8 · Sunlight left and air temperature, minute by minute. The airport sensor reads in whole degrees. Hover or tap for a reading.</figcaption>
+              <div class="wx-txt"><p class="wx-k">On the ground · Jefferson City airport, across the river</p>
+              <h3 class="wx-h">The air dropped <em>three degrees.</em></h3>
               <div class="wx-prose"><p>The air was 89° at 12:50. It hit 86° just before totality and stayed there for most of half an hour, because the light took that long to come back. Stations across the region dropped 3 to 9 degrees that afternoon.<span class="sn">The National Weather Service office in Raleigh later used my diamond ring photograph in its study of how far temperatures fell under the eclipse.</span> Ours was the small end of that range.</p></div>
+              <div class="wx-temps"><div><span class="wx-n">89°</span><span class="wx-l">12:50 p.m.</span></div><div class="wx-arrow" aria-hidden="true"></div><div><span class="wx-n">86°</span><span class="wx-l">1:12 p.m., as the light went</span></div></div>
             <details class="ecl-table wx-table"><summary>The readings</summary>
             <div class="ecl-tw"><table><thead><tr><th scope="col">Time</th><th scope="col">Air temperature</th><th scope="col">What was happening</th></tr></thead><tbody>
               <tr><th scope="row">11:46 a.m.</th><td>88°F</td><td>First contact</td></tr>
@@ -6694,18 +6750,21 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
               <tr><th scope="row">2:41 p.m.</th><td>90°F</td><td>Fourth contact</td></tr>
             </tbody></table></div>
             <p>Air temperature: Jefferson City Memorial Airport (KJEF) one-minute data from NOAA, through the Iowa Environmental Mesonet. Contact times for Jefferson City from Fred Espenak, EclipseWise. Sunspot regions: NOAA, via SpaceWeatherLive.</p>
-          </details></figure>
+          </details></div>
+              <div class="wx-plot"><canvas role="img" aria-label="Two charts on one time line from 11 a.m. to 3:25 p.m. Top: the share of the Sun left uncovered, falling from 100 percent at 11:46 a.m. to zero at totality, 1:13 p.m., and back to 100 percent at 2:41 p.m. Bottom: air temperature at Jefferson City airport, 88 to 89 degrees through midday, down to 86 from 1:12 to about 1:39 p.m., then up to 91 by 3:20. The table below has the readings."></canvas><div class="ecl-tip" hidden></div></div>
+              <figcaption class="fig-cap">Fig. 8 · Sunlight left and air temperature, minute by minute. The airport sensor reads in whole degrees. Hover or tap for a reading.</figcaption></figure>
             <figure class="wx-fig wx-space scr" data-hzt="On the Sun">
-              <p class="wx-k">On the Sun · north up, as seen from Missouri</p>
-              <div class="wx-sun"><canvas width="760" height="760" role="img" aria-label="The Sun’s disk with two sunspot groups: region 2671, about 20 spots just above the center, and region 2672 at the left edge. The Moon crosses from upper right to lower left and covers region 2671 at totality."></canvas><p class="wx-read" aria-live="off"><span data-wx-time>1:00 p.m.</span><span data-wx-cov>90% covered</span></p></div>
-              <figcaption class="fig-cap">Fig. 9 · The Moon’s path across the Sun that afternoon, with the day’s sunspot regions. Drawn from NOAA region positions, not a photograph. Drag across the Sun to move the Moon.</figcaption>
+              <div class="wx-txt"><p class="wx-k">On the Sun · north up, as seen from Missouri</p>
+              <h3 class="wx-h">Up on the Sun, <em>a mild day.</em></h3>
               <div class="wx-prose"><p>The Moon slid right over a sunspot group. Region 2671, about 20 spots near the middle of the disk, is the cluster of dark specks in the partial-phase frames. A second group, 2672, was just turning into view on the east edge. Space weather was mild: a few small C-class flares and a fast stretch of solar wind, with the Sun easing toward the quiet end of its 11-year cycle.<span class="sn">On our broadcast, Dr. Tamitha Skov said several solar storms had launched from the Sun’s left side, changing the corona from what forecasters predicted, and that ham radio operators across Missouri were making contacts they normally couldn’t.</span></p></div>
             <dl class="wx-stats">
             <div><dt>Sun’s height at totality</dt><dd>63°</dd></div>
             <div><dt>Sunspot regions</dt><dd>2</dd></div>
             <div><dt>Biggest flares</dt><dd>C<small>class</small></dd></div>
             <div><dt>Solar wind</dt><dd>600<small>km/s</small></dd></div>
-          </dl></figure>
+          </dl></div>
+              <div class="wx-sun"><canvas width="760" height="760" role="img" aria-label="The Sun’s disk with two sunspot groups: region 2671, about 20 spots just above the center, and region 2672 at the left edge. The Moon crosses from upper right to lower left and covers region 2671 at totality."></canvas><p class="wx-read" aria-live="off"><span data-wx-time>1:00 p.m.</span><span data-wx-cov>90% covered</span></p></div>
+              <figcaption class="fig-cap">Fig. 9 · The Moon’s path across the Sun that afternoon, with the day’s sunspot regions. Drawn from NOAA region positions, not a photograph. Drag across the Sun to move the Moon.</figcaption></figure>
           </div>
           
           
@@ -8552,24 +8611,25 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     function lit(t) { var d = Math.abs(sep(t)), r = K; if (d >= 1 + r) return 1; if (d <= r - 1) return 0; var a = Math.acos((d * d + 1 - r * r) / (2 * d)), b = Math.acos((d * d + r * r - 1) / (2 * d * r)), ov = a + r * r * b - .5 * Math.sqrt(Math.max(0, (-d + 1 + r) * (d + 1 - r) * (d - 1 + r) * (d + 1 + r))); return Math.max(0, 1 - ov / Math.PI); }
     function tempAt(t) { var best = T[0]; T.forEach(function (p) { if (Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p; }); return best; }
     function fmt(t) { var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " a.m." : " p.m."); }
-    var L = {};
+    var L = {}, dr = X1, drRun = 0, PAL = null, palW = -1;
+    function pal(W) { if (PAL && palW === W) return PAL; palW = W; var lt = getComputedStyle(cv).getPropertyValue("--wxl").trim() === "1"; PAL = lt ? { band: "rgba(29,29,31,.07)", grid: "#dcdce0", ax: "#6b6b70", a0: "rgba(29,29,31,.26)", a1: "rgba(29,29,31,.04)", edge: "#1d1d1f", line: "#a8740f", lab: "#5d5d63", hi: "#1d1d1f", ring: "#f5f5f7" } : { band: "rgba(255,255,255,.08)", grid: "#1f1f23", ax: "#6f737a", a0: "rgba(239,235,226,.9)", a1: "rgba(239,235,226,.16)", edge: "", line: "#e0b85a", lab: "#a3a7ae", hi: "#fff", ring: "#000" }; return PAL; }
     function chart() { var dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-      var pl = 34, pr = 8, gap = 40, h1 = (H - 44 - gap) * .42, h2 = (H - 44 - gap) - h1, y1 = 20, y2 = y1 + h1 + gap; L = { pl: pl, W: W, pr: pr, H: H };
+      var pl = 34, pr = 8, gap = 40, h1 = (H - 44 - gap) * .42, h2 = (H - 44 - gap) - h1, y1 = 20, y2 = y1 + h1 + gap; L = { pl: pl, W: W, pr: pr, H: H }; var P = pal(W);
       function X(t) { return pl + (t - X0) / (X1 - X0) * (W - pl - pr); }
       cx.font = "500 11px " + getComputedStyle(sec).getPropertyValue("--mono"); cx.textBaseline = "middle";
-      cx.fillStyle = "rgba(255,255,255,.08)"; cx.fillRect(X(C2), y1, Math.max(2, X(C3) - X(C2)), y2 + h2 - y1);
-      cx.strokeStyle = "#1f1f23"; cx.lineWidth = 1; cx.fillStyle = "#6f737a"; cx.textAlign = "right";
+      cx.fillStyle = P.band; cx.fillRect(X(C2), y1, Math.max(2, X(C3) - X(C2)), y2 + h2 - y1);
+      cx.strokeStyle = P.grid; cx.lineWidth = 1; cx.fillStyle = P.ax; cx.textAlign = "right";
       [0, .5, 1].forEach(function (v) { var y = Math.round(y1 + h1 - v * h1) + .5; cx.beginPath(); cx.moveTo(pl, y); cx.lineTo(W - pr, y); cx.stroke(); cx.fillText(Math.round(v * 100) + "%", pl - 6, y); });
       [85, 88, 91].forEach(function (v) { var y = Math.round(y2 + h2 - (v - 84) / 8 * h2) + .5; cx.beginPath(); cx.moveTo(pl, y); cx.lineTo(W - pr, y); cx.stroke(); cx.fillText(v + "°", pl - 6, y); });
-      cx.beginPath(); cx.moveTo(X(X0), y1 + h1); for (var t = X0; t <= X1; t += 30) cx.lineTo(X(t), y1 + h1 - lit(t) * h1); cx.lineTo(X(X1), y1 + h1); cx.closePath();
-      var g = cx.createLinearGradient(0, y1, 0, y1 + h1); g.addColorStop(0, "rgba(239,235,226,.9)"); g.addColorStop(1, "rgba(239,235,226,.16)"); cx.fillStyle = g; cx.fill();
-      cx.beginPath(); T.forEach(function (p, k) { var x = X(p[0]), y = y2 + h2 - (p[1] - 84) / 8 * h2; if (!k) cx.moveTo(x, y); else { cx.lineTo(x, y2 + h2 - (T[k - 1][1] - 84) / 8 * h2); cx.lineTo(x, y); } }); cx.strokeStyle = "#e0b85a"; cx.lineWidth = 2; cx.lineJoin = "round"; cx.stroke();
-      cx.textAlign = "left"; cx.fillStyle = "#a3a7ae"; cx.fillText("SUNLIGHT LEFT", pl, y1 - 12); cx.fillText("AIR TEMPERATURE, °F", pl, y2 - 14);
-      cx.textAlign = "center"; cx.fillStyle = "#6f737a"; [11, 12, 13, 14, 15].forEach(function (hh) { var x = X(hh * 3600); cx.fillText((hh % 12 || 12) + (hh < 12 ? " AM" : " PM"), x, H - 8); });
-      cx.fillStyle = "#fff"; cx.fillText("TOTALITY", Math.max(X(TM), pl + 150), y1 - 12);
-      var x = Math.round(X(now)) + .5; cx.strokeStyle = "#fff"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y1); cx.lineTo(x, y2 + h2); cx.stroke();
-      var tp = tempAt(now), ty = y2 + h2 - (tp[1] - 84) / 8 * h2; cx.fillStyle = "#000"; cx.beginPath(); cx.arc(x, ty, 5.5, 0, 7); cx.fill(); cx.fillStyle = "#e0b85a"; cx.beginPath(); cx.arc(x, ty, 4, 0, 7); cx.fill();
-      var ly = y1 + h1 - lit(now) * h1; cx.fillStyle = "#000"; cx.beginPath(); cx.arc(x, ly, 5.5, 0, 7); cx.fill(); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(x, ly, 4, 0, 7); cx.fill(); }
+      var te = Math.min(X1, dr); cx.beginPath(); cx.moveTo(X(X0), y1 + h1); for (var t = X0; t <= te; t += 30) cx.lineTo(X(t), y1 + h1 - lit(t) * h1); cx.lineTo(X(te), y1 + h1 - lit(te) * h1); cx.lineTo(X(te), y1 + h1); cx.closePath();
+      var g = cx.createLinearGradient(0, y1, 0, y1 + h1); g.addColorStop(0, P.a0); g.addColorStop(1, P.a1); cx.fillStyle = g; cx.fill(); if (P.edge) { cx.beginPath(); for (t = X0; t <= te; t += 30) { if (t === X0) cx.moveTo(X(t), y1 + h1 - lit(t) * h1); else cx.lineTo(X(t), y1 + h1 - lit(t) * h1); } cx.lineTo(X(te), y1 + h1 - lit(te) * h1); cx.strokeStyle = P.edge; cx.lineWidth = 1.5; cx.stroke(); }
+      cx.beginPath(); var lastY = null; T.forEach(function (p, k) { if (p[0] > te) return; var x = X(p[0]), y = y2 + h2 - (p[1] - 84) / 8 * h2; if (!k) cx.moveTo(x, y); else { cx.lineTo(x, y2 + h2 - (T[k - 1][1] - 84) / 8 * h2); cx.lineTo(x, y); } lastY = y; }); if (lastY !== null && te < X1) cx.lineTo(X(te), lastY); cx.strokeStyle = P.line; cx.lineWidth = 2; cx.lineJoin = "round"; cx.stroke();
+      cx.textAlign = "left"; cx.fillStyle = P.lab; cx.fillText("SUNLIGHT LEFT", pl, y1 - 12); cx.fillText("AIR TEMPERATURE, °F", pl, y2 - 14);
+      cx.textAlign = "center"; cx.fillStyle = P.ax; [11, 12, 13, 14, 15].forEach(function (hh) { var x = X(hh * 3600); cx.fillText((hh % 12 || 12) + (hh < 12 ? " AM" : " PM"), x, H - 8); });
+      cx.fillStyle = P.hi; cx.fillText("TOTALITY", Math.max(X(TM), pl + 150), y1 - 12);
+      var x = Math.round(X(now)) + .5; cx.strokeStyle = P.hi; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y1); cx.lineTo(x, y2 + h2); cx.stroke();
+      var tp = tempAt(now), ty = y2 + h2 - (tp[1] - 84) / 8 * h2; cx.fillStyle = P.ring; cx.beginPath(); cx.arc(x, ty, 5.5, 0, 7); cx.fill(); cx.fillStyle = P.line; cx.beginPath(); cx.arc(x, ty, 4, 0, 7); cx.fill();
+      var ly = y1 + h1 - lit(now) * h1; cx.fillStyle = P.ring; cx.beginPath(); cx.arc(x, ly, 5.5, 0, 7); cx.fill(); cx.fillStyle = P.hi; cx.beginPath(); cx.arc(x, ly, 4, 0, 7); cx.fill(); }
     function sun() { var W = sc.width, c = W / 2, R = W * .3, d = sep(now), th = 295 * Math.PI / 180, mx = c + Math.sin(th) * d * R, my = c + Math.cos(th) * d * R, cov = 1 - lit(now);
       sx.clearRect(0, 0, W, W);
       if (cov > .985) { var cg = sx.createRadialGradient(c, c, R * .95, c, c, R * 2.3); cg.addColorStop(0, "rgba(240,244,255," + (.95 * (cov - .985) / .015) + ")"); cg.addColorStop(.25, "rgba(200,210,235," + (.35 * (cov - .985) / .015) + ")"); cg.addColorStop(1, "rgba(0,0,0,0)"); sx.fillStyle = cg; sx.fillRect(0, 0, W, W); }
@@ -8584,15 +8644,20 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       rT.textContent = fmt(now); rC.textContent = now >= C2 && now <= C3 ? "Totality" : Math.round(cov * 100) + "% covered"; }
     function set(t) { now = Math.max(X0, Math.min(X1, t)); chart(); sun(); }
     function at(e) { var r = cv.getBoundingClientRect(); return X0 + (e.clientX - r.left - L.pl) / (L.W - L.pl - L.pr) * (X1 - X0); }
-    function show(e) { var t = at(e); pausedTo = performance.now() + 2500; set(t); var tp = tempAt(now), r = cv.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = "<b>" + fmt(now) + "</b>" + Math.round(lit(now) * 100) + "% of the Sun showing<br>" + tp[1] + "°F at the airport"; var x = e.clientX - r.left, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - w, x + 14 > r.width - w ? x - w - 14 : x + 14)) + "px"; tip.style.top = "8px"; }
+    function show(e) { var t = at(e); pausedTo = performance.now() + 2500; drRun++; dr = X1; set(t); var tp = tempAt(now), r = cv.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = "<b>" + fmt(now) + "</b>" + Math.round(lit(now) * 100) + "% of the Sun showing<br>" + tp[1] + "°F at the airport"; var x = e.clientX - r.left, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - w, x + 14 > r.width - w ? x - w - 14 : x + 14)) + "px"; tip.style.top = "8px"; }
     function drag(e) { if (e.type === "pointermove" && !e.buttons && e.pointerType !== "mouse") return; var r = sc.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); played = true; held = true; set(C4 + 900 - u * (C4 - C1 + 1800)); }
     sc.addEventListener("pointermove", drag); sc.addEventListener("pointerdown", drag);
     cv.addEventListener("pointermove", show); cv.addEventListener("pointerdown", show); cv.addEventListener("pointerleave", function () { tip.hidden = true; });
-    /* the Moon crosses the Sun by itself, on every screen size, over and over while Fig. 9 is in view, until someone drags it */
+    /* the Moon crosses the Sun by itself once each time Fig. 9 comes into view, then rests, until someone drags it */
     var held = false, seen = false, pausedTo = 0, running = false;
     function play() { if (held || reduce || running) return; running = true; var from = C1 - 900, to = C4 + 900, D = 7000, t0 = performance.now();
-      (function f(n) { if (held || !sec.isConnected) { running = false; return; } if (!seen) { running = false; set(12 * 3600 + 40 * 60); return; } if (n < pausedTo) { t0 += 16; requestAnimationFrame(f); return; } var u = ((n - t0) % (D + 1400)) / D; u = Math.min(1, u); var e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(from + (to - from) * e); requestAnimationFrame(f); })(t0); }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === sec) { if (e.isIntersecting) sec.classList.add("in"); } else { seen = e.intersectionRatio >= .35; if (seen) play(); } }); }, { threshold: [0, .35] }); io.observe(sec); io.observe(sc);
+      (function f(n) { if (held || !sec.isConnected) { running = false; return; } if (!seen) { running = false; set(12 * 3600 + 40 * 60); return; } if (n < pausedTo) { t0 += 16; requestAnimationFrame(f); return; } var u = (n - t0) / D; if (u >= 1) { running = false; set(12 * 3600 + 40 * 60); return; } var e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(from + (to - from) * e); requestAnimationFrame(f); })(t0); }
+    var REST = 13 * 3600 + 12 * 60, cvSeen = false;
+    function drawIn() { var id = ++drRun; if (reduce) { dr = X1; set(REST); return; } var A = 1300, HOLD = 550, B = 1100, t0 = performance.now(); dr = X0;
+      (function f(n) { if (id !== drRun || !sec.isConnected) return; var k = n - t0, ez = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+        if (k < A) dr = X0 + (TM - X0) * ez(k / A); else if (k < A + HOLD) dr = TM; else if (k < A + HOLD + B) dr = TM + (X1 - TM) * ez((k - A - HOLD) / B); else { dr = X1; set(REST); return; }
+        now = Math.max(X0, Math.min(X1, dr)); chart(); requestAnimationFrame(f); })(t0); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) sec.classList.add("in"); /* on phones the section has no box of its own, so the chart or the Sun coming into view reveals it too */ if (e.target === sec) { } else if (e.target === cv) { var was = cvSeen; cvSeen = e.intersectionRatio >= .35; if (cvSeen && !was) drawIn(); } else { seen = e.intersectionRatio >= .35; if (seen) play(); } }); }, { threshold: [0, .35] }); io.observe(sec); io.observe(sc); io.observe(cv);
     addEventListener("resize", function () { if (sec.isConnected) chart(); }); if ("ResizeObserver" in window) new ResizeObserver(function () { if (sec.isConnected) { chart(); set(now); } }).observe(cv); /* the chart draws once it has a size, not only on resize */ set(now); }
   /* Setup diagram: hover a camera card or pin to light its sightline. Kit strip: drag to scroll. */
   function eclRig(sec) { var fig = sec.querySelector(".rig-fig"), split = sec.querySelector(".rig-split"), all = sec.querySelectorAll("[data-k]"), cur = null, hov = null;
