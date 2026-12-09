@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gallery.css?v=vector">
+<link rel="stylesheet" href="gallery.css?v=studio">
 <script defer src="concepts.js?v=vector"></script>
 <script defer src="vector-downloads.js?v=vector"></script>
-<script defer src="gallery.js?v=vector"></script>
+<script defer src="gallery.js?v=studio"></script>
 </head>
 <body>
 <a class="skip" href="#concepts">Skip to concepts</a>
@@ -35,7 +35,7 @@
     <figure class="featured" aria-label="Concept slideshow">
       <img id="featured-image" src="art/art-deco.webp" width="1100" height="1100" alt="Art Deco Breakaway logo concept" fetchpriority="high">
       <figcaption>
-        <span id="featured-title" class="mono">Art Deco Breakaway</span>
+        <button type="button" id="featured-review" class="featured-review"><span id="featured-title" class="mono">Art Deco Breakaway</span><span aria-hidden="true"> ↗</span></button>
         <span class="featured-controls" role="group" aria-label="Slideshow controls">
           <button type="button" id="featured-prev" aria-label="Previous slide">←</button>
           <button type="button" id="featured-play" aria-label="Pause slideshow">Pause</button>
@@ -92,20 +92,44 @@
   </section>
 </main>
 <dialog id="preview" aria-labelledby="preview-title">
-  <div class="preview-controls">
-    <h2 id="preview-title"></h2>
-    <form method="dialog"><button type="submit">Close</button></form>
+  <div class="review-heading">
+    <p class="mono">Concept review</p>
+    <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
   </div>
-  <div class="preview-modes" role="group" aria-label="Enlarged preview view">
-    <button type="button" data-mode="flat" aria-pressed="true">Logo only</button>
-    <button type="button" data-mode="tee" aria-pressed="false">T-shirt</button>
-    <button type="button" data-mode="hoodie" aria-pressed="false">Hoodie</button>
-  </div>
-  <div class="stage preview-stage"><span class="garment" aria-hidden="true"></span><img id="preview-image" alt=""></div>
-  <div class="preview-navigation">
-    <button type="button" id="previous-preview">← Previous</button>
-    <p id="preview-position" aria-live="polite"></p>
-    <button type="button" id="next-preview">Next →</button>
+  <div class="preview-workspace">
+    <div class="preview-panel">
+      <div class="stage preview-stage"><span class="garment" aria-hidden="true"></span><img id="preview-image" alt=""></div>
+      <div class="preview-navigation">
+        <button type="button" id="previous-preview">← Previous</button>
+        <p id="preview-position" aria-live="polite"></p>
+        <button type="button" id="next-preview">Next →</button>
+      </div>
+    </div>
+    <div class="preview-info">
+      <h2 id="preview-title"></h2>
+      <p id="preview-description"></p>
+      <div class="preview-actions">
+        <button type="button" id="preview-favorite" aria-pressed="false">♡ Favorite</button>
+        <button type="button" id="preview-share">Copy preview link</button>
+      </div>
+      <p id="preview-status" role="status"></p>
+      <fieldset class="preview-setting">
+        <legend class="mono">Apparel</legend>
+        <div class="preview-modes" role="group" aria-label="Enlarged preview view">
+          <button type="button" data-mode="flat" aria-pressed="true">Logo only</button>
+          <button type="button" data-mode="tee" aria-pressed="false">T-shirt</button>
+          <button type="button" data-mode="hoodie" aria-pressed="false">Hoodie</button>
+        </div>
+      </fieldset>
+      <fieldset class="preview-setting">
+        <legend class="mono">Color</legend>
+        <div class="swatches" id="preview-swatches" role="group" aria-label="Enlarged preview color"></div>
+        <label class="custom-color" for="preview-custom-color">
+          <input type="color" id="preview-custom-color" value="#526581">
+          Custom color
+        </label>
+      </fieldset>
+    </div>
   </div>
 </dialog>
 <template id="card">

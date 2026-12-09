@@ -160,3 +160,116 @@ dialog::backdrop { background:#000b; }
 .downloads a:hover,.downloads button:hover { border-color:var(--ink); }
 .download-status { margin:0 !important; font-size:.8rem !important; }
 .download-status:not(:empty) { margin-top:.4rem !important; }
+
+/* The opening artwork bleeds into the hero while the type stays on its own plane. */
+.hero { position:relative; isolation:isolate; overflow:clip; }
+.hero-layout { min-height:clamp(430px,34vw,590px); }
+.hero-copy { z-index:1; position:relative; }
+.featured { border:0; border-radius:0; background:none; overflow:visible; align-self:end; }
+.featured img {
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  right:clamp(-150px,-5vw,-30px);
+  width:clamp(590px,58vw,1440px);
+  max-width:none;
+  padding:0;
+  transform:translateY(-49%);
+  object-fit:contain;
+  filter:brightness(.86);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 21%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 21%);
+}
+.featured figcaption { border:0; justify-content:flex-start; padding:0; gap:.4rem; position:relative; }
+.featured-review,.featured-controls button {
+  background:#0b0c0edf;
+  color:var(--text);
+  border-color:#5b5e65;
+  transition:background .22s,border-color .22s,transform .22s;
+}
+.featured-review:hover,.featured-controls button:hover { background:#22252b; border-color:var(--gold); }
+.featured-review { gap:.55rem; text-align:left; padding:.35rem .7rem; }
+.featured-review > span:last-child { color:var(--gold); }
+
+#preview {
+  width:min(1130px,calc(100% - 32px));
+  max-width:none;
+  max-height:calc(100dvh - 24px);
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid #34363c;
+  border-radius:22px;
+  box-shadow:0 20px 95px #0009;
+}
+#preview[open] { animation:review-enter .31s var(--ease) both; }
+@keyframes review-enter {
+  from { opacity:0; transform:translateY(12px) scale(.985); }
+  to { opacity:1; transform:none; }
+}
+.review-heading {
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.55rem clamp(.75rem,2.1vw,1.5rem);
+  border-bottom:1px solid #34363c;
+  background:#0b0c0ef5;
+}
+.review-heading p { margin:0; color:var(--muted); }
+.preview-workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(14px,3vw,38px);
+  padding:clamp(.75rem,2.1vw,1.5rem);
+}
+.preview-stage { width:min(100%,69dvh); min-width:0; border-radius:15px; }
+.preview-navigation { margin-inline:auto; max-width:69dvh; }
+#preview-position { color:var(--muted); }
+.preview-info { min-width:0; }
+.preview-info h2 { font-size:clamp(2rem,4.6vw,3.9rem); }
+#preview-description { color:#c9ccd1; font-size:.94rem; margin:.75rem 0 1rem; }
+.preview-actions { display:flex; flex-wrap:wrap; gap:.45rem; }
+#preview button { border-color:#51545c; font-size:.86rem; transition:background .2s,color .2s,border-color .2s; }
+#preview button:not([aria-pressed=true]):hover { background:#24262c; }
+#preview button[aria-pressed=true] { color:var(--ink); background:var(--gold); border-color:var(--gold); }
+#preview-status { margin:.35rem 0 0; min-height:1.35rem; color:var(--gold); font-size:.84rem; }
+.preview-setting { min-width:0; margin:.5rem 0 0; border:0; border-top:1px solid #34363c; padding:.45rem 0 0; }
+.preview-setting legend { padding:0 .5rem 0 0; color:var(--muted); }
+.preview-setting .swatches { display:flex; }
+.preview-setting .custom-color { padding-inline:0; }
+#preview .custom-color.active { color:var(--gold); }
+@media (max-width:800px) {
+  .featured img { width:78vw; right:-20vw; }
+}
+@media (max-width:640px) {
+  #preview { width:calc(100% - 16px); border-radius:15px; }
+  .preview-workspace { grid-template-columns:1fr; }
+  .preview-stage { width:min(100%,49dvh); }
+  .preview-navigation { max-width:49dvh; }
+}
+@media (max-width:580px) {
+  .hero-layout { min-height:0; gap:0; }
+  .featured { max-width:none; }
+  .featured img {
+    position:relative;
+    z-index:0;
+    top:auto;
+    right:auto;
+    margin:-1rem 0 -.9rem -1rem;
+    width:calc(100% + 5rem);
+    height:auto;
+    max-height:52dvh;
+    transform:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 14%);
+  }
+  .featured figcaption { justify-content:space-between; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #preview[open] { animation:none; }
+  .featured-review,.featured-controls button,#preview button { transition:none; }
+}
