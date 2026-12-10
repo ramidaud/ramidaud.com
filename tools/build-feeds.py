@@ -43,7 +43,7 @@ def write(p, s):
     if old != s: open(p, "w", encoding="utf-8").write(s); print("wrote", os.path.relpath(p, ROOT))
 
 def no_em(s, where):
-    if "—" in s: sys.exit(f"em dash found in {where}; fix the source before building")
+    if "\u2014" in s: sys.exit(f"em dash found in {where}; fix the source before building")
     return s
 
 # ---------- read the home page ----------
