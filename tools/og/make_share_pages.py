@@ -1,7 +1,8 @@
 """Share pages: small static pages that give a story or section its own link preview, then forward to it.
 Link previews can't read the #hash on the home page, so every shareable place gets one of these.
 Run from the repo root after editing PAGES: python3 tools/og/make_share_pages.py
-Framing the Cosmos parts 1 to 7 and work/5-ways have hand-made pages and are not touched here."""
+Framing the Cosmos parts 1 to 7 and work/5-ways have hand-made pages and are not touched here.
+writing/ is the All writing page, made by tools/build-feeds.py. Run that script after this one: it adds the readable story text to these pages."""
 import html, os
 SITE='https://ramidaud.com/'
 VER={'eclipse':'?v=2'}  # bump when a card image changes, so LinkedIn and iMessage refetch
@@ -18,7 +19,6 @@ PAGES=[ # path, target hash, title, description, preview card (assets/img/og/<sl
  ('work/','#work-projects','Work','Projects, photography, motion & XR and writing by Rami Daud.','work','A researcher using haptic gloves at a computer in a Kent State lab.'),
  ('work/photography/','#work-photography','Photography','Photo stories from NASA Glenn, Kent State, Kent State Works and the night sky.','photography','Students stand at the bottom of a huge white wind tunnel at NASA Glenn, looking toward the fan blades.'),
  ('work/motion/','#work-motion','Motion & XR','Films I shot and edited at NASA Glenn, 360 tours and a Gaussian splat.','motion','Inside the world’s largest vacuum chamber at NASA Glenn.'),
- ('writing/','#work-writing','Writing','Essays and guides by Rami Daud, including Framing the Cosmos.','writing','Earth rising over the Moon.'),
  ('about/','#about','About Rami Daud','I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it.','about','From the rear seat of a NASA T-34C in flight.'),
  ('contact/','#contact','Contact','Write to me about AI adoption and training for communications teams, photography or science communication.','contact','The tool suggests. A person decides.'),
 ]
