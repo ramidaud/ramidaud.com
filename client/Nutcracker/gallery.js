@@ -251,7 +251,7 @@ for (const {id, title, description} of concepts) {
       formatButton.disabled = true;
       downloadStatus.textContent = 'Preparing download…';
       try {
-        await downloadVector(id);
+        await downloadEmbeddedSvg(id, title);
         downloadStatus.textContent = '';
       } catch {
         downloadStatus.textContent = 'Download unavailable. Please try again.';

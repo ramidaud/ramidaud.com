@@ -1,17 +1,28 @@
 'use strict';
 
-async function downloadVector(id) {
-  const response = await fetch('vector/' + id + '.svg.gz');
-  if (!response.ok) throw new Error('Vector source unavailable');
+function embeddedSvg(dataUrl, title) {
+  const label = title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return new Blob([`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="8in" height="8in" viewBox="0 0 1254 1254">
+  <title>${label} | 2026 Nutcracker Hockey Tournament</title>
+  <desc>Original transparent PNG embedded at native resolution in an 8-inch square SVG.</desc>
+  <image width="1254" height="1254" xlink:href="${dataUrl}"/>
+</svg>
+`], {type: 'image/svg+xml'});
+}
 
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  const source = new Blob([bytes]);
-  const svg = bytes[0] === 0x1f && bytes[1] === 0x8b
-    ? await new Response(source.stream().pipeThrough(new DecompressionStream('gzip'))).text()
-    : await source.text();
-  if (!svg.includes('<svg ')) throw new Error('Invalid SVG source');
+async function downloadEmbeddedSvg(id, title) {
+  const response = await fetch('png/' + encodeURIComponent(id) + '.png');
+  if (!response.ok) throw new Error('Original PNG unavailable');
 
-  const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+  const png = new Blob([await response.arrayBuffer()], {type: 'image/png'});
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(png);
+  });
+
+  const url = URL.createObjectURL(embeddedSvg(dataUrl, title));
   const link = document.createElement('a');
   link.href = url;
   link.download = 'nutcracker-2026-' + id + '.svg';
