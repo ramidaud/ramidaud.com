@@ -138,5 +138,10 @@ const concepts = [
     "id": "king-of-pucks",
     "title": "King of Pucks",
     "description": "A playing-card crest pairs the Nutcracker King with an upside-down Mouse King."
+  },
+  {
+    "id": "ice-shards-crest",
+    "title": "Ice Shards Crest",
+    "description": "Ice fractures around the hockey stick and bursts outward along the edges of the crest."
   }
 ];
