@@ -3947,8 +3947,8 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
 }
 @media (max-width: 1099px), (max-height: 639px){
 /* phones: every run is a stack of screens you move through one swipe at a time (Act I keeps its steps sideways under the Sun) */
-#story[data-e="eclipse"] .hz:not(.ecl-scrolly), #story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-track{display: contents;}
-#story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-nav, #story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-side{display: none !important;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly):not(.hz-strip), #story[data-e="eclipse"] .hz:not(.ecl-scrolly):not(.hz-strip) > .hz-track{display: contents;}
+#story[data-e="eclipse"] .hz:not(.ecl-scrolly):not(.hz-strip) > .hz-nav, #story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-side{display: none !important;}
 #story[data-e="eclipse"] .hz:not(.ecl-scrolly) > .hz-track > .scr:not(.fb):not(.full){min-height: calc(100svh - 110px); box-sizing: border-box; align-content: center;}
 }
 @media (min-width: 1100px) and (min-height: 640px){
@@ -8529,7 +8529,7 @@ function eclSub(root) {
   function arm() { clearTimeout(timer); timer = setTimeout(function () { if (scrollY >= lastY - 2) hide(); }, 2200); }
   function mark() {
     var lim = innerHeight * 0.35, i = -1;
-    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz && (DQ2.matches || hp._hz.classList.contains("ecl-scrolly")) ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= lim ? hr.top - 110 : null) : items[k].el.getBoundingClientRect().top; if (tp === null) continue; if (tp < lim) i = k; else break; }
+    for (var k = 0; k < items.length; k++) { var hp = items[k].el.closest(".hzp"), hr = hp && hp._hz && (DQ2.matches || hp._hz.classList.contains("ecl-scrolly") || hp._hz.classList.contains("hz-strip")) ? hp._hz.getBoundingClientRect() : null, tp = hr ? (hp._i <= hp._hz._cur || hr.bottom <= lim ? hr.top - 110 : null) : items[k].el.getBoundingClientRect().top; if (tp === null) continue; if (tp < lim) i = k; else break; }
     if (i < 0) i = 0;
     var a = items[i].a;
     if (a !== curA) { curA = a; build(a); if (scrollY > 0) show(); }
@@ -8827,6 +8827,8 @@ function eclScreens(root) {
   var secs = all.filter(function (s) { return !s.parentElement.closest(".hz"); });
   document.documentElement.classList.add("ecl-snap"); addEventListener("scroll", function sn() { if (!root.isConnected) { document.documentElement.classList.remove("ecl-snap"); removeEventListener("scroll", sn); } }, { passive: true });
   var arrow = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3 5 8l5 5" : "m6 3 5 5-5 5") + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+  /* phones (Rami, Dec 9 mobile notes): Totality and the diamond ring, the team, After, the weather and Seven years later are sideways strips, like desktop, instead of stacks */
+  Array.prototype.forEach.call(root.querySelectorAll('.hz[data-hz="wx"], .hz[data-hz="tot"], .hz[data-hz="stage"], .hz[data-hz="after"], .hz[data-hz="k24"], .hz[data-hz="k24b"]'), function (h) { h.classList.add("hz-strip"); });
   Array.prototype.forEach.call(root.querySelectorAll(".hz"), function (h) {
     var tr = h.querySelector(".hz-track"), ps = Array.prototype.slice.call(tr.children).filter(function (p) { return p.classList.contains("scr") && !(mq.matches && h.classList.contains("rig-rail") && p.classList.contains("rig-p0") && !h.classList.contains("rig-intro")); });
     h._ps = ps; h._cur = 0; h._tr = tr;
@@ -8843,7 +8845,7 @@ function eclScreens(root) {
     setIdx(h, 0, false);
   });
   function sx(h) { return h.classList.contains("ecl-scrolly") ? h.querySelector(".hz-track") : h; }
-  function strip(h) { return !mq.matches && h.classList.contains("ecl-scrolly"); } /* phones: only Act I swipes sideways; every other run is a stack of screens */
+  function strip(h) { return !mq.matches && (h.classList.contains("ecl-scrolly") || h.classList.contains("hz-strip")); } /* phones: Act I and the runs marked hz-strip swipe sideways; the rest stay a stack of screens */
   function fitH(h) { var one = h.classList.contains("ecl-scrolly"), el = one ? h._tr : h; if (!strip(h)) { el.style.height = ""; return; } var p = h._ps[h._cur], nv = h.querySelector(".hz-nav"); if (p) el.style.height = (p.offsetHeight + (nv && !one ? nv.offsetHeight : 0)) + "px"; }
   function setIdx(h, i, anim, fromScroll) {
     i = Math.max(0, Math.min(h._ps.length - 1, i)); var was = h._cur; h._cur = i; var hw = h.classList.contains("ecl-scrolly") && !mq.matches ? h._tr.clientWidth : h.clientWidth; if (hw) h.style.setProperty("--hzw", hw + "px"); h.setAttribute("data-cur", i); if (snowEl._ecl) snowEl._ecl();
@@ -8945,7 +8947,7 @@ function eclScreens(root) {
   var rgS = root.querySelector(".rig-run > .rig-stage"), rgP = root.querySelector(".rig-p0"), rgH = rgS && rgS.parentElement;
   function rigPlace() { if (!rgS || !rgP) return; if (mq.matches) { if (rgS.parentElement !== rgH) rgH.insertBefore(rgS, rgH.querySelector(".hz-track")); } else if (rgS.parentElement !== rgP) rgP.insertBefore(rgS, rgP.firstChild); }
   rigPlace(); if (mq.addEventListener) mq.addEventListener("change", rigPlace);
-  function pages() { return all.filter(function (s) { if (s.classList.contains("hz") && !s.classList.contains("ecl-scrolly")) return false; var h = s.parentElement.closest(".hz"); return !h || !h.classList.contains("ecl-scrolly"); }).map(function (s) { var r = s.getBoundingClientRect(), lo = pos(s); return { s: s, lo: lo, hi: Math.max(lo, Math.round(r.bottom + scrollY - innerHeight)) }; }).filter(function (g) { return g.s.offsetHeight; }).sort(function (a, b) { return a.lo - b.lo; }); }
+  function pages() { return all.filter(function (s) { if (s.classList.contains("hz") && !strip(s)) return false; var h = s.parentElement.closest(".hz"); return !h || !strip(h); }).map(function (s) { var r = s.getBoundingClientRect(), lo = pos(s); return { s: s, lo: lo, hi: Math.max(lo, Math.round(r.bottom + scrollY - innerHeight)) }; }).filter(function (g) { return g.s.offsetHeight; }).sort(function (a, b) { return a.lo - b.lo; }); }
   function pageAt(y, g) { for (var i = 0; i < g.length; i++) if (y >= g[i].lo - 6 && y <= g[i].hi + 6) return i; return -1; }
   var gl = 0, gling = false;
   function glide(y1, dur, el, n) { /* el: keep aiming at it while photos above load and push it down */
@@ -8972,9 +8974,11 @@ function eclScreens(root) {
       if (Math.abs(dx) > Math.abs(dy) || ts.i < 0) { ts.m = 2; return; }
       var g = ts.g[ts.i], dn = dy < 0 ? 1 : -1;
       if (scrollerY(ts.tg, dn)) { ts.m = 2; return; }
+      if (g.s._ps && strip(g.s) && (dn > 0 ? scrollY >= g.hi - 6 : scrollY <= g.lo + 6) && g.s._ps[g.s._cur + dn]) { ts.m = 3; ts.dn = dn; ts.h = g.s; e.preventDefault(); return; } /* phones: down walks the cards sideways first, so no phase is skipped (Rami, Dec 9) */
       if (dn > 0 && scrollY >= g.hi - 6 && ts.i < ts.g.length - 1) ts.d = 1; else if (dn < 0 && scrollY <= g.lo + 6 && ts.i > 0) ts.d = -1; else { ts.m = 2; return; }
       ts.m = 1; ts.ys = scrollY; ts.y = y; dy = 0;
     }
+    if (ts.m === 3) { e.preventDefault(); ts.dy = dy; ts.lt2 = performance.now(); return; }
     if (ts.m !== 1) return;
     e.preventDefault();
     var now = performance.now(); if (now > ts.lt) ts.v = .7 * ts.v + .3 * ((ts.ly - y) / (now - ts.lt)); ts.ly = y; ts.lt = now;
@@ -8983,6 +8987,7 @@ function eclScreens(root) {
   }
   function onTE() {
     if (!ts) return; var t = ts; ts = null;
+    if (t.m === 3) { if (Math.abs(t.dy || 0) > 30) { setIdx(t.h, t.h._cur + t.dn, true); var py = pos(t.h); if (Math.abs(scrollY - py) > 2) glide(py, 0, t.h); } return; }
     if (t.m !== 1) { if (t.m === 2) settleSoon(); return; }
     var moved = scrollY - t.ys, g = t.g, i = t.i, go1 = t.d > 0 ? (moved > 56 || t.v > .3) : (moved < -56 || t.v < -.3);
     glide(go1 ? (t.d > 0 ? g[i + 1].lo : g[i - 1].hi) : t.ys, 0, go1 && t.d > 0 ? g[i + 1].s : null);
@@ -9492,7 +9497,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     var span = r.height - innerHeight, done = span > 0 ? Math.min(1, Math.max(0, (top - r.top) / span)) : 1; snowP.style.transform = "scaleX(" + done.toFixed(4) + ")";
     if (k !== snowCur) { snowCur = k; var t = k < 0 ? (h1 ? h1.textContent : "") : (snowHs[k].getAttribute("data-snow") || snowHs[k].textContent); snowH.textContent = t.replace(/\s+/g, " ").trim(); snowH.setAttribute("aria-label", "Back to the start of this section: " + snowH.textContent); snowN.textContent = k < 0 ? "Start" : (k + 1) + " of " + snowHs.length; }
     /* in a sideways run the bar names the screen in view, from its heading or, where it has none, its short name */
-    if (matchMedia("(min-width: 1100px) and (min-height: 640px)").matches) { var ov = ""; Array.prototype.forEach.call(storyBody.querySelectorAll(".hz"), function (hz) { if (!hz._ps) return; var hr = hz.getBoundingClientRect(); if (!(hr.height > 0 && hr.top < line && hr.bottom > line)) return; var pp = hz._ps[hz._cur || 0], hh = pp && pp.querySelector("h2"); if (pp) ov = hh ? (hh.getAttribute("data-snow") || hh.textContent) : (pp.getAttribute("data-hzt") || ""); }); var exq = storyBody.querySelector(".ecl-exp"); if (exq) { var er = exq.getBoundingClientRect(); if (er.top < line && er.bottom > line) ov = "How an eclipse works"; } ov = ov.replace(/\s+/g, " ").trim(); if (ov && snowH.textContent !== ov) { snowH.textContent = ov; snowH.setAttribute("aria-label", "Back to the start of this section: " + ov); snowCur = -2; } }
+    { var ov = ""; Array.prototype.forEach.call(storyBody.querySelectorAll(".hz"), function (hz) { if (!hz._ps) return; var hr = hz.getBoundingClientRect(); /* phones too: a stacked run has no box of its own, so only sideways strips answer here */ if (!(hr.height > 0 && hr.top < line && hr.bottom > line)) return; var pp = hz._ps[hz._cur || 0], hh = pp && pp.querySelector("h2"); if (pp) ov = hh ? (hh.getAttribute("data-snow") || hh.textContent) : (pp.getAttribute("data-hzt") || ""); }); var exq = storyBody.querySelector(".ecl-exp"); if (exq) { var er = exq.getBoundingClientRect(); if (er.top < line && er.bottom > line) ov = "How an eclipse works"; } ov = ov.replace(/\s+/g, " ").trim(); if (ov && snowH.textContent !== ov) { snowH.textContent = ov; snowH.setAttribute("aria-label", "Back to the start of this section: " + ov); snowCur = -2; } }
     if (snowEl._ecl) snowEl._ecl();
     if (typeof ov === "string" && ov) { var nw = snowEl.querySelector(".se-now"); if (nw && nw.textContent !== ov) nw.textContent = ov; } }
   addEventListener("scroll", function () { if (!snowTick && storyOn) { snowTick = true; requestAnimationFrame(snowUpdate); } }, { passive: true });
