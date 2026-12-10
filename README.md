@@ -15,6 +15,16 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - While a story is open, the address bar shows its share address (for example `work/eclipse-2017/#story-eclipse`), so a link copied from the bar gets the story's own preview. `addr()` in `index.html` does this from the `SHARE` map without reloading the page. A new story needs a share page (`tools/og/make_share_pages.py`) and a `SHARE` entry.
 - Media lives in `assets/ftc/`.
 
+## Writing, RSS and All writing
+
+- The Writing tab's list (`var WR` in `index.html`) is the one list of writing. After adding or changing a piece, run `python3 tools/build-feeds.py`.
+- It writes three RSS feeds (`feed.xml` for everything, `framing-the-cosmos/feed.xml`, `midlife-survivors/feed.xml`), the All writing page (`writing/index.html`) and the readable text inside each on-site story's share page.
+- Story text comes from the story's `<template>`, so feeds and share pages always match the home page. The Eclipse story is interactive, so it gets a summary instead of full text (`SUMMARY_ONLY` in the script).
+- Devlog memos come from the game's own full-text feed (midlifesurvivors.com/devlog/feed.xml). Run the script after a memo is published so the combined feed picks it up. Offline: `--devlog path/to/feed.xml`.
+- Share pages now read on their own without JavaScript (feed readers, link checkers, some crawlers). With JavaScript they still forward to the story on the home page.
+- After `tools/og/make_share_pages.py`, run `tools/build-feeds.py` again.
+- Midlife Survivors page: after refreshing its snapshot (`<script id="ms-snap">`), run `python3 tools/bake-ms-snapshot.py` so the stat tiles show real numbers before JavaScript loads.
+
 ## Proof demo
 
 - `work/proof/demo/` is a clickable demo of Proof, linked from Case file 02. Plain HTML, CSS and JS, no network calls beyond fonts and stats.

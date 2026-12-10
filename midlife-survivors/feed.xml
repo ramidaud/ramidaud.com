@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Midlife Survivors devlog</title>
+<link>https://ramidaud.com/writing/</link>
+<description>Build memos from making a browser game with AI tools, by Rami Daud.</description>
+<language>en-us</language>
+<atom:link href="https://ramidaud.com/midlife-survivors/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Wed, 11 Nov 2026 12:00:00 GMT</lastBuildDate>
+<image><url>https://ramidaud.com/assets/img/og/writing.jpg</url><title>Midlife Survivors devlog</title><link>https://ramidaud.com/writing/</link></image>
+<item>
+<title>Achievement Unlocked: Gaussian Splatting.</title>
+<link>https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/14-achievement-unlocked-gaussian-splatting/</guid>
+<pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>How this image was made: Made from my own photos , no image generation: 212 frames on a Nikon Z9, turned into a Gaussian splat in Brush, cleaned in SuperSplat, then a slow 360° orbit set up in Blender with Claude's help. This loop is a speed-ramped screen recording inside Blender: the view circles A</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/14-key-art-front.jpg" alt="A screen recording inside Blender: the view circles my son Abdel in his chair on a floating patch of grass, then a sweep line turns him into dots. A 3D scene made from 212 photos."></p><p><em>How this image was made: <strong>Made from my own photos</strong>, no image generation: 212 frames on a Nikon Z9, turned into a Gaussian splat in Brush, cleaned in SuperSplat, then a slow 360° orbit set up in Blender with Claude's help. This loop is a speed-ramped screen recording inside Blender: the view circles Abe, then the sweep line turns him into dots.</em></p><p>My son Abdel stood still (mostly) while I walked circles around him with my camera. 212 photos later, he was a 3D scene I could fly a camera through.</p>
+<div class="video-embed reel"><iframe title="Abdel as a Gaussian splat, my Instagram reel" loading="lazy" src="https://www.instagram.com/reel/DfmS8u7MN2f/embed" allowtransparency="true" allowfullscreen scrolling="no"></iframe></div>
+
+<p>I've been curious about Gaussian splatting since the <a href="https://arxiv.org/abs/2308.04079">original paper</a> came out in August 2023. <em>(3D Gaussian Splatting for Real-Time Radiance Field Rendering, by Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler and George Drettakis, presented at SIGGRAPH 2023.)</em> A team at Inria in France showed you could turn a set of ordinary photos into a 3D scene that renders in real time. It made waves, and I always assumed it was a little too far outside my skill set. Lately it keeps showing up in my Instagram feed, and that got me curious enough to try.</p>
+<p>Here's the short version of what it is. Instead of building a surface out of triangles, splatting fills the space with millions of soft, colored blobs (the splats) that blend into an image from any angle. It looks like a photograph you can walk around in.</p>
+<p>Here it is. Tap Explore in 3D, then drag to spin Abe around.</p>
+<div class="video-embed explore"><iframe title="Abe as a Gaussian splat, interactive 3D viewer" loading="lazy" src="https://midlifesurvivors.com/devlog/viewer/14/" allow="fullscreen"></iframe></div>
+
+<h2>Even with a scan that went wrong</h2>
+<p>What surprised me most was how good it turned out, even with a scan that went wrong in several ways. I didn't make enough passes around him, and Abdel moved more than the software would like. The processing took a little time and some work in Terminal, but it was a relatively easy process to follow.</p>
+<p>Now I want to experiment with depth of field, lensing and lighting.</p>
+<h2>It all felt like photography</h2>
+<p>I never lost ownership of the process. I chose the subject, I took the photos, I processed them, and I edited the video into the reel above. AI taught me the process and pointed me toward the right applications, but I picked up a whole new workflow in a day.</p>
+<p>Here's how it went, step by step.</p>
+<p><strong>Shoot.</strong> Walk circles around your subject with lots of overlap between frames. The subject has to hold still, because the software assumes nothing in the scene moved. Frames where Abdel moved or turned his head got flagged and pulled.</p>
+<p><strong>Solve.</strong> Software called COLMAP works out where the camera was for every single frame. It kept crashing on my Mac, so Claude ran it in the cloud and sent the camera positions back. The check is a plot of the camera ring: if it looks like a circle around the subject, it worked.</p>
+<p><img alt="Looking straight down on the solve: every dot is one of my 212 frames, with a tick showing where the camera pointed. Two loops at two heights, and Abdel in his chair in the middle." src="https://midlifesurvivors.com/devlog/img/14-camera-ring.jpg" /></p>
+<p><strong>Train.</strong> I loaded everything into Brush, a free app, and let it run 30,000 steps. It starts as fog and slowly sharpens into a person.</p>
+<p><strong>Clean.</strong> In SuperSplat, a free browser tool, I drew a sphere around Abdel and deleted everything outside it.</p>
+<p><strong>Direct.</strong> In Blender, we leveled the ground, centered Abdel and graded the scene the way I'd grade a photo: contrast, a little bloom, a vignette, some grain. Then came camera moves timed to the beat of the music, and a shot where he builds up out of dots.</p>
+<p><img alt="Abdel halfway built from dots, with the sweep line passing through him." src="https://midlifesurvivors.com/devlog/img/14-dot-build.jpg" /></p>
+<h2>Maybe it's time to shop around for a new computer?</h2>
+<p>Processing time was the hardest part. I had to do a relatively low resolution pass to share it out today. Much larger and it would have killed my laptop.</p>
+<p>If you'd like to help me get there, you can <a href="https://ko-fi.com/ramidaud">buy me a coffee on Ko-fi</a> or chip in on <a href="https://ramidaud.substack.com">Substack</a>.</p>
+<p>The first cut of the reel also put the headline right across Abdel's face. Lesson learned: plan where the words go before you plan the camera moves.</p>
+<h2>Sidequest for sure</h2>
+<p>This connects to Midlife Survivors more than it might look. Part of surviving my own midlife is finding ways to keep my creativity and my passion for image making and storytelling going. I've always wanted to explore 3D animation, and this is me dipping my toes in.</p>
+<p>My friend Kevin and I are working on turning the game's heroes and villains into something you can hold. More on that in a future memo. Splatting felt like a natural extension of that exploration, tied back to something I understand well: the photograph.</p>
+<p>But it's a sidequest, for sure. As I push further into game development, I'd love to start making assets from real photographs. That would make a pretty sweet project for the next game...</p>
+<p>I can also see a place for this in my work as a science communicator. It could turn into a portrait series. More on that later, over on Framing the Cosmos.</p>
+<h2>Just do it</h2>
+<p>Grab your camera, put it on burst mode, walk around your subject in three circles, and use the prompt I'm sharing to try it for yourself. You can even use an iPhone.</p>
+<p>The prompt is a handoff file: <a href="https://midlifesurvivors.com/devlog/files/gaussian-splat-handoff.md">gaussian-splat-handoff.md</a>. Give it to Claude or another AI assistant that can run code, and it will walk you through the same steps with your own photos.</p>
+<p>Two resources I found useful when I was starting out:</p>
+<ul>
+<li><a href="https://rd.nytimes.com/projects/gaussian-splatting-guide/">A Field Guide to Gaussian Splatting</a>, from The New York Times R&amp;D team's <a href="https://rd.nytimes.com/research/spatial-journalism/">Spatial Journalism</a> research.</li>
+<li><a href="https://www.youtube.com/watch?v=X8yRlA7jqEQ">THIS is the Biggest Thing Since CGI</a>, Corridor Crew's video on what splats are, how they work and how to make one.</li>
+</ul><h3>What changed</h3><ul><li>First Gaussian splat: 212 photos of Abdel turned into a 3D scene</li><li>An animated reel cut from it, timed to the beat</li><li>A handoff file so anyone can try the same process</li></ul><h3>Camera settings</h3><ul><li><b>Camera:</b> Nikon Z9</li><li><b>Lens:</b> NIKKOR Z 24-70mm f/2.8 S at 24mm</li><li><b>Exposure:</b> f/8, 1/500 s, ISO 1600</li><li><b>Mode:</b> Manual exposure, manual white balance, no flash</li><li><b>Frames:</b> 212 in 54 seconds, about 4 per second</li><li><b>Files:</b> JPEG and NEF raw; the splat used JPEGs at 1920 px</li><li><b>Training:</b> Brush on a 14-inch MacBook Pro (M3 Pro), 30,000 steps</li></ul><p><strong>Next up:</strong> How I write these memos.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 2.29.4)</p>]]></content:encoded>
+</item>
+<item>
+<title>Music is one of the most important side characters.</title>
+<link>https://midlifesurvivors.com/devlog/13-side-characters/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/13-side-characters/</guid>
+<pubDate>Sat, 07 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>How this image was made: Made with ChatGPT (image generation), from a prompt Claude wrote and I directed: the morning school run, me and Abe in the car with the music on, drawn in the game's pixel style. Read the full prompt . There's a David Byrne song called My Madness that I can't stop playing ri</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/13-key-art.jpg" alt="Pixel art from the back seat: a bald, bearded dad in a yellow Kent State cap drives his son to school down a leafy fall street, both laughing as music notes float off the phone on the dash."></p><p><em>How this image was made: <strong>Made with ChatGPT</strong> (image generation), from a prompt Claude wrote and I directed: the morning school run, me and Abe in the car with the music on, drawn in the game's pixel style. <a href="https://midlifesurvivors.com/devlog/art/prompts/13-key-art-chatgpt.txt">Read the full prompt</a>.</em></p><p>There's a David Byrne song called My Madness that I can't stop playing right now. <em>(It's from his record with Ghost Train Orchestra. Put it on while you read this.)</em> It feels like a conversation with yourself about learning to steer your own madness. Whatever your thing is: your emotional regulation, your ism, your neurodivergence. We all have something, and we all need to learn how to steer it, especially as we get older.</p>
+<p>I think that's the whole game, honestly. Midlife Survivors is about steering your madness. And music is how I steer mine.</p>
+<div class="song-embed"><iframe title="My Madness by David Byrne and Ghost Train Orchestra on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/my-madness/6804805262?i=6804805735&amp;theme=dark"></iframe></div>
+
+<h2>Every morning, and again on the way home</h2>
+<p>Every morning I drive my son to school and we listen to music together. We talk. It's one of my favorite parts of the day, and then we do it all again on the way home.</p>
+<p>Somewhere in those car rides I started noticing Abe's interest in music turning into something real. He taught himself to read music without any formal training. He plays guitar and keyboard, and he picked up the clarinet for the middle school band. I'm proud of him, and I want him to keep going, at least for his own creative satisfaction.</p>
+<p>I know a lot of people will find this relatable. Music has been the soundtrack to my life, and I come back to it over and over, whether that's a playlist I made a year ago or my favorite album from middle school. But the emotional part is what interests me most. Music comforts me when I'm sad. It drives me when I'm focused. It gives me joy when I need it, when other things in the world aren't offering any.</p>
+<p>So when I said last time that music is one of the most important side characters in this game, I meant it's been one of the most important side characters in my life, and I want the game to feel that way too.</p>
+<h2>Some of these songs are the game</h2>
+<p>Which brings me to the playlist. There's a <a href="https://music.apple.com/us/playlist/midlife-survivors/pl.u-D8mPuala4BW">Midlife Survivors playlist on Apple Music</a>, and some of these songs <em>are</em> the game to me.</p>
+<p><strong>Paradise</strong> by Harachan is pure joy and chaos. It's upbeat and silly but it still takes itself seriously, and I love music that has its tongue firmly in cheek without being a joke. Before I started building the game this song was a small obsession. I shared it with my coworkers, and Abe and I listened to it almost every day. Then I watched the video. It's a bunch of nearly-retirement-age Japanese office workers putting on little skits. <em>(I didn't plan that. I want to make a reel someday with our characters doing the same bit.)</em> It just fits.</p>
+<div class="song-embed"><iframe title="Paradise by Harachan on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/paradise-%E3%83%91%E3%83%A9%E3%83%80%E3%82%A4%E3%82%B9/1889786316?i=1889786320&amp;theme=dark"></iframe></div>
+
+<div class="video-embed"><iframe title="Paradise by Harachan, official music video" loading="lazy" src="https://www.youtube-nocookie.com/embed/Y1-XSZwpXU8" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+<p><strong>Appreciatecha</strong> by Nick Shoulders is about gratitude for the help you get at every stage of life. That's been my story, and it's this project too. Every character in the game is someone who helped me, and I'm thinking of friends like Dave Foster and Darvin Graham who've been there long before any of this. And Mary and Beth Theobald, twins I grew up with in Lakewood, who have been a reassuring source of guidance and comfort for as long as I can remember. I hope my twins have a relationship like theirs when they're older.</p>
+<div class="song-embed"><iframe title="Appreciatecha by Nick Shoulders on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/appreciatecha/1686970936?i=1686971068&amp;theme=dark"></iframe></div>
+
+<p><strong>The Ones</strong> by Tune-Yards radiates love for the people who stand with you. We just had twins, and the support from coworkers, friends and family has been overwhelming. I felt weird even asking people to look at the baby registry. Then they did, and we got more than we did for our first. We have almost everything we need. I can't express how thankful I am.</p>
+<div class="song-embed"><iframe title="The Ones by Tune-Yards on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/the-ones/6820172527?i=6820172529&amp;theme=dark"></iframe></div>
+
+<p><strong>Freaking Out</strong> by Michigander, because I'm grateful and happy and also, yes, freaking out a little. Trying to keep everything together, keep myself busy, and make sure my wife and kids have what they need. The game has been a pretty good place to put that freak-out energy. It turns it into something real.</p>
+<div class="song-embed"><iframe title="Freaking Out by Michigander on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/freaking-out/1894067897?i=1894067912&amp;theme=dark"></iframe></div>
+
+<p><strong>The Future Is a Foreign Land</strong> by Ghost is a song pretending to be written in 1969 about a scary far-off future, which happens to be right now. The future it was afraid of turned out to be an ordinary Tuesday. I like it because it says the two things I feel at once: the world might burn down, and if it does I'm going to hold the people I love for the minute it takes. That's about as midlife as it gets. Also, growing old together is the whole point of the game.</p>
+<div class="song-embed"><iframe title="The Future Is a Foreign Land by Ghost on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/the-future-is-a-foreign-land/1767041429?i=1767041433&amp;theme=dark"></iframe></div>
+
+<p><strong>Drowning in Your Heart</strong> by Michael Kiwanuka is barely a month old and I already can't stop playing it. It's just his voice, a guitar and a choir, and it's about watching someone you love drown in their own heart and not being able to pull them out. It's beautiful and a little devastating.</p>
+<div class="song-embed"><iframe title="Drowning in Your Heart by Michael Kiwanuka on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/drowning-in-your-heart/1828246469?i=1828246927&amp;theme=dark"></iframe></div>
+
+<p>Yes, Nine to Five is on there. Of course it is.</p>
+<p>If you want the origin story, <strong>Once Around the Block</strong> by Badly Drawn Boy is the song from my high school years that got me into most of what I listen to now. Put that at one end and My Madness at the other, and that's about twenty-five years of me.</p>
+<div class="song-embed"><iframe title="Once Around the Block by Badly Drawn Boy on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" height="175" style="width:100%;max-width:660px;overflow:hidden;border:0;border-radius:10px;background:transparent" src="https://embed.music.apple.com/us/album/once-around-the-block/1540689690?i=1540690085&amp;theme=dark"></iframe></div>
+
+<h2>I know what I like. I'm just not sure how to get there.</h2>
+<p>The game has music in it now, and I like where it's at. Ben told me he liked the original tracks better. I'm not sure I've got it dialed in yet. The truth is I know what I like, I'm just not sure how to get there. I want it slightly cacophonous but still joyful and energetic, something that sits under all the sound effects without fighting them.</p>
+<p><strong>If you know music and you want to help, I'd love to hear from you.</strong> Reply here, or find me in the <a href="https://discord.gg/E6N9j5tZe">Discord</a>.</p>
+<p>And Abe is going to make some tracks. No big assignment, because I don't want to turn the thing he loves into homework. He'll noodle on the keyboard, record whatever he likes, and we'll pick together. If it works, there may be an Abdel playlist in the game one day.</p>
+<p>Go listen to the playlist on <a href="https://music.apple.com/us/playlist/midlife-survivors/pl.u-D8mPuala4BW">Apple Music</a> or <a href="https://open.spotify.com/playlist/3RxJRS3SftPBcHrjGzrNhl">Spotify</a>.</p><h3>What changed</h3><ul><li>Close Calls leave afterimages and explain themselves the first time</li><li>A quieter first minute for new players</li><li>The 11:58 PM title scene is alive</li><li>Supply Closet art and the Performance Review cut scene (on the test page)</li><li>Run stats now record your build</li></ul><p><strong>Next up:</strong> How I write these memos.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 2.10.6 to 2.10.22)</p>]]></content:encoded>
+</item>
+<item>
+<title>Restless. Also, who's actually playing?</title>
+<link>https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/12-everyone-is-in-the-game/</guid>
+<pubDate>Fri, 06 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>How this image was made: Made with ChatGPT (image generation), from a photo of my desk at midnight and a prompt Claude wrote and I directed: crisp 16-bit pixel art, a dark room lit by the screens, more code on the left monitor, Bills and weaving 3 AM Thoughts on the right, the kids' drawings on the </description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/12-key-art.jpg" alt="Pixel art of a home desk at night: code on one monitor, the game on the other, kids&#x27; drawings on the wall, a clock at 12:21, and two sticky notes reading HR flagged that name and holistic AND chaotic."></p><p><em>How this image was made: <strong>Made with ChatGPT</strong> (image generation), from a photo of my desk at midnight and a prompt Claude wrote and I directed: crisp 16-bit pixel art, a dark room lit by the screens, more code on the left monitor, Bills and weaving 3 AM Thoughts on the right, the kids' drawings on the wall, and two sticky notes from this week. The first version had me looking crazy, so I asked it to take me out and just focus on the desk. A monstera took the chair's spot. <a href="https://midlifesurvivors.com/devlog/art/prompts/12-key-art-chatgpt.txt">Read the full prompt</a>.</em></p><p>I've never been good at sitting still, and this game gives all that restlessness somewhere to go. This stretch, other people gave it plenty to do.</p>
+<p>A couple hundred people stopped by the game this week, which still blows my mind. A few of them did more than play. A stranger on Facebook, my coworker Paul, and my old friend Kevin all told me what they honestly thought, and most of the big changes this time came from them. I mostly took notes.</p>
+<h2>Who's actually playing</h2>
+<p>I looked at the traffic for the first time this week. <em>(I use GoatCounter, which counts page visits without cookies or names. It can't tell how long anyone stays, so for that I look at how long runs last.)</em> Most people play on their phones. Somebody in Taiwan plays a lot (that's my friend Ben). <em>(<img class="sn-mug" src="https://midlifesurvivors.com/devlog/img/12-ben-mugshot.gif" alt="Pixel Ben as the Coldwar Cowboy, sipping coffee." width="96" height="96">Ben's in the game, too. Play as the Coldwar Cowboy and some of the dad jokes and last words are his.)</em></p>
+<p>In a world of social media, it's really cool that people took time out to try something that came out of some random new obsession of mine. Well, maybe not so random. This has been cooking in my head for a long time, but I kept getting overwhelmed by the coding. My brain tried, but it just doesn't hold on to it. Practice makes perfect, though, and hopefully I'll start to pull some real lessons for myself out of this as well.</p>
+<h2>The people who showed up</h2>
+<h3>A stranger on Facebook</h3>
+<p>A random person commented on my personal Facebook post. It's public, but no one is really knocking down my door. So for the message to be so nice, from someone who'd obviously played through the game and given it some thought, felt like a real honor.</p>
+<p>His point: in a game like this, your only real job is reading the swarm, <em>(In games like this you never aim or shoot. Your weapons fire on their own, so all you do is move, and reading the crowd is the whole skill.)</em> and Bills and 3 AM Thoughts read as one blob once there are 200 on screen. His fix was to make them move differently. So now Bills march straight in, and 3 AM Thoughts drift side to side on their way. Same size, same speed, and you can pick them out at a glance.</p>
+<p><img alt="Bills march straight in while the purple 3 AM Thoughts weave toward the player." src="https://midlifesurvivors.com/devlog/img/12-weave.jpg" /></p>
+<p>Here's the whole change. Bills didn't get touched at all. The new part only runs for 3 AM Thoughts, and the two knobs live in the enemy list, so I can tune the wobble without touching the game logic:</p>
+<pre><code>// 3 AM Thought: same size and speed as before, plus two new numbers
+weaveHz: 0.8,   // side-to-side swings per second
+weavePx: 18     // how far it drifts to each side, in pixels (0 = walks straight like a Bill)
+</code></pre>
+<pre><code>chase(thought, speed);   // same as a Bill: head straight for the player
+
+// Each Thought starts its wobble at a random point, so a crowd doesn't sway in sync
+if (thought.weavePhase === undefined) thought.weavePhase = Math.random() * Math.PI * 2;
+
+// Then add a push across the direction it's walking, following a slow wave.
+// It only goes sideways, so it reaches you just as fast as before.
+const v = thought.body.velocity, len = Math.hypot(v.x, v.y);
+const w = Math.PI * 2 * T.weaveHz;
+const side = Math.cos(thought.weavePhase + ageMs / 1000 * w) * T.weavePx * w / len;
+thought.setVelocity(v.x - v.y * side, v.y + v.x * side);
+</code></pre>
+<h3>Paul</h3>
+<p><img alt="The cover of Shovel Knight by David L. Craddock, from Boss Fight Books." src="https://midlifesurvivors.com/devlog/img/book-shovel-knight.jpg" /></p>
+<p>My coworker Paul sat down with the game and sent me notes, a screen recording, and some reading: <a href="https://bossfightbooks.com/products/shovel-knight-by-david-l-craddock"><em>Shovel Knight</em></a> by David L. Craddock, from Boss Fight Books, about how a small team made a modern classic. It felt really good to get real, honest, knowledgeable advice, and research materials to help me think more deeply about what I've gotten myself into.</p>
+<p>What came out of it:</p>
+<ul>
+<li><strong>A steady walk.</strong> The hero's legs used to speed up and slow down with the frame rate. <em>(Before, the legs moved one frame every time the screen redrew, so a slow phone meant a slow walk. Now they flip every 95 milliseconds no matter what.)</em> Now they keep their own clock, and the walk cycles were redrawn so the legs actually trade places.</li>
+<li><strong>The Sprite Board.</strong> Paul's idea: one page that shows every sprite in the game side by side, on any background color, with buttons to flip every card to the same pose. It's how I check new art now.</li>
+<li><strong>Cleaner coworkers.</strong> The office crowd got a pixel cleanup.</li>
+</ul>
+<p><img alt="The 9-to-5er's walk, before and after. In the old cycle the same leg kept leading; now they alternate." src="https://midlifesurvivors.com/devlog/img/12-walk-before-after.gif" /></p>
+<p>The Sprite Board is public, so you can poke around it yourself: <a href="https://midlifesurvivors.com/tools/sprites.html">open the Sprite Board</a>. Pick a backdrop, slow everything down to a quarter speed, or flip on onion skin to see the frames stacked.</p>
+<p><img alt="The Sprite Board: every hero, coworker, enemy and boss in the game, animating side by side." src="https://midlifesurvivors.com/devlog/img/12-sprite-board.jpg" /></p>
+<h3>Kevin</h3>
+<p>Kevin is a friend from way back in high school. He found the game on Discord and started sending ideas, and three of them are in the game now:</p>
+<ul>
+<li><strong>Hustle Bonus.</strong> Running around the map and exploring before 55 earns you more.</li>
+<li><strong>Burning the Candle.</strong> After 55 the script flips. Too much running around fills a wear meter, and when it's full, a Medical Bill comes for you. <em>(Medical Bills have double the health of a regular Bill and hit a little harder.)</em> From all those energy drinks, right?</li>
+<li><strong>Fiscal-year seasons and the Corporate Buyout.</strong> The leaderboard resets with each season, and once a season you can cash out your upgrades for half price and start fresh. <em>(Scores you post after a buyout carry a small BOUGHT OUT tag on the leaderboard.)</em></li>
+</ul>
+<p><img alt="A regular Bill next to a Medical Bill, the one that shows up when you've been burning the candle." src="https://midlifesurvivors.com/devlog/img/12-medical-bill.gif" /></p>
+<p>Tonight he also asked if I had a language filter ready for the inevitable high scorer who goes ten steps beyond "Seymore Butts." I did not. Now I do. Swears and slurs get bounced at the door ("HR flagged that name"), and the database turns them away too. <em>(It catches number swaps like 5h1t and stretched-out spellings. The database checks names too, so you can't sneak one in by skipping the game.)</em> Semore Butts lives on, though.</p>
+<p>The trick is undoing the disguises before checking the name:</p>
+<pre><code>// 1. Lowercase, then swap numbers and symbols back into letters ("5h1t" -&gt; "shit")
+const swapped = name.toLowerCase()
+  .replace(/[0134578@$!|+9]/g, c =&gt; ({ 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", 9: "g", "@": "a", $: "s", "!": "i", "|": "i", "+": "t" })[c]);
+
+// 2. Squash out spaces and dots ("s.h.i.t" -&gt; "shit"), then collapse stretched letters ("shiiiit" -&gt; "shit")
+const squash = swapped.replace(/[^a-z]/g, "");
+const once = squash.replace(/(.)\1+/g, "$1");
+
+// 3. Check the worst words anywhere in the squashed name, and the shorter ones only as whole words,
+//    so names like Hancock and Dickens still get through
+</code></pre>
+<p><img alt="HR flags a bad name at Game Over. (Blurred, but you get the idea.)" src="https://midlifesurvivors.com/devlog/img/12-hr-flagged.jpg" /></p>
+<p>Best part: this has turned into a way for us to reconnect after a long time. That alone made the whole project worth it.</p>
+<h2>The music</h2>
+<p>The game has a soundtrack now: a title theme, three moods that build as you get older, a boss track, and a retirement party at the end. It's AI-generated. I wrote the prompts, picked the takes I liked, and Claude trimmed and leveled them for the game. The sound effects were made the same way, replacing the old code-made beeps. <em>(Those were made in code with the browser's built-in audio. No sound files at all.)</em> If you miss those, there's a "Classic Beeps" switch in the pause menu.</p>
+<p>Here are two of the prompts, one phrase per line so they fit on a phone, with a player under each so you can hear what came out. The music came from Google's Flow Music: <em>(Flow Music runs on Google's Lyria music model.)</em></p>
+<pre><code>{
+  "tool": "Google Flow Music",
+  "track": "title theme, take 2",
+  "prompt": [
+    "16-bit SNES-style chiptune title screen theme",
+    "catchy square-wave lead melody",
+    "soft bass, light drums",
+    "warm, a little wistful and optimistic",
+    "like coffee on a Monday morning",
+    "major key, 100 bpm, steady tempo",
+    "loops cleanly, no fade-out"
+  ]
+}
+</code></pre>
+<p><a href="https://ramidaud.github.io/midlife-survivors/assets/audio/music/title.mp3">▶ Listen: Title theme · Flow Music</a></p>
+<p>And the sound effects came from ElevenLabs. This is the one you hear when a boss goes down:</p>
+<pre><code>{
+  "tool": "ElevenLabs Sound Effects",
+  "sound": "boss defeat",
+  "prompt": [
+    "Cartoon boss defeat",
+    "a comedic crash",
+    "a descending slide whistle",
+    "then a loud rubber stamp thump",
+    "retro game style"
+  ]
+}
+</code></pre>
+<p><a href="https://ramidaud.github.io/midlife-survivors/assets/audio/sfx/sfx-boss-down-4.mp3">▶ Listen: Boss defeat · ElevenLabs</a></p>
+<p>It still needs work, honestly. I want my son to make it, but he's still learning. I want the music and sound effects to hang together and still feel a little chaotic, like midlife. That's a hard balance.</p>
+<p>In the meantime, I made an unofficial soundtrack: <a href="https://music.apple.com/us/playlist/midlife-survivors/pl.u-D8mPuala4BW">the Midlife Survivors playlist on Apple Music</a>, songs that fit the vibe of the game. Next memo, I'll get into why music matters so much to me, and why it's become one of the most important side characters in this whole thing.</p>
+<h2>Everything else</h2>
+<p>There's a lot more in this stretch: an office map, a friendlier first day, the Student Lounge with its own weapons, boss defeat art, a new coin economy, a controller pass for playing on the TV, and real art for every gem, coin and projectile. The full list is in the <a href="https://midlifesurvivors.com/#changelog">changelog</a>.</p>
+<p>TJ and Derek were quiet this time, although they did get a new cart. It parks somewhere in the lobby for the first two minutes of a run, and it only sells things you can't get later.</p>
+<p><img alt="TJ and Derek's snack cart, steaming coffee and all." src="https://midlifesurvivors.com/devlog/img/12-day-one-cart.gif" /></p>
+<h3>The reading list</h3>
+<p><img alt="The cover of Teaching the Game, Second Edition, Volume I." src="https://midlifesurvivors.com/devlog/img/book-teaching-the-game.jpg" /></p>
+<p>Two more for the reading list. First, <a href="https://doi.org/10.17613/2j5eh-p5n15"><em>Teaching the Game</em></a>, edited by Rick Ferdig, Emily Baumgartner and Enrico Gandolfi. It collects real game design courses: how they run playtests, how students keep devlogs, and how AI fits into the work. It's free to read.</p>
+<p>Emily is currently my creative coding professor in <a href="https://www.kent.edu/emat">EMAT</a>, and I took an AI workshop with Rick this summer as part of the <a href="https://www.kent.edu/cae">College of Aeronautics and Engineering</a>. Both professors are incredible, and if that's an indication of what the next few years have to offer, I'm excited.</p>
+<p><img alt="The cover of Game Programming for Artists by Jarryd Huntley and Hanna Brady." src="https://midlifesurvivors.com/devlog/img/book-game-programming-for-artists.jpg" /></p>
+<p>And one I need to pick up: <a href="https://bookshop.org/books/game-programming-for-artists/9781138106130"><em>Game Programming for Artists</em></a> by Jarryd Huntley and Hanna Brady. Hanna is an accomplished veteran of the video game industry, who happens to be my good friend Damian's wife. A book that teaches game programming to people who think like artists sounds like it was written for me.</p>
+<p>Thank you to everyone who played, and especially to everyone who told me what they thought. Keep it coming: <a href="https://discord.gg/E6N9j5tZe">join the Midlife Survivors Discord</a> and drop your notes in #playtest-notes.</p><h3>What changed</h3><ul><li>An AI-generated soundtrack and sound effects (plus a Classic Beeps switch)</li><li>Steadier walk cycles and the Sprite Board, from Paul&#x27;s review</li><li>Hustle Bonus, Burning the Candle and Medical Bills, from Kevin</li><li>Fiscal-year seasons and the Corporate Buyout</li><li>3 AM Thoughts weave so you can read the swarm</li><li>A leaderboard name filter (HR is watching)</li><li>Real art for every gem, coin and projectile</li></ul><p><strong>Next up:</strong> More on the music, plus an unofficial Midlife Survivors soundtrack on Apple Music.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 2.1 to 2.10.5)</p>]]></content:encoded>
+</item>
+<item>
+<title>This is starting to feel real.</title>
+<link>https://midlifesurvivors.com/devlog/10-version-two/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/10-version-two/</guid>
+<pubDate>Wed, 04 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>V2 means this is starting to feel real. Somewhere between the 3 a.m. feedings, Election Day, doctor's appointments and keeping the house tidy, this thing I've been thinking about for months is actually taking shape, and it feels good. If the kid version of me, building websites on GeoCities, could s</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/10-key-art.jpg" alt="3 a.m. on the couch: Rami in a hoodie with a burp cloth and a bottle, the V2 title screen on his laptop, the whole cast standing on the coffee table, and the twins asleep in their bassinet."></p><p>V2 means this is starting to feel real. Somewhere between the 3 a.m. feedings, Election Day, doctor's appointments and keeping the house tidy, this thing I've been thinking about for months is actually taking shape, and it feels good.</p>
+<p>If the kid version of me, building websites on GeoCities, could see what I built today, he wouldn't believe it. I remember what the internet was like when people's passions were websites, blogs and communities. I want to go back to that.</p>
+<p>This started out as a way to deal with being off work. I'm not very good at taking time off, and I've been told over and over not to work on work while I'm on paternity leave. So I'm putting my energy into something I want to see go out into the world. Kinda like the twins.</p>
+<h2>Then and now</h2>
+<p>V. 1.47 next to today. Pick a screen and drag the slider.</p>
+<p><img alt="The title screen, V. 1.47 above and V2 below." src="https://midlifesurvivors.com/devlog/img/10-title-before-after.jpg" /></p>
+<p><img alt="The phone title screen, V. 1.47 on the left and V2 on the right." src="https://midlifesurvivors.com/devlog/img/10-title-before-after-phone.jpg" /></p>
+<p><img alt="Mid-run at age 48, V. 1.47 above and V2 below." src="https://midlifesurvivors.com/devlog/img/10-play-before-after.jpg" /></p>
+<p><img alt="The level-up screen, V. 1.47 above and V2 below." src="https://midlifesurvivors.com/devlog/img/10-levelup-before-after.jpg" /></p>
+<p><img alt="The pause screen, V. 1.47 above and V2's On Break screen below." src="https://midlifesurvivors.com/devlog/img/10-pause-before-after.jpg" /></p>
+<p><img alt="The death screen, V. 1.47 above and V2's HR Exit Interview below." src="https://midlifesurvivors.com/devlog/img/10-death-before-after.jpg" /></p>
+<p><img alt="The phone death screen, V. 1.47 on the left and V2 on the right." src="https://midlifesurvivors.com/devlog/img/10-death-before-after-phone.jpg" /></p>
+<h2>The title screen</h2>
+<p>I love the new title screen. It ties the game to the website and makes them feel like a single unit. I love all the key art, but these are my favorites, because it's starting to feel more personal. Like a part of me is coming to life in the game.</p>
+<p><img alt="Rami's favorite key art: the 9-to-5er getting promoted at 50, still at his desk at 11:58 PM with a &quot;just one more run&quot; note, running through the cubicles with his coffee, surrounded by the swarm, and the whole crew in the server room while the Coldwar Cowboy turns it off and on again." src="https://midlifesurvivors.com/devlog/img/10-favorite-key-art.jpg" /></p>
+<p>Four of them had been retired from the title screen because the menus covered the characters. I brought them back, so the slideshow has nine scenes now.</p>
+<h2>Clocking in</h2>
+<p>Runs feel good. The lights react to your weapons now, the office is full of people, and TJ and Derek show up mid-run. But I'm worried it might still be too hard for new players. That's where I need help from playtesters and feedback. <a href="https://discord.gg/E6N9j5tZe">Join the Discord!</a> The next post will go into this a little more.</p>
+<h2>The exit interview</h2>
+<p>When you die now, HR sits you down for an exit interview, and whatever got you stands there looking smug about it.</p>
+<p>And at 63.5 the Gold Watch shows up. You can't kill it. Every hit just winds the clock back a little, and all you can do is buy time until you clock out at 65. The idea came from the Grim Reaper in Vampire Survivors. Just a little less dark. Kinda.</p>
+<h2>GOTCHA!</h2>
+<p><img alt="Catching Derek: the GOTCHA! card stamps in with his portrait and a treat." src="https://midlifesurvivors.com/devlog/img/10-gotcha.jpg" /></p>
+<p>The interns don't just walk up anymore. TJ and Derek show up with a coffee, a burrito or a bundt cake, and you have to chase them down. Catch one and the game slows for a beat, a GOTCHA! card stamps in with their portrait, and a little reel spins to land on your treat: a heal, a shield and a bonus. The coworkers at their desks got real bodies too, with chairs, legs and their own little habits.</p>
+<h2>Clock in anywhere</h2>
+<p><img alt="The Badge Office asks if you want to save your file, with Continue with Google." src="https://midlifesurvivors.com/devlog/img/10-save-your-file.jpg" /></p>
+<p>Your employee file can follow you now. Sign in with Google once, and your coins, unlocks, achievements and even a run in progress move between your phone, tablet and laptop. It's optional. Your file still saves on your device either way, and there are new Privacy and Terms pages in plain words.</p>
+<h2>Twice the gear</h2>
+<p><img alt="A level-up with the new loadout: six weapon slots and six passive slots with pixel icons, a style tally, and cards marked Shield and Offense." src="https://midlifesurvivors.com/devlog/img/10-loadout.jpg" /></p>
+<p>There are 13 new things to pick up: seven weapons and six passives. Mom's Spaghetti heals you while you stand in it, noise-cancelling headphones block hits, a rolling office chair bowls through crowds, Reply-All chains from enemy to enemy, Out-of-Office slows everything near you, sticky notes trap whatever steps on them, and Thermostat Wars freezes the room. But you only get six weapon slots and six passive slots, so you have to pick a play style: Healing, Shield, Offense or Defense. Chests only upgrade what you already carry now, and if a level-up only offers something new, you can skip it and heal a little instead.</p>
+<h2>Retirement is a party</h2>
+<p><img alt="The clock-out station at 65: a big friendly clock with a bow on top, balloons, a cake and presents." src="https://midlifesurvivors.com/devlog/img/10-clock-out.jpg" /></p>
+<p>Make it to 65 and the Gold Watch stops. A clock-out station appears with balloons and presents. Walk up, punch out, and you're retired. It used to be a reaper. Now it's a party.</p>
+<h2>The office filled in</h2>
+<p><img alt="The office walls now: bookshelves, clocks, light switches, posters and a vending machine." src="https://midlifesurvivors.com/devlog/img/10-walls.jpg" /></p>
+<p>The walls aren't bare anymore. Every room has shelves, clocks, posters and its own clutter, and the coworkers at their desks sit, stand and fidget. Bosses that charge into a wall bounce off it now (BONK) and need a second to shake it off.</p>
+<p>A few fixes too. If your graphics drop out, the game saves your run and offers a reload instead of going white. Group Chats only shoot at you from where you can see them. The office uses about a third less graphics memory, and the title screen scrolls properly on short laptop windows.</p>
+<h2>While I was writing this</h2>
+<p>The game kept going. Full Life (40 to 100) got its own bosses: the HOA President charges with a yardstick, the Retirement Audit stamps out rings of forms, and the 6 AM Pickleball Champ lunges in loops. At 100, Father Time waits to shake your hand. Sticky Notes actually stick now. And there's a new Sprint mode, like Hyper in Vampire Survivors: beat the Midlife Crisis V8 to unlock it, and the years fly by twice as fast for 25% more 401(k).</p>
+<h2>Next time: the game got a Discord</h2>
+<p>I still don't totally get Discord, but my students say it's the place to be. So the game has its own server now, and it posts its own updates: a changelog every evening, new memos when they go up, and play stats every morning. The next memo is about how that works. <a href="https://discord.gg/E6N9j5tZe">Come say hi.</a></p>
+<h2>Who helped</h2>
+<p>Derek, TJ and Ben have really been into this project. Their playthroughs and thoughtful feedback helped earn them spots in the game. My oldest son, Abdel, is working on music for the game, too. This isn't just an AI project. It's becoming a truly collaborative experience.</p>
+<p>The AI crew did their parts: ChatGPT drew the art, Gemini wrote a lot of the lines, Grok ran the balance numbers, Fable reviewed the whole build, and Claude put it together with me.</p>
+<p>A special shout-out to my newborn twins, my beautiful wife and my super talented son. They're the real inspiration behind this project.</p><h3>What changed</h3><ul><li>The Gold Watch: an unbeatable final boss you can only wind back until 65</li><li>Spotlight cards for heroes, bosses, rooms, interns and big moments</li><li>Dynamic lighting: weapons, enemies and bosses light up the dark</li><li>A new HR Exit Interview with defeated heroes and smug killers</li><li>Five new title scenes with the whole cast, drawn for phones too</li><li>The Coldwar Cowboy, TJ and Derek, and a rack with a yellow note</li><li>Faster on phones: lighter loading, smoother late game, instant Quick Retry</li><li>GOTCHA!: chase down TJ and Derek for a heal, a shield and a treat</li><li>Clock in with Google: your employee file follows you to any device</li><li>Twice the gear: 13 new weapons and passives, 6 weapon and 6 passive slots, four play styles</li><li>Retirement at 65 is a party: walk up to the clock-out station and punch out</li><li>Coworkers with real bodies, dressed-up walls, and bosses that bounce off walls</li><li>Safer runs: auto-save if your graphics drop out, plus lighter memory use</li><li>Full Life bosses: the HOA President, the Retirement Audit, the Pickleball Champ, and Father Time at 100</li><li>Sprint mode: years pass 2x faster for +25% coins, unlocked by beating the V8</li><li>Balance, writing and art passes from Fable, Grok, Gemini and ChatGPT</li></ul><p><strong>Next up:</strong> Next memo: the game got its own Discord, and it posts its own updates. After that: Abdel&#x27;s music, a redone Lounge, and bosses for the Full Life years.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.68 to 2.0)</p>]]></content:encoded>
+</item>
+<item>
+<title>If that's where community is, that's where I want to be.</title>
+<link>https://midlifesurvivors.com/devlog/11-where-community-is/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/11-where-community-is/</guid>
+<pubDate>Wed, 04 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>Honestly, I'm not that familiar with Discord. To me, it seems like one of the million ways to chat with people that already exist, like Teams and messages and email and blah, blah, blah. The fact that it's kind of gamer focused is useful. But ultimately, I'm trusting my gut and what my students have</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/11-discord-key-art.jpg" alt="The office mail room turned clubhouse: Rami with a coffee, little mail-bots dropping glowing envelopes into cubbies labeled #changelog, #devlog, #stats and #art-and-ideas, while TJ, Derek and the Coldwar Cowboy look on."></p><p>Honestly, I'm not that familiar with Discord. To me, it seems like one of the million ways to chat with people that already exist, like Teams and messages and email and blah, blah, blah. The fact that it's kind of gamer focused is useful. But ultimately, I'm trusting my gut and what my students have to say about it being a good place to collaborate and evolve this game, and hopefully build a community.</p>
+<p>That's what I'm really going after here. If that's where community is right now, that's where I want to be.</p>
+<h2>Setting it up</h2>
+<p>Setting it up was super easy with help from Claude. The server has a handful of channels: #general for hanging out, #playtest-notes for bugs and "this is too hard," #art-and-ideas, and three channels the game fills in by itself: #changelog, #devlog and #stats.</p>
+<h2>The game posts its own updates</h2>
+<p>Here's the trick. Discord lets you make a <strong>webhook</strong> for a channel: a private link where anything sent to it shows up as a post. The game's code lives on GitHub, and GitHub can run little jobs on a schedule or whenever something changes. So now:</p>
+<ul>
+<li><strong>Every evening</strong>, GitHub rounds up that day's builds and posts them to #changelog.</li>
+<li><strong>When a memo goes live</strong>, like this one, it lands in #devlog with its cover.</li>
+<li><strong>Every morning</strong>, after the play-stats summary, the numbers go to #stats.</li>
+<li><strong>When new art comes in</strong>, it goes up in #art-and-ideas.</li>
+</ul>
+<p><img alt="The #changelog channel: the Nov 4 roundup lists every build that day, from V. 1.76 to 1.91." src="https://midlifesurvivors.com/devlog/img/11-changelog.jpg" /></p>
+<p><img alt="The #devlog channel, with the archive memos posted by the game." src="https://midlifesurvivors.com/devlog/img/11-devlog-channel.jpg" /></p>
+<p><img alt="A morning #stats post: who played, how far they got, top killers, difficulty and lag." src="https://midlifesurvivors.com/devlog/img/11-stats.jpg" /></p>
+<p><img alt="The #art-and-ideas channel on my phone, with the key art gallery." src="https://midlifesurvivors.com/devlog/img/11-art-and-ideas-phone.jpg" /></p>
+<p>The webhook links are kept as GitHub secrets, so they never sit in the public code. And GitHub remembers what it already posted, so nothing shows up twice.</p>
+<p>The first time I saw the game post its own changelog and stats without me touching anything, I was thrilled. One less thing for me to worry about while I'm working on making the game better.</p>
+<h2>Out in the open</h2>
+<p>The stats are the part I like most. Every morning you can see how many people played, how far they got, and what killed them. Group Chats are winning right now.</p>
+<p>I love the idea of transparency, and of this being a potential learning tool for others who want to try to build a game. And community at the same time.</p>
+<h2>What I hope you find there</h2>
+<p>Say someone finds the server six months from now. I want them to find a thriving community, and a way to check what's been done in the game and how we got there. I think that will be important for other people who want to try the same thing, or something similar, or even people trying to learn how to code, like myself. This has direct implications for what I'm doing in EMAT, and it's a really cool way to explore all that code can do.</p>
+<p>Next for the server: your screenshots, your bug reports, maybe a weekly challenge. All of the above.</p>
+<p>And while you're here: two new stages are coming after the minimap, the hospital and the home neighborhood. Vote for which one comes first in the quick poll on the devlog's sidebar.</p>
+<p><a href="https://discord.gg/E6N9j5tZe">Join the Midlife Survivors Discord.</a> Come say hi, tell me what's too hard, and watch the game update itself.</p><h3>What changed</h3><ul><li>A Midlife Survivors Discord server, open to everyone</li><li>The game posts its own changelog every evening</li><li>New memos land in #devlog automatically</li><li>Morning play stats in #stats, out in the open</li><li>New art goes up in #art-and-ideas when it lands</li></ul><p><strong>Next up:</strong> A minimap that fills in as you explore, then two new stages you can pick: the hospital and the home neighborhood. And Abdel&#x27;s music.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 2.0.1)</p>]]></content:encoded>
+</item>
+<item>
+<title>My friends work here now.</title>
+<link>https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/09-my-friends-work-here-now/</guid>
+<pubDate>Tue, 03 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>My friends work here now. TJ and Derek are two of our student photographers at UCM. They jumped in early, played the game way more than they had to, and sent me bugs and ideas before I'd even finished my coffee. Today they became interns at the office. Ben, a friend since 2002, became a whole new he</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/09-cowboy-spotlight.jpg" alt="A Spotlight card in the game: a spotlight opens, the band wipes in, the Coldwar Cowboy hops up and lands in a puff of dust, his name drops in letter by letter, and he says, &quot;Back in my day, a gig was a gig. Now hand me that disk.&quot;"></p><p>My friends work here now.</p>
+<p>TJ and Derek are two of our student photographers at UCM. They jumped in early, played the game way more than they had to, and sent me bugs and ideas before I'd even finished my coffee. Today they became interns at the office. Ben, a friend since 2002, became a whole new hero.</p>
+<p>It felt good to put my friends in the game, especially the ones who showed up first. Their feedback has a direct effect on how this thing is coming together, and now you can see them in it.</p>
+<h2>TJ found the force field</h2>
+<p>TJ texted me this morning: on his second run in the same browser, enemies stopped chasing him and seemed to bounce off "like a forcefield around my character." A hard refresh fixed it. He was right, and he'd basically found the cause himself.</p>
+<p>The enemies follow a map that rebuilds a few times a second around wherever you are. It kept time with the run's clock. When you start a new run, that clock goes back to zero, but the map still remembered the old time. It thought it had just updated, so it froze around the spot where your last run ended, and the enemies followed arrows pointing somewhere you weren't.</p>
+<pre><code>// A new run restarts the run clock at 0. Without this, the map froze around
+// the spot where you died and enemies steered away from you.
+if (now &lt; lastBuild) { lastBuild = -1e9; lastPc = -1; ready = false; }
+</code></pre>
+<p>One line. TJ also asked for a way to test the late game without playing 15 minutes to get there, so now there's a dev console with god mode, any upgrade and a jump to any age. Scores never post while it's on. <em>(Add ?dev=1 to the game's address once, then tap the DEV MODE chip. ?dev=0 turns it off.)</em></p>
+<h2>Coffee, snacks and a Lounge</h2>
+<p>TJ's other note was that runs end too fast because there aren't many ways to heal. So I asked Grok to work out the numbers, and now:</p>
+<ul>
+<li><strong>Birthdays heal you.</strong> At 45, 50, 55, 60 and 65 the break room springs for cake.</li>
+<li><strong>Elites drop a Desk Salad.</strong> It heals more than pizza, but it wilts in 14 seconds, so you have to go get it.</li>
+<li><strong>The interns bring you things.</strong> Every minute or so, TJ or Derek walks over with a snack, a coffee or a boost. If a Bill bumps into them, they run.</li>
+<li><strong>The Lounge opens after every promotion.</strong> One of them works the Break Room counter for about 35 seconds. Walk up, the game pauses, and you shop with your 401(k).</li>
+</ul>
+<p>TJ and Derek came up with the Lounge in our group chat while I was asking them for lines. TJ sent me his. "What were the dinosaurs like?" and "For my Manager!!!" are both in the game now, and adding them made me smile.</p>
+<p><img alt="The Lounge is open: TJ is on the register in the Break Room, coffee in one hand, waving with the other, while the Coldwar Cowboy walks up." src="https://midlifesurvivors.com/devlog/img/09-lounge.jpg" /></p>
+<h2>The Coldwar Cowboy</h2>
+<p>Ben and I met in 2002, when I started at Kent as an undergrad. We both worked IT for the journalism school. So he's in the game as an IT guy with a soft spot for days gone by.</p>
+<p>He throws a floppy disk that comes back to him. And once a run, when things get bad, he does the thing every IT person has said a thousand times: "Have you tried turning it off and on again?" The screen clears and he gets back up. You unlock him by reading 10 of these memos, which means you're about to be one memo closer.</p>
+<p><img alt="The crew's badges on the title screen: the 9-to-5er, the Soccer Dad, the Grad Student and the Coldwar Cowboy in his hat." src="https://midlifesurvivors.com/devlog/img/09-crew-badges.jpg" /></p>
+<h2>One experience</h2>
+<p>The part I'm proudest of today is how it all feels together. The game, this devlog and the About page share one look now: the same fonts, the same memo strips, the same progress bar. Your stats follow you from the title screen to the devlog. The title tells you what version you're playing and what's new.</p>
+<p><img alt="The title screen before and after. Top, V. 1.47: one centered box of buttons over the key art. Bottom, V. 1.68: a poster title with the key art up front, your employee file, today's shift with Punch In, and the newest devlog memo pinned on the right." src="https://midlifesurvivors.com/devlog/img/09-title-before-after.jpg" /></p>
+<p>On a phone, it went from a wall of buttons to a poster you scroll.</p>
+<p><img alt="The phone title screen before and after: a long stack of settings on the left, the poster layout with a big Punch In button on the right." src="https://midlifesurvivors.com/devlog/img/09-title-before-after-phone.jpg" /></p>
+<p>And there are Spotlight cards. When a boss walks in, a coworker opens a new room, or you play a hero for the first time, a big card slides in with their sprite and one line, written by Gemini. That's the closest anything has come to the game I saw in my head before I started.</p>
+<p><img alt="A Spotlight card: the Midlife Crisis V8 arrives. &quot;Forget the minivan, we are buying t-tops and leather!&quot;" src="https://midlifesurvivors.com/devlog/img/09-v8-spotlight.jpg" /></p>
+<p>I want this to feel polished. Not a website for a game, or a game with a website, but one experience that makes the whole thing better.</p>
+<h2>How it gets made</h2>
+<p>I'm using Claude to coordinate everyone, AI and people. Grok does the math, Gemini writes the jokes, ChatGPT draws and builds rooms, and Muse tells me how my posts will land. My friends play it and tell me what's broken. Claude reads all of it and puts it together.</p>
+<p>Also new today: the office got proper lighting, life after 50 now comes with surprises like "Rent Hike" and "Reading Glasses" for a couple of years at a time, and if you make it to 65 the office throws you a retirement party.</p><h3>What changed</h3><ul><li>Fixed the second-run force field TJ found</li><li>Birthday cake, the Desk Salad and interns who bring you coffee</li><li>The Lounge: a counter shop in the Break Room after every promotion</li><li>New hero: the Coldwar Cowboy (read 10 memos)</li><li>Spotlight cards for bosses, rooms and new hires</li><li>Lighting, age 50+ surprises and a retirement party</li></ul><p><strong>Next up:</strong> Derek&#x27;s own intern lines, Ben&#x27;s jokes, and more playtesting with the crew.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.48 to 1.67)</p>]]></content:encoded>
+</item>
+<item>
+<title>I got promoted four times before lunch.</title>
+<link>https://midlifesurvivors.com/devlog/08-promoted-four-times/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/08-promoted-four-times/</guid>
+<pubDate>Mon, 02 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>How this image was made: Made with Grok (image generation), from a prompt Claude wrote and Rami directed: 16-bit pixel art in the game's palette, the 9-to-5er raising his coffee under a PROMOTED banner as a garage door rolls up and golden light pours out. Read the full prompt . Last night my game wa</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/08-promoted-key-art.jpg" alt="Pixel-art key art: the 9-to-5er strides out of a rolled-up office door under a PROMOTED banner, coffee mug raised, with golden light, server racks and a conference room behind him, a coworker&#x27;s thumbs-up on the left and a Bill, a Spam Likely phone and a donut chasing him on the right."></p><p><em>How this image was made: <strong>Made with Grok</strong> (image generation), from a prompt Claude wrote and Rami directed: 16-bit pixel art in the game's palette, the 9-to-5er raising his coffee under a PROMOTED banner as a garage door rolls up and golden light pours out. <a href="https://midlifesurvivors.com/devlog/art/prompts/08-key-art-grok.txt">Read the full prompt</a>.</em></p><p>Last night my game was two rooms and a locked door. Today you can get promoted four times before lunch.</p>
+<p>That's the big one. Every five years you get promoted, a door rolls up like a garage, and the office gets bigger. You start in the Lobby and the Bullpen. At 45 the Parking Lot and Break Room open. At 50, the Server Room and three glass Conference Rooms. At 55, the Executive Wing. At 60, the Wellness Corner, which HR built so you'd stop asking about raises. <em>(Each promotion also tells you what followed you to work. At 50 it's tuition, carpool and the kids' new math. Life doesn't stay home just because you went to the office.)</em></p>
+<p>ChatGPT built all six rooms in one day. I'd write a brief, it would build the room, I'd test it, and Claude would wire the door. Then we'd do the next one. It felt less like making a game and more like running a very fast, very strange construction crew.</p>
+<p><img alt="The Wellness Corner: a massage chair, a SAD lamp, a felt quiet pod and a lighthouse puzzle stuck at 80 percent." src="https://midlifesurvivors.com/devlog/img/08-wellness-corner.jpg" /></p>
+<h2>Everything breaks now</h2>
+<p>I played a game called Nerd Survivors and noticed that almost everything in it is breakable. So now almost everything in my office is too. Printers, vending machines, filing cabinets, water coolers, even the lost and found. Smash them for pizza, coins and XP. The printer has a message when it goes down: "PC Load Letter, my foot."</p>
+<p>The bosses got bigger, and they finally fight back. The Performance Review charges at you. The 30-Year Mortgage sends out rings of interest. And the Midlife Crisis V8 does donuts in the parking lot and leaves skid marks you really don't want to stand in.</p>
+<p><img alt="The Midlife Crisis V8 winding up a drift loop: &quot;V8 BURNOUT. Drift loop incoming. Skip the skids.&quot;" src="https://midlifesurvivors.com/devlog/img/08-v8-burnout.jpg" /></p>
+<h2>"They ran away if I got close"</h2>
+<p>My friends Derek and T.J. both sent me the same bug on the same day. Enemies were lining up along a wall, and when Derek walked toward them, they backed away. He sent a screenshot. Claude couldn't make it happen. Then I sent a screen recording. Still couldn't make it happen.</p>
+<p>It turned out to be two bugs wearing the same trench coat.</p>
+<p>The first one: my "No." weapon shoves enemies 95 pixels away from you. It did that by teleporting them. Physics only stops things that <em>walk</em> into a wall, so a teleported Bill could land on the other side of a thin wall and get stuck there, lining up along it forever. Games call this <strong>tunneling</strong>. The fix was to move them in small steps and stop at the first wall.</p>
+<pre><code>// Shove an enemy in small steps, stopping before a wall or the edge of the floor.
+while (moved &lt; dist) {
+  const nx = e.x + dx * 8, ny = e.y + dy * 8;
+  if (!NAV.isOpen(nx, ny) || !startArea.contains(nx, ny)) break;
+  e.x = nx; e.y = ny; moved += 8;
+}
+</code></pre>
+<p>The second one was sneakier. If an enemy stood directly behind something wide, like the big desk in the Executive Wing, "go around the left" and "go around the right" were exactly as good as each other. The two choices cancelled out, and what was left over pointed straight <em>back</em>. So the enemy walked away from you, down the middle, until it hit a wall. ChatGPT actually caught this one while testing its room and left a note instead of fixing it. Now every enemy has a favorite side and just picks it. <em>(My favorite kind of bug: the code was doing exactly what I told it to. I just hadn't told it what to do when both answers are right.)</em></p>
+<h2>Every weapon has a job</h2>
+<p>I asked a simple question: is Dad Joke supposed to be offensive or defensive? Nobody could answer, including me. It and the word "No." were basically the same weapon, two small circles that pushed things.</p>
+<p>So Dad Joke became an attack. It's a punchline blast now, with a flash, a shockwave and little "HA!"s flying off, and it hits for double damage. "No." stayed the personal-space tool. Then Grok went through all six weapons and gave each one a job, so every level-up card is an honest choice.</p>
+<p><img alt="The punchline blast going off in a ring of Bills: a yellow flash, -2 on every Bill, and HA! and GROAN flying out." src="https://midlifesurvivors.com/devlog/img/08-punchline-blast.jpg" /></p>
+<h2>It all moves smoother now</h2>
+<p>Every enemy used to walk on four frames. Now it's eight. Same speed, just smoother. The heroes got eight frames too, plus something I didn't know I wanted: if you stand still, they breathe. Wait a few seconds and the 9-to-5er pushes his glasses up his nose.</p>
+<p><img alt="A Bill's old four-frame walk on top, and the new eight-frame walk below." src="https://midlifesurvivors.com/devlog/img/08-bill-4-vs-8-frames.jpg" /></p>
+<p>The office got a pass too. The Bullpen went from an empty floor to rows of CRT monitors and paper drifts. Small icons replaced the phone emoji on every level-up card. And the coworkers finally move. They type, they nap, they look up when you walk by.</p>
+<p><img alt="The Bullpen before and after: an empty blue floor on the left, rows of cubicles with CRTs and paper drifts on the right." src="https://midlifesurvivors.com/devlog/img/08-bullpen-before-after.jpg" /></p>
+<h2>Next up</h2>
+<p>Honestly? I don't love the office yet. It still looks like one desk copied forty times, and the coworkers float behind their cubicle walls instead of sitting in their chairs. So before anything else gets built, ChatGPT is drawing two layout plans for me to pick from: team pods with their own personalities, a landmark on every screen, people at the water cooler. My photographer brain is very excited about this part.</p>
+<p>If you played this week, thank you, especially Derek, T.J., Ben, Jon, Mike and Rich, who found the bugs I couldn't. If you haven't, see if you can make it to the Wellness Corner. And come tell me about it in the <a href="https://discord.gg/E6N9j5tZe">Discord</a>.</p><h3>What changed</h3><ul><li>Promotions at 45, 50, 55 and 60 open the Parking Lot, Break Room, Server Room, Conference Rooms, Executive Wing and Wellness Corner</li><li>Breakable printers, vending machines and more, with loot</li><li>Bigger bosses with real attacks</li><li>Fixed enemies walking through walls and backing away</li><li>Dad Joke is now an attack; every weapon has a role</li><li>8-frame enemies and heroes, idle fidgets, animated coworkers, pixel icons</li></ul><p><strong>Next up:</strong> Two layout plans for a less repetitive office, with team pods, landmarks and coworkers who actually sit in their chairs.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.31 to 1.47)</p>]]></content:encoded>
+</item>
+<item>
+<title>There's a coffee button now. It feels weird.</title>
+<link>https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/05-buy-the-dev-a-coffee/</guid>
+<pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>There's a new button on the main menu. It's cream colored, it sits right next to Devlog, and it says BUY THE DEV A COFFEE . I went back and forth on that button for a while, because asking for money feels weird. I've been a photographer for twenty-some years. I know how to send an invoice for work s</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/05-buy-the-dev-a-coffee.jpg" alt="The Midlife Survivors main menu, with a cream Buy the Dev a Coffee button next to Devlog."></p><p>There's a new button on the main menu. It's cream colored, it sits right next to Devlog, and it says <strong>BUY THE DEV A COFFEE</strong>.</p>
+<p>I went back and forth on that button for a while, because asking for money feels weird. I've been a photographer for twenty-some years. I know how to send an invoice for work somebody hired me to do. Putting out a tip jar for a game nobody asked for uses a totally different muscle, and mine is out of shape.</p>
+<p>So I want to be upfront about where the money goes.</p>
+<h2>The coffee is mostly AI</h2>
+<p>This game is being built by one photographer and a handful of AI tools. Claude writes most of the code. ChatGPT draws the art. Gemini and Grok review the design and push back on it. I bring the vision, the jokes and the "no, that doesn't feel right yet."</p>
+<p>Those tools aren't free, and they aren't unlimited. Right now I'm at my weekly limit with Claude. I burned through a whole month of Gemini in one day. <em>(Some of that is my own fault. Every session ends with updated docs, a progress log, a textbook chapter and a devlog post. That paperwork eats usage. It's also the whole point: I want people to see how this thing actually gets made, mistakes included.)</em></p>
+<p>So any early tips go to <strong>more AI time to get this game finished.</strong> Higher plans, more sessions, more art passes. If there's ever more than that, I'll tell you here first. <em>(It goes through Ko-fi, which keeps 0% of one-time tips. PayPal or Stripe still take a small processing cut.)</em></p>
+<h2>Why now</h2>
+<p>Four days ago, my wife and I had twins.</p>
+<p><img alt="Pixel-art version of a photo of newborn twins side by side in striped hospital hats, one awake and looking over, one asleep." src="https://midlifesurvivors.com/devlog/img/05-twins-pixel-v2.png" /></p>
+<p>I'm not going to pretend that doesn't matter. Two new humans is real financial pressure, and like everybody, I wish I made a little more. But that's not what this button is for. Holding a newborn at 3 a.m. just made it clear to me that I want to finish the things I start, and to let my kids see me make things I care about. <em>(In this house the 3 AM Thought is basically a documentary now.)</em></p>
+<p>So I'm throwing my net out. Not for a payday. For people.</p>
+<h2>Looking for my crew</h2>
+<p>What I'd really love is to find a small group of people who want to see this game get made, and maybe help make it.</p>
+<ul>
+<li><strong>Play it and tell me what's wrong.</strong> Too easy, too hard, not funny, funny in the wrong place. Playtest notes are gold.</li>
+<li><strong>Bring a skill.</strong> Pixel art, sound, music, game design, code, writing jokes about the DMV. If any of that is you, I'd love to talk.</li>
+<li><strong>Share it</strong> with a friend who just turned 40. They'll get it.</li>
+<li><strong>Buy a coffee</strong> if you want to and can. It keeps the AI running.</li>
+<li><strong>Join the <a href="https://discord.gg/E6N9j5tZe">Discord</a>.</strong> That's where playtests, art previews and the crew live.</li>
+</ul>
+<p>The button itself is about the smallest piece of code in the whole game:</p>
+<pre><code>// Ko-fi tip jar: opens in a new tab so your run stays put
+bindNavItem(coffeeBtn, 10, () =&gt; {
+  window.open("https://ko-fi.com/ramidaud", "_blank", "noopener");
+});
+</code></pre>
+<p>That <code>"_blank"</code> means it opens in a new tab. I asked for that on purpose. If you're nice enough to buy me a coffee, the least I can do is not lose your game.</p>
+<h2>No coffee required</h2>
+<p>Everybody's budget is spoken for, mine included. Playing, sharing, or telling me the Donut is too strong helps this project just as much. If you want to get involved, come say hi in the <a href="https://discord.gg/E6N9j5tZe">Midlife Survivors Discord</a>. There's a #want-to-help channel waiting for you.</p>
+<p>Now go survive a few years. I'll be over here, running on very little sleep and whatever AI time I have left this week.</p><h3>What changed</h3><ul><li>Buy the Dev a Coffee on the main menu and Game Over screen</li><li>Ko-fi links in the devlog header, footer and About page</li><li>Early tips go to AI usage to finish the game</li></ul><p><strong>Next up:</strong> Reviewing the first batch of real enemy art from ChatGPT.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.28.7)</p>]]></content:encoded>
+</item>
+<item>
+<title>The office has seen a few restructurings.</title>
+<link>https://midlifesurvivors.com/devlog/03-office-with-some-history/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/03-office-with-some-history/</guid>
+<pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>The characters can walk now, so I wanted the office around them to feel more like a place. The first environment pass is Accounts Payable. It has the three desk personalities, a printer with a paper jam, an overstuffed filing cabinet and a plant that could use a day off. (It's no coincidence that PT</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/03-office-with-some-history.jpg" alt="The first detailed office section in the separate Campus preview."></p><p>The characters can walk now, so I wanted the office around them to feel more like a place.</p>
+<p>The first environment pass is Accounts Payable. It has the three desk personalities, a printer with a paper jam, an overstuffed filing cabinet and a plant that could use a day off. <em>(It's no coincidence that PTO Day is also a pickup in the game. It clears the whole screen. The plant would like one too.)</em> The floors have carpet and wood patterns now, with warmer lighting and a few scattered signs of office life.</p>
+<p>One thing I'm learning: background detail has to stay quieter than the action. <em>(Photographers know this one. If the background is as busy as the subject, nobody knows where to look. Same rule in a game, except the subject is being chased by donuts.)</em> The floor can have texture without competing with the person trying to survive on it. The furniture also needs to block the right amount of floor space so walking around it feels believable.</p>
+<p>Even the jokes live in a data file. Each department gets a landmark and a line you see when you walk in:</p>
+<pre><code>{ id: 'accounts', name: 'ACCOUNTS PAYABLE',
+  landmark: 'The paperwork skyline',
+  joke: 'Every pile has been marked urgent since 2009.',
+  // three desk personalities, placed on the 32-pixel grid
+  desks: [[-928, -544, 'tidy'], [-768, -544, 'paperwork'], [-608, -544, 'lunch']] }
+</code></pre>
+<p>This is still the separate art test. Next is deciding how much detail feels right before extending the look to the other departments and environments.</p><h3>What changed</h3><ul><li>Three desk personalities in the Campus art test</li><li>Carpet and wood floor patterns, warmer lighting</li><li>Printer jam, filing cabinet, breakroom plant props</li></ul><p><strong>Next up:</strong> Decide how much detail survives before the other departments get the same look.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.24.1)</p>]]></content:encoded>
+</item>
+<item>
+<title>The office got bigger. Somebody lost a binder.</title>
+<link>https://midlifesurvivors.com/devlog/06-the-office-got-bigger/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/06-the-office-got-bigger/</guid>
+<pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>The office was starting to look like an office, but it still felt like a little room. I wanted somewhere I could wander. The art preview now has an atrium, longer paths, and side wings. The map fills in as you walk. There is a records annex with a lost binder, which feels like the right thing to fin</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/04-long-way-cover-v1.jpg" alt="Pixel-art cover illustration: the 9-to-5er takes the long way to coffee through the office, with Bills, a spam phone and a donut trailing him."></p><p>The office was starting to look like an office, but it still felt like a little room. I wanted somewhere I could wander.</p>
+<p>The art preview now has an atrium, longer paths, and side wings. The map fills in as you walk. There is a records annex with a lost binder, which feels like the right thing to find in a place like this.</p>
+<p>The floor got some attention too: brighter carpet, worn chair mats, coffee rings, and a printer paper trail. Enough history to feel used, with room left to see whatever is chasing me.</p>
+<p>This is still the separate art preview. Next we need to see what happens when a crowd tries to get around those desks.</p><h3>What changed</h3><ul><li>Atrium, longer paths and side wings in the Campus preview</li><li>Map reveals as you explore</li><li>Brighter carpet, chair mats, coffee rings and a printer paper trail</li></ul><p><strong>Next up:</strong> See what happens when a crowd tries to get around those desks.</p><p><a href="https://midlifesurvivors.com/devlog/art/">Play Midlife Survivors free in your browser</a> (V. 1.27.1)</p>]]></content:encoded>
+</item>
+<item>
+<title>My office got jokes. Then my enemies got smarter.</title>
+<link>https://midlifesurvivors.com/devlog/07-around-the-desk/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/07-around-the-desk/</guid>
+<pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>A week ago my office was a hallway. A long, beige, very professional hallway, with a couple of desks and the same three plants on a loop. It looked like a place where nothing has ever happened. Now there's a car parked in the break room with a wheel boot on it. The sign says it's Dave's idea. The of</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/07-around-the-desk.jpg" alt="Before and after: an empty beige hallway on the left, and a break room with a booted car and a Hang in There poster on the right."></p><p>A week ago my office was a hallway. A long, beige, very professional hallway, with a couple of desks and the same three plants on a loop. It looked like a place where nothing has ever happened.</p>
+<p>Now there's a car parked in the break room with a wheel boot on it. The sign says it's Dave's idea.</p>
+<h2>The office got jokes</h2>
+<p>I sent ChatGPT my list of things that are funny about office life (KPIs, "let's put that in the parking lot," motivational posters that have given up) and asked for them to become actual objects. Corporate slang, taken literally.</p>
+<p><img alt="A grid of six spots around the office: a Touch Base on the floor, the Circle Back roundabout, a pot boiling the ocean, a kiddie pool for deep dives, goalposts on casters and a STOP sign." src="https://midlifesurvivors.com/devlog/img/07-slang-props.jpg" /></p>
+<p>There's a traffic roundabout in the hallway that says CIRCLE BACK. A gauge on the wall stuck on MEH. A kiddie pool with a diving board for deep dives. A pot on a hot plate that is, yes, boiling a tiny ocean. And a framed sign that says KPIs, with a sticky note underneath: "What the hell is a KPI again?" <em>(The full joke pops up at the bottom of the screen the first time you walk past each one. Once per run, so you aren't reading the same memo every lap.)</em></p>
+<h2>Then the enemies got smarter</h2>
+<p>All that furniture created a problem I didn't see coming. My enemies only knew one move: walk straight at you. Put a desk in the way and they'd walk into it and just... stay there. Like a Roomba that has accepted its fate.</p>
+<p><img alt="Twelve donuts stuck in a clump on the far side of a desk while the player stands safely below it." src="https://midlifesurvivors.com/devlog/img/07-stuck-behind-desk.jpg" /></p>
+<p>I could stand behind a cubicle and the entire swarm would politely wait on the other side. That's not a game. That's a waiting room.</p>
+<p>The fix is something called a <strong>flow field</strong>, and it's one of my favorite things I've learned so far. Instead of every enemy figuring out its own route, the game figures it out once, from where <em>you</em> are standing, and writes "steps to reach you" on every square of the floor. Each enemy just walks toward a smaller number.</p>
+<pre><code>// Flood outward from the player, one step at a time.
+// Every open floor cell gets a number: how many steps to reach you.
+while (n &gt; 0) {
+  const i = pop(), d = dist[i];
+  for (const [dx, dy, cost] of NEIGHBORS) {
+    const j = neighborOf(i, dx, dy);
+    if (blocked[j]) continue;          // desks, cars, the kiddie pool
+    if (d + cost &lt; dist[j]) { dist[j] = d + cost; push(j, d + cost); }
+  }
+}
+</code></pre>
+<p>One flood, a few times a second, and three hundred enemies all know how to get around the desk. In my test, a group of donuts behind a desk reached me zero times with the old code. With the flow field, they were on me in two seconds. <em>(It also means enemies can't spawn inside furniture anymore, which was happening. Bills were being born inside filing cabinets. Honestly, relatable.)</em></p>
+<p><img alt="The same donuts, now routed around the desk and surrounding the player." src="https://midlifesurvivors.com/devlog/img/07-around-the-desk-nav.jpg" /></p>
+<h2>Close Calls</h2>
+<p>Once the enemies were smart, I wanted dodging them to feel good. Grok designed a whole system for it (seriously, its spec was 500 lines), and I built it: when something heading right at you misses by a hair, you get a <strong>Close Call</strong>. A little XP, a quick burst of speed, and a streak meter that climbs from CLOSE CALL to SIDE-STEP to OUT OF OFFICE to PERFORMANCE EXCEEDED.</p>
+<p><img alt="A line of calendar invites skimming past the player, with &quot;CLOSE CALL ×5&quot; on the meter and a popup above the hero." src="https://midlifesurvivors.com/devlog/img/07-close-call.jpg" /></p>
+<p>The popups are my favorite part: "Not today, autopay." "Left it on read." "HR saw nothing."</p>
+<p>And there was a lesson in building it. The design measured "close" using the player's size, 32 pixels. But the box the game actually uses to decide if you got hit is bigger, 48 by 52. So every "near miss" was secretly a hit. The test caught it on the first try. What you see isn't always what collides.</p>
+<h2>Real people played it</h2>
+<p>This is the part that got me. People actually played this week and told me what was wrong.</p>
+<p>Ben said the game moves so fast he couldn't read the messages at the bottom of the screen. He was right. Now the important stuff (a boss showing up, the Comfort Zone Tax, power-ups) flashes in big letters right above your character.</p>
+<p><img alt="COMFORT ZONE TAX · MORE ENEMIES · 20s flashing just above the player." src="https://midlifesurvivors.com/devlog/img/07-flash-banner.jpg" /></p>
+<p>T.J. said Dad Joke was useless, because you basically had to let enemies hug you for it to work. Also right. Now everything inside the groan circle stops to cringe and staggers backward. It buys you room instead of costing you health. Which, as any dad will tell you, is what a good joke is supposed to do.</p>
+<p>I also started counting (anonymously) how long runs last and how far people get, so I can balance with real numbers instead of my own thumbs. So far, more than a dozen people have put their names on the leaderboard, and plenty more have played without one. <em>(No names, no tracking cookies. Just run length, age reached and what got you. There's a note on the About page if you want the details.)</em></p>
+<h2>Next up</h2>
+<p>ChatGPT is building the first piece of the new office: a real Lobby and Bullpen, with doors that unlock as you get older, like promotions. The Executive Wing opens at 55. Of course it does.</p>
+<p>If you played this week, thank you. If you haven't, go see if you can make it to OUT OF OFFICE. And come tell me about it in the <a href="https://discord.gg/E6N9j5tZe">Discord</a>.</p><h3>What changed</h3><ul><li>Office props: corporate slang taken literally, with jokes on approach</li><li>Enemies walk around furniture (flow field)</li><li>Close Calls: rewards and a streak meter for near misses</li><li>Playtest fixes: center flash banners, a stronger Dad Joke</li><li>Anonymous play stats</li></ul><p><strong>Next up:</strong> The new Lobby and Bullpen, with doors that unlock as you age.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.29 to 1.30.2)</p>]]></content:encoded>
+</item>
+<item>
+<title>I could beat my own game standing still. So I hired a robot.</title>
+<link>https://midlifesurvivors.com/devlog/04-midlife-is-hard/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/04-midlife-is-hard/</guid>
+<pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>Here's an embarrassing thing to admit about your own game: four minutes in, I could put the controller down. My weapons were doing so much damage that I could stand in one spot and let midlife come to me. Bills, robocalls, donuts, all of it melting before it got close. Nineteen minutes felt like the</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/04-midlife-is-hard.jpg" alt="15 seconds at age 49: the Performance Review walks in, the swarm builds, and the Comfort Zone Tax kicks in."></p><p>Here's an embarrassing thing to admit about your own game: four minutes in, I could put the controller down.</p>
+<p>My weapons were doing so much damage that I could stand in one spot and let midlife come to me. Bills, robocalls, donuts, all of it melting before it got close. Nineteen minutes felt like the right length for a run. The run itself just wasn't a fight.</p>
+<p>That's backwards. In Vampire Survivors you die a lot early on, buy a few upgrades, and come back a little stronger. A first-time player should not get anywhere near the end.</p>
+<h2>So Claude hired a robot</h2>
+<p>I didn't know how to measure "too easy," so Claude built a little bot that plays the game. <em>(It's not a smart bot. A real person lasts about three to four times longer than it does, so its numbers are a floor, not a forecast.)</em> It dodges enemies, walks toward gems and picks perks at random. Then it ran three bots at the same time on a fast-forwarded clock: a brand-new player, a half-upgraded one and a fully upgraded one.</p>
+<p>The numbers were rough. A fully upgraded bot standing completely still lasted 13 minutes. One run banked over 5 million coins, which buys the entire shop in one go. My weapons were killing enemies faster than the game could spawn them.</p>
+<h2>The fix: the game grows with you</h2>
+<p>Now enemies get tougher and more numerous every time you level up. Bosses scale with your level and your age. Hits hurt more after 48. Coins come in slowly, so the 401(k) Shop is something you work toward over a lot of runs.</p>
+<p>Leveling up keeps you even. Permanent upgrades are how you get ahead. Here's what that looks like in the actual file. Every one of these numbers is a dial I can turn:</p>
+<pre><code>hpPerLevel: 0.10,     // enemies get 10% tougher for every level YOU gain
+packPerLevel: 0.35,   // ...and show up in bigger groups
+bossHpPerYear: 0.10,  // bosses get 10% tougher for every year past 40
+hitDamageByAge: [[40, 0], [48, 1], [55, 2], [62, 3]], // hits hurt more at 48, 55 and 62
+</code></pre>
+<h2>Then I got a second opinion</h2>
+<p>I asked Grok to review the difficulty too. <em>(Grok's notes came back as a document I handed straight to Claude. Two AIs passing notes through me, like a group project where I'm the only one who shows up to meetings.)</em> It came back with a full handoff document: bugs (one perk claimed to boost "all weapons" and quietly skipped three of them), tuning numbers, and some new ideas. Claude worked through it in order.</p>
+<p>Two of those ideas made it in. <strong>Tax Bracket</strong> is an optional difficulty you can crank from "Standard Deduction" up to "Full Audit" for bigger rewards. And my favorite, the <strong>Comfort Zone Tax</strong>: go 45 seconds without getting hit and the game sends extra enemies for 20 seconds.</p>
+<pre><code>dynamic: {
+  armAfterMs: 90000,        // off for the first 90 seconds of a run
+  noHitBonusAfterMs: 45000, // go 45 s without getting hit...
+  bonusPackAdd: 2,          // ...and every group gets 2 extra enemies
+  bonusDurationMs: 20000,   // for 20 seconds. That's the Comfort Zone Tax.
+}
+</code></pre>
+<p>I played it at 1 AM with newborn twins asleep down the hall. It feels a lot more like Vampire Survivors now. I died. I wanted to go again.</p><h3>What changed</h3><ul><li>Enemies and bosses scale with your level</li><li>Coins come in slowly; the 401(k) Shop is the long game</li><li>Tax Bracket: optional difficulty with bigger rewards</li><li>Comfort Zone Tax: 45 seconds without a hit brings more enemies</li></ul><p><strong>Next up:</strong> Near-miss rewards for dodging, then the art pass.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.24 to 1.27)</p>]]></content:encoded>
+</item>
+<item>
+<title>The office has people in it now. And they walk.</title>
+<link>https://midlifesurvivors.com/devlog/02-three-different-strides/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/02-three-different-strides/</guid>
+<pubDate>Sat, 31 Oct 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>The office layout felt good, but I wanted the graphics to feel more animated. So the next art pass was walking sheets (A sprite sheet is one image holding every frame of an animation in a grid. The game shows one square at a time, fast, like a flip book.) for all three playable characters: the 9-to-</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/02-three-different-strides.jpg" alt="The first walking pass for the three playable characters."></p><p>The office layout felt good, but I wanted the graphics to feel more animated. So the next art pass was walking sheets <em>(A sprite sheet is one image holding every frame of an animation in a grid. The game shows one square at a time, fast, like a flip book.)</em> for all three playable characters: the 9-to-5er, the Soccer Dad and the Grad Student at 45.</p>
+<p>They each have four directions and four walking poses per direction. You can switch between them in the separate art test and walk around the same desks. There's also a side-by-side preview so I can compare their movement before replacing the main game's art.</p>
+<p>One useful detail: the walking animation follows distance traveled. <em>(Most games loop the walk on a timer, so a character pushing into a wall moonwalks in place. Counting steps by distance fixes that.)</em> If you push into a desk and stop moving, your feet stop too. Small thing, but it helps the character feel connected to the room. This is the whole trick:</p>
+<pre><code>// Each frame, add up how far the character actually moved.
+walked += distanceWalked;
+
+// Pick the walking pose from distance, not time: a new step every 17 pixels.
+// Pushing into a desk means no distance, so the feet stop too.
+currentFrame = CharacterArt.frame(facing, moving ? Math.floor(walked / 17) : 1);
+</code></pre>
+<p>These are the first walking sheets. The costumes and rhythm still need a look, then we can add idle and combat reactions.</p><h3>What changed</h3><ul><li>Four-direction walking sheets for all three playable characters</li><li>Explore As switcher and direction gallery in the art test</li><li>Step timing tied to distance traveled</li></ul><p><strong>Next up:</strong> Judge the costumes and rhythm, then idle and combat poses.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 1.23.4)</p>]]></content:encoded>
+</item>
+<item>
+<title>I've never made a game. Here's a green dollar sign chasing a square.</title>
+<link>https://midlifesurvivors.com/devlog/01-never-made-a-game/</link>
+<guid isPermaLink="true">https://midlifesurvivors.com/devlog/01-never-made-a-game/</guid>
+<pubDate>Fri, 30 Oct 2026 12:00:00 GMT</pubDate>
+<category>Midlife Survivors devlog</category>
+<description>I'm a photographer. I've spent twenty-some years figuring out where to stand and when to press the button. I have never made a video game. Not a little one in college, not a Flash thing in 2006. Nothing. But I've played a lot of Vampire Survivors. If you haven't: you walk around, your weapons fire o</description>
+<content:encoded><![CDATA[<p><img src="https://midlifesurvivors.com/devlog/img/01-never-made-a-game.jpg" alt="I&#x27;ve never made a game. Here&#x27;s a green dollar sign chasing a square."></p><p>I'm a photographer. I've spent twenty-some years figuring out where to stand and when to press the button. I have never made a video game. Not a little one in college, not a Flash thing in 2006. Nothing.</p>
+<p>But I've played a lot of Vampire Survivors. If you haven't: you walk around, your weapons fire on their own, and an absurd number of monsters try to touch you. That's it. It's the most relaxing stressful thing I own. <em>(Vampire Survivors came out in 2022 from a tiny studio called poncle, and it started life as a browser game. That's part of why mine runs in a browser too.)</em></p>
+<p>Somewhere around my forties I realized midlife works the same way. You don't get to choose your attacks anymore. You just keep moving while the bills, the robocalls and the weird new back pain close in.</p>
+<p>So that's the game. <strong>Midlife Survivors.</strong> You start at 40. You survive.</p>
+<h2>The vision part (that's my job)</h2>
+<p>Before any code, I wrote down my Top 10 midlife annoyances. Bills. Phone calls. Diabetes. Fat. Work drama. Sleep. Aches and pains. Kids' math homework. Errands. Death.</p>
+<p>That list turned into the enemies. A Bill chases you, and if you don't pay it off fast it splits into Late Fees. "Spam Likely" rings before it charges. Donuts slow you down if you touch them. Death shows up at the end and can't be beaten, because, well. <em>(He got a promotion since this was written. In the main game, the ending at 65 is your Retirement Party. Death still waits at 100 in Full Life mode.)</em></p>
+<h2>The AI part (that's Claude's job)</h2>
+<p>I'm building this with Claude as my co-developer. I describe what I want to see and feel, and it writes the code and explains what it did in plain English. It's like working with a patient engineer who never gets tired of "wait, what's a game loop?" <em>(A game loop is the bit of code that runs about 60 times a second: move everything, check what's touching, redraw the screen. Every single thing in the game happens inside it.)</em></p>
+<p>The first thing we built was a square. You could move it with the arrow keys or by dragging on your phone. That's the whole game at that point: a square on an endless carpet.</p>
+<p>Here's the code that moved it, from the very first build. The lines in green are Claude explaining itself, which is how I learned to read code at all.</p>
+<pre><code>// Read the keys: left/right and up/down each add or subtract 1.
+let x = 0, y = 0;
+if (cursors.left.isDown || keys.A.isDown) x -= 1;
+if (cursors.right.isDown || keys.D.isDown) x += 1;
+if (cursors.up.isDown || keys.W.isDown) y -= 1;
+if (cursors.down.isDown || keys.S.isDown) y += 1;
+
+// Normalize so moving diagonally isn't faster than moving straight.
+const len = Math.hypot(x, y);
+if (len &gt; 0) { x /= len; y /= len; }
+
+player.setVelocity(x * moveSpd, y * moveSpd);
+</code></pre>
+<p>That "normalize" bit was my first real lesson: without it, holding up and right at the same time makes you about 40% faster. Every game has to fix that.</p>
+<p>Then a green dollar sign showed up and started chasing it. I laughed way harder than I should have.</p>
+<!-- SCREENSHOT: first build, the square and the first Bill -->
+
+<h2>The learning part (that's the point)</h2>
+<p>Every session ends with one new idea I actually understand. One of the first: the numbers don't live in the code. They live in small data files I can edit myself.</p>
+<pre><code>window.PLAYER = {
+  startingAge: 40,
+  speed: 220,        // pixels per second. Try 120 (tired) or 400 (too much coffee)
+  maxHp: 10,         // your health. Each Bill touch costs 1
+  hurtCooldownMs: 700, // after a hit, you're safe for this long
+};
+</code></pre>
+<p>Another: a game redraws the screen about 60 times a second, and everything you see happens inside that loop. Move the player, move the enemies, check if they're touching, draw it all again. Sixty times. Every second.</p>
+<p>That one blew my mind a little.</p>
+<p>Next up: a coffee splash that fires on its own, and the first time I got hit by a Bill and died.</p><h3>What changed</h3><ul><li>First playable square with touch and keyboard movement</li><li>First Bill (green $) chase</li><li>Top 10 midlife annoyances became the enemy roster</li></ul><p><strong>Next up:</strong> Coffee Splash that fires on its own, and the first real Game Over.</p><p><a href="https://midlifesurvivors.com/">Play Midlife Survivors free in your browser</a> (V. 0.1 to 1.8)</p>]]></content:encoded>
+</item>
+</channel>
+</rss>
