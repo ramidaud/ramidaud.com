@@ -1788,6 +1788,42 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="ace"] .pf .try a.plain{display: inline; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--dk-ink); font: inherit; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px;}
 #story[data-e="ace"] .pf .try a.plain:hover{background: none; color: #ff7a5f;}
 @media (max-width: 760px){#story[data-e="ace"] .pf .ace-list{grid-template-columns: 1fr;}}
+#story[data-e="cedarblock"] .pf h1{font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6vw, 92px); line-height: .94; letter-spacing: -.022em; margin: 10px 0 0; text-wrap: balance;}
+#story[data-e="cedarblock"] .pf h1 i{color: var(--red);}
+#story[data-e="cedarblock"] .pf h2{font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 48px); line-height: 1.02; letter-spacing: -.015em; margin: 6px 0 0; text-wrap: balance;}
+#story[data-e="cedarblock"] .pf h2 i{color: var(--red);}
+#story[data-e="cedarblock"] .pf p{max-width: 68ch;}
+#story[data-e="cedarblock"] .pf .dek{font-size: clamp(18px, 2vw, 21px); line-height: 1.5; margin: 18px 0 0;}
+#story[data-e="cedarblock"] .pf section{margin-top: clamp(48px, 7vw, 88px);}
+#story[data-e="cedarblock"] .pf .cols{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin-top: 22px;}
+#story[data-e="cedarblock"] .pf .cols p{margin: 0 0 14px; font-size: 16.5px; line-height: 1.65;}
+#story[data-e="cedarblock"] .pf .facts{display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 32px 0 0;}
+#story[data-e="cedarblock"] .pf .facts div{padding: 14px 14px 14px 0;}
+#story[data-e="cedarblock"] .pf .facts dt{font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2);}
+#story[data-e="cedarblock"] .pf .facts dd{margin: 4px 0 0; font-family: var(--serif); font-size: clamp(28px, 3.2vw, 40px); line-height: 1;}
+#story[data-e="cedarblock"] .pf figcaption{font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; line-height: 1.5; margin-top: 10px; color: var(--ink-2);}
+#story[data-e="cedarblock"] .pf .pull{font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; max-width: 30ch; margin: 30px 0 0; color: var(--red);}
+#story[data-e="cedarblock"] .pf .facts{grid-template-columns: repeat(3, minmax(0, 1fr));}
+#story[data-e="cedarblock"] .pf .facts dd{font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; padding-right: 8px;}
+#story[data-e="cedarblock"] .pf .cb-hero{margin: 36px 0 0; max-width: 720px;}
+#story[data-e="cedarblock"] .pf .cb-loop{margin: 0;}
+#story[data-e="cedarblock"] .pf .cb-frame{position: relative; border: 1px solid var(--ink); background: #e4ddcd; line-height: 0;}
+#story[data-e="cedarblock"] .pf .cb-frame video,#story[data-e="cedarblock"] .pf .cb-frame .cb-still{display: block; width: 100%; height: auto; aspect-ratio: 1 / 1;}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-still{display: none;}
+#story[data-e="cedarblock"] .pf .cb-pp{position: absolute; right: 12px; bottom: 12px; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; background: rgba(255,255,255,.88); color: var(--ink); font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;}
+#story[data-e="cedarblock"] .pf .cb-pp:hover{background: #fff;}
+#story[data-e="cedarblock"] .pf .cb-pp:focus-visible{outline: 3px solid var(--red); outline-offset: 2px;}
+@media (prefers-reduced-motion: reduce){#story[data-e="cedarblock"] .pf .cb-frame video,#story[data-e="cedarblock"] .pf .cb-pp{display: none;}#story[data-e="cedarblock"] .pf .cb-frame .cb-still{display: block;}}
+#story[data-e="cedarblock"] .pf .cb-fig{margin: 28px 0 0; max-width: 960px;}
+#story[data-e="cedarblock"] .pf .cb-fig img{display: block; width: 100%; height: auto; border: 1px solid var(--ink);}
+#story[data-e="cedarblock"] .pf .cb-go{margin: 22px 0 0;}
+#story[data-e="cedarblock"] .pf .cb-steps{list-style: none; counter-reset: cbs; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 760px;}
+#story[data-e="cedarblock"] .pf .cb-steps li{counter-increment: cbs; position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.6;}
+#story[data-e="cedarblock"] .pf .cb-steps li::before{content: counter(cbs, decimal-leading-zero); position: absolute; left: 0; top: 16px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink-2);}
+#story[data-e="cedarblock"] .pf .cb-steps b{font-weight: 600;}
+#story[data-e="cedarblock"] .pf .cb-mine{margin-top: 22px; font-size: 16.5px; color: var(--ink-2); border-left: 3px solid var(--red); padding-left: 14px;}
+#story[data-e="cedarblock"] .pf .cb-note{margin-top: 18px; font-size: 15px; color: var(--ink-2);}
+@media (max-width: 700px){#story[data-e="cedarblock"] .pf .cols{grid-template-columns: 1fr;}#story[data-e="cedarblock"] .pf .facts{grid-template-columns: 1fr;}#story[data-e="cedarblock"] .pf .facts div{padding: 10px 0;}}
 #story[data-e="snowflake"] .night img{display: block; width: 100%; height: auto;}
 #story[data-e="snowflake"] .night figure.tall img{max-width: 620px; margin: 0 auto;}
 #story[data-e="snowflake"] .yt{position: relative; aspect-ratio: 16 / 9; background: #000;}
@@ -5127,6 +5163,7 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
       <a class="card" href="#story-quote-kit"><div class="im"><img src="next/img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
       <a class="card" href="#story-prompt-to-publish"><div class="im"><img src="next/img/p2p.jpg" alt="Cover of Prompt to Publish, a field guide to AI for university communicators." loading="lazy"></div><div class="tx"><span class="mono k">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">How to direct these tools, verify them, and know when to put them down.</span><span class="go">Read the guide</span></div></a>
       <a class="card" href="#story-ace"><div class="im"><img src="next/img/ace.jpg" alt="The ACE morning brief at the top of a mock FlashLine dashboard." style="object-position:0 0" loading="lazy"></div><div class="tx"><span class="mono k">Case study · User testing</span><b>ACE: one morning brief</b><span class="d">A student morning brief inside FlashLine.</span><span class="go">Read the case study</span></div></a>
+      <a class="card" href="#story-cedarblock"><div class="im"><img src="next/img/cedarblock.jpg" alt="The CedarBlock house pulled apart floor by floor in an exploded 3D model." loading="lazy"></div><div class="tx"><span class="mono k">Case study · Archive reuse</span><b>Walk through a photograph</b><span class="d">A 2022 photo shoot, turned into a house you can walk through.</span><span class="go">Read the case study</span></div></a>
       <a class="card" href="#story-splat"><div class="im"><img src="next/img/splat.jpg" alt="A 3D scene of TJ and Derek standing back to back on a campus sidewalk." loading="lazy"></div><div class="tx"><span class="mono k">Case study · In progress</span><b>369 photographs to 1.8 million splats</b><span class="d">How a new tool earns a place in the workflow.</span><span class="go">See the capture</span></div></a>
     </div>
   </section>
@@ -6627,6 +6664,82 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
           <a class="btn" href="#practice">Back to: AI in practice</a>
         </nav>
       
+</template>
+<template id="tpl-cedarblock" data-cls="" data-kind="case" data-back="#practice|AI in practice">
+<article class="pf legacy" id="main">
+
+          <header>
+            <p class="label kicker">Case file · CedarBlock</p>
+            <h1>What if you could walk through a photograph?</h1>
+            <p class="dek">In October 2022, I photographed CedarBlock, a friend’s mid-century rental in West Akron, Ohio. Four years later, I opened the shoot again with a question. Could I give guests a feel for how the house fits together without going back for another shoot?</p>
+            <dl class="facts" aria-label="The case at a glance">
+              <div><dt>Tool evaluated</dt><dd>Codex using GPT-6.3 Astra</dd></div>
+              <div><dt>Source</dt><dd>October 2022 photo set</dd></div>
+              <div><dt>Focus</dt><dd>Archive reuse</dd></div>
+            </dl>
+          </header>
+
+          <div class="cb-hero">
+          <figure class="cb-loop">
+            <div class="cb-frame">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/img/cedarblock/house-assembly-poster.jpg" width="840" height="840" aria-label="The CedarBlock walkthrough’s opening animation. The roof lifts off, the upper bedrooms and the living and kitchen level float apart, and the garage level and hillside sit below. Then the house comes back together."><source src="assets/img/cedarblock/house-assembly-loop.mp4" type="video/mp4"></video>
+              <img class="cb-still" src="assets/img/cedarblock/house-assembly-poster.jpg" alt="The CedarBlock house pulled apart in 3D: two roof plates float above the upstairs bedrooms, the living and kitchen level sits below them, and the garage level rests on the hillside lot." width="840" height="840">
+              <button type="button" class="cb-pp" aria-label="Pause the animation">Pause</button>
+            </div>
+            <figcaption>The assembly animation that opens the CedarBlock walkthrough. The rooms and layout were estimated from my 2022 photographs.</figcaption>
+          </figure>
+          <p class="try cb-go"><a href="https://ramidaud.github.io/cedarblock/" target="_blank" rel="noopener">Explore CedarBlock<span class="sr"> (opens in a new window)</span> <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+
+          <figure class="cb-fig">
+            <img src="assets/img/cedarblock/living-room-2022.jpg" alt="The CedarBlock living room, photographed in October 2022: a low sofa, a gray lounge chair and ottoman on a patterned rug under a wood beam ceiling, a wall of windows to the garden, and a step up to a raised level with a sideboard and a geometric painting." width="1360" height="906" loading="lazy">
+            <figcaption>One of the October 2022 photographs. The step up on the right is the kind of floor-height change Codex had to work out from the pictures.</figcaption>
+          </figure>
+
+          <section aria-labelledby="did-h">
+            <p class="label kicker">The work</p>
+            <h2 id="did-h">What Codex did</h2>
+            <ol class="cb-steps">
+              <li><b>Revisited the shoot.</b> Codex helped me sort the photographs by room and find views that overlapped. A window in one frame or the edge of a bookcase in another helped connect the spaces.</li>
+              <li><b>Worked out the layout.</b> It used those clues to estimate room sizes and changes in floor height. I checked the model against the photos, especially where the raised kitchen overlooks the living room.</li>
+              <li><b>Built a walkable house.</b> Codex wrote the Three.js code for the walls, stairs, furniture and garden. It used overlapping outdoor photos to estimate the slope behind the house.</li>
+              <li><b>Brought the photographs into the model.</b> It sampled fabric, wood and stone from my original files and applied them to the 3D surfaces. We compared renders with the photographs from five living room angles to judge the shapes, spacing and light.</li>
+              <li><b>Made it a guest experience.</b> Codex built an opening animation that assembles the house floor by floor. Guests can scroll from the model into my photographs or walk through the rooms on a phone or computer.</li>
+            </ol>
+            <p class="cb-mine">The photographs stayed mine, and so did the comparing. Codex proposed the model, and I decided what held up against the pictures.</p>
+          </section>
+
+          <section aria-labelledby="snow-h">
+            <p class="label kicker">Where it went wrong</p>
+            <h2 id="snow-h">The snow that stayed in midair</h2>
+            <div class="cols">
+              <p>I switched the garden to winter and spotted little white mounds floating above the hillside. Codex had hidden the flowering shrubs for winter but left their snow caps exactly where the flowers had been.</p>
+              <p>I sent it a screenshot. It rebuilt the snow as one surface that follows the slope and gathers around tree trunks. We checked the path from both directions at walking height.</p>
+              <p>That was the part of the project I hadn’t anticipated. I was still using my eye as a photographer, only now I could move the camera into places I’d never stood in 2022.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="arch-h">
+            <p class="label kicker">What I learned</p>
+            <h2 id="arch-h">What this means for an archive</h2>
+            <div class="cols">
+              <p>Most shoots end with a few frames people use and hundreds nobody looks at again. Some of the frames that helped most here were ones I never delivered, a window edge in one and a bookcase in another. Those details are what let Codex connect the rooms.</p>
+              <p>Every communications office has shelves of this material. Here is the test I would run on any of it:</p>
+            </div>
+            <ol class="cb-steps">
+              <li><b>Pick an archive and a real question.</b> Mine was how the house fits together.</li>
+              <li><b>See what the tool can work out</b> from material you already have.</li>
+              <li><b>Check and label the result.</b> A person compares it with the source, and anything simulated says so.</li>
+            </ol>
+            <p class="cb-note"><i>The walkthrough is an interpretation based on photographs. Dimensions are approximate, and the seasonal views are simulations.</i></p>
+          </section>
+        </article>
+        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file: Proof</b><span>The other half of an archive: the tool drafts captions and keywords, and a person approves them.</span></a></li><li><a href="#story-splat"><b>Gaussian splatting</b><span>Another way to rebuild a place from photographs, and how a new tool earns a place in the workflow.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts, decisions and edits from Rami.</span> <span class="ai">Edited with Claude from Rami’s own draft.</span> The CedarBlock walkthrough was made with Codex using GPT-6.3 Astra. The photographs are Rami’s, from October 2022. The loop at the top is a clip of the walkthrough’s opening animation. Room dimensions in the walkthrough are estimates, and the seasonal views are simulations.</p></aside>
+        <nav class="next" aria-label="Keep going">
+          <a class="btn" href="#practice">Back to: AI in practice</a>
+        </nav>
+
 </template>
 <template id="tpl-prompt-to-publish" data-cls="" data-kind="guide" data-back="#practice|AI in practice">
 <div class="legacy" id="main">
@@ -10473,6 +10586,15 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 document.addEventListener("click", function (e) { var a = e.target.closest("a[data-to]"); if (!a) return; var id = a.getAttribute("data-to"), n = 0;
   (function look() { var el = document.getElementById(id) || document.getElementById("s-" + id); if (el && el.offsetParent) { el.style.scrollMarginTop = "150px"; el.scrollIntoView({ block: "start" }); return; } if (++n < 40) setTimeout(look, 80); })(); });
 </script>
+<script>
+/* Case file CedarBlock: pause and play for the hero loop, so the animation can be stopped (WCAG 2.2.2). */
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest ? e.target.closest(".cb-pp") : null; if (!b) return;
+  var v = b.parentNode.querySelector("video"); if (!v) return;
+  if (v.paused) { v.play(); b.textContent = "Pause"; b.setAttribute("aria-label", "Pause the animation"); }
+  else { v.pause(); b.textContent = "Play"; b.setAttribute("aria-label", "Play the animation"); }
+});
+</script>
 <script src="/assets/js/stats.js"></script>
 <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -10481,7 +10603,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   var SITE = "https://ramidaud.com/";
   var SHARE = { "cosmos": "framing-the-cosmos/", "ftc-001": "framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/", "ftc-002": "framing-the-cosmos/ftc-002-the-accidental-masterpiece/",
     "ftc-003": "framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/", "ftc-004": "framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/", "ftc-005": "framing-the-cosmos/ftc-005-you-probably-wont-get-it/",
-    "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "prologue": "framing-the-cosmos/ftc-000-framing-my-cosmos/", "paper": "framing-the-cosmos/senior-paper/", "proof": "work/proof/", "ace": "work/ace/", "eclipse": "work/eclipse-2017/", "greenbank": "work/green-bank-2016/",
+    "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "prologue": "framing-the-cosmos/ftc-000-framing-my-cosmos/", "paper": "framing-the-cosmos/senior-paper/", "proof": "work/proof/", "ace": "work/ace/", "cedarblock": "work/cedarblock/", "eclipse": "work/eclipse-2017/", "greenbank": "work/green-bank-2016/",
     "splat": "work/splat/", "prompt-to-publish": "guides/prompt-to-publish/", "quote-kit": "guides/checking-ai-quotes/", "record": "cv/",
     "practice": "ai-in-practice/", "work-projects": "work/", "work-photography": "work/photography/", "work-motion": "work/motion/", "work-writing": "writing/", "about": "about/", "contact": "contact/" };
   window.RD_SHARE = SHARE; if (window.rdAddr) window.rdAddr();

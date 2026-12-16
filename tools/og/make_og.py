@@ -24,7 +24,7 @@ def cover(im,cx=.5,cy=.5):
     cw,ch=(iw,iw/r) if iw/ih<r else (ih*r,ih)
     bx=min(max(cx*iw-cw/2,0),iw-cw); by=min(max(cy*ih-ch/2,0),ih-ch)
     return im.resize((W,H),Image.LANCZOS,box=(bx,by,bx+cw,by+ch))
-def card(slug,kicker,title,img=None,cx=.5,cy=.5,turn=None,solid=.0,maxw=640,right=False):
+def card(slug,kicker,title,img=None,cx=.5,cy=.5,turn=None,solid=.0,maxw=640,right=False,foot=True):
     if img:
         src=Image.open(img).convert('RGB')
         if right:
@@ -32,8 +32,9 @@ def card(slug,kicker,title,img=None,cx=.5,cy=.5,turn=None,solid=.0,maxw=640,righ
         else: base=cover(src,cx,cy)
         g=Image.new('L',(W,1)); [g.putpixel((x,0),int(255*(min(1,max(0,(0.97-x/W*1.25))**1.1*1.08) if not solid else (1 if x<W*solid else max(0,1-(x-W*solid)/(W*.32))**1.6)))) for x in range(W)]
         g=g.resize((W,H)); base.paste(Image.new('RGB',(W,H),BG),(0,0),g)
-        g2=Image.new('L',(1,H)); [g2.putpixel((0,y),int(200*max(0,(y-H*.55)/(H*.45)))) for y in range(H)]
-        base.paste(Image.new('RGB',(W,H),BG),(0,0),g2.resize((W,H)))
+        if foot:
+            g2=Image.new('L',(1,H)); [g2.putpixel((0,y),int(200*max(0,(y-H*.55)/(H*.45)))) for y in range(H)]
+            base.paste(Image.new('RGB',(W,H),BG),(0,0),g2.resize((W,H)))
     else: base=Image.new('RGB',(W,H),BG)
     d=ImageDraw.Draw(base); x=64; maxw=maxw if img else 1000
     put(d,(x,70),kicker.upper(),MONO,MUTED,.1)
@@ -48,6 +49,7 @@ CARDS=[
  ('proof','Case file · Proof','The caption was ridiculous.','assets/img/proof/draft.jpg',.62,.5),
  ('ace','Case file · ACE','One morning brief for a student’s scattered systems','assets/img/ace/flashline.jpg',.7,.5),
  # eclipse has its own card: tools/og/make_og_eclipse.py
+ ('cedarblock','Case file · CedarBlock','What if you could walk through a photograph?','tools/og/cedarblock-backdrop.jpg',.5,.5),
  ('splat','Feature','Gaussian splatting','assets/img/splat/14-camera-ring.jpg',.6,.5),
  ('prompt-to-publish','Field guide','Prompt to Publish',None),
  ('quote-kit','Workshop kit','Checking AI-generated quotes',None),
@@ -60,7 +62,7 @@ CARDS=[
  ('about','About','Much of my work is driven by curiosity.','next/ph/nasa-14.jpg',.6,.5),
  ('contact','Contact','The tool suggests.',None),
 ]
-OPT={'ace':{'solid':.5,'maxw':560},'practice':{'solid':.45},'eclipse':{'right':True,'maxw':420},'work':{'solid':.42}}
+OPT={'cedarblock':{'solid':.36,'maxw':500,'foot':False},'ace':{'solid':.5,'maxw':560},'practice':{'solid':.45},'eclipse':{'right':True,'maxw':420},'work':{'solid':.42}}
 if __name__=='__main__':
     for c in CARDS:
         slug,k,t,*rest=c; img=rest[0] if rest else None; cx,cy=(rest[1],rest[2]) if len(rest)>2 else (.5,.5)
