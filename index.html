@@ -264,7 +264,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 
 /* hero */
 #story[data-e="greenbank"] .gb-hero{position: relative; min-height: min(calc(100svh - 92px), 900px); display: flex; align-items: flex-end; background: #000; overflow: hidden;}
-#story[data-e="greenbank"] .gb-hero img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;}
+#story[data-e="greenbank"] .gb-hero img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;}
 #story[data-e="greenbank"] .gb-hero::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);}
 #story[data-e="greenbank"] .gb-hero .gb-in{position: relative; z-index: 2; width: 100%; padding-bottom: clamp(40px, 8vh, 96px);}
 #story[data-e="greenbank"] .gb-hero h1{font: 400 clamp(64px, 13vw, 190px)/.9 var(--serif); margin: 0 0 22px; letter-spacing: -.02em; max-width: none; color: #efebe2;}
@@ -284,7 +284,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-stage figure.v{background: #05070d;}
 #story[data-e="greenbank"] .gb-stage figure.v::before{content: ""; position: absolute; inset: -8%; background: var(--bg) center / cover no-repeat; filter: blur(42px) brightness(.45); display: none;}
 @media (min-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-stage figure.v::before{display: block;} #story[data-e="greenbank"] .gb-stage figure.v img{position: relative; object-fit: contain;}}
-@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero img{object-position: 70% 50%;}}
+@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero{align-items: flex-start;} #story[data-e="greenbank"] .gb-hero img{object-position: 90% 50%;} #story[data-e="greenbank"] .gb-hero::after{background: linear-gradient(180deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%);} #story[data-e="greenbank"] .gb-hero .gb-in{padding-top: clamp(28px, 6vh, 64px); padding-bottom: 0;}}
 #story[data-e="greenbank"] .gb-clock{position: absolute; right: var(--gbp); bottom: 28px; font: 13px/1.5 var(--mono); color: var(--ink); background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 6px; text-align: right;}
 #story[data-e="greenbank"] .gb-clock span{color: var(--gold); display: block;}
 #story[data-e="greenbank"] .gb-steps{position: relative; margin-top: calc(-1 * (100svh - var(--gbtop))); z-index: 2; padding-bottom: 30vh;}
@@ -8057,7 +8057,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <article class="story gb">
 
 <header class="gb-hero">
-  <img src="assets/ftc/greenbank/gb-s5-tower.jpg" width="2000" height="1225" alt="The stone observation tower on Spruce Knob under a blue night sky of star trails, with red light tracing the stairs and the deck">
+  <img src="assets/ftc/greenbank/gb-hero-moonset.jpg" width="3000" height="1998" alt="The full Moon setting beside the Green Bank Telescope before dawn, red lights on the dish and a white barn in the field below">
   <div class="gb-in">
     <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
     <h1>Two kinds <em>of</em> dark</h1>
