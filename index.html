@@ -230,6 +230,158 @@ html.rv [data-r].in { opacity: 1; transform: none; }
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; background: var(--paper); color: var(--ink); padding: 92px 0 clamp(64px, 8vw, 110px); }
 #story[hidden] { display: none; }
 /*STORIES-CSS*/
+/* Green Bank: Two Kinds of Dark (#story-greenbank, Deep Field 02). A night page like Eclipse: film black, gold mono labels, a pinned stage of nine frames with a night clock, white sheets between the dark ones, a timeline strip and a large serif coda. Draft: .gb-ask boxes and .gb-draftonly blocks come out before it goes live. */
+#story[data-e="greenbank"]{overflow-x: clip; background: #000; color: #e6e0cf; --ink: #efebe2; --ink-2: #a3a7ae; --rule: #2c2c30; --card: #141416; --label: var(--gold); --paper: #000; --gbp: max(5vw, 16px); --gbtop: 128px;}
+#story[data-e="greenbank"] a{color: var(--gold); text-underline-offset: 3px;}
+#story[data-e="greenbank"] .gb{font-size: 17px; line-height: 1.6;}
+#story[data-e="greenbank"] .gb p{margin: 0 0 1.1em;}
+#story[data-e="greenbank"] .gb-in{max-width: 1240px; margin: 0 auto; padding: 0 var(--gbp);}
+#story[data-e="greenbank"] .gb-col{max-width: 680px;}
+#story[data-e="greenbank"] .gb-sr{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
+#story[data-e="greenbank"] .gb-k{font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px;}
+#story[data-e="greenbank"] .gb h2{font: 400 clamp(40px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0 0 24px; max-width: 20ch; text-wrap: balance;}
+#story[data-e="greenbank"] .gb h3{font: 600 20px/1.3 var(--body); margin: 0 0 8px;}
+#story[data-e="greenbank"] .gb-cap{font: 13px/1.5 var(--mono); color: var(--ink-2); margin: 10px 0 0; letter-spacing: 0; text-transform: none;}
+#story[data-e="greenbank"] .gb-sec{padding: clamp(64px, 9vw, 128px) 0; background: #000;}
+#story[data-e="greenbank"] .gb-alt{background: var(--card);}
+#story[data-e="greenbank"] .gb :focus-visible{outline: 2px solid var(--gold); outline-offset: 3px;}
+
+/* white sheets between the dark ones */
+#story[data-e="greenbank"] .gb-white{background: #f5f5f7; color: #1d1d1f; --ink: #1d1d1f; --ink-2: #5d5d63; --rule: #d6d6d9;}
+#story[data-e="greenbank"] .gb-white .gb-k{color: #7d5c12;}
+#story[data-e="greenbank"] .gb-white .gb-cap{color: #5d5d63;}
+#story[data-e="greenbank"] .gb-white a{color: #7d5c12;}
+#story[data-e="greenbank"] .gb-white :focus-visible{outline-color: #7d5c12;}
+
+/* draft markers */
+#story[data-e="greenbank"] .gb-ask{display: block; border-left: 2px solid var(--gold); background: #17140c; color: #eadcb6; font: 14px/1.55 var(--body); padding: 10px 14px; margin: 0 0 1.1em; border-radius: 0 6px 6px 0;}
+#story[data-e="greenbank"] .gb-ask::before{content: "For Rami "; font-weight: 700; color: var(--gold);}
+#story[data-e="greenbank"] .gb-draftbar{margin: 0; padding: 12px var(--gbp); background: #17140c; border-bottom: 1px solid #5b5240; color: #eadcb6; font: 14px/1.5 var(--body);}
+#story[data-e="greenbank"] .gb-draftbar b{color: var(--gold);}
+#story[data-e="greenbank"] .gb-slot{position: relative; border: 1.5px dashed #5b5240; border-radius: 10px; background: repeating-linear-gradient(135deg, #0d0d0f 0 14px, #111114 14px 28px); display: flex; align-items: flex-end; padding: 18px; color: var(--ink-2); font: 14px/1.5 var(--body);}
+#story[data-e="greenbank"] .gb-slot b{display: block; color: var(--ink); font: 600 16px/1.3 var(--body); margin-bottom: 4px;}
+#story[data-e="greenbank"] .gb-tag{position: absolute; top: 12px; left: 12px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid #5b5240; border-radius: 99px; padding: 6px 9px;}
+#story[data-e="greenbank"] .gb-r169{aspect-ratio: 16/9;} #story[data-e="greenbank"] .gb-r32{aspect-ratio: 3/2;} #story[data-e="greenbank"] .gb-r45{aspect-ratio: 4/5;} #story[data-e="greenbank"] .gb-r11{aspect-ratio: 1;} #story[data-e="greenbank"] .gb-r916{aspect-ratio: 9/16;}
+#story[data-e="greenbank"] .gb-pair{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-top: 48px;}
+@media (max-width: 760px){#story[data-e="greenbank"] .gb-pair{grid-template-columns: minmax(0, 1fr);}}
+
+/* hero */
+#story[data-e="greenbank"] .gb-hero{position: relative; min-height: min(calc(100svh - 92px), 900px); display: flex; align-items: flex-end; background: #000; overflow: hidden;}
+#story[data-e="greenbank"] .gb-hero img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;}
+#story[data-e="greenbank"] .gb-hero::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);}
+#story[data-e="greenbank"] .gb-hero .gb-in{position: relative; z-index: 2; width: 100%; padding-bottom: clamp(40px, 8vh, 96px);}
+#story[data-e="greenbank"] .gb-hero h1{font: 400 clamp(64px, 13vw, 190px)/.9 var(--serif); margin: 0 0 22px; letter-spacing: -.02em; max-width: none; color: #efebe2;}
+#story[data-e="greenbank"] .gb-hero h1 em{color: var(--gold); text-decoration: none;}
+#story[data-e="greenbank"] .gb-dek{font: 400 clamp(19px, 2.2vw, 26px)/1.4 var(--read, Georgia, serif); max-width: 720px; margin: 0 0 20px;}
+#story[data-e="greenbank"] .gb-meta{font: 13px/1.6 var(--mono); color: var(--ink-2); margin: 0;}
+
+/* road */
+#story[data-e="greenbank"] .gb-road .gb-col > p:first-of-type::first-letter{font: 400 5.4em/.8 var(--serif); float: left; margin: .08em .1em 0 0; color: var(--gold);}
+
+/* the pinned stage */
+#story[data-e="greenbank"] .gb-scrolly{position: relative; background: #000;}
+#story[data-e="greenbank"] .gb-stage{position: sticky; top: var(--gbtop); height: calc(100svh - var(--gbtop)); overflow: hidden;}
+#story[data-e="greenbank"] .gb-stage figure{position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease;}
+#story[data-e="greenbank"] .gb-stage figure.on{opacity: 1;}
+#story[data-e="greenbank"] .gb-stage img{width: 100%; height: 100%; object-fit: cover; display: block;}
+#story[data-e="greenbank"] .gb-clock{position: absolute; right: var(--gbp); bottom: 28px; font: 13px/1.5 var(--mono); color: var(--ink); background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 6px; text-align: right;}
+#story[data-e="greenbank"] .gb-clock span{color: var(--gold); display: block;}
+#story[data-e="greenbank"] .gb-steps{position: relative; margin-top: calc(-1 * (100svh - var(--gbtop))); z-index: 2; padding-bottom: 30vh;}
+#story[data-e="greenbank"] .gb-step{min-height: 88vh; display: flex; align-items: center; padding: 0 var(--gbp);}
+#story[data-e="greenbank"] .gb-step.gb-r{justify-content: flex-end;}
+#story[data-e="greenbank"] .gb-card{max-width: 470px; background: rgba(8,8,10,.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid #232327; border-radius: 12px; padding: 26px 26px 12px;}
+#story[data-e="greenbank"] .gb-card .gb-ask{margin-top: 4px;}
+
+/* stats and spectrum */
+#story[data-e="greenbank"] .gb-two{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start;}
+@media (max-width: 860px){#story[data-e="greenbank"] .gb-two{grid-template-columns: minmax(0, 1fr);}}
+#story[data-e="greenbank"] .gb-stats{display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 48px 0 14px;}
+#story[data-e="greenbank"] .gb-stats div{background: #f5f5f7; padding: 26px 20px;}
+#story[data-e="greenbank"] .gb-stats b{display: block; font: 400 clamp(44px, 5.4vw, 72px)/1 var(--serif); color: var(--ink);}
+#story[data-e="greenbank"] .gb-stats span{font: 14px/1.45 var(--body); color: var(--ink-2);}
+@media (max-width: 760px){#story[data-e="greenbank"] .gb-stats{grid-template-columns: repeat(2, minmax(0, 1fr));}}
+#story[data-e="greenbank"] .gb-spec{margin-top: 40px; background: #050506; color: #efebe2; --ink: #efebe2; --ink-2: #a3a7ae; border: 1px solid #2c2c30; border-radius: 14px; padding: 22px;}
+#story[data-e="greenbank"] .gb-spec .gb-k{color: var(--gold);} #story[data-e="greenbank"] .gb-spec .gb-cap{color: #a3a7ae;}
+#story[data-e="greenbank"] .gb-bar{position: relative; height: 92px; margin: 10px 0 0;}
+#story[data-e="greenbank"] .gb-track{position: absolute; left: 0; right: 0; top: 46px; height: 6px; border-radius: 3px; background: #222226;}
+#story[data-e="greenbank"] .gb-gbt{position: absolute; top: 40px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, rgba(224,184,90,.35), rgba(224,184,90,.75)); border: 1px solid var(--gold);}
+#story[data-e="greenbank"] .gb-gbtl{position: absolute; top: 66px; font: 12px/1.3 var(--mono); color: var(--gold); white-space: nowrap;}
+#story[data-e="greenbank"] .gb-mk{position: absolute; top: 0; transform: translateX(-50%); background: none; border: 0; padding: 0; cursor: pointer; color: #efebe2; display: flex; flex-direction: column; align-items: center; min-width: 44px; min-height: 44px;}
+#story[data-e="greenbank"] .gb-mk i{display: block; width: 2px; height: 40px; background: #a3a7ae;}
+#story[data-e="greenbank"] .gb-mk em{font: normal 12px/1 var(--mono); color: #a3a7ae; white-space: nowrap; margin-bottom: 4px;}
+#story[data-e="greenbank"] .gb-mk.on i{background: #d8453b;} #story[data-e="greenbank"] .gb-mk.on em{color: #efebe2;} #story[data-e="greenbank"] .gb-mk.sky i{background: var(--gold);}
+#story[data-e="greenbank"] .gb-ticks{display: flex; justify-content: space-between; font: 12px/1 var(--mono); color: #8a8d94; margin-top: 4px;}
+#story[data-e="greenbank"] .gb-specout{margin-top: 18px; min-height: 96px; font: 16px/1.55 var(--read, Georgia, serif);}
+#story[data-e="greenbank"] .gb-specout b{font: 600 17px/1.3 var(--body); display: block; margin-bottom: 4px;}
+#story[data-e="greenbank"] .gb-chips{display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;}
+#story[data-e="greenbank"] .gb-chip{font: 600 14px/1 var(--body); background: #1b1b1e; color: #efebe2; border: 1px solid #2c2c30; border-radius: 99px; padding: 0 16px; min-height: 44px; cursor: pointer;}
+#story[data-e="greenbank"] .gb-chip.on{border-color: var(--gold); color: var(--gold);}
+
+/* rings */
+#story[data-e="greenbank"] .gb-rings{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 40px;}
+@media (max-width: 860px){#story[data-e="greenbank"] .gb-rings{grid-template-columns: minmax(0, 1fr);}}
+#story[data-e="greenbank"] .gb-rings svg{width: 100%; height: auto; max-width: 520px; margin: 0 auto; display: block;}
+#story[data-e="greenbank"] .gb-rings circle{cursor: pointer; transition: fill .3s, stroke .3s;}
+#story[data-e="greenbank"] .gb-rings text{font-family: var(--body); font-size: 13px; fill: #efebe2; pointer-events: none;}
+#story[data-e="greenbank"] .gb-rings text.gb-nts{font-size: 12px; fill: #8a8d94;}
+#story[data-e="greenbank"] .gb-ringlist{list-style: none; margin: 0; padding: 0;}
+#story[data-e="greenbank"] .gb-ringlist li{border-top: 1px solid var(--rule);}
+#story[data-e="greenbank"] .gb-ringlist button{all: unset; cursor: pointer; display: block; width: 100%; padding: 16px 4px; box-sizing: border-box;}
+#story[data-e="greenbank"] .gb-ringlist button:focus-visible{outline: 2px solid var(--gold);}
+#story[data-e="greenbank"] .gb-ringlist h3{display: flex; justify-content: space-between; gap: 12px; margin: 0;}
+#story[data-e="greenbank"] .gb-ringlist h3 small{font: 13px/1.4 var(--mono); color: var(--ink-2); font-weight: 400;}
+#story[data-e="greenbank"] .gb-ringlist p{display: none; margin: 8px 0 2px; color: #cfccc4; font-size: 16px;}
+#story[data-e="greenbank"] .gb-ringlist li.on h3{color: var(--gold);} #story[data-e="greenbank"] .gb-ringlist li.on p{display: block;}
+
+/* film */
+#story[data-e="greenbank"] .gb-filmbox{margin-top: 40px; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--rule);}
+#story[data-e="greenbank"] .gb-filmbox video{width: 100%; aspect-ratio: 16/9; background: #000; display: block;}
+
+/* timeline */
+#story[data-e="greenbank"] .gb-tl{display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 0 18px; margin-top: 30px; border-top: 1px solid var(--rule); scrollbar-color: #999 transparent;}
+#story[data-e="greenbank"] .gb-tl article{flex: 0 0 min(300px, 78vw); scroll-snap-align: start; padding: 0 26px 0 0; position: relative;}
+#story[data-e="greenbank"] .gb-tl article::before{content: ""; position: absolute; top: -41px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #f5f5f7; border: 2px solid #7d5c12;}
+#story[data-e="greenbank"] .gb-tl article.us::before{background: #7d5c12;}
+#story[data-e="greenbank"] .gb-tl time{font: 400 46px/1 var(--serif); color: var(--ink); display: block; margin-bottom: 6px;}
+#story[data-e="greenbank"] .gb-tl h3{font-size: 17px;}
+#story[data-e="greenbank"] .gb-tl p{font-size: 15.5px; color: #3d3d42;}
+#story[data-e="greenbank"] .gb-tlnav{display: flex; gap: 10px; justify-content: flex-end;}
+#story[data-e="greenbank"] .gb-tlnav button{width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 18px var(--body); cursor: pointer;}
+
+/* two kinds of dark */
+#story[data-e="greenbank"] .gb-duo{display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;}
+#story[data-e="greenbank"] .gb-duo figure{margin: 0;}
+#story[data-e="greenbank"] .gb-duo img{border-radius: 10px; aspect-ratio: 16/9; object-fit: cover; width: 100%; display: block;}
+#story[data-e="greenbank"] .gb-shots{display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; margin-top: 40px;}
+
+/* reading */
+#story[data-e="greenbank"] .gb-reads{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 40px;}
+@media (max-width: 900px){#story[data-e="greenbank"] .gb-reads{grid-template-columns: minmax(0, 1fr);}}
+#story[data-e="greenbank"] .gb-reads h3{font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #7d5c12; margin-bottom: 10px;}
+#story[data-e="greenbank"] .gb-reads .gb-h3b{margin-top: 28px;}
+#story[data-e="greenbank"] .gb-reads ul{list-style: none; margin: 0; padding: 0;}
+#story[data-e="greenbank"] .gb-reads li{border-top: 1px solid var(--rule); padding: 14px 0;}
+#story[data-e="greenbank"] .gb-reads a{font: 600 16.5px/1.35 var(--body); color: var(--ink); text-decoration: none;}
+#story[data-e="greenbank"] .gb-reads a:hover{color: #7d5c12;}
+#story[data-e="greenbank"] .gb-reads li > span{display: block; font: 15px/1.45 var(--read, Georgia, serif); color: var(--ink-2); margin-top: 4px;}
+
+/* coda */
+#story[data-e="greenbank"] .gb-coda{position: relative; min-height: 92svh; display: flex; align-items: center; background: #000; overflow: hidden;}
+#story[data-e="greenbank"] .gb-coda img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55;}
+#story[data-e="greenbank"] .gb-coda .gb-in{position: relative; z-index: 2; width: 100%;}
+#story[data-e="greenbank"] .gb-big{font: 400 clamp(52px, 10vw, 150px)/.95 var(--serif); margin: 0 0 26px; letter-spacing: -.02em;}
+#story[data-e="greenbank"] .gb-big i{color: var(--gold);}
+#story[data-e="greenbank"] .gb-credit{max-width: 680px; margin-top: 40px;}
+
+/* questions */
+#story[data-e="greenbank"] .gb-qs{counter-reset: q; list-style: none; padding: 0; margin: 30px 0 0;}
+#story[data-e="greenbank"] .gb-qs li{counter-increment: q; border-top: 1px solid var(--rule); padding: 18px 0 14px 56px; position: relative;}
+#story[data-e="greenbank"] .gb-qs li::before{content: counter(q); position: absolute; left: 0; top: 12px; font: 400 40px/1 var(--serif); color: var(--gold);}
+#story[data-e="greenbank"] .gb-qs b{font: 600 17px/1.35 var(--body); display: block; margin-bottom: 4px;}
+#story[data-e="greenbank"] .gb-qs span{color: #cfccc4;}
+
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-stage figure{transition: none;}}
+
 #story{--measure: 66ch; --pad: clamp(20px, 3vw, 44px); --label: var(--ink-2);}
 #story .story{font-size: 18px; line-height: 1.65;}
 #story .story .sheet-head{margin-bottom: var(--s6);}
@@ -7902,6 +8054,283 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <section class="block" id="ab-edu"><h3 class="sub">Education</h3><ol class="record"><li><span class="mono">In progress</span><div><b>MS, Emerging Media and Technology</b><span class="credit">Kent State University</span><p>Completing a research project on photography and the public understanding of science.</p></div></li><li><span class="mono">05/2026</span><div><b>Bachelor of Integrative Studies</b><span class="credit">Kent State University</span></div></li></ol></section>
 </div></div>
 </template>
+<template id="tpl-greenbank" data-cls="ftc-dark" data-back="#story-cosmos|Framing the Cosmos">
+<article class="story gb">
+
+<p class="gb-draftbar gb-draftonly"><b>Draft for Rami.</b> Not published. Photos are frames from your Supermoon over Green Bank film, standing in until the raws are ready. Gold boxes are questions only you can answer.</p>
+
+<header class="gb-hero">
+  <img src="assets/ftc/greenbank/gb-01-moonrise.jpg" width="1920" height="1080" alt="An orange full moon breaking over a dark forested ridge in West Virginia">
+  <div class="gb-in">
+    <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
+    <h1>Two kinds <em>of</em> dark</h1>
+    <p class="gb-dek">A road trip to photograph the closest full moon since 1948, beside a radio telescope that needs the whole valley to stay quiet.</p>
+    <p class="gb-meta">Green Bank, West Virginia · Nov. 13 and 14, 2016 · Rami Daud with Andrew Dolph</p>
+  </div>
+</header>
+
+<section class="gb-sec gb-road" aria-labelledby="gb-road-h">
+  <div class="gb-in">
+    <div class="gb-col">
+      <h2 id="gb-road-h" class="gb-sr">The road</h2>
+      <p>There is a valley in West Virginia where the sky is kept quiet by law. Not the sky you can see. The other one, the sky that hums in radio, the one a telescope the size of a city block spends every night listening to.</p>
+      <p>In November 2016 the Moon was about to make its closest full approach to Earth since 1948. NASA said we would not see one that close again until 2034. My friend Andrew Dolph and I decided the best place on the planet to photograph it was next to the Green Bank Telescope, the largest fully steerable radio telescope in the world, in a town where the observatory’s engineers drive the roads every week, listening for stray radio noise.<span class="sn">Observatory engineer Chuck Niday told NPR in 2013 that he drives a 20-mile radius around the telescope each week, policing for interference.</span></p>
+      <span class="gb-ask">Start time comes from the capture times in your raws. Who drove the first stretch? Two or three honest lines about the road here: the moment the radio stations dropped out, the last gas station, whatever you remember. I left this blank instead of guessing.</span>
+      <p>We left from Akron and drove south and east into the mountains of West Virginia.</p>
+    </div>
+    <div class="gb-pair">
+      <div class="gb-slot gb-r169"><span class="gb-tag">Photo slot 1 · 16:9 loop</span><div><b>The drive time-lapse</b>Dashboard or windshield time-lapse with both of you in frame. Opens the story the way the film does. Burn the camera clock time into a corner so it lines up with the night timeline below.</div></div>
+      <div class="gb-slot gb-r45"><span class="gb-tag">Photo slot 2 · 4:5</span><div><b>Andrew at dawn</b>Your portrait of Andrew from the morning at the telescope. Credit line: Andrew Dolph, andrewdolphphotography.com.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gb-scrolly" aria-label="The night, in photographs">
+  <div class="gb-stage" aria-hidden="true">
+    <figure class="on" data-i="0"><img src="assets/ftc/greenbank/gb-01-moonrise.jpg" alt="" width="1920" height="1080"></figure>
+    <figure data-i="1"><img src="assets/ftc/greenbank/gb-02-climbing.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="2"><img src="assets/ftc/greenbank/gb-03-tower.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="3"><img src="assets/ftc/greenbank/gb-04-from-the-top.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="4"><img src="assets/ftc/greenbank/gb-05-telescope.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="5"><img src="assets/ftc/greenbank/gb-06-moonset.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="6"><img src="assets/ftc/greenbank/gb-07-blue-hour.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="7"><img src="assets/ftc/greenbank/gb-08-dawn.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <figure data-i="8"><img src="assets/ftc/greenbank/gb-09-morning.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
+    <div class="gb-clock"><span data-gb-lab>Moonrise</span><b data-gb-time>Nov. 13 · time TK</b></div>
+  </div>
+  <div class="gb-steps">
+    <div class="gb-step" data-s="0" data-lab="Moonrise" data-time="Nov. 13 · time TK">
+      <div class="gb-card"><p class="gb-k">Moonrise</p><p>The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon. Low on the horizon its light crosses far more air on the way to the lens, and the air scatters the blue out first.</p><p class="gb-cap">Frame from the film. Swap for the raw.</p></div>
+    </div>
+    <div class="gb-step gb-r" data-s="1" data-lab="Climbing" data-time="Nov. 13 · time TK">
+      <div class="gb-card"><p class="gb-k">Climbing</p><p>An hour higher and it had gone white and hard, bright enough to light the forest blue. NASA put the November 14 Moon up to 14 percent closer and about 30 percent brighter than an ordinary full moon at its farthest.</p><span class="gb-ask">Where were you standing for this ridge? Public road, overlook, or somewhere you want to name?</span></div>
+    </div>
+    <div class="gb-step" data-s="2" data-lab="The tower" data-time="Night · time TK">
+      <div class="gb-card"><p class="gb-k">The tower</p><p>A stone lookout tower under a sky full of stars and moonlight. Andrew is the figure with the red headlamp. Red light lets your eyes stay adjusted to the dark, which matters when you are reading a camera dial at midnight.</p><span class="gb-ask">Is this the Spruce Knob tower (4,863 ft, Pendleton County)? Same night, before or after the telescope?</span></div>
+    </div>
+    <div class="gb-step gb-r" data-s="3" data-lab="From the top" data-time="Night · time TK">
+      <div class="gb-card"><p class="gb-k">From the top</p><p>From the platform the forest runs out to a line of light on the horizon, and somewhere past it is the valley we came for.</p><p class="gb-cap">Frame from the film.</p></div>
+    </div>
+    <div class="gb-step" data-s="4" data-lab="The telescope" data-time="Night · time TK">
+      <div class="gb-card"><p class="gb-k">The telescope</p><p>Then the Green Bank Telescope, white under a white moon. The red streaks are its warning lights. I think the dish was moving while the shutter was open, which means it was working, pointed at something we could not see, while we pointed at the one thing everyone could.</p><span class="gb-ask">Confirm the dish was moving during this exposure, and roughly what time it was.</span></div>
+    </div>
+    <div class="gb-step gb-r" data-s="5" data-lab="Moonset" data-time="Nov. 14 · before dawn">
+      <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down behind the dish. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p><span class="gb-ask">Did the Moon set behind the telescope at dawn on the 14th? Where did you stand? The film’s order suggests it, but I can’t tell for sure from frames.</span></div>
+    </div>
+    <div class="gb-step" data-s="6" data-lab="Blue hour" data-time="Nov. 14 · time TK">
+      <div class="gb-card"><p class="gb-k">Blue hour</p><p>The barn, the tree, the telescope and a moon about to touch the ridge. This is the frame the whole trip was for.</p><span class="gb-ask">Where exactly did you stand for this line-up? Was it planned in PhotoPills, or luck?</span></div>
+    </div>
+    <div class="gb-step gb-r" data-s="7" data-lab="Dawn" data-time="Nov. 14 · sunrise">
+      <div class="gb-card"><p class="gb-k">Dawn</p><p>Then the other side of the sky went orange and the night was over.</p></div>
+    </div>
+    <div class="gb-step" data-s="8" data-lab="Morning" data-time="Nov. 14 · after sunrise">
+      <div class="gb-card"><p class="gb-k">Morning</p><p>First sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gb-sec gb-white" aria-labelledby="gb-why-h">
+  <div class="gb-in">
+    <p class="gb-k">Why here</p>
+    <h2 id="gb-why-h">A telescope that hears a whisper from across the universe</h2>
+    <div class="gb-two">
+      <div>
+        <p>A radio telescope does not take pictures the way a camera does. It collects radio waves, the same kind of energy your car radio picks up,<span class="sn">FM radio sits at the very bottom edge of the telescope’s range, near 100 MHz. Tap it in the spectrum below.</span> except these left their sources thousands or billions of years ago and arrive unimaginably faint.</p>
+        <p>The Green Bank Telescope’s dish is 100 meters across and its surface is shaped to within 260 microns, about the thickness of a few sheets of paper, over an area of 2.3 acres. Its feed hangs off to one side so nothing blocks the dish. The site dates to 1956, and this telescope saw first light in August 2000.</p>
+      </div>
+      <div>
+        <p>A machine that sensitive has a problem. Everything electric leaks a little radio: phones, Wi-Fi routers, microwave ovens, even the spark plugs in a gasoline engine. Up close, that noise can bury the signal from a distant galaxy completely.</p>
+        <p>So the people who chose this valley chose it partly for its mountains, which block a lot of noise naturally, and then they asked the government to help with the rest.</p>
+      </div>
+    </div>
+    <div class="gb-stats">
+      <div><b>100 m</b><span>dish diameter, about 330 feet</span></div>
+      <div><b>485 ft</b><span>tall, from the ground to the top</span></div>
+      <div><b>17M lb</b><span>of moving steel, almost 17 million pounds</span></div>
+      <div><b>2.3</b><span>acres of collecting surface</span></div>
+    </div>
+    <p class="gb-cap">Source: Green Bank Observatory, Green Bank Facts.</p>
+
+    <div class="gb-spec">
+      <p class="gb-k">Where the noise lives</p>
+      <h3>The telescope hears a wide band of radio. Your Wi-Fi sits right inside it.</h3>
+      <div class="gb-bar" data-gb-bar>
+        <div class="gb-track"></div>
+        <div class="gb-gbt" data-gb-gbt></div>
+        <div class="gb-gbtl" data-gb-gbtl>GBT listens here: 0.1 to 116 GHz</div>
+      </div>
+      <div class="gb-ticks" aria-hidden="true"><span>10 MHz</span><span>100 MHz</span><span>1 GHz</span><span>10 GHz</span><span>100 GHz</span></div>
+      <div class="gb-chips" data-gb-chips></div>
+      <div class="gb-specout" data-gb-specout aria-live="polite"></div>
+      <p class="gb-cap">Log scale. Telescope range from Wikipedia’s Green Bank Telescope article; hydrogen line from Project Ozma. Consumer bands are the standard published ones.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gb-sec gb-rings-sec" aria-labelledby="gb-rings-h">
+  <div class="gb-in">
+    <p class="gb-k">The rules of quiet</p>
+    <h2 id="gb-rings-h">Four rings of quiet, from the size of Maryland down to a parking lot</h2>
+    <div class="gb-col"><p>The quiet works like rings around the telescope. The farther in you go, the stricter it gets. Tap a ring.</p></div>
+    <div class="gb-rings">
+      <svg viewBox="0 0 520 520" data-gb-ringsvg role="img" aria-label="Four nested rings showing the quiet zone rules, not to scale">
+        <circle data-r="0" cx="260" cy="260" r="250" fill="#141416" stroke="#3a3a40" stroke-width="1.5"/>
+        <circle data-r="1" cx="260" cy="260" r="178" fill="#18181b" stroke="#3a3a40" stroke-width="1.5"/>
+        <circle data-r="2" cx="260" cy="260" r="110" fill="#1c1c20" stroke="#3a3a40" stroke-width="1.5"/>
+        <circle data-r="3" cx="260" cy="260" r="50" fill="#222226" stroke="#3a3a40" stroke-width="1.5"/>
+        <text x="260" y="40" text-anchor="middle">National Radio Quiet Zone</text>
+        <text x="260" y="112" text-anchor="middle">10-mile state zone</text>
+        <text x="260" y="180" text-anchor="middle">Observatory grounds</text>
+        <text x="260" y="265" text-anchor="middle">Instruments</text>
+        <text x="510" y="510" text-anchor="end" class="gb-nts">Not to scale</text>
+      </svg>
+      <ol class="gb-ringlist" data-gb-ringlist>
+        <li class="on" data-r="0"><button type="button" aria-expanded="true"><h3>National Radio Quiet Zone <small>about 13,000 sq mi</small></h3><p>Set up by the FCC in 1958, a box of land between Green Bank and the Navy’s old station at Sugar Grove, about the size of Maryland. Anyone putting up a new permanent transmitter inside it has to coordinate with the zone’s office first.</p></button></li>
+        <li data-r="1"><button type="button" aria-expanded="false"><h3>Ten miles from the telescope <small>West Virginia law</small></h3><p>State law makes it unlawful to run electrical equipment within ten miles of the receivers if it leaks more than tiny, distance-based limits, unless it is shielded. The rule dates to the state’s Radio Astronomy Zoning Act of 1957.</p></button></li>
+        <li data-r="2"><button type="button" aria-expanded="false"><h3>Observatory grounds <small>Zone 2</small></h3><p>Around the lab, housing and visitor areas, Wi-Fi and microwave ovens are not allowed without a waiver. Visitors can use digital cameras, phones included, only around the Science Center and the observation deck.</p></button></li>
+        <li data-r="3"><button type="button" aria-expanded="false"><h3>Near the instruments <small>Zone 1</small></h3><p>Only approved diesel vehicles. A gasoline engine’s ignition throws off radio noise, so gas cars stay out. Phones, digital cameras and fitness trackers are left behind or switched off.</p></button></li>
+      </ol>
+    </div>
+    <p class="gb-cap">Sources: Green Bank Observatory, National Radio Quiet Zone and Visit pages and its on-site RFI policy; West Virginia Code 37A-1-3; Washingtonian, 2015.</p>
+  </div>
+</section>
+
+<section class="gb-sec gb-film" aria-labelledby="gb-film-h">
+  <div class="gb-in">
+    <p class="gb-k">The film</p>
+    <h2 id="gb-film-h">Supermoon over Green Bank</h2>
+    <div class="gb-col"><p>Fifty-seven seconds, from moonrise to morning. Everything on this page comes out of this one night.</p></div>
+    <div class="gb-filmbox"><video src="assets/motion/pieces/greenbank-supermoon-1080.mp4" poster="assets/motion/pieces/greenbank-supermoon-poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Supermoon over Green Bank, a 57 second time-lapse film"></video></div>
+    <p class="gb-cap">The November 2016 supermoon over the Green Bank Observatory in West Virginia. My friend Andrew Dolph and I took a road trip to see it and photograph it.</p>
+  </div>
+</section>
+
+<section class="gb-sec gb-white" aria-labelledby="gb-hist-h">
+  <div class="gb-in">
+    <p class="gb-k">History</p>
+    <h2 id="gb-hist-h">Seventy years of listening in one valley</h2>
+    <div class="gb-tlnav"><button type="button" data-gb-tlp aria-label="Earlier">&#8592;</button><button type="button" data-gb-tln aria-label="Later">&#8594;</button></div>
+    <div class="gb-tl" data-gb-tl tabindex="0" role="region" aria-label="Timeline, scroll sideways or use the arrow keys"></div>
+    <p class="gb-cap">Sources: Green Bank Observatory facts; NRAO 300-foot telescope page; Wikipedia articles on the Green Bank Telescope, Green Bank Observatory and Project Ozma; NASA; SETI Institute via EurekAlert.</p>
+  </div>
+</section>
+
+<section class="gb-sec" aria-labelledby="gb-people-h">
+  <div class="gb-in gb-two">
+    <div>
+      <p class="gb-k">The people who came for the quiet</p>
+      <h2 id="gb-people-h">A town that some people moved to on purpose</h2>
+    </div>
+    <div>
+      <p>The rules were written for a telescope, but they also made Green Bank one of the few places in the country where a phone barely works. Over the years, a couple of dozen people who describe themselves as electrosensitive moved here. They say radio signals from phones and Wi-Fi make them sick. One of them, Diane Schou, told the BBC in 2011, as NPR reported, that living here let her be more of a normal person.</p>
+      <p>The World Health Organization takes their symptoms seriously and calls them real. It also says there is no scientific basis linking those symptoms to the fields themselves, and blind studies have not found a connection. The town holds both: longtime residents who grew up with landlines, and newcomers who came looking for relief.</p>
+      <span class="gb-ask">Did you meet anyone in town, or is this section research only? If research only, I’d keep it this short.</span>
+    </div>
+  </div>
+</section>
+
+<section class="gb-sec gb-alt" aria-labelledby="gb-two-h">
+  <div class="gb-in">
+    <p class="gb-k">Two kinds of dark</p>
+    <h2 id="gb-two-h">We came for the light. The valley protects the silence.</h2>
+    <div class="gb-two">
+      <div>
+        <p>Photographers chase one kind of dark: no streetlights, no glow on the horizon, nothing between your lens and the sky. The telescope needs a different kind: no radio. Green Bank happens to have plenty of both, and that night we were doing something a little backwards in it, hauling cameras into the radio-quiet valley to photograph the brightest full moon in decades.</p>
+        <p>The observatory’s own rule for visitors makes the point better than I can. Film cameras, even disposables, are welcome anywhere in the public areas. Digital cameras, phones included, stay near the Science Center and the observation deck. A roll of film makes no radio noise.</p>
+        <span class="gb-ask">Were you shooting digital from public roads and the deck? Did either of you bring film? This paragraph changes depending on the answer.</span>
+      </div>
+      <div class="gb-duo">
+        <figure><img src="assets/ftc/greenbank/gb-night.jpg" width="1920" height="1080" loading="lazy" alt="The Green Bank Telescope at night under a bright moon, with red warning lights streaked across the dish"><figcaption class="gb-cap">Night. The optical dark, mostly.</figcaption></figure>
+        <figure><img src="assets/ftc/greenbank/gb-08-dawn.jpg" width="1920" height="1080" loading="lazy" alt="The Green Bank Telescope and a white barn at dawn under an orange horizon"><figcaption class="gb-cap">Dawn. The radio dark never changes.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gb-sec" aria-labelledby="gb-plum-h">
+  <div class="gb-in gb-two">
+    <div>
+      <p class="gb-k">The last stop</p>
+      <h2 id="gb-plum-h">Plum Brook, maybe</h2>
+    </div>
+    <div>
+      <p>NASA’s Plum Brook Station, now the Neil A. Armstrong Test Facility near Sandusky, Ohio, holds the Space Power Facility, the world’s largest vacuum chamber: 100 feet across and 122 feet tall. If our trip ended there, it is a good bookend. One building near Lake Erie is built to keep air out. A whole valley in West Virginia is built to keep noise out.</p>
+      <span class="gb-ask">My notes say the last sequence was at Plum Brook, but it is several hours from Green Bank. Was it the same trip, maybe on the way home on the 14th? Or a different night that belongs in another story?</span>
+      <div class="gb-slot gb-r32" style="margin-top:20px"><span class="gb-tag">Photo slot 3 · 3:2</span><div><b>Plum Brook frame</b>Only if it belongs to this trip. Otherwise this section comes out.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gb-sec gb-alt gb-draftonly" aria-labelledby="gb-shots-h">
+  <div class="gb-in">
+    <p class="gb-k">Shot list · draft only</p>
+    <h2 id="gb-shots-h">What I need from the drive</h2>
+    <div class="gb-col"><p>Every film frame above can stay as a placeholder, but these are the shots that make it feel like a story and not a slideshow. Aspect ratios match the layout. This section comes out before the story goes live.</p></div>
+    <div class="gb-shots" data-gb-shotlist></div>
+  </div>
+</section>
+
+<section class="gb-sec gb-white" aria-labelledby="gb-more-h">
+  <div class="gb-in">
+    <p class="gb-k">Read and watch</p>
+    <h2 id="gb-more-h">Go further</h2>
+    <div class="gb-reads">
+      <div><h3>From the source</h3><ul>
+        <li><a href="https://greenbankobservatory.org/about/green-bank-facts/" target="_blank" rel="noopener">Green Bank Facts<span class="sr"> (opens in a new window)</span></a><span>Green Bank Observatory. The telescope by the numbers.</span></li>
+        <li><a href="https://greenbankobservatory.org/about/national-radio-quiet-zone/" target="_blank" rel="noopener">National Radio Quiet Zone<span class="sr"> (opens in a new window)</span></a><span>Green Bank Observatory. What the zone is and who it protects.</span></li>
+        <li><a href="https://greenbankobservatory.org/visit/" target="_blank" rel="noopener">Plan a visit<span class="sr"> (opens in a new window)</span></a><span>Tours, the Science Center, and the camera rules.</span></li>
+        <li><a href="https://public.nrao.edu/telescopes/300-foot-telescope/" target="_blank" rel="noopener">The 300-foot Telescope<span class="sr"> (opens in a new window)</span></a><span>NRAO. The telescope that collapsed on Nov. 15, 1988.</span></li>
+        <li><a href="https://code.wvlegislature.gov/37A-1-3/" target="_blank" rel="noopener">West Virginia Code 37A-1-3<span class="sr"> (opens in a new window)</span></a><span>The ten-mile rule, in the state’s own words.</span></li>
+        <li><a href="https://www.nasa.gov/missions/november-supermoon-a-spectacular-sight/" target="_blank" rel="noopener">November Supermoon a Spectacular Sight<span class="sr"> (opens in a new window)</span></a><span>NASA on the 2016 supermoon.</span></li>
+        <li><a href="https://seti.berkeley.edu/bl_gbo.html" target="_blank" rel="noopener">Breakthrough Listen at Green Bank<span class="sr"> (opens in a new window)</span></a><span>Berkeley SETI Research Center. The search for signals.</span></li>
+      </ul></div>
+      <div><h3>Watch</h3><ul>
+        <li><a href="https://greenbankobservatory.org/news/small-town-universe/" target="_blank" rel="noopener">Small Town Universe<span class="sr"> (opens in a new window)</span></a><span>Katie Dellamaggiore, 2024. Feature documentary on the town, the telescope and the search for life.</span></li>
+        <li><a href="https://nfb.ca/film/quiet_zone" target="_blank" rel="noopener">Quiet Zone<span class="sr"> (opens in a new window)</span></a><span>Karl Lemieux and David Bryant, National Film Board of Canada, 2015. A 15-minute experimental short about electrosensitive residents.</span></li>
+      </ul>
+      <h3 class="gb-h3b">Background</h3><ul>
+        <li><a href="https://en.wikipedia.org/wiki/Green_Bank_Telescope" target="_blank" rel="noopener">Green Bank Telescope<span class="sr"> (opens in a new window)</span></a><span>Wikipedia. History, design, and discoveries.</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Project_Ozma" target="_blank" rel="noopener">Project Ozma<span class="sr"> (opens in a new window)</span></a><span>Wikipedia. Frank Drake’s 1960 search, from Green Bank.</span></li>
+      </ul></div>
+      <div><h3>Read</h3><ul>
+        <li><a href="https://washingtonian.com/2015/01/04/the-town-without-wi-fi/" target="_blank" rel="noopener">The Town Without Wi-Fi<span class="sr"> (opens in a new window)</span></a><span>Michael J. Gaynor, Washingtonian, January 2015.</span></li>
+        <li><a href="https://www.npr.org/sections/thetwo-way/2011/09/14/140462252/wi-fi-refugees-are-moving-to-west-virginia-to-escape-radio-waves" target="_blank" rel="noopener">Wi-Fi Refugees Are Moving to West Virginia<span class="sr"> (opens in a new window)</span></a><span>NPR, September 2011.</span></li>
+        <li><a href="https://www.npr.org/blogs/alltechconsidered/2013/10/08/218976699/enter-the-quiet-zone-where-cell-service-wi-fi-are-banned" target="_blank" rel="noopener">Enter the Quiet Zone<span class="sr"> (opens in a new window)</span></a><span>NPR, October 2013. Phone booths, ham radio and pressure from the ski resort.</span></li>
+        <li><a href="https://www.who.int/teams/environment-climate-change-and-health/radiation-and-health/non-ionizing/hypersensitivity" target="_blank" rel="noopener">Electromagnetic hypersensitivity<span class="sr"> (opens in a new window)</span></a><span>World Health Organization.</span></li>
+        <li><a href="https://www.eurekalert.org/news-releases/994114" target="_blank" rel="noopener">NANOGrav’s 15-year journey reveals a cosmic hum<span class="sr"> (opens in a new window)</span></a><span>SETI Institute, June 2023. Gravitational waves, with Green Bank data.</span></li>
+        <li><a href="https://www.nasa.gov/glenn/armstrong-test-facility/space-environments-complex/" target="_blank" rel="noopener">Space Environments Complex<span class="sr"> (opens in a new window)</span></a><span>NASA. The Plum Brook vacuum chamber.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="gb-coda" aria-label="Ending">
+  <img src="assets/ftc/greenbank/gb-07-blue-hour.jpg" width="1920" height="1080" loading="lazy" alt="The full moon setting beside the Green Bank Telescope and a white barn at blue hour">
+  <div class="gb-in">
+    <p class="gb-big">Two kinds <i>of</i> dark.</p>
+    <div class="gb-col"><span class="gb-ask">Ending. I left the last paragraph for you. What did the morning feel like when you packed up? One honest sentence beats a summary.</span></div>
+    <p class="gb-cap gb-credit">Photographs and film: Rami Daud and Andrew Dolph (<a href="https://andrewdolphphotography.com" target="_blank" rel="noopener">andrewdolphphotography.com<span class="sr"> (opens in a new window)</span></a>). Frames are from the film until the raws are ready. Facts checked against the sources listed above on Dec. 16, 2026.</p>
+  </div>
+</section>
+
+<section class="gb-sec gb-alt gb-draftonly" aria-labelledby="gb-q-h">
+  <div class="gb-in">
+    <p class="gb-k">Before this goes further · draft only</p>
+    <h2 id="gb-q-h">Questions for Rami</h2>
+    <ol class="gb-qs">
+      <li><b>Capture times from the raws</b><span>The drive started in Akron. Departure, arrival and every frame on the night clock come from the files.</span></li>
+      <li><b>Is the stone tower Spruce Knob?</b><span>And was it the same night, before or after the telescope?</span></li>
+      <li><b>Did the Moon set behind the telescope at dawn on the 14th?</b><span>That is what the film’s order suggests, but I can’t tell for sure from frames.</span></li>
+      <li><b>Does Plum Brook belong to this trip?</b><span>If not, that section comes out.</span></li>
+      <li><b>Which frames are Andrew’s, and how does he want to be credited?</b><span>Every caption needs the right name.</span></li>
+      <li><b>Digital, film, or both?</b><span>Changes the two-kinds-of-dark paragraph.</span></li>
+    </ol>
+  </div>
+</section>
+
+</article>
+</template>
+
 <template id="tpl-snowflake" data-cls="" data-back="#story-cosmos|Framing the Cosmos">
 <article class="story">
         <div class="sheet-head">
@@ -8368,6 +8797,77 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       else if (s > 1.001 && /^Arrow/.test(k)) { if (k === "ArrowLeft") x += st; if (k === "ArrowRight") x -= st; if (k === "ArrowUp") y += st; if (k === "ArrowDown") y -= st; draw(true); } else return; e.preventDefault(); });
     window.addEventListener("resize", function () { if (box.isConnected) { setMax(); draw(false); } });
     setMax(); draw(false); };
+  /* Green Bank (Deep Field 02): the pinned stage of nine frames, the tappable radio spectrum, the four rings of quiet, the timeline strip and the shot list. */
+  FEAT.greenbank = function () {
+    var root = storyBody.querySelector(".gb"); if (!root) return;
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+    /* stage: the frame and the night clock follow the card that is mid-screen */
+    var figs = all(".gb-stage figure"), lab = root.querySelector("[data-gb-lab]"), tim = root.querySelector("[data-gb-time]");
+    function show(step) { var i = +step.getAttribute("data-s"); figs.forEach(function (f) { f.classList.toggle("on", +f.getAttribute("data-i") === i); }); lab.textContent = step.getAttribute("data-lab"); tim.textContent = step.getAttribute("data-time"); }
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(e.target); }); }, { rootMargin: "-45% 0px -45% 0px" }); all(".gb-step").forEach(function (s) { io.observe(s); }); }
+
+    /* radio spectrum, log scale from 10 MHz to 200 GHz */
+    var lo = Math.log10(10e6), hi = Math.log10(200e9), pos = function (hz) { return (Math.log10(hz) - lo) / (hi - lo) * 100; };
+    var g = root.querySelector("[data-gb-gbt]"), gl = root.querySelector("[data-gb-gbtl]"); g.style.left = pos(0.1e9) + "%"; g.style.width = (pos(116e9) - pos(0.1e9)) + "%"; gl.style.left = pos(0.1e9) + "%";
+    var marks = [
+      { id: "fm", hz: 98e6, short: "FM", name: "FM radio, 88 to 108 MHz", txt: "Your car radio, sitting right at the bottom edge of the telescope’s range." },
+      { id: "h", hz: 1420e6, short: "H", sky: 1, name: "Hydrogen line, 1,420 MHz", txt: "The radio glow of cold hydrogen gas, the most common element in the universe. Frank Drake listened at this frequency from Green Bank in 1960 for Project Ozma, the first modern search for signals from other civilizations." },
+      { id: "wifi", hz: 2.4e9, short: "Wi-Fi", chip: "Wi-Fi 2.4 GHz", name: "Wi-Fi, 2.4 GHz", txt: "Squarely inside the band the telescope hears. That is why Wi-Fi needs a waiver on the observatory grounds." },
+      { id: "mw", hz: 2.45e9, short: "Oven", name: "Microwave oven, about 2.45 GHz", txt: "A microwave oven heats food with radio at almost exactly the Wi-Fi frequency, and a little always leaks out. Ovens are not allowed on the grounds without a waiver." },
+      { id: "wifi5", hz: 5.5e9, short: "5 GHz", chip: "Wi-Fi 5 GHz", name: "Wi-Fi, 5 GHz band", txt: "The newer Wi-Fi band. Still well inside the telescope’s range." }
+    ];
+    var bar = root.querySelector("[data-gb-bar]"), chips = root.querySelector("[data-gb-chips]"), out = root.querySelector("[data-gb-specout]");
+    bar.insertAdjacentHTML("beforeend", marks.map(function (m) { return '<button type="button" class="gb-mk' + (m.sky ? " sky" : "") + '" data-id="' + m.id + '" style="left:' + pos(m.hz) + "%;" + (m.id === "mw" ? "top:-14px" : "") + '" aria-label="' + esc(m.name) + '"><em>' + esc(m.short) + "</em><i></i></button>"; }).join(""));
+    chips.innerHTML = marks.map(function (m) { return '<button type="button" class="gb-chip" data-id="' + m.id + '">' + esc(m.chip || m.name.split(",")[0]) + "</button>"; }).join("");
+    var pick = function (id) { var m = marks.filter(function (x) { return x.id === id; })[0]; all(".gb-mk,.gb-chip").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-id") === id); b.setAttribute("aria-pressed", b.getAttribute("data-id") === id); }); out.innerHTML = "<b>" + esc(m.name) + "</b>" + esc(m.txt); };
+    all(".gb-mk,.gb-chip").forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-id")); }); }); pick("wifi");
+
+    /* rings */
+    var cs = all("[data-gb-ringsvg] circle"), lis = all("[data-gb-ringlist] li");
+    var ring = function (r) { cs.forEach(function (c) { var on = +c.getAttribute("data-r") === r; c.setAttribute("stroke", on ? "#e0b85a" : "#3a3a40"); c.setAttribute("stroke-width", on ? "3" : "1.5"); }); lis.forEach(function (l) { var on = +l.getAttribute("data-r") === r; l.classList.toggle("on", on); l.querySelector("button").setAttribute("aria-expanded", on); }); };
+    cs.forEach(function (c) { c.addEventListener("click", function () { ring(+c.getAttribute("data-r")); }); });
+    lis.forEach(function (l) { l.querySelector("button").addEventListener("click", function () { ring(+l.getAttribute("data-r")); }); }); ring(0);
+
+    /* timeline: 1933 to 2023, with our night marked */
+    var tl = [
+      ["1933", "Jansky hears the galaxy", "Karl Jansky’s antenna picks up radio from the Milky Way, reported in the New York Times on May 5. A replica of his antenna now stands at Green Bank."],
+      ["1956", "A site in a quiet valley", "The National Radio Astronomy Observatory site at Green Bank is established on Nov. 12."],
+      ["1957", "The state steps in", "West Virginia passes its Radio Astronomy Zoning Act. The site is dedicated Oct. 17."],
+      ["1958", "The quiet zone", "The FCC creates the National Radio Quiet Zone on Nov. 19. The first telescope, an 85-footer, goes up."],
+      ["1960", "Project Ozma", "Frank Drake points the 85-foot telescope at two nearby stars, listening for a signal. A false alarm in April turns out to be an airplane."],
+      ["1961", "The Drake equation", "A small group including Carl Sagan meets at Green Bank to discuss Drake’s equation for counting civilizations."],
+      ["1962", "The 300-foot telescope", "Completed Aug. 30. It goes on to find the warp in the Milky Way and help make the case for dark matter."],
+      ["1988", "Collapse", "At 9:43 p.m. on Nov. 15, the 300-foot telescope falls. Pieces of it are in the Science Center today."],
+      ["2000", "First light", "The Green Bank Telescope, started in December 1990, sees first light on Aug. 23."],
+      ["2016", "Independent", "On Oct. 1 the site becomes the Green Bank Observatory, six weeks before our trip."],
+      ["2016", "Our night", "Nov. 13 to 14. The closest full moon since 1948 sets beside the telescope, one day before the 28th anniversary of the collapse.", 1],
+      ["2017", "A visitor from outside", "The telescope listens to the interstellar object ’Oumuamua for Breakthrough Listen."],
+      ["2019", "The heaviest neutron star", "Green Bank measures PSR J0740+6620, the most massive neutron star known at the time."],
+      ["2023", "The cosmic hum", "NANOGrav, using Green Bank, Arecibo and VLA data, reports evidence of a background of gravitational waves."]
+    ];
+    var tlEl = root.querySelector("[data-gb-tl]"), reduce2 = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    tlEl.innerHTML = tl.map(function (t) { return "<article" + (t[3] ? ' class="us"' : "") + "><time>" + esc(t[0]) + "</time><h3>" + esc(t[1]) + "</h3><p>" + esc(t[2]) + "</p></article>"; }).join("");
+    var stepW = function () { return tlEl.querySelector("article").getBoundingClientRect().width; }, beh = reduce2 ? "auto" : "smooth";
+    root.querySelector("[data-gb-tlp]").addEventListener("click", function () { tlEl.scrollBy({ left: -stepW(), behavior: beh }); });
+    root.querySelector("[data-gb-tln]").addEventListener("click", function () { tlEl.scrollBy({ left: stepW(), behavior: beh }); });
+    tlEl.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); tlEl.scrollBy({ left: stepW(), behavior: beh }); } if (e.key === "ArrowLeft") { e.preventDefault(); tlEl.scrollBy({ left: -stepW(), behavior: beh }); } });
+
+    /* shot list (draft only) */
+    var shots = [
+      ["16:9 loop", "gb-r169", "The drive time-lapse", "Both of you in frame, clock visible. The opener."],
+      ["4:5", "gb-r45", "Andrew at dawn", "Your portrait of him at the telescope. Credit line under it."],
+      ["9:16", "gb-r916", "Red headlamp on the tower", "Andrew on the stairs or platform. Works as the mobile hero."],
+      ["3:2", "gb-r32", "Moon breaking the ridge, raw", "Replaces the first film frame at full resolution."],
+      ["3:2", "gb-r32", "Moonset line-up, raw", "Barn, tree, dish and moon. The coda image."],
+      ["1:1", "gb-r11", "The rig", "Cameras, intervalometers, tripods in the cold. Shows how the timelines line up."],
+      ["3:2", "gb-r32", "Daylight on the grounds", "Science Center or the dish from the deck. Sets the scale."],
+      ["3:2", "gb-r32", "Plum Brook", "Only if it belongs to this trip."]
+    ];
+    var sl = root.querySelector("[data-gb-shotlist]"); if (sl) sl.innerHTML = shots.map(function (s, i) { return '<div class="gb-slot ' + s[1] + '"><span class="gb-tag">' + (i + 1) + " · " + esc(s[0]) + "</span><div><b>" + esc(s[2]) + "</b>" + esc(s[3]) + "</div></div>"; }).join("");
+  };
+
   FEAT.prologue = function () {
     var figs = Array.prototype.slice.call(storyBody.querySelectorAll("figure.wall")); if (!figs.length) return;
     if (reduce || !("IntersectionObserver" in window)) { figs.forEach(function (f) { f.classList.add("in"); }); return; }
@@ -10036,7 +10536,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   var SITE = "https://ramidaud.com/";
   var SHARE = { "cosmos": "framing-the-cosmos/", "ftc-001": "framing-the-cosmos/ftc-001-the-photograph-that-changed-nothing/", "ftc-002": "framing-the-cosmos/ftc-002-the-accidental-masterpiece/",
     "ftc-003": "framing-the-cosmos/ftc-003-from-space-photo-to-environmental-movement/", "ftc-004": "framing-the-cosmos/ftc-004-the-loneliest-photograph-ever-taken/", "ftc-005": "framing-the-cosmos/ftc-005-you-probably-wont-get-it/",
-    "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "prologue": "framing-the-cosmos/ftc-000-framing-my-cosmos/", "paper": "framing-the-cosmos/senior-paper/", "proof": "work/proof/", "ace": "work/ace/", "eclipse": "work/eclipse-2017/",
+    "ftc-006": "framing-the-cosmos/ftc-006-super-or-not-go-look/", "snowflake": "framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/", "prologue": "framing-the-cosmos/ftc-000-framing-my-cosmos/", "paper": "framing-the-cosmos/senior-paper/", "proof": "work/proof/", "ace": "work/ace/", "eclipse": "work/eclipse-2017/", "greenbank": "work/green-bank-2016/",
     "splat": "work/splat/", "prompt-to-publish": "guides/prompt-to-publish/", "quote-kit": "guides/checking-ai-quotes/", "record": "cv/",
     "practice": "ai-in-practice/", "work-projects": "work/", "work-photography": "work/photography/", "work-motion": "work/motion/", "work-writing": "writing/", "about": "about/", "contact": "contact/" };
   window.RD_SHARE = SHARE; if (window.rdAddr) window.rdAddr();
