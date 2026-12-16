@@ -230,7 +230,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; background: var(--paper); color: var(--ink); padding: 92px 0 clamp(64px, 8vw, 110px); }
 #story[hidden] { display: none; }
 /*STORIES-CSS*/
-/* Green Bank: Two Kinds of Dark (#story-greenbank, Deep Field 02). A night page like Eclipse: film black, gold mono labels, a pinned stage of nine frames with a night clock, white sheets between the dark ones, a timeline strip and a large serif coda. Draft: .gb-ask boxes and .gb-draftonly blocks come out before it goes live. */
+/* Green Bank: Two Kinds of Dark (#story-greenbank, Deep Field 02). A night page like Eclipse: film black, gold mono labels, a pinned stage of nine frames with a night clock, white sheets between the dark ones, a timeline strip and a large serif coda. */
 #story[data-e="greenbank"]{overflow-x: clip; background: #000; color: #e6e0cf; --ink: #efebe2; --ink-2: #a3a7ae; --rule: #2c2c30; --card: #141416; --label: var(--gold); --paper: #000; --gbp: max(5vw, 16px); --gbtop: 128px;}
 #story[data-e="greenbank"] a{color: var(--gold); text-underline-offset: 3px;}
 #story[data-e="greenbank"] .gb{font-size: 17px; line-height: 1.6;}
@@ -254,14 +254,8 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-white :focus-visible{outline-color: #7d5c12;}
 
 /* draft markers */
-#story[data-e="greenbank"] .gb-ask{display: block; border-left: 2px solid var(--gold); background: #17140c; color: #eadcb6; font: 14px/1.55 var(--body); padding: 10px 14px; margin: 0 0 1.1em; border-radius: 0 6px 6px 0;}
-#story[data-e="greenbank"] .gb-ask::before{content: "For Rami "; font-weight: 700; color: var(--gold);}
 #story[data-e="greenbank"] .gb-draftbar{margin: 0; padding: 12px var(--gbp); background: #17140c; border-bottom: 1px solid #5b5240; color: #eadcb6; font: 14px/1.5 var(--body);}
 #story[data-e="greenbank"] .gb-draftbar b{color: var(--gold);}
-#story[data-e="greenbank"] .gb-slot{position: relative; border: 1.5px dashed #5b5240; border-radius: 10px; background: repeating-linear-gradient(135deg, #0d0d0f 0 14px, #111114 14px 28px); display: flex; align-items: flex-end; padding: 18px; color: var(--ink-2); font: 14px/1.5 var(--body);}
-#story[data-e="greenbank"] .gb-slot b{display: block; color: var(--ink); font: 600 16px/1.3 var(--body); margin-bottom: 4px;}
-#story[data-e="greenbank"] .gb-tag{position: absolute; top: 12px; left: 12px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid #5b5240; border-radius: 99px; padding: 6px 9px;}
-#story[data-e="greenbank"] .gb-r169{aspect-ratio: 16/9;} #story[data-e="greenbank"] .gb-r32{aspect-ratio: 3/2;} #story[data-e="greenbank"] .gb-r45{aspect-ratio: 4/5;} #story[data-e="greenbank"] .gb-r11{aspect-ratio: 1;} #story[data-e="greenbank"] .gb-r916{aspect-ratio: 9/16;}
 #story[data-e="greenbank"] .gb-pair{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-top: 48px;}
 #story[data-e="greenbank"] .gb-ph{margin: 0;}
 #story[data-e="greenbank"] .gb-ph img{width: 100%; height: auto; display: block; border-radius: 10px;}
@@ -296,7 +290,6 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-step{min-height: 88vh; display: flex; align-items: center; padding: 0 var(--gbp);}
 #story[data-e="greenbank"] .gb-step.gb-r{justify-content: flex-end;}
 #story[data-e="greenbank"] .gb-card{max-width: 470px; background: rgba(8,8,10,.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid #232327; border-radius: 12px; padding: 26px 26px 12px;}
-#story[data-e="greenbank"] .gb-card .gb-ask{margin-top: 4px;}
 
 /* stats and spectrum */
 #story[data-e="greenbank"] .gb-two{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start;}
@@ -380,11 +373,6 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-credit{max-width: 680px; margin-top: 40px;}
 
 /* questions */
-#story[data-e="greenbank"] .gb-qs{counter-reset: q; list-style: none; padding: 0; margin: 30px 0 0;}
-#story[data-e="greenbank"] .gb-qs li{counter-increment: q; border-top: 1px solid var(--rule); padding: 18px 0 14px 56px; position: relative;}
-#story[data-e="greenbank"] .gb-qs li::before{content: counter(q); position: absolute; left: 0; top: 12px; font: 400 40px/1 var(--serif); color: var(--gold);}
-#story[data-e="greenbank"] .gb-qs b{font: 600 17px/1.35 var(--body); display: block; margin-bottom: 4px;}
-#story[data-e="greenbank"] .gb-qs span{color: #cfccc4;}
 
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-stage figure{transition: none;}}
 
@@ -8227,7 +8215,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div>
       <p>The rules were written for a telescope, but they also made Green Bank one of the few places in the country where a phone barely works. Over the years, a couple of dozen people who describe themselves as electrosensitive moved here. They say radio signals from phones and Wi-Fi make them sick. One of them, Diane Schou, told the BBC in 2011, as NPR reported, that living here let her be more of a normal person.</p>
       <p>The World Health Organization takes their symptoms seriously and calls them real. It also says there is no scientific basis linking those symptoms to the fields themselves, and blind studies have not found a connection. The town holds both: longtime residents who grew up with landlines, and newcomers who came looking for relief.</p>
-      <span class="gb-ask">Did you meet anyone in town, or is this section research only? If research only, I’d keep it this short.</span>
+      <p>I did not meet any of them on this trip. Andrew was the only person I talked to the whole time, so this part comes from reporting by the BBC and NPR.</p>
     </div>
   </div>
 </section>
@@ -8247,15 +8235,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <figure><img src="assets/ftc/greenbank/gb-deck-camera.jpg" width="1024" height="768" loading="lazy" alt="A Nikon on a tripod at the observation deck rail, its back screen showing the Green Bank Telescope, with the dish itself in the distance"><figcaption class="gb-cap">From the observation deck area.</figcaption></figure>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="gb-sec gb-alt gb-draftonly" aria-labelledby="gb-shots-h">
-  <div class="gb-in">
-    <p class="gb-k">Shot list · draft only</p>
-    <h2 id="gb-shots-h">What I need from the drive</h2>
-    <div class="gb-col"><p>Every film frame above can stay as a placeholder, but these are the shots that make it feel like a story and not a slideshow. Aspect ratios match the layout. This section comes out before the story goes live.</p></div>
-    <div class="gb-shots" data-gb-shotlist></div>
   </div>
 </section>
 
@@ -8298,16 +8277,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <p class="gb-big">Two kinds <i>of</i> dark.</p>
     <div class="gb-col"><p>Packing up that morning, everything was covered in frost and I could not feel my fingers. It felt great. I had come to see one of the most iconic structures in astronomy, and I had made my own picture of it.</p></div>
     <p class="gb-cap gb-credit">Photographs and film: Rami Daud. Andrew Dolph came along and shot his own set that night (<a href="https://andrewdolphphotography.com" target="_blank" rel="noopener">andrewdolphphotography.com<span class="sr"> (opens in a new window)</span></a>). Several images combine exposures: the barn, Andrew on the summit, the tower, the Moon beside the dish and the morning field. The tower picture stacks many frames from across the night. Times are from camera clocks corrected to Eastern Standard Time. Facts checked against the sources listed above on Dec. 16, 2026.</p>
-  </div>
-</section>
-
-<section class="gb-sec gb-alt gb-draftonly" aria-labelledby="gb-q-h">
-  <div class="gb-in">
-    <p class="gb-k">Before this goes further · draft only</p>
-    <h2 id="gb-q-h">Questions for Rami</h2>
-    <ol class="gb-qs">
-      <li><b>The people section</b><span>Did you meet anyone in town, or is that section research only?</span></li>
-    </ol>
   </div>
 </section>
 
@@ -8836,16 +8805,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     root.querySelector("[data-gb-tlp]").addEventListener("click", function () { tlEl.scrollBy({ left: -stepW(), behavior: beh }); });
     root.querySelector("[data-gb-tln]").addEventListener("click", function () { tlEl.scrollBy({ left: stepW(), behavior: beh }); });
     tlEl.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); tlEl.scrollBy({ left: stepW(), behavior: beh }); } if (e.key === "ArrowLeft") { e.preventDefault(); tlEl.scrollBy({ left: -stepW(), behavior: beh }); } });
-
-    /* shot list (draft only) */
-    var shots = [
-      ["3:2", "gb-r32", "Moon breaking the ridge, raw", "Replaces the first film frame at full resolution."],
-      ["9:16", "gb-r916", "Red headlamp on the tower", "Andrew on the stairs or platform. Works as the mobile hero."],
-      ["3:2", "gb-r32", "Moonset line-up, raw", "Barn, tree, dish and moon. The coda image."],
-      ["3:2", "gb-r32", "Frost at pack-up", "Frost on the gear or the deck rail the next morning. Pairs with the ending."],
-      ["3:2", "gb-r32", "Daylight on the grounds", "Science Center or the dish from the deck. Sets the scale."]
-    ];
-    var sl = root.querySelector("[data-gb-shotlist]"); if (sl) sl.innerHTML = shots.map(function (s, i) { return '<div class="gb-slot ' + s[1] + '"><span class="gb-tag">' + (i + 1) + " · " + esc(s[0]) + "</span><div><b>" + esc(s[2]) + "</b>" + esc(s[3]) + "</div></div>"; }).join("");
   };
 
   FEAT.prologue = function () {
