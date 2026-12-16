@@ -285,7 +285,11 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-stage{position: sticky; top: var(--gbtop); height: calc(100svh - var(--gbtop)); overflow: hidden;}
 #story[data-e="greenbank"] .gb-stage figure{position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease;}
 #story[data-e="greenbank"] .gb-stage figure.on{opacity: 1;}
-#story[data-e="greenbank"] .gb-stage img{width: 100%; height: 100%; object-fit: cover; display: block;}
+#story[data-e="greenbank"] .gb-stage img{width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--pos, 50%); display: block;}
+#story[data-e="greenbank"] .gb-stage figure.v{background: #05070d;}
+#story[data-e="greenbank"] .gb-stage figure.v::before{content: ""; position: absolute; inset: -8%; background: var(--bg) center / cover no-repeat; filter: blur(42px) brightness(.45); display: none;}
+@media (min-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-stage figure.v::before{display: block;} #story[data-e="greenbank"] .gb-stage figure.v img{position: relative; object-fit: contain;}}
+@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero img{object-position: 70% 50%;}}
 #story[data-e="greenbank"] .gb-clock{position: absolute; right: var(--gbp); bottom: 28px; font: 13px/1.5 var(--mono); color: var(--ink); background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 6px; text-align: right;}
 #story[data-e="greenbank"] .gb-clock span{color: var(--gold); display: block;}
 #story[data-e="greenbank"] .gb-steps{position: relative; margin-top: calc(-1 * (100svh - var(--gbtop))); z-index: 2; padding-bottom: 30vh;}
@@ -369,7 +373,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 
 /* coda */
 #story[data-e="greenbank"] .gb-coda{position: relative; min-height: 92svh; display: flex; align-items: center; background: #000; overflow: hidden;}
-#story[data-e="greenbank"] .gb-coda img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55;}
+#story[data-e="greenbank"] .gb-coda img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 66%; opacity: .55;}
 #story[data-e="greenbank"] .gb-coda .gb-in{position: relative; z-index: 2; width: 100%;}
 #story[data-e="greenbank"] .gb-big{font: 400 clamp(52px, 10vw, 150px)/.95 var(--serif); margin: 0 0 26px; letter-spacing: -.02em;}
 #story[data-e="greenbank"] .gb-big i{color: var(--gold);}
@@ -8060,7 +8064,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <article class="story gb">
 
 <header class="gb-hero">
-  <img src="assets/ftc/greenbank/gb-01-moonrise.jpg" width="1920" height="1080" alt="An orange full moon breaking over a dark forested ridge in West Virginia">
+  <img src="assets/ftc/greenbank/gb-s5-tower.jpg" width="2000" height="1225" alt="The stone observation tower on Spruce Knob under a blue night sky of star trails, with red light tracing the stairs and the deck">
   <div class="gb-in">
     <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
     <h1>Two kinds <em>of</em> dark</h1>
@@ -8086,44 +8090,44 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
 <section class="gb-scrolly" aria-label="The night, in photographs">
   <div class="gb-stage" aria-hidden="true">
-    <figure class="on" data-i="0"><img src="assets/ftc/greenbank/gb-01-moonrise.jpg" alt="" width="1920" height="1080"></figure>
-    <figure data-i="1"><img src="assets/ftc/greenbank/gb-02-climbing.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="2"><img src="assets/ftc/greenbank/gb-03-tower.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="3"><img src="assets/ftc/greenbank/gb-04-from-the-top.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="4"><img src="assets/ftc/greenbank/gb-05-telescope.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="5"><img src="assets/ftc/greenbank/gb-06-moonset.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="6"><img src="assets/ftc/greenbank/gb-07-blue-hour.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="7"><img src="assets/ftc/greenbank/gb-08-dawn.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <figure data-i="8"><img src="assets/ftc/greenbank/gb-09-morning.jpg" alt="" width="1920" height="1080" loading="lazy"></figure>
-    <div class="gb-clock"><span data-gb-lab>Moonrise</span><b data-gb-time>Nov. 13 · time TK</b></div>
+    <figure class="on" data-i="0" style="--pos: 44%"><img src="assets/ftc/greenbank/gb-s1-moonrise.jpg" alt="" width="1335" height="2000"></figure>
+    <figure data-i="1" style="--pos: 60%"><img src="assets/ftc/greenbank/gb-s2-dusk-barn.jpg" alt="" width="1335" height="2000" loading="lazy"></figure>
+    <figure data-i="2"><img src="assets/ftc/greenbank/gb-s3-night-road.jpg" alt="" width="2000" height="1335" loading="lazy"></figure>
+    <figure data-i="3"><img src="assets/ftc/greenbank/gb-s4-summit.jpg" alt="" width="2000" height="1335" loading="lazy"></figure>
+    <figure data-i="4"><img src="assets/ftc/greenbank/gb-s5-tower.jpg" alt="" width="2000" height="1225" loading="lazy"></figure>
+    <figure data-i="5" style="--pos: 66%"><img src="assets/ftc/greenbank/gb-s6-blue-hour.jpg" alt="" width="1335" height="2000" loading="lazy"></figure>
+    <figure class="v" data-i="6" style="--bg: url(assets/ftc/greenbank/gb-s7-moonset-dish.jpg)"><img src="assets/ftc/greenbank/gb-s7-moonset-dish.jpg" alt="" width="1322" height="2000" loading="lazy"></figure>
+    <figure class="v" data-i="7" style="--bg: url(assets/ftc/greenbank/gb-s8-first-sun.jpg)"><img src="assets/ftc/greenbank/gb-s8-first-sun.jpg" alt="" width="1336" height="2000" loading="lazy"></figure>
+    <figure data-i="8"><img src="assets/ftc/greenbank/gb-s9-morning-field.jpg" alt="" width="2000" height="1071" loading="lazy"></figure>
+    <div class="gb-clock"><span data-gb-lab>Moonrise</span><b data-gb-time>Nov. 13 · 5:14 p.m.</b></div>
   </div>
   <div class="gb-steps">
-    <div class="gb-step" data-s="0" data-lab="Moonrise" data-time="Nov. 13 · time TK">
-      <div class="gb-card"><p class="gb-k">Moonrise</p><p>The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon. Low on the horizon its light crosses far more air on the way to the lens, and the air scatters the blue out first.</p></div>
+    <div class="gb-step" data-s="0" data-lab="Moonrise" data-time="Nov. 13 · 5:14 p.m.">
+      <div class="gb-card"><p class="gb-k">Moonrise</p><p>The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon. Low on the horizon its light crosses far more air on the way to the lens, and the air scatters the blue out first. I shot this from a public road on the outskirts of the observatory.</p></div>
     </div>
-    <div class="gb-step gb-r" data-s="1" data-lab="Climbing" data-time="Nov. 13 · time TK">
-      <div class="gb-card"><p class="gb-k">Climbing</p><p>An hour higher and it had gone white and hard, bright enough to light the forest blue. I shot this from a public road on the outskirts of the observatory. NASA put the November 14 Moon up to 14 percent closer and about 30 percent brighter than an ordinary full moon at its farthest.</p></div>
+    <div class="gb-step gb-r" data-s="1" data-lab="Dusk" data-time="Nov. 13 · 5:26 p.m.">
+      <div class="gb-card"><p class="gb-k">Dusk</p><p>Minutes later the Moon stood small and pale in a blue sky over a white barn in the valley. NASA put the November 14 Moon up to 14 percent closer and about 30 percent brighter than an ordinary full moon at its farthest.</p></div>
     </div>
-    <div class="gb-step" data-s="2" data-lab="The tower" data-time="Night · time TK">
-      <div class="gb-card"><p class="gb-k">The tower</p><p>The stone tower on Spruce Knob, the highest point in West Virginia at 4,863 feet. We drove up between setting up at the telescope and coming back to it later that night. Andrew is the figure with the red headlamp. Red light lets your eyes stay adjusted to the dark, which matters when you are reading a camera dial at midnight.</p></div>
+    <div class="gb-step" data-s="2" data-lab="Night road" data-time="Nov. 13 · 7:46 p.m.">
+      <div class="gb-card"><p class="gb-k">Night road</p><p>Then the light went. A long exposure of the road after dark, everything on it smeared into streaks.</p></div>
     </div>
-    <div class="gb-step gb-r" data-s="3" data-lab="From the top" data-time="Night · time TK">
-      <div class="gb-card"><p class="gb-k">From the top</p><p>From the platform the forest runs out to a line of light on the horizon, and somewhere past it is the valley we came for.</p></div>
+    <div class="gb-step gb-r" data-s="3" data-lab="The summit" data-time="Nov. 13 · 9:19 p.m.">
+      <div class="gb-card"><p class="gb-k">The summit</p><p>Spruce Knob, the highest point in West Virginia at 4,863 feet. We drove up between setting up at the telescope and coming back to it later that night. Andrew is the figure with the red headlamp. Red light lets your eyes stay adjusted to the dark, which matters when you are reading a camera dial at midnight.</p></div>
     </div>
-    <div class="gb-step" data-s="4" data-lab="The telescope" data-time="Night · time TK">
-      <div class="gb-card"><p class="gb-k">The telescope</p><p>Then the Green Bank Telescope, white under a white moon. The red streaks are its warning lights. The dish was moving while the shutter was open, which means it was working, pointed at something we could not see, while we pointed at the one thing everyone could.</p></div>
+    <div class="gb-step" data-s="4" data-lab="The tower" data-time="Night · many frames">
+      <div class="gb-card"><p class="gb-k">The tower</p><p>The stone tower on the summit. Many exposures from the night are stacked here, so the stars draw long trails and the red lights show every step of their climb up the stairs and across the deck.</p></div>
     </div>
-    <div class="gb-step gb-r" data-s="5" data-lab="Moonset" data-time="Nov. 14 · before dawn">
-      <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down beside the dish. I stood on the observatory grounds. Overnight I could hear a buck rutting somewhere in the dark. It was a wild night in West Virginia. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p></div>
+    <div class="gb-step gb-r" data-s="5" data-lab="Blue hour" data-time="Nov. 14 · 6:08 a.m.">
+      <div class="gb-card"><p class="gb-k">Blue hour</p><p>The barn, the tree, the telescope and a moon about to touch the ridge, over grass already glittering with frost. This is the frame the whole trip was for.</p></div>
     </div>
-    <div class="gb-step" data-s="6" data-lab="Blue hour" data-time="Nov. 14 · time TK">
-      <div class="gb-card"><p class="gb-k">Blue hour</p><p>The barn, the tree, the telescope and a moon about to touch the ridge. This is the frame the whole trip was for.</p></div>
+    <div class="gb-step" data-s="6" data-lab="Moonset" data-time="Nov. 14 · 6:14 a.m.">
+      <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down beside the dish. The red lights mark the high points of the structure. I stood on the observatory grounds. Overnight I could hear a buck rutting somewhere in the dark. It was a wild night in West Virginia. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p></div>
     </div>
-    <div class="gb-step gb-r" data-s="7" data-lab="Dawn" data-time="Nov. 14 · sunrise">
-      <div class="gb-card"><p class="gb-k">Dawn</p><p>Then the other side of the sky went orange and the night was over.</p></div>
+    <div class="gb-step gb-r" data-s="7" data-lab="First sun" data-time="Nov. 14 · 7:34 a.m.">
+      <div class="gb-card"><p class="gb-k">First sun</p><p>Then the first sun reached the dish, and the night was over.</p></div>
     </div>
-    <div class="gb-step" data-s="8" data-lab="Morning" data-time="Nov. 14 · after sunrise">
-      <div class="gb-card"><p class="gb-k">Morning</p><p>First sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
+    <div class="gb-step" data-s="8" data-lab="Morning" data-time="Nov. 14 · 7:41 a.m.">
+      <div class="gb-card"><p class="gb-k">Morning</p><p>Sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
     </div>
   </div>
 </section>
@@ -8238,8 +8242,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <p>The observatory’s own rule for visitors makes the point better than I can. Film cameras, even disposables, are welcome anywhere in the public areas. Digital cameras, phones included, stay near the Science Center and the observation deck. A roll of film makes no radio noise. I shot digital the whole time, from the observation deck area, where the rule allows it.</p>
       </div>
       <div class="gb-duo">
-        <figure><img src="assets/ftc/greenbank/gb-night.jpg" width="1920" height="1080" loading="lazy" alt="The Green Bank Telescope at night under a bright moon, with red warning lights streaked across the dish"><figcaption class="gb-cap">Night. The optical dark, mostly.</figcaption></figure>
-        <figure><img src="assets/ftc/greenbank/gb-08-dawn.jpg" width="1920" height="1080" loading="lazy" alt="The Green Bank Telescope and a white barn at dawn under an orange horizon"><figcaption class="gb-cap">Dawn. The radio dark never changes.</figcaption></figure>
+        <figure><img src="assets/ftc/greenbank/gb-s4-summit.jpg" width="2000" height="1335" loading="lazy" alt="Andrew in a red headlamp and red light standing on the summit rocks of Spruce Knob under a blazing full moon and stars"><figcaption class="gb-cap">Night. The optical dark, mostly.</figcaption></figure>
+        <figure><img src="assets/ftc/greenbank/gb-s9-morning-field.jpg" width="2000" height="1071" loading="lazy" alt="A wide golden field at Green Bank in the first morning light, with a white barn and the telescope in the distance"><figcaption class="gb-cap">Dawn. The radio dark never changes.</figcaption></figure>
         <figure><img src="assets/ftc/greenbank/gb-deck-camera.jpg" width="1024" height="768" loading="lazy" alt="A Nikon on a tripod at the observation deck rail, its back screen showing the Green Bank Telescope, with the dish itself in the distance"><figcaption class="gb-cap">From the observation deck area.</figcaption></figure>
       </div>
     </div>
@@ -8289,11 +8293,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </section>
 
 <section class="gb-coda" aria-label="Ending">
-  <img src="assets/ftc/greenbank/gb-07-blue-hour.jpg" width="1920" height="1080" loading="lazy" alt="The full moon setting beside the Green Bank Telescope and a white barn at blue hour">
+  <img src="assets/ftc/greenbank/gb-s6-blue-hour.jpg" width="1335" height="2000" loading="lazy" alt="The full moon about to touch the ridge beside a bare tree, a white barn and the Green Bank Telescope, over a frosted field lit red">
   <div class="gb-in">
     <p class="gb-big">Two kinds <i>of</i> dark.</p>
     <div class="gb-col"><p>Packing up that morning, everything was covered in frost and I could not feel my fingers. It felt great. I had come to see one of the most iconic structures in astronomy, and I had made my own picture of it.</p></div>
-    <p class="gb-cap gb-credit">Photographs and film: Rami Daud. Andrew Dolph came along and shot his own set that night (<a href="https://andrewdolphphotography.com" target="_blank" rel="noopener">andrewdolphphotography.com<span class="sr"> (opens in a new window)</span></a>). Night frames are from the film until the raws are ready. Facts checked against the sources listed above on Dec. 16, 2026.</p>
+    <p class="gb-cap gb-credit">Photographs and film: Rami Daud. Andrew Dolph came along and shot his own set that night (<a href="https://andrewdolphphotography.com" target="_blank" rel="noopener">andrewdolphphotography.com<span class="sr"> (opens in a new window)</span></a>). Several images combine exposures: the barn, Andrew on the summit, the tower, the Moon beside the dish and the morning field. The tower picture stacks many frames from across the night. Times are from camera clocks corrected to Eastern Standard Time. Facts checked against the sources listed above on Dec. 16, 2026.</p>
   </div>
 </section>
 
@@ -8302,7 +8306,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <p class="gb-k">Before this goes further · draft only</p>
     <h2 id="gb-q-h">Questions for Rami</h2>
     <ol class="gb-qs">
-      <li><b>Capture times from the raws</b><span>The drive started in Akron. Departure, arrival and every frame on the night clock come from the files. Every "time TK" above waits on this.</span></li>
       <li><b>The people section</b><span>Did you meet anyone in town, or is that section research only?</span></li>
     </ol>
   </div>
