@@ -263,6 +263,8 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-tag{position: absolute; top: 12px; left: 12px; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid #5b5240; border-radius: 99px; padding: 6px 9px;}
 #story[data-e="greenbank"] .gb-r169{aspect-ratio: 16/9;} #story[data-e="greenbank"] .gb-r32{aspect-ratio: 3/2;} #story[data-e="greenbank"] .gb-r45{aspect-ratio: 4/5;} #story[data-e="greenbank"] .gb-r11{aspect-ratio: 1;} #story[data-e="greenbank"] .gb-r916{aspect-ratio: 9/16;}
 #story[data-e="greenbank"] .gb-pair{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-top: 48px;}
+#story[data-e="greenbank"] .gb-ph{margin: 0;}
+#story[data-e="greenbank"] .gb-ph img{width: 100%; height: auto; display: block; border-radius: 10px;}
 @media (max-width: 760px){#story[data-e="greenbank"] .gb-pair{grid-template-columns: minmax(0, 1fr);}}
 
 /* hero */
@@ -8057,8 +8059,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <template id="tpl-greenbank" data-cls="ftc-dark" data-back="#story-cosmos|Framing the Cosmos">
 <article class="story gb">
 
-<p class="gb-draftbar gb-draftonly"><b>Draft for Rami.</b> Not published. Photos are frames from your Supermoon over Green Bank film, standing in until the raws are ready. Gold boxes are questions only you can answer.</p>
-
 <header class="gb-hero">
   <img src="assets/ftc/greenbank/gb-01-moonrise.jpg" width="1920" height="1080" alt="An orange full moon breaking over a dark forested ridge in West Virginia">
   <div class="gb-in">
@@ -8075,12 +8075,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <h2 id="gb-road-h" class="gb-sr">The road</h2>
       <p>There is a valley in West Virginia where the sky is kept quiet by law. Not the sky you can see. The other one, the sky that hums in radio, the one a telescope the size of a city block spends every night listening to.</p>
       <p>In November 2016 the Moon was about to make its closest full approach to Earth since 1948. NASA said we would not see one that close again until 2034. My friend Andrew Dolph and I decided the best place on the planet to photograph it was next to the Green Bank Telescope, the largest fully steerable radio telescope in the world, in a town where the observatory’s engineers drive the roads every week, listening for stray radio noise.<span class="sn">Observatory engineer Chuck Niday told NPR in 2013 that he drives a 20-mile radius around the telescope each week, policing for interference.</span></p>
-      <span class="gb-ask">Start time comes from the capture times in your raws. Who drove the first stretch? Two or three honest lines about the road here: the moment the radio stations dropped out, the last gas station, whatever you remember. I left this blank instead of guessing.</span>
-      <p>We left from Akron and drove south and east into the mountains of West Virginia.</p>
+      <p>We left from Akron and drove south and east into the mountains of West Virginia. The last stretch was a winding mountain road under a clear blue sky.</p>
     </div>
     <div class="gb-pair">
-      <div class="gb-slot gb-r169"><span class="gb-tag">Photo slot 1 · 16:9 loop</span><div><b>The drive time-lapse</b>Dashboard or windshield time-lapse with both of you in frame. Opens the story the way the film does. Burn the camera clock time into a corner so it lines up with the night timeline below.</div></div>
-      <div class="gb-slot gb-r45"><span class="gb-tag">Photo slot 2 · 4:5</span><div><b>Andrew at dawn</b>Your portrait of Andrew from the morning at the telescope. Credit line: Andrew Dolph, andrewdolphphotography.com.</div></div>
+      <figure class="gb-ph"><img src="assets/ftc/greenbank/gb-road-1.jpg" width="480" height="360" loading="lazy" alt="A winding mountain road in West Virginia under a clear blue sky, bare trees on both sides"><figcaption class="gb-cap">The road in, Nov. 13, 2016.</figcaption></figure>
+      <figure class="gb-ph"><img src="assets/ftc/greenbank/gb-rig.jpg" width="480" height="360" loading="lazy" alt="Camera bodies, long lenses, tripods and heads laid out on a table, with an iPad showing a planning app"><figcaption class="gb-cap">Everything we packed, with the PhotoPills plan on the tablet.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -8100,25 +8099,25 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </div>
   <div class="gb-steps">
     <div class="gb-step" data-s="0" data-lab="Moonrise" data-time="Nov. 13 · time TK">
-      <div class="gb-card"><p class="gb-k">Moonrise</p><p>The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon. Low on the horizon its light crosses far more air on the way to the lens, and the air scatters the blue out first.</p><p class="gb-cap">Frame from the film. Swap for the raw.</p></div>
+      <div class="gb-card"><p class="gb-k">Moonrise</p><p>The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon. Low on the horizon its light crosses far more air on the way to the lens, and the air scatters the blue out first.</p></div>
     </div>
     <div class="gb-step gb-r" data-s="1" data-lab="Climbing" data-time="Nov. 13 · time TK">
-      <div class="gb-card"><p class="gb-k">Climbing</p><p>An hour higher and it had gone white and hard, bright enough to light the forest blue. NASA put the November 14 Moon up to 14 percent closer and about 30 percent brighter than an ordinary full moon at its farthest.</p><span class="gb-ask">Where were you standing for this ridge? Public road, overlook, or somewhere you want to name?</span></div>
+      <div class="gb-card"><p class="gb-k">Climbing</p><p>An hour higher and it had gone white and hard, bright enough to light the forest blue. I shot this from a public road on the outskirts of the observatory. NASA put the November 14 Moon up to 14 percent closer and about 30 percent brighter than an ordinary full moon at its farthest.</p></div>
     </div>
     <div class="gb-step" data-s="2" data-lab="The tower" data-time="Night · time TK">
-      <div class="gb-card"><p class="gb-k">The tower</p><p>A stone lookout tower under a sky full of stars and moonlight. Andrew is the figure with the red headlamp. Red light lets your eyes stay adjusted to the dark, which matters when you are reading a camera dial at midnight.</p><span class="gb-ask">Is this the Spruce Knob tower (4,863 ft, Pendleton County)? Same night, before or after the telescope?</span></div>
+      <div class="gb-card"><p class="gb-k">The tower</p><p>The stone tower on Spruce Knob, the highest point in West Virginia at 4,863 feet. We drove up between setting up at the telescope and coming back to it later that night. Andrew is the figure with the red headlamp. Red light lets your eyes stay adjusted to the dark, which matters when you are reading a camera dial at midnight.</p></div>
     </div>
     <div class="gb-step gb-r" data-s="3" data-lab="From the top" data-time="Night · time TK">
-      <div class="gb-card"><p class="gb-k">From the top</p><p>From the platform the forest runs out to a line of light on the horizon, and somewhere past it is the valley we came for.</p><p class="gb-cap">Frame from the film.</p></div>
+      <div class="gb-card"><p class="gb-k">From the top</p><p>From the platform the forest runs out to a line of light on the horizon, and somewhere past it is the valley we came for.</p></div>
     </div>
     <div class="gb-step" data-s="4" data-lab="The telescope" data-time="Night · time TK">
-      <div class="gb-card"><p class="gb-k">The telescope</p><p>Then the Green Bank Telescope, white under a white moon. The red streaks are its warning lights. I think the dish was moving while the shutter was open, which means it was working, pointed at something we could not see, while we pointed at the one thing everyone could.</p><span class="gb-ask">Confirm the dish was moving during this exposure, and roughly what time it was.</span></div>
+      <div class="gb-card"><p class="gb-k">The telescope</p><p>Then the Green Bank Telescope, white under a white moon. The red streaks are its warning lights. The dish was moving while the shutter was open, which means it was working, pointed at something we could not see, while we pointed at the one thing everyone could.</p></div>
     </div>
     <div class="gb-step gb-r" data-s="5" data-lab="Moonset" data-time="Nov. 14 · before dawn">
-      <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down behind the dish. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p><span class="gb-ask">Did the Moon set behind the telescope at dawn on the 14th? Where did you stand? The film’s order suggests it, but I can’t tell for sure from frames.</span></div>
+      <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down beside the dish. I stood on the observatory grounds. Overnight I could hear a buck rutting somewhere in the dark. It was a wild night in West Virginia. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p></div>
     </div>
     <div class="gb-step" data-s="6" data-lab="Blue hour" data-time="Nov. 14 · time TK">
-      <div class="gb-card"><p class="gb-k">Blue hour</p><p>The barn, the tree, the telescope and a moon about to touch the ridge. This is the frame the whole trip was for.</p><span class="gb-ask">Where exactly did you stand for this line-up? Was it planned in PhotoPills, or luck?</span></div>
+      <div class="gb-card"><p class="gb-k">Blue hour</p><p>The barn, the tree, the telescope and a moon about to touch the ridge. This is the frame the whole trip was for.</p></div>
     </div>
     <div class="gb-step gb-r" data-s="7" data-lab="Dawn" data-time="Nov. 14 · sunrise">
       <div class="gb-card"><p class="gb-k">Dawn</p><p>Then the other side of the sky went orange and the night was over.</p></div>
@@ -8236,27 +8235,13 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="gb-two">
       <div>
         <p>Photographers chase one kind of dark: no streetlights, no glow on the horizon, nothing between your lens and the sky. The telescope needs a different kind: no radio. Green Bank happens to have plenty of both, and that night we were doing something a little backwards in it, hauling cameras into the radio-quiet valley to photograph the brightest full moon in decades.</p>
-        <p>The observatory’s own rule for visitors makes the point better than I can. Film cameras, even disposables, are welcome anywhere in the public areas. Digital cameras, phones included, stay near the Science Center and the observation deck. A roll of film makes no radio noise.</p>
-        <span class="gb-ask">Were you shooting digital from public roads and the deck? Did either of you bring film? This paragraph changes depending on the answer.</span>
+        <p>The observatory’s own rule for visitors makes the point better than I can. Film cameras, even disposables, are welcome anywhere in the public areas. Digital cameras, phones included, stay near the Science Center and the observation deck. A roll of film makes no radio noise. I shot digital the whole time, from the observation deck area, where the rule allows it.</p>
       </div>
       <div class="gb-duo">
         <figure><img src="assets/ftc/greenbank/gb-night.jpg" width="1920" height="1080" loading="lazy" alt="The Green Bank Telescope at night under a bright moon, with red warning lights streaked across the dish"><figcaption class="gb-cap">Night. The optical dark, mostly.</figcaption></figure>
         <figure><img src="assets/ftc/greenbank/gb-08-dawn.jpg" width="1920" height="1080" loading="lazy" alt="The Green Bank Telescope and a white barn at dawn under an orange horizon"><figcaption class="gb-cap">Dawn. The radio dark never changes.</figcaption></figure>
+        <figure><img src="assets/ftc/greenbank/gb-deck-camera.jpg" width="1024" height="768" loading="lazy" alt="A Nikon on a tripod at the observation deck rail, its back screen showing the Green Bank Telescope, with the dish itself in the distance"><figcaption class="gb-cap">From the observation deck area.</figcaption></figure>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="gb-sec" aria-labelledby="gb-plum-h">
-  <div class="gb-in gb-two">
-    <div>
-      <p class="gb-k">The last stop</p>
-      <h2 id="gb-plum-h">Plum Brook, maybe</h2>
-    </div>
-    <div>
-      <p>NASA’s Plum Brook Station, now the Neil A. Armstrong Test Facility near Sandusky, Ohio, holds the Space Power Facility, the world’s largest vacuum chamber: 100 feet across and 122 feet tall. If our trip ended there, it is a good bookend. One building near Lake Erie is built to keep air out. A whole valley in West Virginia is built to keep noise out.</p>
-      <span class="gb-ask">My notes say the last sequence was at Plum Brook, but it is several hours from Green Bank. Was it the same trip, maybe on the way home on the 14th? Or a different night that belongs in another story?</span>
-      <div class="gb-slot gb-r32" style="margin-top:20px"><span class="gb-tag">Photo slot 3 · 3:2</span><div><b>Plum Brook frame</b>Only if it belongs to this trip. Otherwise this section comes out.</div></div>
     </div>
   </div>
 </section>
@@ -8298,7 +8283,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <li><a href="https://www.npr.org/blogs/alltechconsidered/2013/10/08/218976699/enter-the-quiet-zone-where-cell-service-wi-fi-are-banned" target="_blank" rel="noopener">Enter the Quiet Zone<span class="sr"> (opens in a new window)</span></a><span>NPR, October 2013. Phone booths, ham radio and pressure from the ski resort.</span></li>
         <li><a href="https://www.who.int/teams/environment-climate-change-and-health/radiation-and-health/non-ionizing/hypersensitivity" target="_blank" rel="noopener">Electromagnetic hypersensitivity<span class="sr"> (opens in a new window)</span></a><span>World Health Organization.</span></li>
         <li><a href="https://www.eurekalert.org/news-releases/994114" target="_blank" rel="noopener">NANOGrav’s 15-year journey reveals a cosmic hum<span class="sr"> (opens in a new window)</span></a><span>SETI Institute, June 2023. Gravitational waves, with Green Bank data.</span></li>
-        <li><a href="https://www.nasa.gov/glenn/armstrong-test-facility/space-environments-complex/" target="_blank" rel="noopener">Space Environments Complex<span class="sr"> (opens in a new window)</span></a><span>NASA. The Plum Brook vacuum chamber.</span></li>
       </ul></div>
     </div>
   </div>
@@ -8308,8 +8292,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <img src="assets/ftc/greenbank/gb-07-blue-hour.jpg" width="1920" height="1080" loading="lazy" alt="The full moon setting beside the Green Bank Telescope and a white barn at blue hour">
   <div class="gb-in">
     <p class="gb-big">Two kinds <i>of</i> dark.</p>
-    <div class="gb-col"><span class="gb-ask">Ending. I left the last paragraph for you. What did the morning feel like when you packed up? One honest sentence beats a summary.</span></div>
-    <p class="gb-cap gb-credit">Photographs and film: Rami Daud and Andrew Dolph (<a href="https://andrewdolphphotography.com" target="_blank" rel="noopener">andrewdolphphotography.com<span class="sr"> (opens in a new window)</span></a>). Frames are from the film until the raws are ready. Facts checked against the sources listed above on Dec. 16, 2026.</p>
+    <div class="gb-col"><p>Packing up that morning, everything was covered in frost and I could not feel my fingers. It felt great. I had come to see one of the most iconic structures in astronomy, and I had made my own picture of it.</p></div>
+    <p class="gb-cap gb-credit">Photographs and film: Rami Daud. Andrew Dolph came along and shot his own set that night (<a href="https://andrewdolphphotography.com" target="_blank" rel="noopener">andrewdolphphotography.com<span class="sr"> (opens in a new window)</span></a>). Night frames are from the film until the raws are ready. Facts checked against the sources listed above on Dec. 16, 2026.</p>
   </div>
 </section>
 
@@ -8318,12 +8302,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <p class="gb-k">Before this goes further · draft only</p>
     <h2 id="gb-q-h">Questions for Rami</h2>
     <ol class="gb-qs">
-      <li><b>Capture times from the raws</b><span>The drive started in Akron. Departure, arrival and every frame on the night clock come from the files.</span></li>
-      <li><b>Is the stone tower Spruce Knob?</b><span>And was it the same night, before or after the telescope?</span></li>
-      <li><b>Did the Moon set behind the telescope at dawn on the 14th?</b><span>That is what the film’s order suggests, but I can’t tell for sure from frames.</span></li>
-      <li><b>Does Plum Brook belong to this trip?</b><span>If not, that section comes out.</span></li>
-      <li><b>Which frames are Andrew’s, and how does he want to be credited?</b><span>Every caption needs the right name.</span></li>
-      <li><b>Digital, film, or both?</b><span>Changes the two-kinds-of-dark paragraph.</span></li>
+      <li><b>Capture times from the raws</b><span>The drive started in Akron. Departure, arrival and every frame on the night clock come from the files. Every "time TK" above waits on this.</span></li>
+      <li><b>The people section</b><span>Did you meet anyone in town, or is that section research only?</span></li>
     </ol>
   </div>
 </section>
@@ -8856,14 +8836,11 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
     /* shot list (draft only) */
     var shots = [
-      ["16:9 loop", "gb-r169", "The drive time-lapse", "Both of you in frame, clock visible. The opener."],
-      ["4:5", "gb-r45", "Andrew at dawn", "Your portrait of him at the telescope. Credit line under it."],
-      ["9:16", "gb-r916", "Red headlamp on the tower", "Andrew on the stairs or platform. Works as the mobile hero."],
       ["3:2", "gb-r32", "Moon breaking the ridge, raw", "Replaces the first film frame at full resolution."],
+      ["9:16", "gb-r916", "Red headlamp on the tower", "Andrew on the stairs or platform. Works as the mobile hero."],
       ["3:2", "gb-r32", "Moonset line-up, raw", "Barn, tree, dish and moon. The coda image."],
-      ["1:1", "gb-r11", "The rig", "Cameras, intervalometers, tripods in the cold. Shows how the timelines line up."],
-      ["3:2", "gb-r32", "Daylight on the grounds", "Science Center or the dish from the deck. Sets the scale."],
-      ["3:2", "gb-r32", "Plum Brook", "Only if it belongs to this trip."]
+      ["3:2", "gb-r32", "Frost at pack-up", "Frost on the gear or the deck rail the next morning. Pairs with the ending."],
+      ["3:2", "gb-r32", "Daylight on the grounds", "Science Center or the dish from the deck. Sets the scale."]
     ];
     var sl = root.querySelector("[data-gb-shotlist]"); if (sl) sl.innerHTML = shots.map(function (s, i) { return '<div class="gb-slot ' + s[1] + '"><span class="gb-tag">' + (i + 1) + " · " + esc(s[0]) + "</span><div><b>" + esc(s[2]) + "</b>" + esc(s[3]) + "</div></div>"; }).join("");
   };
