@@ -350,6 +350,17 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-tl h3{font-size: 17px;}
 #story[data-e="greenbank"] .gb-tl p{font-size: 15.5px; color: #3d3d42;}
 #story[data-e="greenbank"] .gb-tlnav{display: flex; gap: 10px; justify-content: flex-end;}
+#story[data-e="greenbank"] .gb-yr{position: relative; height: 50px; margin: 40px 6px 0; cursor: pointer; touch-action: manipulation;}
+#story[data-e="greenbank"] .gb-yr::before{content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: #c9c9cf;}
+#story[data-e="greenbank"] .gb-yr i{position: absolute; top: 9px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #f5f5f7; border: 1.5px solid #7d5c12; transition: transform .2s, background .2s;}
+#story[data-e="greenbank"] .gb-yr i.on{background: #1d1d1f; border-color: #1d1d1f; transform: scale(1.25);}
+#story[data-e="greenbank"] .gb-yr i.us{background: #b8891c; border-color: #7d5c12; width: 15px; height: 15px; top: 7px; margin-left: -7.5px;}
+#story[data-e="greenbank"] .gb-yr i.us.on{box-shadow: 0 0 0 3px rgba(184,137,28,.3);}
+#story[data-e="greenbank"] .gb-yr span{position: absolute; top: 30px; transform: translateX(-50%); font: 12px/1 var(--mono); color: #6e6e73; white-space: nowrap;}
+#story[data-e="greenbank"] .gb-yr span:first-of-type{transform: none;} #story[data-e="greenbank"] .gb-yr span:last-of-type{transform: translateX(-100%);}
+#story[data-e="greenbank"] .gb-yr b{position: absolute; top: -12px; transform: translateX(-50%); font: 600 12px/1 var(--mono); color: #7d5c12; white-space: nowrap; padding-right: 2px;}
+#story[data-e="greenbank"] .gb-tlhead{display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;}
+#story[data-e="greenbank"] .gb-tljump{border: 1px solid #7d5c12; background: #fff; color: #7d5c12; border-radius: 999px; padding: 0 16px; min-height: 44px; font: 600 14px var(--body); cursor: pointer;}
 #story[data-e="greenbank"] .gb-tlnav button{width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 18px var(--body); cursor: pointer;}
 
 /* two kinds of dark */
@@ -8206,7 +8217,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <div class="gb-in">
     <p class="gb-k">History</p>
     <h2 id="gb-hist-h">Seventy years of listening in one valley</h2>
-    <div class="gb-tlnav"><button type="button" data-gb-tlp aria-label="Earlier">&#8592;</button><button type="button" data-gb-tln aria-label="Later">&#8594;</button></div>
+    <div class="gb-tlhead"><button type="button" class="gb-tljump" data-gb-tljump>Jump to our night, Nov. 2016</button><div class="gb-tlnav"><button type="button" data-gb-tlp aria-label="Earlier">&#8592;</button><button type="button" data-gb-tln aria-label="Later">&#8594;</button></div></div>
+    <div class="gb-yr" data-gb-yr aria-hidden="true"></div>
     <div class="gb-tl" data-gb-tl tabindex="0" role="region" aria-label="Timeline, scroll sideways or use the arrow keys"></div>
     <p class="gb-cap">Sources: Green Bank Observatory facts; NRAO 300-foot telescope page; Wikipedia articles on the Green Bank Telescope, Green Bank Observatory and Project Ozma; NASA; SETI Institute via EurekAlert.</p>
   </div>
@@ -8810,6 +8822,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var stepW = function () { return tlEl.querySelector("article").getBoundingClientRect().width; }, beh = reduce2 ? "auto" : "smooth";
     root.querySelector("[data-gb-tlp]").addEventListener("click", function () { tlEl.scrollBy({ left: -stepW(), behavior: beh }); });
     root.querySelector("[data-gb-tln]").addEventListener("click", function () { tlEl.scrollBy({ left: stepW(), behavior: beh }); });
+    /* proportional year strip: one dot per event, click to jump to the nearest one */
+    var yrEl = root.querySelector("[data-gb-yr]"), y0 = 1933, y1 = 2023, arts = tlEl.querySelectorAll("article");
+    var yx = function (y) { return (y - y0) / (y1 - y0) * 100; };
+    yrEl.innerHTML = tl.map(function (t, i) { return '<i data-n="' + i + '" class="' + (t[3] ? "us" : "") + (i ? "" : " on") + '" style="left:' + yx(+t[0]) + '%"></i>'; }).join("") +
+      [1933, 1960, 1990, 2023].map(function (y) { return '<span style="left:' + yx(y) + '%">' + y + "</span>"; }).join("") + '<b style="left:' + yx(2016) + '%">Our night</b>';
+    var dots = yrEl.querySelectorAll("i"), usI = tl.map(function (t) { return t[3]; }).indexOf(1);
+    var go = function (i) { tlEl.scrollTo({ left: arts[i].offsetLeft - arts[0].offsetLeft, behavior: beh }); };
+    yrEl.addEventListener("click", function (e) { var r = yrEl.getBoundingClientRect(), y = y0 + (e.clientX - r.left) / r.width * (y1 - y0), best = 0; tl.forEach(function (t, i) { if (Math.abs(+t[0] - y) < Math.abs(+tl[best][0] - y)) best = i; }); go(best); });
+    root.querySelector("[data-gb-tljump]").addEventListener("click", function () { go(usI); });
+    var mark = function () { if (!tlEl.clientWidth) return; var l0 = tlEl.getBoundingClientRect().left, n = 0; for (var i = 0; i < arts.length; i++) { if (arts[i].getBoundingClientRect().left - l0 <= 4) n = i; } dots.forEach(function (d) { d.classList.toggle("on", +d.getAttribute("data-n") === n); }); };
+    tlEl.addEventListener("scroll", mark, { passive: true }); window.addEventListener("resize", mark); if ("IntersectionObserver" in window) { new IntersectionObserver(function (es) { if (es[0].isIntersecting) mark(); }).observe(tlEl); } mark();
     tlEl.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); tlEl.scrollBy({ left: stepW(), behavior: beh }); } if (e.key === "ArrowLeft") { e.preventDefault(); tlEl.scrollBy({ left: -stepW(), behavior: beh }); } });
   };
 
