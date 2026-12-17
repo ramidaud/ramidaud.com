@@ -264,7 +264,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 
 /* hero */
 #story[data-e="greenbank"] .gb-hero{position: relative; min-height: calc(100svh - 92px); display: flex; align-items: flex-end; background: #000; overflow: hidden;}
-#story[data-e="greenbank"] .gb-hero img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;}
+#story[data-e="greenbank"] .gb-hero img, #story[data-e="greenbank"] .gb-hero .gb-hv{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;}
 #story[data-e="greenbank"] .gb-vctl{position: absolute; z-index: 3; top: 18px; right: 18px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f2f1ec; background: rgba(0,0,0,.45); border: 1px solid rgba(242,241,236,.35); border-radius: 999px; padding: 9px 14px; cursor: pointer;}
 #story[data-e="greenbank"] .gb-vctl:hover{background: rgba(0,0,0,.7);}
 #story[data-e="greenbank"] .gb-hero::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);}
@@ -358,7 +358,6 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @keyframes gbcue{0%{top: -40%;} 100%{top: 100%;}}
 @keyframes gbkb{from{transform: scale(1.1);} to{transform: scale(1);}}
 @keyframes gbrise{from{opacity: 0; transform: translateY(22px);} to{opacity: 1; transform: none;}}
-#story[data-e="greenbank"] .gb-hero img{animation: gbkb 20s cubic-bezier(.2,.6,.2,1) both;}
 #story[data-e="greenbank"] .gb-hero .gb-in > *{animation: gbrise 1.1s cubic-bezier(.2,.7,.2,1) both;}
 #story[data-e="greenbank"] .gb-hero .gb-in > :nth-child(1){animation-delay: .15s;}
 #story[data-e="greenbank"] .gb-hero .gb-in > :nth-child(2){animation-delay: .35s;}
@@ -378,7 +377,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-pm.up span{bottom: 26px;}
 #story[data-e="greenbank"] .gb-pm.minor{height: 22px; border-left-color: #a3a7ae;}
 #story[data-e="greenbank"] .gb-pm.minor span{bottom: auto; top: 30px; left: -14px; font: 400 11px/1 var(--mono); letter-spacing: .1em; color: #a3a7ae;}
-#story[data-e="greenbank"] .gb-ph{position: absolute; left: 17.14%; width: 51.43%; top: 24px; text-align: center; font: 400 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae; font-style: normal;}
+#story[data-e="greenbank"] .gb-phid{position: absolute; left: 17.14%; width: 51.43%; top: 24px; text-align: center; font: 400 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae; font-style: normal;}
 #story[data-e="greenbank"] .gb-pax{position: relative; height: 18px; font: 400 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6f747d;}
 #story[data-e="greenbank"] .gb-pax span{position: absolute; top: 4px; white-space: nowrap;}
 #story[data-e="greenbank"] .gb-pax span:last-child{transform: translateX(-100%);}
@@ -8198,7 +8197,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <article class="story gb">
 
 <header class="gb-hero">
-  <img src="assets/ftc/greenbank/gb-hero-moonset.jpg" width="3000" height="1998" alt="The full Moon setting beside the Green Bank Telescope before dawn, red lights on the dish and a white barn in the field below">
+  <video class="gb-hv" src="assets/motion/pieces/gb-ch-moonrise.mp4" poster="assets/motion/pieces/gb-ch-moonrise.jpg" muted loop playsinline autoplay preload="auto" aria-label="The Moon rising over the Green Bank Telescope"></video>
   <div class="gb-in">
     <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
     <h1>Two kinds <em>of</em> dark</h1>
@@ -8255,7 +8254,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <b class="gb-pm up" style="left: 68.57%"><span>5:14<small>First frame</small></span></b>
         <b class="gb-pm minor" style="left: 77.14%"><span>5:17</span></b>
         <b class="gb-pm minor" style="left: 85.71%"><span>5:20</span></b>
-        <em class="gb-ph">Behind the ridge, 18 minutes</em>
+        <em class="gb-phid">Behind the ridge, 18 minutes</em>
       </div>
       <div class="gb-pax" aria-hidden="true"><span style="left: 0">4:50 p.m.</span><span style="left: 100%">5:25 p.m.</span></div>
     </div>
@@ -8987,6 +8986,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
     /* chapter films: play while on screen, with a pause control; none autoplay for reduced motion */
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (function () { var hv = root.querySelector(".gb-hv"); if (!hv) return; if (calm) { hv.removeAttribute("autoplay"); hv.pause(); return; }
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }); }, { threshold: 0.2 }).observe(hv); })();
     all(".gb-chap").forEach(function (ch) {
       var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm;
       var setb = function () { b.setAttribute("aria-pressed", held ? "true" : "false"); b.setAttribute("aria-label", held ? "Play the film" : "Pause the film"); b.firstChild.textContent = held ? "Play" : "Pause"; };
