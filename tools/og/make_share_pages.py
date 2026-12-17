@@ -5,7 +5,7 @@ Framing the Cosmos parts 1 to 7 and work/5-ways have hand-made pages and are not
 writing/ is the All writing page, made by tools/build-feeds.py. Run that script after this one: it adds the readable story text to these pages."""
 import html, os
 SITE='https://ramidaud.com/'
-VER={'eclipse':'?v=2'}  # bump when a card image changes, so LinkedIn and iMessage refetch
+VER={'eclipse':'?v=2','cedarblock':'?v=2'}  # bump when a card image changes, so LinkedIn and iMessage refetch
 PAGES=[ # path, target hash, title, description, preview card (assets/img/og/<slug>.jpg), alt text
  ('framing-the-cosmos/','#story-cosmos','Framing the Cosmos','Essays on how iconic space photographs shape what we believe, from someone who spent four years making them at NASA.','cosmos','The Heart Nebula, a ring of glowing red hydrogen gas among a field of stars.'),
  ('work/proof/','#story-proof','Case file: Proof','I tested AI on my own photo workflow, watched where it went wrong, and turned each mistake into a rule. Proof is the tool that came out of it, and the rules are the part I’d bring to any team.','proof','Proof drafting a caption for an observatory photo, with the draft marked for a person to review.'),
