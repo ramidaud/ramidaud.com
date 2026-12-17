@@ -263,8 +263,10 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (max-width: 760px){#story[data-e="greenbank"] .gb-pair{grid-template-columns: minmax(0, 1fr);}}
 
 /* hero */
-#story[data-e="greenbank"] .gb-hero{position: relative; min-height: min(calc(100svh - 92px), 900px); display: flex; align-items: flex-end; background: #000; overflow: hidden;}
-#story[data-e="greenbank"] .gb-hero img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;}
+#story[data-e="greenbank"] .gb-hero{position: relative; min-height: calc(100svh - 92px); display: flex; align-items: flex-end; background: #000; overflow: hidden;}
+#story[data-e="greenbank"] .gb-hero .gb-herovid{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; background: #000;}
+#story[data-e="greenbank"] .gb-vctl{position: absolute; z-index: 3; top: 18px; right: 18px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f2f1ec; background: rgba(0,0,0,.45); border: 1px solid rgba(242,241,236,.35); border-radius: 999px; padding: 9px 14px; cursor: pointer;}
+#story[data-e="greenbank"] .gb-vctl:hover{background: rgba(0,0,0,.7);}
 #story[data-e="greenbank"] .gb-hero::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);}
 #story[data-e="greenbank"] .gb-hero .gb-in{position: relative; z-index: 2; width: 100%; padding-bottom: clamp(40px, 8vh, 96px);}
 #story[data-e="greenbank"] .gb-hero h1{font: 400 clamp(64px, 13vw, 190px)/.9 var(--serif); margin: 0 0 22px; letter-spacing: -.02em; max-width: none; color: #efebe2;}
@@ -284,7 +286,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-stage figure.v{background: #05070d;}
 #story[data-e="greenbank"] .gb-stage figure.v::before{content: ""; position: absolute; inset: -8%; background: var(--bg) center / cover no-repeat; filter: blur(42px) brightness(.45); display: none;}
 @media (min-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-stage figure.v::before{display: block;} #story[data-e="greenbank"] .gb-stage figure.v img{position: relative; object-fit: contain;}}
-@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero{align-items: flex-start;} #story[data-e="greenbank"] .gb-hero img{object-position: 90% 50%;} #story[data-e="greenbank"] .gb-hero::after{background: linear-gradient(180deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%);} #story[data-e="greenbank"] .gb-hero .gb-in{padding-top: clamp(28px, 6vh, 64px); padding-bottom: 0;}}
+@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero .gb-herovid{object-position: 58% 50%;}}
 #story[data-e="greenbank"] .gb-clock{position: absolute; right: var(--gbp); bottom: 28px; font: 13px/1.5 var(--mono); color: var(--ink); background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 6px; text-align: right;}
 #story[data-e="greenbank"] .gb-clock span{color: #a3a7ae; display: block;}
 #story[data-e="greenbank"] .gb-steps{position: relative; margin-top: calc(-1 * (100svh - var(--gbtop))); z-index: 2; padding-bottom: 30vh;}
@@ -339,8 +341,6 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-ringlist li.on h3{color: #fff;} #story[data-e="greenbank"] .gb-ringlist li.on p{display: block;}
 
 /* film */
-#story[data-e="greenbank"] .gb-filmbox{margin-top: 40px; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--rule);}
-#story[data-e="greenbank"] .gb-filmbox video{width: 100%; aspect-ratio: 16/9; background: #000; display: block;}
 
 /* timeline */
 #story[data-e="greenbank"] .gb-tl{display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 0 18px; margin-top: 30px; border-top: 1px solid var(--rule); scrollbar-color: #999 transparent;}
@@ -8071,7 +8071,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <article class="story gb">
 
 <header class="gb-hero">
-  <img src="assets/ftc/greenbank/gb-hero-moonset.jpg" width="3000" height="1998" alt="The full Moon setting beside the Green Bank Telescope before dawn, red lights on the dish and a white barn in the field below">
+  <video class="gb-herovid" src="assets/motion/pieces/greenbank-supermoon-1080.mp4" poster="assets/ftc/greenbank/gb-hero-moonset.jpg" autoplay muted loop playsinline preload="auto" aria-label="Time-lapse film, 57 seconds: the supermoon over the Green Bank Telescope, from moonrise to morning"></video>
+  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
   <div class="gb-in">
     <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
     <h1>Two kinds <em>of</em> dark</h1>
@@ -8104,8 +8105,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <figure data-i="4"><img src="assets/ftc/greenbank/gb-s5-tower.jpg" alt="" width="2000" height="1225" loading="lazy"></figure>
     <figure data-i="5" style="--pos: 66%"><img src="assets/ftc/greenbank/gb-s6-blue-hour.jpg" alt="" width="1335" height="2000" loading="lazy"></figure>
     <figure class="v" data-i="6" style="--bg: url(assets/ftc/greenbank/gb-s7-moonset-dish.jpg)"><img src="assets/ftc/greenbank/gb-s7-moonset-dish.jpg" alt="" width="1322" height="2000" loading="lazy"></figure>
-    <figure class="v" data-i="7" style="--bg: url(assets/ftc/greenbank/gb-s8-first-sun.jpg)"><img src="assets/ftc/greenbank/gb-s8-first-sun.jpg" alt="" width="1336" height="2000" loading="lazy"></figure>
-    <figure data-i="8"><img src="assets/ftc/greenbank/gb-s9-morning-field.jpg" alt="" width="2000" height="1071" loading="lazy"></figure>
+    <figure data-i="7"><img src="assets/ftc/greenbank/gb-s9-morning-field.jpg" alt="" width="2000" height="1071" loading="lazy"></figure>
     <div class="gb-clock"><span data-gb-lab>Moonrise</span><b data-gb-time>Nov. 13 · 5:14 p.m.</b></div>
   </div>
   <div class="gb-steps">
@@ -8130,10 +8130,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="gb-step" data-s="6" data-lab="Moonset" data-time="Nov. 14 · 6:14 a.m.">
       <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down beside the dish. The red lights mark the high points of the structure. I stood on the observatory grounds. Overnight I could hear a buck rutting somewhere in the dark. It was a wild night in West Virginia. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p></div>
     </div>
-    <div class="gb-step gb-r" data-s="7" data-lab="First sun" data-time="Nov. 14 · 7:34 a.m.">
-      <div class="gb-card"><p class="gb-k">First sun</p><p>Then the first sun reached the dish, and the night was over.</p></div>
-    </div>
-    <div class="gb-step" data-s="8" data-lab="Morning" data-time="Nov. 14 · 7:41 a.m.">
+    <div class="gb-step gb-r" data-s="7" data-lab="Morning" data-time="Nov. 14 · 7:41 a.m.">
       <div class="gb-card"><p class="gb-k">Morning</p><p>Sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
     </div>
   </div>
@@ -8203,16 +8200,6 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       </ol>
     </div>
     <p class="gb-cap">Sources: Green Bank Observatory, National Radio Quiet Zone and Visit pages and its on-site RFI policy; West Virginia Code 37A-1-3; Washingtonian, 2015.</p>
-  </div>
-</section>
-
-<section class="gb-sec gb-film" aria-labelledby="gb-film-h">
-  <div class="gb-in">
-    <p class="gb-k">The film</p>
-    <h2 id="gb-film-h">Supermoon over Green Bank</h2>
-    <div class="gb-col"><p>Fifty-seven seconds, from moonrise to morning. Everything on this page comes out of this one night.</p></div>
-    <div class="gb-filmbox"><video src="assets/motion/pieces/greenbank-supermoon-1080.mp4" poster="assets/motion/pieces/greenbank-supermoon-poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Supermoon over Green Bank, a 57 second time-lapse film"></video></div>
-    <p class="gb-cap">The November 2016 supermoon over the Green Bank Observatory in West Virginia. My friend Andrew Dolph and I took a road trip to see it and photograph it.</p>
   </div>
 </section>
 
@@ -8776,6 +8763,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var root = storyBody.querySelector(".gb"); if (!root) return;
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+    /* opener film: pause control, and no autoplay for reduced motion */
+    var hv = root.querySelector(".gb-herovid"), vc = root.querySelector("[data-gb-vctl]");
+    if (hv && vc) {
+      var setv = function (paused) { vc.setAttribute("aria-pressed", paused ? "true" : "false"); vc.setAttribute("aria-label", paused ? "Play the film" : "Pause the film"); vc.firstChild.textContent = paused ? "Play" : "Pause"; };
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); hv.pause(); setv(true); }
+      vc.addEventListener("click", function () { if (hv.paused) { hv.play(); setv(false); } else { hv.pause(); setv(true); } });
+    }
 
     /* stage: the frame and the night clock follow the card that is mid-screen */
     var figs = all(".gb-stage figure"), lab = root.querySelector("[data-gb-lab]"), tim = root.querySelector("[data-gb-time]");
