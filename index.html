@@ -283,6 +283,23 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-chap::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.8) 100%); pointer-events: none;}
 #story[data-e="greenbank"] .gb-cin{position: absolute; z-index: 2; left: var(--gbp); right: var(--gbp); bottom: clamp(28px, 7vh, 72px);}
 #story[data-e="greenbank"] .gb-cn{font: 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #efebe2; text-shadow: 0 1px 8px rgba(0,0,0,.7); margin: 0 0 10px;}
+#story[data-e="greenbank"] .gb-turn{position: relative; height: 520vh; background: #000;}
+#story[data-e="greenbank"] .gb-tpin{position: sticky; top: var(--gbtop); height: calc(100svh - var(--gbtop)); overflow: hidden;}
+#story[data-e="greenbank"] .gb-tv{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; background: #000;}
+#story[data-e="greenbank"] .gb-tpin::after{content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0) 46%), linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,0) 28%); pointer-events: none;}
+#story[data-e="greenbank"] .gb-tcap{position: absolute; z-index: 2; left: var(--gbp); right: var(--gbp); top: 7vh; transition: opacity .5s ease; max-width: 760px;}
+#story[data-e="greenbank"] .gb-tcap h2{font: 400 clamp(36px, 6vw, 84px)/1 var(--serif); letter-spacing: -.02em; color: #efebe2; margin: 8px 0 12px; text-shadow: 0 2px 24px rgba(0,0,0,.6);}
+#story[data-e="greenbank"] .gb-tcap p{color: #efebe2; text-shadow: 0 1px 14px rgba(0,0,0,.8);}
+#story[data-e="greenbank"] .gb-tcap .gb-k{color: #d9d4c6;}
+#story[data-e="greenbank"] .gb-tcap.off{opacity: 0;}
+#story[data-e="greenbank"] .gb-tclock{position: absolute; z-index: 2; left: var(--gbp); right: var(--gbp); bottom: 5vh; display: grid; gap: 12px;}
+#story[data-e="greenbank"] .gb-tlab{font: 400 clamp(26px, 4vw, 52px)/1 var(--serif); color: #efebe2; letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(0,0,0,.7);}
+#story[data-e="greenbank"] .gb-tbar{position: relative; height: 2px; background: rgba(239,235,226,.28);}
+#story[data-e="greenbank"] .gb-tbar i{position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #efebe2; transform-origin: 0 50%; transform: scaleX(0);}
+#story[data-e="greenbank"] .gb-tbar b{position: absolute; top: -4px; width: 1px; height: 10px; background: rgba(239,235,226,.6);}
+#story[data-e="greenbank"] .gb-tend{display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #cfc9ba;}
+@media (max-width: 700px){#story[data-e="greenbank"] .gb-tv{object-position: 70% 50%;} #story[data-e="greenbank"] .gb-turn{height: 440vh;}}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-turn{height: auto;} #story[data-e="greenbank"] .gb-tpin{position: relative;}}
 #story[data-e="greenbank"] .gb-chap h2{font: 400 clamp(48px, 9vw, 132px)/.95 var(--serif); letter-spacing: -.02em; color: #efebe2; margin: 0 0 14px; max-width: none;}
 #story[data-e="greenbank"] .gb-ct{font: 14px/1.4 var(--mono); color: #f2f1ec; margin: 0;}
 #story[data-e="greenbank"] .gb-scrolly{position: relative; background: #000;}
@@ -8185,6 +8202,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   </div>
 </section>
+<section class="gb-turn" aria-label="The night turns into morning, a time-lapse you scroll through">
+  <div class="gb-tpin">
+    <video class="gb-tv" src="assets/motion/pieces/gb-turn-scrub.mp4" poster="assets/motion/pieces/gb-turn-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" data-gb-tv></video>
+    <div class="gb-tcap" data-gb-tcap><p class="gb-k">Scroll through it</p><h2>The night turns into morning</h2><p>One long time-lapse from beside the dish. Scroll and the Moon crosses the sky, sets behind the ridge, and the field fills with light.</p></div>
+    <div class="gb-tclock">
+      <div class="gb-tlab" data-gb-tlab>The Moon over the dish</div>
+      <div class="gb-tbar" aria-hidden="true"><i data-gb-tfill></i><b style="left: 35%"></b><b style="left: 47%"></b><b style="left: 75%"></b></div>
+      <div class="gb-tend" aria-hidden="true"><span>Night</span><span>Morning</span></div>
+    </div>
+  </div>
+</section>
 <section class="gb-chap" aria-label="Chapter 4 of 4: Morning">
   <video class="gb-cv" src="assets/motion/pieces/gb-ch-morning.mp4" poster="assets/motion/pieces/gb-ch-morning.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
   <div class="gb-cin"><p class="gb-cn">Chapter 4 of 4 · First light</p><h2>Morning</h2><p class="gb-ct">Nov. 14 · 7:41 a.m.</p></div>
@@ -8842,6 +8870,30 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     });
 
     /* stage: the frame and the night clock follow the card that is mid-screen */
+    /* scroll-scrubbed time-lapse: scroll position sets the video time, eased */
+    (function () {
+      var sec = root.querySelector(".gb-turn"); if (!sec) return;
+      var v = sec.querySelector("[data-gb-tv]"), lab = sec.querySelector("[data-gb-tlab]"), fill = sec.querySelector("[data-gb-tfill]"), cap = sec.querySelector("[data-gb-tcap]");
+      var stops = [[0, "The Moon over the dish"], [.35, "Moonset"], [.47, "Blue hour"], [.75, "First light"]];
+      var cur = 0, tgt = 0, live = false, last = "";
+      var progress = function () { var r = sec.getBoundingClientRect(), span = r.height - (window.innerHeight - 128); return span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 0; };
+      var paint = function (p) {
+        fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+        var t = stops[0][1]; for (var i = 0; i < stops.length; i++) if (p >= stops[i][0]) t = stops[i][1];
+        if (t !== last) { lab.textContent = t; last = t; }
+        cap.classList.toggle("off", p > .1);
+      };
+      if (calm) { v.removeAttribute("preload"); v.pause(); paint(0); return; }
+      var tick = function () {
+        if (!live) return;
+        var p = progress(); paint(p);
+        if (v.duration) { tgt = p * (v.duration - .05); cur += (tgt - cur) * .16; if (Math.abs(v.currentTime - cur) > .02 && !v.seeking) v.currentTime = cur; }
+        requestAnimationFrame(tick);
+      };
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !live) { live = true; requestAnimationFrame(tick); } else if (!on) live = false; }, { rootMargin: "20% 0px" }).observe(sec);
+      else { live = true; requestAnimationFrame(tick); }
+    })();
+
     function show(step) { var sc = step.closest(".gb-scrolly"), i = +step.getAttribute("data-s"); Array.prototype.forEach.call(sc.querySelectorAll(".gb-stage figure"), function (f) { f.classList.toggle("on", +f.getAttribute("data-i") === i); }); sc.querySelector("[data-gb-lab]").textContent = step.getAttribute("data-lab"); sc.querySelector("[data-gb-time]").textContent = step.getAttribute("data-time"); }
     if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(e.target); }); }, { rootMargin: "-45% 0px -45% 0px" }); all(".gb-step").forEach(function (s) { io.observe(s); }); }
 
