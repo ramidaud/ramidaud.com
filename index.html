@@ -257,6 +257,15 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 /* draft markers */
 #story[data-e="greenbank"] .gb-draftbar{margin: 0; padding: 12px var(--gbp); background: #17140c; border-bottom: 1px solid #5b5240; color: #eadcb6; font: 14px/1.5 var(--body);}
 #story[data-e="greenbank"] .gb-draftbar b{color: #f2f1ec;}
+#story[data-e="greenbank"] .gb-drive{margin: 48px 0 0;}
+#story[data-e="greenbank"] .gb-dv{display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #000;}
+#story[data-e="greenbank"] .gb-facts{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding: 28px 0 0; border-top: 1px solid #2a2a30;}
+#story[data-e="greenbank"] .gb-facts p{margin: 0;}
+#story[data-e="greenbank"] .gb-facts b{display: block; font: 400 clamp(36px, 5vw, 60px)/1 var(--serif); color: #efebe2; letter-spacing: -.02em; margin-bottom: 8px;}
+#story[data-e="greenbank"] .gb-facts span{display: block; font-size: 15px; line-height: 1.45; color: #a3a7ae; max-width: 24ch;}
+#story[data-e="greenbank"] .gb-in .gb-src{font: 13px/1.6 var(--mono); color: #7f838b; margin: 28px 0 0; max-width: 62ch; letter-spacing: 0; text-transform: none;}
+#story[data-e="greenbank"] .gb-src a{color: #a3a7ae; text-decoration: underline;}
+@media (max-width: 760px){#story[data-e="greenbank"] .gb-facts{grid-template-columns: minmax(0, 1fr); gap: 20px;} #story[data-e="greenbank"] .gb-facts p{display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 12px;} #story[data-e="greenbank"] .gb-facts b{margin: 0; font-size: 40px;}}
 #story[data-e="greenbank"] .gb-pair{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-top: 48px;}
 #story[data-e="greenbank"] .gb-ph{margin: 0;}
 #story[data-e="greenbank"] .gb-ph img{width: 100%; height: auto; display: block; border-radius: 10px;}
@@ -8217,6 +8226,16 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <p>In November 2016 the Moon was about to make its closest full approach to Earth since 1948. NASA said we would not see one that close again until 2034. My friend Andrew Dolph and I decided the best place on the planet to photograph it was next to the Green Bank Telescope, the largest fully steerable radio telescope in the world, in a town where the observatory’s engineers drive the roads every week, listening for stray radio noise.<span class="sn">Observatory engineer Chuck Niday told NPR in 2013 that he drives a 20-mile radius around the telescope each week, policing for interference.</span></p>
       <p>We left from Akron and drove south and east into the mountains of West Virginia. The last stretch was a winding mountain road under a clear blue sky.</p>
     </div>
+    <figure class="gb-drive">
+      <video class="gb-dv" src="assets/motion/pieces/gb-drive.mp4" poster="assets/motion/pieces/gb-drive.jpg" muted loop playsinline preload="metadata" aria-label="Time-lapse from inside the car: two men driving through West Virginia, ending in low sun flaring through the windshield"></video>
+      <figcaption class="gb-cap">The drive, Nov. 13, 2016, 11:13 a.m. to 4:47 p.m. 1,484 frames, one every 15 seconds, sped up to five seconds.</figcaption>
+    </figure>
+    <div class="gb-facts" role="list" aria-label="Why this Moon was special">
+      <p role="listitem"><b>1948</b><span>The last time the full Moon came this close to Earth.</span></p>
+      <p role="listitem"><b>14%</b><span>Wider, and about 30% brighter, than a full Moon at its farthest.</span></p>
+      <p role="listitem"><b>2034</b><span>The next time it will come this close again.</span></p>
+    </div>
+    <p class="gb-src">Closest approach came at about 6 a.m. on Nov. 14. An astronomical calculation puts the Moon setting at Green Bank at 6:43 a.m., within an hour of it. Sources: <a href="https://www.nasa.gov/missions/november-supermoon-a-spectacular-sight/" target="_blank" rel="noopener">NASA</a>, <a href="https://skyandtelescope.org/astronomy-news/observing-news/see-the-biggest-supermoon-in-68-years/" target="_blank" rel="noopener">Sky &amp; Telescope</a>, <a href="https://www.snopes.com/news/2016/11/09/biggest-supermoon-since-1948/" target="_blank" rel="noopener">Snopes</a>.</p>
     <div class="gb-pair">
       <figure class="gb-ph"><img src="assets/ftc/greenbank/gb-road-1.jpg" width="480" height="360" loading="lazy" alt="A winding mountain road in West Virginia under a clear blue sky, bare trees on both sides"><figcaption class="gb-cap">The road in, Nov. 13, 2016.</figcaption></figure>
       <figure class="gb-ph"><img src="assets/ftc/greenbank/gb-rig.jpg" width="480" height="360" loading="lazy" alt="Camera bodies, long lenses, tripods and heads laid out on a table, with an iPad showing a planning app"><figcaption class="gb-cap">Everything we packed, with the PhotoPills plan on the tablet.</figcaption></figure>
@@ -8986,8 +9005,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
     /* chapter films: play while on screen, with a pause control; none autoplay for reduced motion */
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (function () { var hv = root.querySelector(".gb-hv"); if (!hv) return; if (calm) { hv.removeAttribute("autoplay"); hv.pause(); return; }
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }); }, { threshold: 0.2 }).observe(hv); })();
+    all(".gb-hv, .gb-dv").forEach(function (hv) { if (calm) { hv.removeAttribute("autoplay"); hv.pause(); return; }
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }); }, { threshold: 0.2 }).observe(hv); });
     all(".gb-chap").forEach(function (ch) {
       var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm; if (!v || !b) return;
       var setb = function () { b.setAttribute("aria-pressed", held ? "true" : "false"); b.setAttribute("aria-label", held ? "Play the film" : "Pause the film"); b.firstChild.textContent = held ? "Play" : "Pause"; };
