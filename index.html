@@ -231,32 +231,32 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[hidden] { display: none; }
 /*STORIES-CSS*/
 /* Green Bank: Two Kinds of Dark (#story-greenbank, Deep Field 02). A night page like Eclipse: film black, gold mono labels, a pinned stage of nine frames with a night clock, white sheets between the dark ones, a timeline strip and a large serif coda. */
-#story[data-e="greenbank"]{overflow-x: clip; background: #000; color: #e6e0cf; --ink: #efebe2; --ink-2: #a3a7ae; --rule: #2c2c30; --card: #141416; --label: var(--gold); --paper: #000; --gbp: max(5vw, 16px); --gbtop: 128px;}
-#story[data-e="greenbank"] a{color: var(--gold); text-underline-offset: 3px;}
+#story[data-e="greenbank"]{overflow-x: clip; background: #000; color: #e6e0cf; --ink: #efebe2; --ink-2: #a3a7ae; --rule: #2c2c30; --card: #141416; --label: #a3a7ae; --paper: #000; --gbp: max(5vw, 16px); --gbtop: 128px;}
+#story[data-e="greenbank"] a{color: #f2f1ec; text-decoration-color: rgba(242,241,236,.45); text-underline-offset: 3px;}
 #story[data-e="greenbank"] .gb{font-size: 17px; line-height: 1.6;}
 #story[data-e="greenbank"] .gb p{margin: 0 0 1.1em;}
 #story[data-e="greenbank"] .gb-in{max-width: 1240px; margin: 0 auto; padding: 0 var(--gbp);}
 #story[data-e="greenbank"] .gb-col{max-width: 680px;}
 #story[data-e="greenbank"] .gb-sr{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
-#story[data-e="greenbank"] .gb-k{font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px;}
+#story[data-e="greenbank"] .gb-k{font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a3a7ae; margin: 0 0 14px;}
 #story[data-e="greenbank"] .gb h2{font: 400 clamp(40px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0 0 24px; max-width: 20ch; text-wrap: balance;}
 #story[data-e="greenbank"] .gb h3{font: 600 20px/1.3 var(--body); margin: 0 0 8px;}
 #story[data-e="greenbank"] .gb-cap{font: 13px/1.5 var(--mono); color: var(--ink-2); margin: 10px 0 0; letter-spacing: 0; text-transform: none;}
 #story[data-e="greenbank"] .gb-sec{padding: clamp(64px, 9vw, 128px) 0; background: #000;}
 #story[data-e="greenbank"] .gb-alt{background: var(--card);}
-#story[data-e="greenbank"] .gb :focus-visible{outline: 2px solid var(--gold); outline-offset: 3px;}
+#story[data-e="greenbank"] .gb :focus-visible{outline: 2px solid #f2f1ec; outline-offset: 3px;}
 #story[data-e="greenbank"] [tabindex="-1"]:focus, #story[data-e="greenbank"] [tabindex="-1"]:focus-visible{outline: none;}
 
 /* white sheets between the dark ones */
 #story[data-e="greenbank"] .gb-white{background: #f5f5f7; color: #1d1d1f; --ink: #1d1d1f; --ink-2: #5d5d63; --rule: #d6d6d9;}
-#story[data-e="greenbank"] .gb-white .gb-k{color: #7d5c12;}
+#story[data-e="greenbank"] .gb-white .gb-k{color: #5d5d63;}
 #story[data-e="greenbank"] .gb-white .gb-cap{color: #5d5d63;}
-#story[data-e="greenbank"] .gb-white a{color: #7d5c12;}
-#story[data-e="greenbank"] .gb-white :focus-visible{outline-color: #7d5c12;}
+#story[data-e="greenbank"] .gb-white a{color: #1d1d1f; text-decoration-color: rgba(29,29,31,.4);}
+#story[data-e="greenbank"] .gb-white :focus-visible{outline-color: #1d1d1f;}
 
 /* draft markers */
 #story[data-e="greenbank"] .gb-draftbar{margin: 0; padding: 12px var(--gbp); background: #17140c; border-bottom: 1px solid #5b5240; color: #eadcb6; font: 14px/1.5 var(--body);}
-#story[data-e="greenbank"] .gb-draftbar b{color: var(--gold);}
+#story[data-e="greenbank"] .gb-draftbar b{color: #f2f1ec;}
 #story[data-e="greenbank"] .gb-pair{display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: end; margin-top: 48px;}
 #story[data-e="greenbank"] .gb-ph{margin: 0;}
 #story[data-e="greenbank"] .gb-ph img{width: 100%; height: auto; display: block; border-radius: 10px;}
@@ -268,12 +268,12 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-hero::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);}
 #story[data-e="greenbank"] .gb-hero .gb-in{position: relative; z-index: 2; width: 100%; padding-bottom: clamp(40px, 8vh, 96px);}
 #story[data-e="greenbank"] .gb-hero h1{font: 400 clamp(64px, 13vw, 190px)/.9 var(--serif); margin: 0 0 22px; letter-spacing: -.02em; max-width: none; color: #efebe2;}
-#story[data-e="greenbank"] .gb-hero h1 em{color: var(--gold); text-decoration: none;}
+#story[data-e="greenbank"] .gb-hero h1 em{color: inherit; text-decoration: none;}
 #story[data-e="greenbank"] .gb-dek{font: 400 clamp(19px, 2.2vw, 26px)/1.4 var(--read, Georgia, serif); max-width: 720px; margin: 0 0 20px;}
 #story[data-e="greenbank"] .gb-meta{font: 13px/1.6 var(--mono); color: var(--ink-2); margin: 0;}
 
 /* road */
-#story[data-e="greenbank"] .gb-road .gb-col > p:first-of-type::first-letter{font: 400 5.4em/.8 var(--serif); float: left; margin: .08em .1em 0 0; color: var(--gold);}
+#story[data-e="greenbank"] .gb-road .gb-col > p:first-of-type::first-letter{font: 400 5.4em/.8 var(--serif); float: left; margin: .08em .1em 0 0; color: #f2f1ec;}
 
 /* the pinned stage */
 #story[data-e="greenbank"] .gb-scrolly{position: relative; background: #000;}
@@ -286,7 +286,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (min-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-stage figure.v::before{display: block;} #story[data-e="greenbank"] .gb-stage figure.v img{position: relative; object-fit: contain;}}
 @media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero{align-items: flex-start;} #story[data-e="greenbank"] .gb-hero img{object-position: 90% 50%;} #story[data-e="greenbank"] .gb-hero::after{background: linear-gradient(180deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%);} #story[data-e="greenbank"] .gb-hero .gb-in{padding-top: clamp(28px, 6vh, 64px); padding-bottom: 0;}}
 #story[data-e="greenbank"] .gb-clock{position: absolute; right: var(--gbp); bottom: 28px; font: 13px/1.5 var(--mono); color: var(--ink); background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 6px; text-align: right;}
-#story[data-e="greenbank"] .gb-clock span{color: var(--gold); display: block;}
+#story[data-e="greenbank"] .gb-clock span{color: #a3a7ae; display: block;}
 #story[data-e="greenbank"] .gb-steps{position: relative; margin-top: calc(-1 * (100svh - var(--gbtop))); z-index: 2; padding-bottom: 30vh;}
 #story[data-e="greenbank"] .gb-step{min-height: 88vh; display: flex; align-items: center; padding: 0 var(--gbp);}
 #story[data-e="greenbank"] .gb-step.gb-r{justify-content: flex-end;}
@@ -301,15 +301,16 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-stats span{font: 14px/1.45 var(--body); color: var(--ink-2);}
 @media (max-width: 760px){#story[data-e="greenbank"] .gb-stats{grid-template-columns: repeat(2, minmax(0, 1fr));}}
 #story[data-e="greenbank"] .gb-spec{margin-top: 40px; background: #050506; color: #efebe2; --ink: #efebe2; --ink-2: #a3a7ae; border: 1px solid #2c2c30; border-radius: 14px; padding: 22px;}
-#story[data-e="greenbank"] .gb-spec .gb-k{color: var(--gold);} #story[data-e="greenbank"] .gb-spec .gb-cap{color: #a3a7ae;}
+#story[data-e="greenbank"] .gb-spec .gb-k{color: #a3a7ae;} #story[data-e="greenbank"] .gb-spec .gb-cap{color: #a3a7ae;}
 #story[data-e="greenbank"] .gb-bar{position: relative; height: 92px; margin: 10px 0 0;}
 #story[data-e="greenbank"] .gb-track{position: absolute; left: 0; right: 0; top: 46px; height: 6px; border-radius: 3px; background: #222226;}
-#story[data-e="greenbank"] .gb-gbt{position: absolute; top: 40px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, rgba(224,184,90,.35), rgba(224,184,90,.75)); border: 1px solid var(--gold);}
-#story[data-e="greenbank"] .gb-gbtl{position: absolute; top: 66px; font: 12px/1.3 var(--mono); color: var(--gold); white-space: nowrap;}
+#story[data-e="greenbank"] .gb-gbt{position: absolute; top: 40px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, rgba(242,241,236,.08), rgba(242,241,236,.24)); border: 1px solid #6b6e75;}
+#story[data-e="greenbank"] .gb-gbtl{position: absolute; top: 66px; font: 12px/1.3 var(--mono); color: #c9ccd1; white-space: nowrap;}
 #story[data-e="greenbank"] .gb-mk{position: absolute; top: 0; transform: translateX(-50%); background: none; border: 0; padding: 0; cursor: pointer; color: #efebe2; display: flex; flex-direction: column; align-items: center; min-width: 44px; min-height: 44px;}
-#story[data-e="greenbank"] .gb-mk i{display: block; width: 2px; height: 40px; background: #a3a7ae;}
+#story[data-e="greenbank"] .gb-mk i{display: block; width: 0; height: 40px; border-left: 2px dashed #8a8d94;}
 #story[data-e="greenbank"] .gb-mk em{font: normal 12px/1 var(--mono); color: #a3a7ae; white-space: nowrap; margin-bottom: 4px;}
-#story[data-e="greenbank"] .gb-mk.on i{background: #d8453b;} #story[data-e="greenbank"] .gb-mk.on em{color: #efebe2;} #story[data-e="greenbank"] .gb-mk.sky i{background: var(--gold);}
+#story[data-e="greenbank"] .gb-mk.sky i{width: 3px; border: 0; background: #f2f1ec;} #story[data-e="greenbank"] .gb-mk.on i{border-left-color: #f2f1ec; border-left-width: 3px;} #story[data-e="greenbank"] .gb-mk.sky.on i{width: 5px;} #story[data-e="greenbank"] .gb-mk.on em{color: #fff;}
+#story[data-e="greenbank"] .gb-key{display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1 var(--mono); color: #a3a7ae; margin: 22px 0 6px;} #story[data-e="greenbank"] .gb-key span{display: inline-flex; align-items: center; gap: 8px;} #story[data-e="greenbank"] .gb-key i{display: inline-block; height: 16px;} #story[data-e="greenbank"] .gb-key .sky i{width: 3px; background: #f2f1ec;} #story[data-e="greenbank"] .gb-key .hum i{width: 0; border-left: 2px dashed #8a8d94;}
 #story[data-e="greenbank"] .gb-ticks{position: relative; height: 22px; font: 12px/1 var(--mono); color: #8a8d94; margin-top: 4px; border-top: 1px solid #2c2c30;}
 #story[data-e="greenbank"] .gb-ticks span{position: absolute; top: 0; transform: translateX(-50%); padding-top: 7px; white-space: nowrap;}
 #story[data-e="greenbank"] .gb-ticks span::before{content: ""; position: absolute; left: 50%; top: -1px; width: 1px; height: 5px; background: #55585e;}
@@ -319,7 +320,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-specout b{font: 600 17px/1.3 var(--body); display: block; margin-bottom: 4px;}
 #story[data-e="greenbank"] .gb-chips{display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;}
 #story[data-e="greenbank"] .gb-chip{font: 600 14px/1 var(--body); background: #1b1b1e; color: #efebe2; border: 1px solid #2c2c30; border-radius: 99px; padding: 0 16px; min-height: 44px; cursor: pointer;}
-#story[data-e="greenbank"] .gb-chip.on{border-color: var(--gold); color: var(--gold);}
+#story[data-e="greenbank"] .gb-chip.on{border-color: #f2f1ec; color: #fff; background: #2a2a2e;}
 
 /* rings */
 #story[data-e="greenbank"] .gb-rings{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 40px;}
@@ -331,11 +332,11 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-ringlist{list-style: none; margin: 0; padding: 0;}
 #story[data-e="greenbank"] .gb-ringlist li{border-top: 1px solid var(--rule);}
 #story[data-e="greenbank"] .gb-ringlist button{all: unset; cursor: pointer; display: block; width: 100%; padding: 16px 4px; box-sizing: border-box;}
-#story[data-e="greenbank"] .gb-ringlist button:focus-visible{outline: 2px solid var(--gold);}
+#story[data-e="greenbank"] .gb-ringlist button:focus-visible{outline: 2px solid #f2f1ec;}
 #story[data-e="greenbank"] .gb-ringlist h3{display: flex; justify-content: space-between; gap: 12px; margin: 0;}
 #story[data-e="greenbank"] .gb-ringlist h3 small{font: 13px/1.4 var(--mono); color: var(--ink-2); font-weight: 400;}
 #story[data-e="greenbank"] .gb-ringlist p{display: none; margin: 8px 0 2px; color: #cfccc4; font-size: 16px;}
-#story[data-e="greenbank"] .gb-ringlist li.on h3{color: var(--gold);} #story[data-e="greenbank"] .gb-ringlist li.on p{display: block;}
+#story[data-e="greenbank"] .gb-ringlist li.on h3{color: #fff;} #story[data-e="greenbank"] .gb-ringlist li.on p{display: block;}
 
 /* film */
 #story[data-e="greenbank"] .gb-filmbox{margin-top: 40px; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--rule);}
@@ -344,23 +345,23 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 /* timeline */
 #story[data-e="greenbank"] .gb-tl{display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 0 18px; margin-top: 30px; border-top: 1px solid var(--rule); scrollbar-color: #999 transparent;}
 #story[data-e="greenbank"] .gb-tl article{flex: 0 0 min(300px, 78vw); scroll-snap-align: start; padding: 0 26px 0 0; position: relative;}
-#story[data-e="greenbank"] .gb-tl article::before{content: ""; position: absolute; top: -41px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #f5f5f7; border: 2px solid #7d5c12;}
-#story[data-e="greenbank"] .gb-tl article.us::before{background: #7d5c12;}
+#story[data-e="greenbank"] .gb-tl article::before{content: ""; position: absolute; top: -41px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #f5f5f7; border: 2px solid #8a8a90;}
+#story[data-e="greenbank"] .gb-tl article.us::before{background: #1d1d1f; border-color: #1d1d1f;}
 #story[data-e="greenbank"] .gb-tl time{font: 400 46px/1 var(--serif); color: var(--ink); display: block; margin-bottom: 6px;}
 #story[data-e="greenbank"] .gb-tl h3{font-size: 17px;}
 #story[data-e="greenbank"] .gb-tl p{font-size: 15.5px; color: #3d3d42;}
 #story[data-e="greenbank"] .gb-tlnav{display: flex; gap: 10px; justify-content: flex-end;}
 #story[data-e="greenbank"] .gb-yr{position: relative; height: 50px; margin: 40px 6px 0; cursor: pointer; touch-action: manipulation;}
 #story[data-e="greenbank"] .gb-yr::before{content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: #c9c9cf;}
-#story[data-e="greenbank"] .gb-yr i{position: absolute; top: 9px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #f5f5f7; border: 1.5px solid #7d5c12; transition: transform .2s, background .2s;}
-#story[data-e="greenbank"] .gb-yr i.on{background: #1d1d1f; border-color: #1d1d1f; transform: scale(1.25);}
-#story[data-e="greenbank"] .gb-yr i.us{background: #b8891c; border-color: #7d5c12; width: 15px; height: 15px; top: 7px; margin-left: -7.5px;}
-#story[data-e="greenbank"] .gb-yr i.us.on{box-shadow: 0 0 0 3px rgba(184,137,28,.3);}
+#story[data-e="greenbank"] .gb-yr i{position: absolute; top: 9px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #f5f5f7; border: 1.5px solid #8a8a90; transition: transform .2s, background .2s;}
+#story[data-e="greenbank"] .gb-yr i.on{background: #8a8a90; border-color: #5d5d63; transform: scale(1.25);}
+#story[data-e="greenbank"] .gb-yr i.us{background: #1d1d1f; border-color: #1d1d1f; width: 15px; height: 15px; top: 7px; margin-left: -7.5px;}
+#story[data-e="greenbank"] .gb-yr i.us.on{box-shadow: 0 0 0 3px rgba(29,29,31,.18);}
 #story[data-e="greenbank"] .gb-yr span{position: absolute; top: 30px; transform: translateX(-50%); font: 12px/1 var(--mono); color: #6e6e73; white-space: nowrap;}
 #story[data-e="greenbank"] .gb-yr span:first-of-type{transform: none;} #story[data-e="greenbank"] .gb-yr span:last-of-type{transform: translateX(-100%);}
-#story[data-e="greenbank"] .gb-yr b{position: absolute; top: -12px; transform: translateX(-50%); font: 600 12px/1 var(--mono); color: #7d5c12; white-space: nowrap; padding-right: 2px;}
+#story[data-e="greenbank"] .gb-yr b{position: absolute; top: -12px; transform: translateX(-50%); font: 600 12px/1 var(--mono); color: #1d1d1f; white-space: nowrap; padding-right: 2px;}
 #story[data-e="greenbank"] .gb-tlhead{display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;}
-#story[data-e="greenbank"] .gb-tljump{border: 1px solid #7d5c12; background: #fff; color: #7d5c12; border-radius: 999px; padding: 0 16px; min-height: 44px; font: 600 14px var(--body); cursor: pointer;}
+#story[data-e="greenbank"] .gb-tljump{border: 1px solid #1d1d1f; background: #fff; color: #1d1d1f; border-radius: 999px; padding: 0 16px; min-height: 44px; font: 600 14px var(--body); cursor: pointer;}
 #story[data-e="greenbank"] .gb-tlnav button{width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 18px var(--body); cursor: pointer;}
 
 /* two kinds of dark */
@@ -373,12 +374,12 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 /* reading */
 #story[data-e="greenbank"] .gb-reads{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 40px;}
 @media (max-width: 900px){#story[data-e="greenbank"] .gb-reads{grid-template-columns: minmax(0, 1fr);}}
-#story[data-e="greenbank"] .gb-reads h3{font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #7d5c12; margin-bottom: 10px;}
+#story[data-e="greenbank"] .gb-reads h3{font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #5d5d63; margin-bottom: 10px;}
 #story[data-e="greenbank"] .gb-reads .gb-h3b{margin-top: 28px;}
 #story[data-e="greenbank"] .gb-reads ul{list-style: none; margin: 0; padding: 0;}
 #story[data-e="greenbank"] .gb-reads li{border-top: 1px solid var(--rule); padding: 14px 0;}
 #story[data-e="greenbank"] .gb-reads a{font: 600 16.5px/1.35 var(--body); color: var(--ink); text-decoration: none;}
-#story[data-e="greenbank"] .gb-reads a:hover{color: #7d5c12;}
+#story[data-e="greenbank"] .gb-reads a:hover{color: #1d1d1f;}
 #story[data-e="greenbank"] .gb-reads li > span{display: block; font: 15px/1.45 var(--read, Georgia, serif); color: var(--ink-2); margin-top: 4px;}
 
 /* coda */
@@ -386,7 +387,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-coda img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 66%; opacity: .55;}
 #story[data-e="greenbank"] .gb-coda .gb-in{position: relative; z-index: 2; width: 100%;}
 #story[data-e="greenbank"] .gb-big{font: 400 clamp(52px, 10vw, 150px)/.95 var(--serif); margin: 0 0 26px; letter-spacing: -.02em;}
-#story[data-e="greenbank"] .gb-big i{color: var(--gold);}
+#story[data-e="greenbank"] .gb-big i{color: inherit;}
 #story[data-e="greenbank"] .gb-credit{max-width: 680px; margin-top: 40px;}
 
 /* questions */
@@ -8168,6 +8169,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <div class="gb-gbtl" data-gb-gbtl>GBT listens here: 0.1 to 116 GHz</div>
       </div>
       <div class="gb-ticks" aria-hidden="true" data-gb-ticks><span data-hz="1e7">10 MHz</span><span data-hz="1e8">100 MHz</span><span data-hz="1e9">1 GHz</span><span data-hz="1e10">10 GHz</span><span data-hz="1e11">100 GHz</span></div>
+      <p class="gb-key" aria-hidden="true"><span class="sky"><i></i>From space</span><span class="hum"><i></i>From people</span></p>
       <div class="gb-chips" data-gb-chips></div>
       <div class="gb-specout" data-gb-specout aria-live="polite"></div>
       <p class="gb-cap">Log scale. Telescope range from Wikipedia’s Green Bank Telescope article; hydrogen line from Project Ozma. Consumer bands are the standard published ones.</p>
@@ -8796,7 +8798,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 
     /* rings */
     var cs = all("[data-gb-ringsvg] circle"), lis = all("[data-gb-ringlist] li");
-    var ring = function (r) { cs.forEach(function (c) { var on = +c.getAttribute("data-ring") === r; c.setAttribute("stroke", on ? "#e0b85a" : "#3a3a40"); c.setAttribute("stroke-width", on ? "3" : "1.5"); }); lis.forEach(function (l) { var on = +l.getAttribute("data-ring") === r; l.classList.toggle("on", on); l.querySelector("button").setAttribute("aria-expanded", on); }); };
+    var ring = function (r) { cs.forEach(function (c) { var on = +c.getAttribute("data-ring") === r; c.setAttribute("stroke", on ? "#f2f1ec" : "#3a3a40"); c.setAttribute("stroke-width", on ? "3" : "1.5"); }); lis.forEach(function (l) { var on = +l.getAttribute("data-ring") === r; l.classList.toggle("on", on); l.querySelector("button").setAttribute("aria-expanded", on); }); };
     cs.forEach(function (c) { c.addEventListener("click", function () { ring(+c.getAttribute("data-ring")); }); });
     lis.forEach(function (l) { l.querySelector("button").addEventListener("click", function () { ring(+l.getAttribute("data-ring")); }); }); ring(0);
 
