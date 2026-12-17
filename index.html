@@ -300,6 +300,21 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-tend{display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #cfc9ba;}
 @media (max-width: 700px){#story[data-e="greenbank"] .gb-tv{object-position: 70% 50%;} #story[data-e="greenbank"] .gb-turn{height: 440vh;}}
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-turn{height: auto;} #story[data-e="greenbank"] .gb-tpin{position: relative;}}
+#story[data-e="greenbank"] .gb-tri{background: #000; padding: clamp(56px, 9vw, 120px) var(--gbp);}
+#story[data-e="greenbank"] .gb-tri .gb-in{max-width: 1180px; margin: 0 auto;}
+#story[data-e="greenbank"] .gb-tri h2{font: 400 clamp(34px, 5vw, 68px)/1.02 var(--serif); letter-spacing: -.02em; color: #efebe2; margin: 8px 0 14px; max-width: 20ch;}
+#story[data-e="greenbank"] .gb-tri .gb-lede{color: #c9c4b6; max-width: 56ch; margin: 0 0 clamp(28px, 4vw, 48px);}
+#story[data-e="greenbank"] .gb-trig{display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.4vw, 18px);}
+#story[data-e="greenbank"] .gb-trig figure{margin: 0; opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+#story[data-e="greenbank"] .gb-trig figure.in{opacity: 1; transform: none;}
+#story[data-e="greenbank"] .gb-trig figure:nth-child(2){transition-delay: .18s;}
+#story[data-e="greenbank"] .gb-trig figure:nth-child(3){transition-delay: .36s;}
+#story[data-e="greenbank"] .gb-trig img{display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: #0b1224;}
+#story[data-e="greenbank"] .gb-trig figcaption{display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid #2c2c30; margin-top: 12px; font: 400 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="greenbank"] .gb-trig figcaption b{font: 400 clamp(22px, 2.6vw, 34px)/1 var(--serif); letter-spacing: -.01em; text-transform: none; color: #efebe2;}
+#story[data-e="greenbank"] .gb-trin{color: #a3a7ae; font: 400 12px/1.6 var(--mono); margin: 22px 0 0; max-width: 78ch;}
+@media (max-width: 700px){#story[data-e="greenbank"] .gb-trig{display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-right: calc(-1 * var(--gbp)); padding-right: var(--gbp);} #story[data-e="greenbank"] .gb-trig figure{flex: 0 0 76%; scroll-snap-align: start;}}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-trig figure{opacity: 1; transform: none; transition: none;}}
 #story[data-e="greenbank"] .gb-chap h2{font: 400 clamp(48px, 9vw, 132px)/.95 var(--serif); letter-spacing: -.02em; color: #efebe2; margin: 0 0 14px; max-width: none;}
 #story[data-e="greenbank"] .gb-ct{font: 14px/1.4 var(--mono); color: #f2f1ec; margin: 0;}
 #story[data-e="greenbank"] .gb-scrolly{position: relative; background: #000;}
@@ -8158,6 +8173,19 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   </div>
 </section>
+<section class="gb-tri" aria-labelledby="gb-tri-h">
+  <div class="gb-in">
+    <p class="gb-k">Six minutes</p>
+    <h2 id="gb-tri-h">How fast the Moon clears a ridge</h2>
+    <p class="gb-lede">Three frames from one tripod, shot at 380 millimeters. The Moon went from half hidden behind the ridge to high above it in six minutes.</p>
+    <div class="gb-trig" data-gb-trig>
+      <figure><img src="assets/ftc/greenbank/gb-tri-1.jpg" alt="The Moon half hidden behind a dark ridge in a deep blue sky" width="1000" height="1499" loading="lazy"><figcaption><b>5:14 p.m.</b><span>On the ridge</span></figcaption></figure>
+      <figure><img src="assets/ftc/greenbank/gb-tri-2.jpg" alt="The full Moon clear of the ridge, above the pines" width="1000" height="1500" loading="lazy"><figcaption><b>5:17 p.m.</b><span>Clear</span></figcaption></figure>
+      <figure><img src="assets/ftc/greenbank/gb-tri-3.jpg" alt="The Moon higher in the blue sky, well above the ridge" width="1000" height="1500" loading="lazy"><figcaption><b>5:20 p.m.</b><span>Climbing</span></figcaption></figure>
+    </div>
+    <p class="gb-trin">Nov. 13, 2016. Each panel combines frames shot seconds apart, one set exposed for the Moon and one for the trees, so both hold their detail. Times come from the camera clock, corrected to Eastern.</p>
+  </div>
+</section>
 <section class="gb-chap" aria-label="Chapter 2 of 4: The summit">
   <video class="gb-cv" src="assets/motion/pieces/gb-ch-summit.mp4" poster="assets/motion/pieces/gb-ch-summit.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
   <div class="gb-cin"><p class="gb-cn">Chapter 2 of 4 · Spruce Knob</p><h2>The summit</h2><p class="gb-ct">Nov. 13 · after dark</p></div>
@@ -8892,6 +8920,14 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       };
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !live) { live = true; requestAnimationFrame(tick); } else if (!on) live = false; }, { rootMargin: "20% 0px" }).observe(sec);
       else { live = true; requestAnimationFrame(tick); }
+    })();
+
+    /* triptych: panels fade up in order as they enter */
+    (function () {
+      var g = root.querySelector("[data-gb-trig]"); if (!g) return;
+      var figs = Array.prototype.slice.call(g.querySelectorAll("figure"));
+      if (calm || !("IntersectionObserver" in window)) { figs.forEach(function (f) { f.classList.add("in"); }); return; }
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { figs.forEach(function (f) { f.classList.add("in"); }); o.disconnect(); } }, { threshold: .25 }).observe(g);
     })();
 
     function show(step) { var sc = step.closest(".gb-scrolly"), i = +step.getAttribute("data-s"); Array.prototype.forEach.call(sc.querySelectorAll(".gb-stage figure"), function (f) { f.classList.toggle("on", +f.getAttribute("data-i") === i); }); sc.querySelector("[data-gb-lab]").textContent = step.getAttribute("data-lab"); sc.querySelector("[data-gb-time]").textContent = step.getAttribute("data-time"); }
