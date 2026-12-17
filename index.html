@@ -1805,28 +1805,77 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="cedarblock"] .pf .pull{font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; max-width: 30ch; margin: 30px 0 0; color: var(--red);}
 #story[data-e="cedarblock"] .pf .facts{grid-template-columns: repeat(3, minmax(0, 1fr));}
 #story[data-e="cedarblock"] .pf .facts dd{font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; padding-right: 8px;}
-#story .cb-hero{margin:36px 0 0}
-#story .cb-run{--offset:116px;position:relative}
-#story .cb-run.live{height:calc(100svh - var(--offset) + 1150svh)}
-#story .cb-frame{position:sticky;top:var(--offset);height:calc(100svh - var(--offset) - 12px);background:radial-gradient(ellipse at 62% 44%,#fffdf6,#e5decd);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border-radius:12px}
-#story .cb-frame iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
-#story .cb-nav{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#171714;color:#fff;font:500 14px/1.2 var(--body)}
-#story .cb-nav :is(button,a){font:inherit;color:inherit;text-decoration:none;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;align-content:center}
-#story .cb-nav :is(button,a):hover{text-decoration:underline}
-#story #storyBody .cb-nav a.cb-enter{margin-left:auto;background:#fff8e9;color:#171714!important;text-decoration:none;padding:0 16px;border-radius:24px}
-#story .cb-nav :focus-visible{outline:2px solid #ec882d;outline-offset:2px}
-#story .cb-nav [hidden]{display:none}
-@media(max-width:700px){#story .cb-nav{gap:6px;padding:5px 8px;font-size:12px}#story .cb-nav .cb-enter{padding:0 10px}#story .cb-room{display:none}
-#story .cb-run.live.opening .cb-room{display:block;position:absolute;bottom:17%;left:0;width:100%;text-align:center;font:500 14px/1.2 var(--body);color:#262622}}
-@media(max-height:500px){#story .cb-run{--offset:110px}}
-#story[data-e="cedarblock"] .pf .cb-fig{margin: 28px 0 0; max-width: 960px;}
-#story[data-e="cedarblock"] .pf .cb-fig img{display: block; width: 100%; height: auto; border: 1px solid var(--ink);}
-#story[data-e="cedarblock"] .pf .cb-go{margin: 22px 0 0;}
+#story[data-e="cedarblock"] .cb-run{--offset:66px;--len:1150svh;position:relative;margin:0 calc(50% - 50vw)}
+#story[data-e="cedarblock"] .cb-run.live{height:calc(100svh - var(--offset) + var(--len))}
+#story[data-e="cedarblock"] .cb-frame{position:sticky;top:var(--offset);height:calc(100svh - var(--offset));overflow:hidden;background:radial-gradient(ellipse at 62% 44%,#fffdf6,#e5decd);color:#1d1c18}
+#story[data-e="cedarblock"] .cb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#story[data-e="cedarblock"] .cb-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(12,11,8,.72));opacity:0;transition:opacity .5s;pointer-events:none}
+#story[data-e="cedarblock"] .cb-run.inside .cb-frame::after{opacity:1}
+#story[data-e="cedarblock"] .cb-title{position:absolute;z-index:2;left:var(--edge);top:50%;width:min(30vw,480px);transform:translateY(calc(-50% - var(--out,0) * 48px));opacity:calc(1 - var(--out,0));pointer-events:none}
+#story[data-e="cedarblock"] .cb-title .kicker{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6b6457;margin:0}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,3.5vw,64px);line-height:1;letter-spacing:-.04em;margin:14px 0 0;color:#1d1c18;text-wrap:balance}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .dek{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#4a453c;margin:18px 0 0;max-width:30em}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts{display:flex;flex-wrap:wrap;gap:6px 22px;border:0;margin:22px 0 0;grid-template-columns:none}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts div{padding:0}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts dt{color:#7a7366}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts dd{font:600 15px/1.3 var(--body);letter-spacing:0;margin:3px 0 0;padding:0;color:#1d1c18}
+#story[data-e="cedarblock"] .cb-cue{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#4a453c;opacity:calc(1 - var(--out,0) * 3);pointer-events:none;white-space:nowrap}
+#story[data-e="cedarblock"] .cb-stops{list-style:none;margin:0;padding:0}
+#story[data-e="cedarblock"] .cb-run.live .cb-stops{position:absolute;inset:0;z-index:2;pointer-events:none}
+#story[data-e="cedarblock"] .cb-run.live .cb-stop{position:absolute;left:var(--edge);bottom:clamp(36px,8vh,96px);width:min(540px,calc(100% - 2 * var(--edge) - 56px));opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 18px));color:#f4f1ea;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+#story[data-e="cedarblock"] .cb-stop .cb-count{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e7d8bb;margin:0}
+#story[data-e="cedarblock"] .pf .cb-stop h3{font-family:var(--display);font-weight:600;font-size:clamp(32px,3.9vw,62px);line-height:1;letter-spacing:-.035em;margin:12px 0 0;color:inherit;text-wrap:balance}
+#story[data-e="cedarblock"] .pf .cb-stop p.cb-body{font-size:clamp(16px,1.2vw,18.5px);line-height:1.55;margin:14px 0 0;max-width:34em;color:inherit}
+#story[data-e="cedarblock"] .cb-rail{position:absolute;z-index:3;right:clamp(12px,2.4vw,36px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity .4s;pointer-events:none}
+#story[data-e="cedarblock"] .cb-run.inside .cb-rail{opacity:1;pointer-events:auto}
+#story[data-e="cedarblock"] .cb-rail button{width:44px;height:30px;display:grid;place-items:center end;background:none;border:0;padding:0;cursor:pointer}
+#story[data-e="cedarblock"] .cb-rail button::before{content:"";display:block;width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.5);transition:width .3s,background .3s}
+#story[data-e="cedarblock"] .cb-rail button[aria-current="true"]::before{width:30px;background:#fff}
+#story[data-e="cedarblock"] .cb-rail button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#story[data-e="cedarblock"] .cb-chips{position:absolute;z-index:3;top:14px;right:var(--edge);display:flex;gap:8px}
+#story[data-e="cedarblock"] .cb-chips :is(button,a){display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,250,240,.92);color:#1d1c18;font:500 13.5px/1 var(--body);text-decoration:none;cursor:pointer;box-shadow:0 1px 10px rgba(0,0,0,.08)}
+#story[data-e="cedarblock"] .cb-chips :is(button,a):hover{background:#fff}
+#story[data-e="cedarblock"] .cb-chips .cb-enter{background:#1d1c18;color:#fff}
+#story[data-e="cedarblock"] .cb-chips .cb-enter:hover{background:#000}
+#story[data-e="cedarblock"] .cb-chips :focus-visible{outline:2px solid #ec882d;outline-offset:2px}
+#story[data-e="cedarblock"] .cb-chips [hidden]{display:none}
+#story[data-e="cedarblock"] .cb-run:not(.live) .cb-stops{padding:32px var(--edge) 0;background:var(--paper,#f4f4f6)}
+#story[data-e="cedarblock"] .cb-run:not(.live) .cb-stop{padding:22px 0;border-top:1px solid var(--rule)}
+#story[data-e="cedarblock"] .cb-run:not(.live) :is(.cb-rail,.cb-cue){display:none}
+#story[data-e="cedarblock"] .pf .cb-after{margin-top:clamp(72px,10vw,140px)}
+#story[data-e="cedarblock"] .pf .cb-test{list-style:none;counter-reset:cbt;margin:28px 0 0;padding:0}
+#story[data-e="cedarblock"] .pf .cb-test li{counter-increment:cbt;display:grid;grid-template-columns:clamp(56px,8vw,120px) 1fr;align-items:baseline;min-height:34svh;padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--rule);font:500 clamp(24px,2.7vw,42px)/1.15 var(--display);letter-spacing:-.025em}
+#story[data-e="cedarblock"] .pf .cb-test li::before{content:counter(cbt,decimal-leading-zero);font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink-2)}
+#story[data-e="cedarblock"] .pf .cb-test li span{display:block;margin-top:10px;font:400 clamp(16px,1.25vw,18.5px)/1.55 var(--body);letter-spacing:0;color:var(--ink-2)}
+#story[data-e="cedarblock"] .pf .cb-aside{margin-top:clamp(48px,7vw,88px);padding:clamp(24px,3vw,40px);border-radius:14px;background:rgba(127,127,127,.08);max-width:820px}
+#story[data-e="cedarblock"] .pf .cb-aside h2{font-size:clamp(26px,2.6vw,38px)}
+#story[data-e="cedarblock"] .pf .cb-aside p{font-size:16.5px;line-height:1.65;margin:12px 0 0}
+#story[data-e="cedarblock"] .pf .cb-end{margin-top:clamp(64px,9vw,120px);padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--rule)}
+#story[data-e="cedarblock"] .pf .cb-end h2{font-size:clamp(34px,4.4vw,68px)}
+#story[data-e="cedarblock"] .pf .cb-end .try{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+@media (max-width:880px),(max-aspect-ratio:118/100){
+#story[data-e="cedarblock"] .cb-title{left:6%;right:6%;width:auto;top:64px;transform:translateY(calc(var(--out,0) * -36px));text-align:center}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title h1{font-size:clamp(26px,6.8vw,36px);margin-top:8px}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .dek{font-size:15px;margin:10px auto 0}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts{justify-content:center;margin-top:12px;gap:4px 14px}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts{display:none}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-title .facts dd{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#5f594f}
+#story[data-e="cedarblock"] .cb-run.live .cb-stop{left:6%;width:auto;right:52px;bottom:22px}
+#story[data-e="cedarblock"] .pf .cb-stop h3{font-size:clamp(28px,8vw,40px)}
+#story[data-e="cedarblock"] .pf .cb-stop p.cb-body{font-size:15px;line-height:1.5;margin-top:10px}
+#story[data-e="cedarblock"] .cb-rail{right:2px}
+#story[data-e="cedarblock"] .cb-chips{top:auto;bottom:auto;right:12px;top:12px;gap:6px}
+#story[data-e="cedarblock"] .cb-chips :is(button,a){min-height:40px;padding:0 12px;font-size:12.5px}
+#story[data-e="cedarblock"] .cb-chips .cb-skip{display:none}
+#story[data-e="cedarblock"] .cb-run{--len:1000svh}
+#story[data-e="cedarblock"] .pf .cb-test li{grid-template-columns:1fr;min-height:0;gap:10px}
+}
+@media (max-width:880px),(max-aspect-ratio:118/100){#story[data-e="cedarblock"] .pf .cb-frame .cb-title .dek{display:none}}
+@media (prefers-reduced-motion: reduce){#story[data-e="cedarblock"] .cb-run.live .cb-stop{transform:none}#story[data-e="cedarblock"] .cb-title{transform:translateY(-50%)}}
 #story[data-e="cedarblock"] .pf .cb-steps{list-style: none; counter-reset: cbs; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 760px;}
 #story[data-e="cedarblock"] .pf .cb-steps li{counter-increment: cbs; position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.6;}
 #story[data-e="cedarblock"] .pf .cb-steps li::before{content: counter(cbs, decimal-leading-zero); position: absolute; left: 0; top: 16px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink-2);}
 #story[data-e="cedarblock"] .pf .cb-steps b{font-weight: 600;}
-#story[data-e="cedarblock"] .pf .cb-mine{margin-top: 22px; font-size: 16.5px; color: var(--ink-2); border-left: 3px solid var(--red); padding-left: 14px;}
 #story[data-e="cedarblock"] .pf .cb-note{margin-top: 18px; font-size: 15px; color: var(--ink-2);}
 @media (max-width: 700px){#story[data-e="cedarblock"] .pf .cols{grid-template-columns: 1fr;}#story[data-e="cedarblock"] .pf .facts{grid-template-columns: 1fr;}#story[data-e="cedarblock"] .pf .facts div{padding: 10px 0;}}
 #story[data-e="snowflake"] .night img{display: block; width: 100%; height: auto;}
@@ -6671,80 +6720,70 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
       
 </template>
 <template id="tpl-cedarblock" data-cls="" data-kind="case" data-back="#practice|AI in practice">
-<article class="pf legacy" id="main">
+<article class="pf legacy cb" id="main">
 
-          <header>
-            <p class="label kicker">Case file · CedarBlock</p>
-            <h1>What if you could walk through a photograph?</h1>
-            <p class="dek">In October 2022, I photographed CedarBlock, a friend’s mid-century rental in West Akron, Ohio. Four years later, I opened the shoot again with a question. Could I give guests a feel for how the house fits together without going back for another shoot?</p>
-            <dl class="facts" aria-label="The case at a glance">
-              <div><dt>Tool evaluated</dt><dd>Codex using GPT-6.3 Astra</dd></div>
-              <div><dt>Source</dt><dd>October 2022 photo set</dd></div>
-              <div><dt>Focus</dt><dd>Archive reuse</dd></div>
-            </dl>
-          </header>
-
-          <div class="cb-hero">
           <div class="cb-run">
             <div class="cb-frame">
-              <iframe title="CedarBlock in 3D, from the exploded house to the original photographs" tabindex="-1" src="https://ramidaud.github.io/cedarblock/story/?embed=1"></iframe>
-              <div class="cb-nav">
-                <span class="cb-room">CedarBlock</span>
+              <iframe title="CedarBlock in 3D, from the exploded house to the original photographs" tabindex="-1" src="https://ramidaud.github.io/cedarblock/story/?embed=1&amp;layout=lead"></iframe>
+              <header class="cb-title">
+                <p class="kicker">Case file · CedarBlock</p>
+                <h1>What if you could walk through a photograph?</h1>
+                <p class="dek">In October 2022, I photographed a friend’s mid-century rental in West Akron, Ohio. Four years later, I asked Codex to rebuild the house from those pictures, then checked every room against them.</p>
+                <dl class="facts" aria-label="The case at a glance">
+                  <div><dt>Tool evaluated</dt><dd>Codex using GPT-6.3 Astra</dd></div>
+                  <div><dt>Source</dt><dd>October 2022 photo set</dd></div>
+                  <div><dt>Focus</dt><dd>Archive reuse</dd></div>
+                </dl>
+              </header>
+              <p class="cb-cue" aria-hidden="true">Scroll to assemble ↓</p>
+              <ol class="cb-stops" aria-label="Eight rooms, compared with the photographs">
+              <li class="cb-stop" aria-labelledby="cb-s1"><p class="cb-count">01 / 08 · Living room</p><h3 id="cb-s1">The original shoot</h3><p class="cb-body">This is where the October 2022 set begins. Codex sorted the photographs by room and looked for views that overlap. A window in one frame or the edge of a bookcase in another tied the spaces together.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s2"><p class="cb-count">02 / 08 · Kitchen</p><h3 id="cb-s2">Two steps up</h3><p class="cb-body">Codex estimated room sizes and floor heights from the photographs. I checked the scale against the edge of the oven and the corner of the counter. The steps at the bar were my first clue the floor was wrong.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s3"><p class="cb-count">03 / 08 · Breakfast bar</p><h3 id="cb-s3">The reverse angle</h3><p class="cb-body">From the other side, four stools show how far the counter projects. The same post appears in both photographs and ties the two views together.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s4"><p class="cb-count">04 / 08 · Dining room</p><h3 id="cb-s4">Reading the beams</h3><p class="cb-body">The ceiling beams run from the living room into the dining space. Following them from frame to frame is how I checked which way the table should face.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s5"><p class="cb-count">05 / 08 · Main bedroom</p><h3 id="cb-s5">Upstairs, the light changes</h3><p class="cb-body">Codex sampled fabric, wood and stone from my original files for the surfaces of the model. I matched the high windows to the headboard. The light on the real fabric is still softer.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s6"><p class="cb-count">06 / 08 · En suite</p><h3 id="cb-s6">The frames nobody used</h3><p class="cb-body">The doorway in the bedroom photograph gave me a starting point, and this reverse angle placed the vanity and shower. Some of the frames that helped most were ones I never delivered.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s7"><p class="cb-count">07 / 08 · Mountain Room · Where it went wrong</p><h3 id="cb-s7">The missing corner</h3><p class="cb-body">An early model put the doorway right beside the bed. Looking through the adjoining frames, I found the mural continued past it, so the door had to sit in a recess. The exact depth is still an estimate.</p></li>
+              <li class="cb-stop" aria-labelledby="cb-s8"><p class="cb-count">08 / 08 · Daybed room</p><h3 id="cb-s8">Back to the photographs</h3><p class="cb-body">The model lets me test what might have been between the frames. The photographs stayed mine, and so did the comparing. Codex proposed the model, and I decided what held up against the pictures.</p></li>
+              </ol>
+              <div class="cb-rail" role="group" aria-label="Rooms"><button type="button" aria-label="Go to Living room"></button><button type="button" aria-label="Go to Kitchen"></button><button type="button" aria-label="Go to Breakfast bar"></button><button type="button" aria-label="Go to Dining room"></button><button type="button" aria-label="Go to Main bedroom"></button><button type="button" aria-label="Go to En suite"></button><button type="button" aria-label="Go to Mountain Room"></button><button type="button" aria-label="Go to Daybed room"></button></div>
+              <div class="cb-chips">
                 <button type="button" class="cb-motion" hidden>Pause</button>
                 <button type="button" class="cb-skip">Skip to notes ↓</button>
-                <a class="cb-enter" href="https://ramidaud.github.io/cedarblock/studio/" target="_blank" rel="noopener">Walk inside ↗</a>
+                <a class="cb-enter" href="https://ramidaud.github.io/cedarblock/studio/" target="_blank" rel="noopener">Walk inside ↗<span class="sr"> (opens in a new window)</span></a>
               </div>
             </div>
           </div>
-          <p class="fig-cap">Scroll to assemble the house and compare each room with my October 2022 photographs. The layout and dimensions are estimates.</p>
-          <p class="try cb-go"><a href="https://ramidaud.github.io/cedarblock/" target="_blank" rel="noopener">Explore CedarBlock<span class="sr"> (opens in a new window)</span> <span aria-hidden="true">&rarr;</span></a></p>
-          </div>
 
-          <figure class="cb-fig">
-            <img src="assets/img/cedarblock/living-room-2022.jpg" alt="The CedarBlock living room, photographed in October 2022: a low sofa, a gray lounge chair and ottoman on a patterned rug under a wood beam ceiling, a wall of windows to the garden, and a step up to a raised level with a sideboard and a geometric painting." width="1360" height="906" loading="lazy">
-            <figcaption>One of the October 2022 photographs. The step up on the right is the kind of floor-height change Codex had to work out from the pictures.</figcaption>
-          </figure>
-
-          <section aria-labelledby="did-h">
-            <p class="label kicker">The work</p>
-            <h2 id="did-h">What Codex did</h2>
-            <ol class="cb-steps">
-              <li><b>Revisited the shoot.</b> Codex helped me sort the photographs by room and find views that overlapped. A window in one frame or the edge of a bookcase in another helped connect the spaces.</li>
-              <li><b>Worked out the layout.</b> It used those clues to estimate room sizes and changes in floor height. I checked the model against the photos, especially where the raised kitchen overlooks the living room.</li>
-              <li><b>Built a walkable house.</b> Codex wrote the Three.js code for the walls, stairs, furniture and garden. It used overlapping outdoor photos to estimate the slope behind the house.</li>
-              <li><b>Brought the photographs into the model.</b> It sampled fabric, wood and stone from my original files and applied them to the 3D surfaces. We compared renders with the photographs from five living room angles to judge the shapes, spacing and light.</li>
-              <li><b>Made it a guest experience.</b> Codex built an opening animation that assembles the house floor by floor. Guests can scroll from the model into my photographs or walk through the rooms on a phone or computer.</li>
-            </ol>
-            <p class="cb-mine">The photographs stayed mine, and so did the comparing. Codex proposed the model, and I decided what held up against the pictures.</p>
-          </section>
-
-          <section aria-labelledby="snow-h">
-            <p class="label kicker">Where it went wrong</p>
-            <h2 id="snow-h">The snow that stayed in midair</h2>
-            <div class="cols">
-              <p>I switched the garden to winter and spotted little white mounds floating above the hillside. Codex had hidden the flowering shrubs for winter but left their snow caps exactly where the flowers had been.</p>
-              <p>I sent it a screenshot. It rebuilt the snow as one surface that follows the slope and gathers around tree trunks. We checked the path from both directions at walking height.</p>
-              <p>That was the part of the project I hadn’t anticipated. I was still using my eye as a photographer, only now I could move the camera into places I’d never stood in 2022.</p>
-            </div>
-          </section>
-
-          <section aria-labelledby="arch-h">
+          <section class="cb-after" aria-labelledby="arch-h">
             <p class="label kicker">What I learned</p>
             <h2 id="arch-h">What this means for an archive</h2>
             <div class="cols">
-              <p>Most shoots end with a few frames people use and hundreds nobody looks at again. Some of the frames that helped most here were ones I never delivered, a window edge in one and a bookcase in another. Those details are what let Codex connect the rooms.</p>
-              <p>Every communications office has shelves of this material. Here is the test I would run on any of it:</p>
+              <p>Most shoots end with a few frames people use and hundreds nobody looks at again. The in-between angles, a doorway, a window edge, a bookcase, are what let Codex connect one room to the next.</p>
+              <p>Every communications office has shelves of this material. Here is the test I would run on any of it.</p>
             </div>
-            <ol class="cb-steps">
-              <li><b>Pick an archive and a real question.</b> Mine was how the house fits together.</li>
-              <li><b>See what the tool can work out</b> from material you already have.</li>
-              <li><b>Check and label the result.</b> A person compares it with the source, and anything simulated says so.</li>
+            <ol class="cb-test">
+              <li><div>Pick an archive and a real question.<span>Mine was how the house fits together.</span></div></li>
+              <li><div>See what the tool can work out.<span>Use material you already have, before anyone goes back out to shoot.</span></div></li>
+              <li><div>Check and label the result.<span>A person compares it with the source, and anything simulated says so.</span></div></li>
             </ol>
+          </section>
+
+          <aside class="cb-aside" aria-labelledby="snow-h">
+            <p class="label kicker">One more catch</p>
+            <h2 id="snow-h">The snow that stayed in midair</h2>
+            <p>When I switched the garden to winter, little white mounds floated above the hillside. Codex had hidden the flowering shrubs but left their snow caps where the flowers had been. I sent it a screenshot, and it rebuilt the snow as one surface that follows the slope.</p>
+            <p>I was still using my eye as a photographer, only now I could move the camera into places I’d never stood in 2022.</p>
+          </aside>
+
+          <section class="cb-end" aria-labelledby="end-h">
+            <h2 id="end-h">Walk through it yourself</h2>
+            <p class="try"><a href="https://ramidaud.github.io/cedarblock/studio/" target="_blank" rel="noopener">Walk inside CedarBlock<span class="sr"> (opens in a new window)</span> <span aria-hidden="true">&rarr;</span></a> <a class="plain" href="https://ramidaud.github.io/cedarblock/" target="_blank" rel="noopener">See the guest page<span class="sr"> (opens in a new window)</span></a></p>
             <p class="cb-note"><i>The walkthrough is an interpretation based on photographs. Dimensions are approximate, and the seasonal views are simulations.</i></p>
           </section>
         </article>
         <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="#story-proof"><b>Case file: Proof</b><span>The other half of an archive: the tool drafts captions and keywords, and a person approves them.</span></a></li><li><a href="#story-splat"><b>Gaussian splatting</b><span>Another way to rebuild a place from photographs, and how a new tool earns a place in the workflow.</span></a></li><li><a href="https://ramidaud.com/contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
-        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts, decisions and edits from Rami.</span> <span class="ai">Edited with Claude from Rami’s own draft.</span> The CedarBlock walkthrough was made with Codex using GPT-6.3 Astra. The photographs are Rami’s, from October 2022. The loop at the top is a clip of the walkthrough’s opening animation. Room dimensions in the walkthrough are estimates, and the seasonal views are simulations.</p></aside>
+        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p><span class="hu">Facts, decisions and edits from Rami.</span> <span class="ai">Edited with Claude from Rami’s own draft.</span> The CedarBlock walkthrough was made with Codex using GPT-6.3 Astra. The photographs are Rami’s, from October 2022. The 3D house at the top is the CedarBlock walkthrough itself, driven by this page’s scroll. Room dimensions in the walkthrough are estimates, and the seasonal views are simulations.</p></aside>
         <nav class="next" aria-label="Keep going">
           <a class="btn" href="#practice">Back to: AI in practice</a>
         </nav>
@@ -10144,45 +10183,55 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     if (ok) storyAC = ac; else if (ac) ac.abort(); return ok; }
   // One scroll surface. The live scene owns the camera path and photo sequence.
   function cedarStory(run) {
-    const frame=run.querySelector("iframe"), scene=run.querySelector(".cb-frame");
-    const origin="https://ramidaud.github.io", enter=run.querySelector(".cb-enter");
-    const motion=run.querySelector(".cb-motion"), room=run.querySelector(".cb-room");
-    let paused=false, name="", pending=0, previous=-1, visible=false;
-    function send(data){frame.contentWindow?.postMessage(data,origin)}
-    function sync(){
-      pending=0;
-      if(!run.isConnected || !run.classList.contains("live"))return;
-      const rect=run.getBoundingClientRect(), top=parseFloat(getComputedStyle(scene).top);
-      const value=Math.max(0,Math.min(1,(top-rect.top)/(rect.height-scene.offsetHeight)));
-      const showing=rect.bottom>0 && rect.top<innerHeight;
-      if(previous===value && visible===showing)return;
-      previous=value;visible=showing;
-      run.classList.toggle("opening",value<.01);
-      room.textContent=value<.06?"Scroll to assemble ↓":name;
-      send({cedar:"scroll",value,visible});
+    /* One scroll surface. The embed draws the house; this page owns the words and sends it the scroll position. */
+    var frame = run.querySelector("iframe"), scene = run.querySelector(".cb-frame"), origin = "https://ramidaud.github.io";
+    var stops = Array.prototype.slice.call(run.querySelectorAll(".cb-stop")), rail = Array.prototype.slice.call(run.querySelectorAll(".cb-rail button"));
+    var enter = run.querySelector(".cb-enter"), motion = run.querySelector(".cb-motion"), nav = document.getElementById("nav");
+    var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var at = [2.05, 3.83, 5.92, 7.78, 10.57, 12.56, 15.99, 18.7], end = 19.64, paused = false, pending = 0, prev = -1, vis = false;
+    function sm(n) { n = Math.max(0, Math.min(1, n)); return n * n * (3 - 2 * n); }
+    function send(d) { if (frame.contentWindow) frame.contentWindow.postMessage(d, origin); }
+    function offset() { var b = nav ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) : 0; run.style.setProperty("--offset", b + "px"); return b; }
+    function span() { return Math.max(1, run.offsetHeight - scene.offsetHeight); }
+    function sync() {
+      pending = 0; if (!run.isConnected || !run.classList.contains("live")) return;
+      var top = offset(), r = run.getBoundingClientRect();
+      var v = Math.max(0, Math.min(1, (top - r.top) / span())), show = r.bottom > 0 && r.top < innerHeight;
+      if (v === prev && show === vis) return; prev = v; vis = show;
+      var q = v * end, i = 0;
+      while (i < 7 && q > (at[i] + 1.14 + at[i + 1]) * .5) i++;
+      run.style.setProperty("--out", sm((q - .3) / .6).toFixed(3));
+      run.classList.toggle("inside", q > 1.3);
+      stops.forEach(function (s, n) { var t = q - at[n], o = sm((t + .21) / .29) * (n === 7 ? 1 : 1 - sm((t - 1.02) / .25)); s.style.setProperty("--o", reduce ? (o > .5 ? 1 : 0) : o.toFixed(3)); });
+      rail.forEach(function (b, n) { b.setAttribute("aria-current", q > 1.3 && n === i ? "true" : "false"); });
+      send({ cedar: "scroll", value: v, visible: show });
     }
-    function schedule(){if(!pending)pending=requestAnimationFrame(sync)}
-    function label(){motion.textContent=paused?"Play":"Pause";motion.setAttribute("aria-label",paused?"Play ambient motion":"Pause ambient motion")}
-    motion.onclick=()=>{paused=!paused;label();send({cedar:"pause",value:paused})};
-    run.querySelector(".cb-skip").onclick=()=>{
-      const notes=run.closest("article").querySelector(".cb-steps").previousElementSibling;
-      notes.tabIndex=-1;notes.style.scrollMarginTop="155px";
-      notes.focus({preventScroll:true});notes.scrollIntoView({block:"start",behavior:"instant"});
+    function schedule() { if (!pending) pending = requestAnimationFrame(sync); }
+    function label() { motion.textContent = paused ? "Play" : "Pause"; motion.setAttribute("aria-label", paused ? "Play ambient motion" : "Pause ambient motion"); }
+    motion.onclick = function () { paused = !paused; label(); send({ cedar: "pause", value: paused }); };
+    rail.forEach(function (b, n) { b.onclick = function () {
+      var top = offset(), y = scrollY + run.getBoundingClientRect().top - top + (at[n] + .75) / end * span();
+      scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }; });
+    run.querySelector(".cb-skip").onclick = function () {
+      var h = run.closest("article").querySelector(".cb-after h2"); if (!h) return;
+      h.tabIndex = -1; h.style.scrollMarginTop = (offset() + 24) + "px";
+      h.scrollIntoView({ block: "start", behavior: "auto" }); try { h.focus({ preventScroll: true }); } catch (e) {}
     };
-    window.addEventListener("message",e=>{
-      if(e.origin!==origin||e.source!==frame.contentWindow||!e.data)return;
-      if(e.data.cedar==="ready"){
-        const passed=run.getBoundingClientRect().bottom<116, oldHeight=run.offsetHeight;
-        paused=e.data.paused;label();motion.hidden=false;run.classList.add("live");
-        if(passed)window.scrollBy({top:run.offsetHeight-oldHeight,behavior:"instant"});
-        schedule();
-      }else if(e.data.cedar==="room"){
-        name=e.data.name;if(previous>=.06)room.textContent=name;
-        enter.href=origin+"/cedarblock/studio/#"+encodeURIComponent(e.data.route);
+    window.addEventListener("message", function (e) {
+      if (e.origin !== origin || e.source !== frame.contentWindow || !e.data) return;
+      if (e.data.cedar === "ready") {
+        if (Array.isArray(e.data.stops) && e.data.stops.length === 8) at = e.data.stops;
+        if (typeof e.data.end === "number" && e.data.end > 0) end = e.data.end;
+        var passed = run.getBoundingClientRect().bottom < offset(), oldH = run.offsetHeight;
+        paused = !!e.data.paused; label(); motion.hidden = false; run.classList.add("live");
+        if (passed) window.scrollBy({ top: run.offsetHeight - oldH, behavior: "instant" });
+        prev = -1; schedule();
+      } else if (e.data.cedar === "room" && e.data.route) {
+        enter.href = origin + "/cedarblock/studio/#" + encodeURIComponent(e.data.route);
       }
     });
-    window.addEventListener("scroll",schedule,{passive:true});
-    window.addEventListener("resize",schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", function () { prev = -1; schedule(); });
   }
   function openStoryInner(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     freshBody(); storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
