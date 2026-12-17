@@ -1805,15 +1805,20 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="cedarblock"] .pf .pull{font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; max-width: 30ch; margin: 30px 0 0; color: var(--red);}
 #story[data-e="cedarblock"] .pf .facts{grid-template-columns: repeat(3, minmax(0, 1fr));}
 #story[data-e="cedarblock"] .pf .facts dd{font-size: clamp(20px, 2.1vw, 26px); line-height: 1.15; padding-right: 8px;}
-#story[data-e="cedarblock"] .pf .cb-hero{margin: 36px 0 0; max-width: 720px;}
-#story[data-e="cedarblock"] .pf .cb-loop{margin: 0;}
-#story[data-e="cedarblock"] .pf .cb-frame{position: relative; border: 1px solid var(--ink); background: #e4ddcd; line-height: 0;}
-#story[data-e="cedarblock"] .pf .cb-frame video,#story[data-e="cedarblock"] .pf .cb-frame .cb-still{display: block; width: 100%; height: auto; aspect-ratio: 1 / 1;}
-#story[data-e="cedarblock"] .pf .cb-frame .cb-still{display: none;}
-#story[data-e="cedarblock"] .pf .cb-pp{position: absolute; right: 12px; bottom: 12px; min-height: 44px; min-width: 44px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; background: rgba(255,255,255,.88); color: var(--ink); font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;}
-#story[data-e="cedarblock"] .pf .cb-pp:hover{background: #fff;}
-#story[data-e="cedarblock"] .pf .cb-pp:focus-visible{outline: 3px solid var(--red); outline-offset: 2px;}
-@media (prefers-reduced-motion: reduce){#story[data-e="cedarblock"] .pf .cb-frame video,#story[data-e="cedarblock"] .pf .cb-pp{display: none;}#story[data-e="cedarblock"] .pf .cb-frame .cb-still{display: block;}}
+#story .cb-hero{margin:36px 0 0}
+#story .cb-run{--offset:116px;position:relative}
+#story .cb-run.live{height:calc(100svh - var(--offset) + 1150svh)}
+#story .cb-frame{position:sticky;top:var(--offset);height:calc(100svh - var(--offset) - 12px);background:radial-gradient(ellipse at 62% 44%,#fffdf6,#e5decd);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border-radius:12px}
+#story .cb-frame iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+#story .cb-nav{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#171714;color:#fff;font:500 14px/1.2 var(--body)}
+#story .cb-nav :is(button,a){font:inherit;color:inherit;text-decoration:none;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;align-content:center}
+#story .cb-nav :is(button,a):hover{text-decoration:underline}
+#story #storyBody .cb-nav a.cb-enter{margin-left:auto;background:#fff8e9;color:#171714!important;text-decoration:none;padding:0 16px;border-radius:24px}
+#story .cb-nav :focus-visible{outline:2px solid #ec882d;outline-offset:2px}
+#story .cb-nav [hidden]{display:none}
+@media(max-width:700px){#story .cb-nav{gap:6px;padding:5px 8px;font-size:12px}#story .cb-nav .cb-enter{padding:0 10px}#story .cb-room{display:none}
+#story .cb-run.live.opening .cb-room{display:block;position:absolute;bottom:17%;left:0;width:100%;text-align:center;font:500 14px/1.2 var(--body);color:#262622}}
+@media(max-height:500px){#story .cb-run{--offset:110px}}
 #story[data-e="cedarblock"] .pf .cb-fig{margin: 28px 0 0; max-width: 960px;}
 #story[data-e="cedarblock"] .pf .cb-fig img{display: block; width: 100%; height: auto; border: 1px solid var(--ink);}
 #story[data-e="cedarblock"] .pf .cb-go{margin: 22px 0 0;}
@@ -6680,14 +6685,18 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
           </header>
 
           <div class="cb-hero">
-          <figure class="cb-loop">
+          <div class="cb-run">
             <div class="cb-frame">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets/img/cedarblock/house-assembly-poster.jpg" width="840" height="840" aria-label="The CedarBlock walkthrough’s opening animation. The roof lifts off, the upper bedrooms and the living and kitchen level float apart, and the garage level and hillside sit below. Then the house comes back together."><source src="assets/img/cedarblock/house-assembly-loop.mp4" type="video/mp4"></video>
-              <img class="cb-still" src="assets/img/cedarblock/house-assembly-poster.jpg" alt="The CedarBlock house pulled apart in 3D: two roof plates float above the upstairs bedrooms, the living and kitchen level sits below them, and the garage level rests on the hillside lot." width="840" height="840">
-              <button type="button" class="cb-pp" aria-label="Pause the animation">Pause</button>
+              <iframe title="CedarBlock in 3D, from the exploded house to the original photographs" tabindex="-1" src="https://ramidaud.github.io/cedarblock/story/?embed=1"></iframe>
+              <div class="cb-nav">
+                <span class="cb-room">CedarBlock</span>
+                <button type="button" class="cb-motion" hidden>Pause</button>
+                <button type="button" class="cb-skip">Skip to notes ↓</button>
+                <a class="cb-enter" href="https://ramidaud.github.io/cedarblock/studio/" target="_blank" rel="noopener">Walk inside ↗</a>
+              </div>
             </div>
-            <figcaption>The assembly animation that opens the CedarBlock walkthrough. The rooms and layout were estimated from my 2022 photographs.</figcaption>
-          </figure>
+          </div>
+          <p class="fig-cap">Scroll to assemble the house and compare each room with my October 2022 photographs. The layout and dimensions are estimates.</p>
           <p class="try cb-go"><a href="https://ramidaud.github.io/cedarblock/" target="_blank" rel="noopener">Explore CedarBlock<span class="sr"> (opens in a new window)</span> <span aria-hidden="true">&rarr;</span></a></p>
           </div>
 
@@ -10133,6 +10142,48 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     if (ac) { window.addEventListener = scoped(window); document.addEventListener = scoped(document); }
     try { ok = openStoryInner(id); } finally { if (ac) { delete window.addEventListener; delete document.addEventListener; } }
     if (ok) storyAC = ac; else if (ac) ac.abort(); return ok; }
+  // One scroll surface. The live scene owns the camera path and photo sequence.
+  function cedarStory(run) {
+    const frame=run.querySelector("iframe"), scene=run.querySelector(".cb-frame");
+    const origin="https://ramidaud.github.io", enter=run.querySelector(".cb-enter");
+    const motion=run.querySelector(".cb-motion"), room=run.querySelector(".cb-room");
+    let paused=false, name="", pending=0, previous=-1, visible=false;
+    function send(data){frame.contentWindow?.postMessage(data,origin)}
+    function sync(){
+      pending=0;
+      if(!run.isConnected || !run.classList.contains("live"))return;
+      const rect=run.getBoundingClientRect(), top=parseFloat(getComputedStyle(scene).top);
+      const value=Math.max(0,Math.min(1,(top-rect.top)/(rect.height-scene.offsetHeight)));
+      const showing=rect.bottom>0 && rect.top<innerHeight;
+      if(previous===value && visible===showing)return;
+      previous=value;visible=showing;
+      run.classList.toggle("opening",value<.01);
+      room.textContent=value<.06?"Scroll to assemble ↓":name;
+      send({cedar:"scroll",value,visible});
+    }
+    function schedule(){if(!pending)pending=requestAnimationFrame(sync)}
+    function label(){motion.textContent=paused?"Play":"Pause";motion.setAttribute("aria-label",paused?"Play ambient motion":"Pause ambient motion")}
+    motion.onclick=()=>{paused=!paused;label();send({cedar:"pause",value:paused})};
+    run.querySelector(".cb-skip").onclick=()=>{
+      const notes=run.closest("article").querySelector(".cb-steps").previousElementSibling;
+      notes.tabIndex=-1;notes.style.scrollMarginTop="155px";
+      notes.focus({preventScroll:true});notes.scrollIntoView({block:"start",behavior:"instant"});
+    };
+    window.addEventListener("message",e=>{
+      if(e.origin!==origin||e.source!==frame.contentWindow||!e.data)return;
+      if(e.data.cedar==="ready"){
+        const passed=run.getBoundingClientRect().bottom<116, oldHeight=run.offsetHeight;
+        paused=e.data.paused;label();motion.hidden=false;run.classList.add("live");
+        if(passed)window.scrollBy({top:run.offsetHeight-oldHeight,behavior:"instant"});
+        schedule();
+      }else if(e.data.cedar==="room"){
+        name=e.data.name;if(previous>=.06)room.textContent=name;
+        enter.href=origin+"/cedarblock/studio/#"+encodeURIComponent(e.data.route);
+      }
+    });
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+  }
   function openStoryInner(id) { var t = $("tpl-" + id); if (!t) return false; var p = $("pfd"); if (p && storyEl.contains(p)) pfdHome.parentNode.insertBefore(p, pfdHome.nextSibling);
     freshBody(); storyBody.appendChild(t.content.cloneNode(true)); Array.prototype.forEach.call(storyBody.querySelectorAll("[id]"), function (el) { if (el.id === "main" || (document.getElementById(el.id) !== el)) { var o = el.id, n = "s-" + o; el.id = n;
       Array.prototype.forEach.call(storyBody.querySelectorAll('a[href="#' + o + '"]'), function (a) { a.setAttribute("href", "#" + n); });
@@ -10144,6 +10195,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     /* the contact form keeps its own script: validation, Web3Forms, email fallback */
     if (false && storyBody.querySelector("#contact-form")) { var cs = document.createElement("script"); cs.src = (location.pathname.indexOf("/next/") >= 0 ? "../" : "") + "assets/js/contact.js"; storyBody.appendChild(cs); }
     /* Safari can spend the first press of play on starting the download when nothing is preloaded, so story films fetch their first bytes up front */ Array.prototype.forEach.call(storyBody.querySelectorAll("video[controls]"), function (v) { if (v.preload === "none") v.preload = "metadata"; });
+    if(id==="cedarblock")cedarStory(storyBody.querySelector(".cb-run"));
     var orb = storyBody.querySelector(".spx-orbit"); if (orb) spxOrbit(orb); var ecs = storyBody.querySelector(".ecl-scrolly"); if (ecs) { eclLive(ecs); eclScroll(ecs); } var ecd = storyBody.querySelector(".ecl-viz"); if (ecd) eclData(ecd); var ewx = storyBody.querySelector(".ecl-wx"); if (ewx) eclWx(ewx); var eyt = storyBody.querySelector(".yt-play"); if (eyt) eclYt(eyt); var eha = storyBody.querySelector(".ecl-ha"); if (eha) eclHa(eha); var ek4 = storyBody.querySelector(".k24-t"); if (ek4 && ek4.querySelector("video")) eclK24(ek4); var erg = storyBody.querySelector(".ecl-rig"); if (erg) eclRig(erg); var elb = storyBody.querySelector(".ecl-lab"); if (elb) eclLab(elb); Array.prototype.forEach.call(storyBody.querySelectorAll(".lab-panes.solo > .lab-p > figure .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-more .cmp"), eclCmp); Array.prototype.forEach.call(storyBody.querySelectorAll(".mo-go"), function (g) { g.addEventListener("click", function () { var go = g.getAttribute("data-go"), el = go && storyBody.querySelector(go); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 170, behavior: reduce ? "auto" : "smooth" }); else if (elb && elb._open) elb._open(g.getAttribute("data-tile")); }); }); if (storyBody.querySelector("[data-act]")) eclActs(storyBody); if (storyBody.querySelector("[data-act]")) eclSub(storyBody); if (storyBody.querySelector(".fb-ring")) eclSound(storyBody); var ekt = storyBody.querySelector(".kit-line"); if (ekt) eclKit(ekt); if (ecs) { Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-dtn:not(.ecl-b24)"), eclDtn); var eb24 = storyBody.querySelector(".ecl-b24"); if (eb24) eclB24(eb24); var eexp = storyBody.querySelector(".ecl-exp"); if (eexp) eclExp(eexp); Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-rail, .ecl-kit"), eclRail); if (!matchMedia("(min-width: 1100px) and (min-height: 640px)").matches) Array.prototype.forEach.call(storyBody.querySelectorAll(".ecl-plan.ecl-rail"), eclStage); /* desktop: the phone screens as a pinned-up collage instead */ (function () { /* number each screen's first label within its act, like the stats page: 01 · The problem */ var cnt = {}, KS = ".big-k, .st-k, .mo-k, .wx-k";
     function num(k, n) { if (!k || k.querySelector(".st-num")) return; var e = document.createElement("span"); e.className = "st-num"; e.setAttribute("aria-hidden", "true"); e.textContent = (n < 10 ? "0" : "") + n + " \u00b7"; k.insertBefore(e, k.firstChild); }
     Array.prototype.forEach.call(storyBody.querySelectorAll(".scr"), function (sc) { if (sc.classList.contains("hz")) return; var ae = sc.hasAttribute("data-act") ? sc : (sc.closest("[data-act]") || sc.querySelector("[data-act]")); if (!ae) return; var a = ae.getAttribute("data-act"); cnt[a] = (cnt[a] || 0) + 1; num(sc.querySelector(KS), cnt[a]); }); })();
@@ -10585,15 +10637,6 @@ document.addEventListener("focusin",function(e){if(bar.contains(e.target))bar.cl
 /* Links that open a story and land on one part of it (the team awards in the Full record) */
 document.addEventListener("click", function (e) { var a = e.target.closest("a[data-to]"); if (!a) return; var id = a.getAttribute("data-to"), n = 0;
   (function look() { var el = document.getElementById(id) || document.getElementById("s-" + id); if (el && el.offsetParent) { el.style.scrollMarginTop = "150px"; el.scrollIntoView({ block: "start" }); return; } if (++n < 40) setTimeout(look, 80); })(); });
-</script>
-<script>
-/* Case file CedarBlock: pause and play for the hero loop, so the animation can be stopped (WCAG 2.2.2). */
-document.addEventListener("click", function (e) {
-  var b = e.target && e.target.closest ? e.target.closest(".cb-pp") : null; if (!b) return;
-  var v = b.parentNode.querySelector("video"); if (!v) return;
-  if (v.paused) { v.play(); b.textContent = "Pause"; b.setAttribute("aria-label", "Pause the animation"); }
-  else { v.pause(); b.textContent = "Play"; b.setAttribute("aria-label", "Play the animation"); }
-});
 </script>
 <script src="/assets/js/stats.js"></script>
 <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
