@@ -283,6 +283,8 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-act .gb-actt{font: 400 clamp(30px, 4.4vw, 54px)/1.05 var(--serif); color: #efebe2; margin: 0 0 12px; letter-spacing: -.01em;}
 #story[data-e="greenbank"] .gb-act p:last-child:not(.gb-actt){font-size: 15px; line-height: 1.5; color: #a3a7ae; margin: 0 auto; max-width: 34ch;}
 #story[data-e="greenbank"] .gb-act::after{content: ""; display: block; width: 1px; height: 36px; background: #3a3a40; margin: 28px auto 0;}
+#story[data-e="greenbank"] .gb-chap.gb-tcard{height: auto; min-height: 0; padding: clamp(56px, 10vh, 110px) 0; display: flex; align-items: center;}
+#story[data-e="greenbank"] .gb-tcard .gb-cin{position: static; padding: 0 var(--gbp); width: 100%;}
 #story[data-e="greenbank"] .gb-chap{position: relative; height: calc(100svh - var(--gbtop)); min-height: 420px; background: #000; overflow: hidden;}
 #story[data-e="greenbank"] .gb-cv{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;}
 #story[data-e="greenbank"] .gb-chap::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.8) 100%); pointer-events: none;}
@@ -8223,10 +8225,8 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </section>
 
 <div class="gb-act" role="separator"><p class="gb-k">Act I</p><p class="gb-actt">The night</p><p>Moonrise, the summit, and the hours before dawn.</p></div>
-<section class="gb-chap" aria-label="Chapter 1 of 4: Moonrise">
-  <video class="gb-cv" src="assets/motion/pieces/gb-ch-moonrise.mp4" poster="assets/motion/pieces/gb-ch-moonrise.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+<section class="gb-chap gb-tcard" aria-label="Chapter 1 of 4: Moonrise">
   <div class="gb-cin"><p class="gb-cn">Chapter 1 of 4 · Night one</p><h2>Moonrise</h2><p class="gb-ct">Nov. 13 · 5:14 p.m.</p></div>
-  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
 </section>
 <section class="gb-scrolly" aria-label="Moonrise, in photographs">
   <div class="gb-stage" aria-hidden="true">
@@ -8989,7 +8989,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     (function () { var hv = root.querySelector(".gb-hv"); if (!hv) return; if (calm) { hv.removeAttribute("autoplay"); hv.pause(); return; }
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }); }, { threshold: 0.2 }).observe(hv); })();
     all(".gb-chap").forEach(function (ch) {
-      var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm;
+      var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm; if (!v || !b) return;
       var setb = function () { b.setAttribute("aria-pressed", held ? "true" : "false"); b.setAttribute("aria-label", held ? "Play the film" : "Pause the film"); b.firstChild.textContent = held ? "Play" : "Pause"; };
       setb();
       b.addEventListener("click", function () { held = !held; if (held) v.pause(); else v.play(); setb(); });
