@@ -1826,6 +1826,8 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="cedarblock"] .cb-stop .cb-count{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e7d8bb;margin:0}
 #story[data-e="cedarblock"] .pf .cb-stop h3{font-family:var(--display);font-weight:600;font-size:clamp(32px,3.9vw,62px);line-height:1;letter-spacing:-.035em;margin:12px 0 0;color:inherit;text-wrap:balance}
 #story[data-e="cedarblock"] .pf .cb-stop p.cb-body{font-size:clamp(16px,1.2vw,18.5px);line-height:1.55;margin:14px 0 0;max-width:34em;color:inherit}
+#story[data-e="cedarblock"] .cb-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s;background:linear-gradient(90deg,rgba(247,243,234,.94) 0,rgba(247,243,234,.86) 30%,rgba(247,243,234,0) 52%)}
+#story[data-e="cedarblock"] .cb-run.live.calm .cb-frame::before{opacity:1}
 #story[data-e="cedarblock"] .cb-beats{list-style:none;margin:0;padding:0}
 #story[data-e="cedarblock"] .cb-run.live .cb-beats{position:absolute;inset:0;z-index:2;pointer-events:none}
 #story[data-e="cedarblock"] .cb-run.live .cb-beat{position:absolute;left:var(--edge);top:50%;width:min(32vw,500px);opacity:var(--o,0);transform:translateY(calc(-50% + (1 - var(--o,0)) * 18px));color:#1d1c18}
@@ -1844,6 +1846,8 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-beats{padding:0 var(--edge) 40px;background:var(--paper,#f4f4f6)}
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-beat{padding:22px 0;border-top:1px solid var(--rule)}
 @media (max-width:880px),(max-aspect-ratio:118/100){
+#story[data-e="cedarblock"] .cb-frame::before{background:linear-gradient(180deg,rgba(247,243,234,.96) 0,rgba(247,243,234,.9) var(--scrim,46%),rgba(247,243,234,0) calc(var(--scrim,46%) + 120px))}
+#story[data-e="cedarblock"] .pf .cb-frame .cb-final .cb-note{margin:14px auto 0;max-width:30em}
 #story[data-e="cedarblock"] .cb-run.live .cb-beat{left:6%;right:6%;width:auto;top:64px;transform:translateY(calc((1 - var(--o,0)) * 14px));text-align:center}
 #story[data-e="cedarblock"] .pf .cb-frame .cb-beat h3{font-size:clamp(26px,7vw,36px)}
 #story[data-e="cedarblock"] .pf .cb-frame .cb-beat .cb-big{font-size:clamp(24px,6.4vw,32px)}
@@ -10209,6 +10213,11 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       beats.forEach(function (bt, n) { var a = b0 + n * w, o = sm((q - a) / .35) * (n === beats.length - 1 ? 1 : 1 - sm((q - a - w + .3) / .3)); o = reduce ? (o > .5 ? 1 : 0) : o;
         bt.style.setProperty("--o", o.toFixed(3)); bt.classList.toggle("on", o > .5); bt.style.visibility = o < .02 ? "hidden" : ""; });
       rail.forEach(function (b, n) { b.setAttribute("aria-current", inside && n === i ? "true" : "false"); });
+      /* After the beats update, so the fade is sized to the text now on screen. */
+      var calm = (q < .9 && sm((q - .3) / .6) < .6) || q > outro[0] + .6; run.classList.toggle("calm", calm);
+      if (calm) { /* On phones the fade reaches just past whichever text block is showing. */
+        var txt = q < .9 ? run.querySelector(".cb-title") : beats.filter(function (bt) { return bt.classList.contains("on"); }).pop();
+        if (txt) run.style.setProperty("--scrim", Math.round(txt.getBoundingClientRect().bottom - scene.getBoundingClientRect().top + 12) + "px"); }
       send({ cedar: "scroll", value: v, visible: show });
     }
     function schedule() { if (!pending) pending = requestAnimationFrame(sync); }
