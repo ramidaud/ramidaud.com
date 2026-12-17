@@ -360,6 +360,25 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-hero .gb-in > :nth-child(3){animation-delay: .6s;}
 #story[data-e="greenbank"] .gb-hero .gb-in > :nth-child(4){animation-delay: .8s;}
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-hero img, #story[data-e="greenbank"] .gb-hero .gb-in > *, #story[data-e="greenbank"] .gb-cue::after{animation: none;}}
+#story[data-e="greenbank"] .gb-plan{margin: 0 0 clamp(36px, 5vw, 60px); padding: 0 6px;}
+#story[data-e="greenbank"] .gb-pt{position: relative; height: 64px; margin: 72px 0 0; border-top: 1px solid #5a5a62;}
+#story[data-e="greenbank"] .gb-pt i{position: absolute; top: -1px; height: 14px;}
+#story[data-e="greenbank"] .gb-hid{left: 17.14%; width: 51.43%; background: repeating-linear-gradient(135deg, #3a3a40 0 3px, transparent 3px 8px); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .2s;}
+#story[data-e="greenbank"] .gb-seen{left: 68.57%; right: 0; background: #efebe2; opacity: 0; transition: opacity .8s ease 1.4s;}
+#story[data-e="greenbank"] .gb-plan.in .gb-hid{transform: none;}
+#story[data-e="greenbank"] .gb-plan.in .gb-seen{opacity: 1;}
+#story[data-e="greenbank"] .gb-pm{position: absolute; top: -6px; width: 0; height: 26px; border-left: 1px solid #efebe2;}
+#story[data-e="greenbank"] .gb-pm span{position: absolute; left: 8px; bottom: 26px; white-space: nowrap; font: 400 clamp(22px, 2.6vw, 34px)/1 var(--serif); color: #efebe2; letter-spacing: -.01em;}
+#story[data-e="greenbank"] .gb-pm span small{display: block; margin-top: 6px; font: 400 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
+#story[data-e="greenbank"] .gb-pm.up span{bottom: 26px;}
+#story[data-e="greenbank"] .gb-pm.minor{height: 22px; border-left-color: #a3a7ae;}
+#story[data-e="greenbank"] .gb-pm.minor span{bottom: auto; top: 30px; left: -14px; font: 400 11px/1 var(--mono); letter-spacing: .1em; color: #a3a7ae;}
+#story[data-e="greenbank"] .gb-ph{position: absolute; left: 17.14%; width: 51.43%; top: 24px; text-align: center; font: 400 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae; font-style: normal;}
+#story[data-e="greenbank"] .gb-pax{position: relative; height: 18px; font: 400 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6f747d;}
+#story[data-e="greenbank"] .gb-pax span{position: absolute; top: 4px; white-space: nowrap;}
+#story[data-e="greenbank"] .gb-pax span:last-child{transform: translateX(-100%);}
+@media (max-width: 700px){#story[data-e="greenbank"] .gb-pm span{font-size: 20px;} #story[data-e="greenbank"] .gb-pm.minor:nth-of-type(3) span{display: none;} #story[data-e="greenbank"] .gb-pt{margin-top: 96px;}}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-hid{transform: none; transition: none;} #story[data-e="greenbank"] .gb-seen{opacity: 1; transition: none;}}
 #story[data-e="greenbank"] .gb-chap h2{font: 400 clamp(48px, 9vw, 132px)/.95 var(--serif); letter-spacing: -.02em; color: #efebe2; margin: 0 0 14px; max-width: none;}
 #story[data-e="greenbank"] .gb-ct{font: 14px/1.4 var(--mono); color: #f2f1ec; margin: 0;}
 #story[data-e="greenbank"] .gb-scrolly{position: relative; background: #000;}
@@ -8221,15 +8240,25 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </section>
 <section class="gb-tri" aria-labelledby="gb-tri-h">
   <div class="gb-in">
-    <p class="gb-k">Six minutes</p>
-    <h2 id="gb-tri-h">How fast the Moon clears a ridge</h2>
-    <p class="gb-lede">Three frames from one tripod, shot at 380 millimeters. The Moon went from half hidden behind the ridge to high above it in six minutes.</p>
+    <p class="gb-k">The plan and the picture</p>
+    <h2 id="gb-tri-h">The plan said 4:56. The ridge said 5:14.</h2>
+    <p class="gb-lede">The planning app gave us the Moon&rsquo;s time and direction, and it was right. What it could not see was the ridge. The Moon had to climb about two and a half degrees before it showed, and then it moved fast.</p>
+    <div class="gb-plan" data-gb-plan role="img" aria-label="Timeline from 4:50 to 5:25 p.m. The app planned moonrise at 4:56. The Moon was hidden behind the ridge until the first frame at 5:14, then frames at 5:17 and 5:20.">
+      <div class="gb-pt"><i class="gb-hid"></i><i class="gb-seen"></i>
+        <b class="gb-pm" style="left: 17.14%"><span>4:56<small>Planned moonrise</small></span></b>
+        <b class="gb-pm up" style="left: 68.57%"><span>5:14<small>First frame</small></span></b>
+        <b class="gb-pm minor" style="left: 77.14%"><span>5:17</span></b>
+        <b class="gb-pm minor" style="left: 85.71%"><span>5:20</span></b>
+        <em class="gb-ph">Behind the ridge, 18 minutes</em>
+      </div>
+      <div class="gb-pax" aria-hidden="true"><span style="left: 0">4:50 p.m.</span><span style="left: 100%">5:25 p.m.</span></div>
+    </div>
     <div class="gb-trig" data-gb-trig>
       <figure><img src="assets/ftc/greenbank/gb-tri-1.jpg" alt="The Moon half hidden behind a dark ridge in a deep blue sky" width="1000" height="1499" loading="lazy"><figcaption><b>5:14 p.m.</b><span>On the ridge</span></figcaption></figure>
       <figure><img src="assets/ftc/greenbank/gb-tri-2.jpg" alt="The full Moon clear of the ridge, above the pines" width="1000" height="1500" loading="lazy"><figcaption><b>5:17 p.m.</b><span>Clear</span></figcaption></figure>
       <figure><img src="assets/ftc/greenbank/gb-tri-3.jpg" alt="The Moon higher in the blue sky, well above the ridge" width="1000" height="1500" loading="lazy"><figcaption><b>5:20 p.m.</b><span>Climbing</span></figcaption></figure>
     </div>
-    <p class="gb-trin">Nov. 13, 2016. Each panel combines frames shot seconds apart, one set exposed for the Moon and one for the trees, so both hold their detail. Times come from the camera clock, corrected to Eastern.</p>
+    <p class="gb-trin">Nov. 13, 2016. Plan: PhotoPills, moonrise 4:56 p.m. at a bearing of 75.7 degrees. I checked it afterward against an astronomical calculation for Green Bank: 4:58 p.m. at 76.1 degrees. The ridge height is my estimate from the Moon sitting half hidden in the first frame. Each panel combines frames shot seconds apart, one set exposed for the Moon and one for the trees. Photo times come from the camera clock, corrected to Eastern.</p>
   </div>
 </section>
 <section class="gb-chap" aria-label="Chapter 2 of 4: The summit">
@@ -8985,8 +9014,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     /* triptych: panels fade up in order as they enter */
     (function () {
       var g = root.querySelector("[data-gb-trig]"); if (!g) return;
-      var figs = Array.prototype.slice.call(g.querySelectorAll("figure"));
-      if (calm || !("IntersectionObserver" in window)) { figs.forEach(function (f) { f.classList.add("in"); }); return; }
+      var figs = Array.prototype.slice.call(g.querySelectorAll("figure")), pl = root.querySelector("[data-gb-plan]");
+      if (calm || !("IntersectionObserver" in window)) { figs.forEach(function (f) { f.classList.add("in"); }); if (pl) pl.classList.add("in"); return; }
+      if (pl) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { pl.classList.add("in"); o.disconnect(); } }, { threshold: .5 }).observe(pl);
       new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { figs.forEach(function (f) { f.classList.add("in"); }); o.disconnect(); } }, { threshold: .25 }).observe(g);
     })();
 
