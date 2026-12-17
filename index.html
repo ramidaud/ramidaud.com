@@ -10207,16 +10207,17 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       while (i < n8 && q > (at[i] + 1.14 + at[i + 1]) * .5) i++;
       run.style.setProperty("--out", sm((q - .3) / .6).toFixed(3));
       var inside = q > 1.3 && q < outro[0] + .5; run.classList.toggle("inside", inside);
-      var calm = (q < .9 && sm((q - .3) / .6) < .6) || q > outro[0] + .6; run.classList.toggle("calm", calm);
-      if (calm) { /* On phones the fade reaches just past whichever text block is showing. */
-        var txt = q < .9 ? run.querySelector(".cb-title") : beats.filter(function (bt) { return bt.classList.contains("on"); }).pop();
-        if (txt) run.style.setProperty("--scrim", Math.round(txt.getBoundingClientRect().bottom - scene.getBoundingClientRect().top + 12) + "px"); }
       stops.forEach(function (s, n) { var o = 0; if (n < at.length) { var t = q - at[n]; o = sm((t + .21) / .29) * (1 - sm((t - 1.02) / .25)); } s.style.setProperty("--o", reduce ? (o > .5 ? 1 : 0) : o.toFixed(3)); });
       /* After the pull-out: one beat per stretch of scroll over the exploded house; the last one stays. */
       var b0 = outro[1] - .4, w = (end - b0) / (beats.length + .3);
       beats.forEach(function (bt, n) { var a = b0 + n * w, o = sm((q - a) / .35) * (n === beats.length - 1 ? 1 : 1 - sm((q - a - w + .3) / .3)); o = reduce ? (o > .5 ? 1 : 0) : o;
         bt.style.setProperty("--o", o.toFixed(3)); bt.classList.toggle("on", o > .5); bt.style.visibility = o < .02 ? "hidden" : ""; });
       rail.forEach(function (b, n) { b.setAttribute("aria-current", inside && n === i ? "true" : "false"); });
+      /* After the beats update, so the fade is sized to the text now on screen. */
+      var calm = (q < .9 && sm((q - .3) / .6) < .6) || q > outro[0] + .6; run.classList.toggle("calm", calm);
+      if (calm) { /* On phones the fade reaches just past whichever text block is showing. */
+        var txt = q < .9 ? run.querySelector(".cb-title") : beats.filter(function (bt) { return bt.classList.contains("on"); }).pop();
+        if (txt) run.style.setProperty("--scrim", Math.round(txt.getBoundingClientRect().bottom - scene.getBoundingClientRect().top + 12) + "px"); }
       send({ cedar: "scroll", value: v, visible: show });
     }
     function schedule() { if (!pending) pending = requestAnimationFrame(sync); }
