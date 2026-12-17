@@ -311,14 +311,24 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (max-width: 760px){#story[data-e="greenbank"] .gb-stats{grid-template-columns: repeat(2, minmax(0, 1fr));}}
 #story[data-e="greenbank"] .gb-spec{margin-top: 40px; background: #050506; color: #efebe2; --ink: #efebe2; --ink-2: #a3a7ae; border: 1px solid #2c2c30; border-radius: 14px; padding: 22px;}
 #story[data-e="greenbank"] .gb-spec .gb-k{color: #a3a7ae;} #story[data-e="greenbank"] .gb-spec .gb-cap{color: #a3a7ae;}
-#story[data-e="greenbank"] .gb-bar{position: relative; height: 92px; margin: 10px 0 0;}
-#story[data-e="greenbank"] .gb-track{position: absolute; left: 0; right: 0; top: 46px; height: 6px; border-radius: 3px; background: #222226;}
-#story[data-e="greenbank"] .gb-gbt{position: absolute; top: 40px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, rgba(242,241,236,.08), rgba(242,241,236,.24)); border: 1px solid #6b6e75;}
-#story[data-e="greenbank"] .gb-gbtl{position: absolute; top: 66px; font: 12px/1.3 var(--mono); color: #c9ccd1; white-space: nowrap;}
+#story[data-e="greenbank"] .gb-bar{position: relative; height: 206px; margin: 10px 0 0;}
+#story[data-e="greenbank"] .gb-wave{position: absolute; left: 0; top: 0; width: 100%; height: 140px; overflow: visible; pointer-events: none;}
+#story[data-e="greenbank"] .gb-fl{fill: none; stroke: #6b6e75; stroke-width: 1.5; vector-effect: non-scaling-stroke;}
+#story[data-e="greenbank"] .gb-flf{fill: url(#gbFloor); stroke: none;}
+#story[data-e="greenbank"] .gb-sp{vector-effect: non-scaling-stroke; transition: fill .25s, stroke .25s;}
+#story[data-e="greenbank"] .gb-sp.hum{fill: rgba(163,167,174,.26); stroke: #a3a7ae; stroke-width: 1.5; stroke-dasharray: 4 3;}
+#story[data-e="greenbank"] .gb-sp.sky{fill: #f2f1ec; stroke: none;}
+#story[data-e="greenbank"] .gb-sp.hum.on{fill: rgba(242,241,236,.5); stroke: #f2f1ec; stroke-width: 2; stroke-dasharray: none;}
+#story[data-e="greenbank"] .gb-halo{fill: rgba(242,241,236,.16);}
+#story[data-e="greenbank"] .gb-scan{stroke: rgba(242,241,236,.5); stroke-width: 1; vector-effect: non-scaling-stroke;}
+#story[data-e="greenbank"] .gb-track{display: none;}
+#story[data-e="greenbank"] .gb-gbt{position: absolute; top: 150px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, rgba(242,241,236,.08), rgba(242,241,236,.24)); border: 1px solid #6b6e75;}
+#story[data-e="greenbank"] .gb-gbtl{position: absolute; top: 176px; font: 12px/1.3 var(--mono); color: #c9ccd1; white-space: nowrap;}
 #story[data-e="greenbank"] .gb-mk{position: absolute; top: 0; transform: translateX(-50%); background: none; border: 0; padding: 0; cursor: pointer; color: #efebe2; display: flex; flex-direction: column; align-items: center; min-width: 44px; min-height: 44px;}
-#story[data-e="greenbank"] .gb-mk i{display: block; width: 0; height: 40px; border-left: 2px dashed #8a8d94;}
-#story[data-e="greenbank"] .gb-mk em{font: normal 12px/1 var(--mono); color: #a3a7ae; white-space: nowrap; margin-bottom: 4px;}
-#story[data-e="greenbank"] .gb-mk.sky i{width: 3px; border: 0; background: #f2f1ec;} #story[data-e="greenbank"] .gb-mk.on i{border-left-color: #f2f1ec; border-left-width: 3px;} #story[data-e="greenbank"] .gb-mk.sky.on i{width: 5px;} #story[data-e="greenbank"] .gb-mk.on em{color: #fff;}
+#story[data-e="greenbank"] .gb-mk i{display: none;}
+#story[data-e="greenbank"] .gb-mk em{font: normal 12px/1 var(--mono); color: #a3a7ae; white-space: nowrap; margin-bottom: 4px; transition: color .2s;} #story[data-e="greenbank"] .gb-mk:hover em{color: #fff;} #story[data-e="greenbank"] .gb-mk.lft em{transform: translateX(-30px);}
+#story[data-e="greenbank"] .gb-mk:focus-visible{outline: 2px solid #f2f1ec; outline-offset: 2px;}
+#story[data-e="greenbank"] .gb-mk.on em{color: #fff;}
 #story[data-e="greenbank"] .gb-key{display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1 var(--mono); color: #a3a7ae; margin: 22px 0 6px;} #story[data-e="greenbank"] .gb-key span{display: inline-flex; align-items: center; gap: 8px;} #story[data-e="greenbank"] .gb-key i{display: inline-block; height: 16px;} #story[data-e="greenbank"] .gb-key .sky i{width: 3px; background: #f2f1ec;} #story[data-e="greenbank"] .gb-key .hum i{width: 0; border-left: 2px dashed #8a8d94;}
 #story[data-e="greenbank"] .gb-ticks{position: relative; height: 22px; font: 12px/1 var(--mono); color: #8a8d94; margin-top: 4px; border-top: 1px solid #2c2c30;}
 #story[data-e="greenbank"] .gb-ticks span{position: absolute; top: 0; transform: translateX(-50%); padding-top: 7px; white-space: nowrap;}
@@ -335,7 +345,16 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-rings{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 40px;}
 @media (max-width: 860px){#story[data-e="greenbank"] .gb-rings{grid-template-columns: minmax(0, 1fr);}}
 #story[data-e="greenbank"] .gb-rings svg{width: 100%; height: auto; max-width: 520px; margin: 0 auto; display: block;}
-#story[data-e="greenbank"] .gb-rings circle{cursor: pointer; transition: fill .3s, stroke .3s;}
+#story[data-e="greenbank"] .gb-rings circle[data-ring]{cursor: pointer; transition: fill .3s, stroke .3s; vector-effect: non-scaling-stroke; transform-box: view-box; transform-origin: 50% 50%;}
+#story[data-e="greenbank"] .gb-rings .gb-pl{fill: none; stroke: #f2f1ec; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; transform-box: view-box; transform-origin: 50% 50%; pointer-events: none;}
+#story[data-e="greenbank"] .gb-rings svg.go .gb-pl{animation: gbpulse 6s ease-out infinite; animation-delay: calc(var(--p) * 2s + 1.6s);}
+@keyframes gbpulse{0%{transform: scale(.04); opacity: .55;} 80%{opacity: .08;} 100%{transform: scale(1); opacity: 0;}}
+#story[data-e="greenbank"] .gb-rings svg.pre circle[data-ring], #story[data-e="greenbank"] .gb-rings svg.pre text{opacity: 0;}
+#story[data-e="greenbank"] .gb-rings svg.go circle[data-ring]{animation: gbgrow 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * .22s);}
+#story[data-e="greenbank"] .gb-rings svg.go text{animation: gbfade .6s ease both; animation-delay: calc(.9s + var(--d) * .22s);}
+@keyframes gbgrow{from{transform: scale(.05); opacity: 0;} to{transform: scale(1); opacity: 1;}}
+@keyframes gbfade{from{opacity: 0;} to{opacity: 1;}}
+#story[data-e="greenbank"] .gb-rings .gb-ctr{fill: #f2f1ec; pointer-events: none;}
 #story[data-e="greenbank"] .gb-rings text{font-family: var(--body); font-size: 13px; fill: #efebe2; pointer-events: none;}
 #story[data-e="greenbank"] .gb-rings text.gb-nts{font-size: 12px; fill: #8a8d94;}
 #story[data-e="greenbank"] .gb-ringlist{list-style: none; margin: 0; padding: 0;}
@@ -8209,7 +8228,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <p class="gb-k">Where the noise lives</p>
       <h3>The telescope hears a wide band of radio. Your Wi-Fi sits right inside it.</h3>
       <div class="gb-bar" data-gb-bar>
-        <div class="gb-track"></div>
+        <svg class="gb-wave" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true" data-gb-wave><defs><linearGradient id="gbFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f1ec" stop-opacity=".07"/><stop offset="1" stop-color="#f2f1ec" stop-opacity="0"/></linearGradient></defs><path class="gb-flf" data-gb-flf/><path class="gb-fl" data-gb-fl/><g data-gb-spikes></g><line class="gb-scan" data-gb-scan x1="0" x2="0" y1="0" y2="140"/></svg>
         <div class="gb-gbt" data-gb-gbt></div>
         <div class="gb-gbtl" data-gb-gbtl>GBT listens here: 0.1 to 116 GHz</div>
       </div>
@@ -8217,7 +8236,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <p class="gb-key" aria-hidden="true"><span class="sky"><i></i>From space</span><span class="hum"><i></i>From people</span></p>
       <div class="gb-chips" data-gb-chips></div>
       <div class="gb-specout" data-gb-specout aria-live="polite"></div>
-      <p class="gb-cap">Log scale. Telescope range from Wikipedia’s Green Bank Telescope article; hydrogen line from Project Ozma. Consumer bands are the standard published ones.</p>
+      <p class="gb-cap">Log scale. Telescope range from Wikipedia’s Green Bank Telescope article; hydrogen line from Project Ozma. Consumer bands are the standard published ones. Spike heights are illustrative, not measured.</p>
     </div>
   </div>
 </section>
@@ -8229,14 +8248,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="gb-col"><p>The quiet works like rings around the telescope. The farther in you go, the stricter it gets. Tap a ring.</p></div>
     <div class="gb-rings">
       <svg viewBox="0 0 520 520" data-gb-ringsvg role="img" aria-label="Four nested rings showing the quiet zone rules, not to scale">
-        <circle data-ring="0" cx="260" cy="260" r="250" fill="#141416" stroke="#3a3a40" stroke-width="1.5"/>
-        <circle data-ring="1" cx="260" cy="260" r="178" fill="#18181b" stroke="#3a3a40" stroke-width="1.5"/>
-        <circle data-ring="2" cx="260" cy="260" r="110" fill="#1c1c20" stroke="#3a3a40" stroke-width="1.5"/>
-        <circle data-ring="3" cx="260" cy="260" r="50" fill="#222226" stroke="#3a3a40" stroke-width="1.5"/>
-        <text x="260" y="40" text-anchor="middle">National Radio Quiet Zone</text>
-        <text x="260" y="112" text-anchor="middle">10-mile state zone</text>
-        <text x="260" y="180" text-anchor="middle">Observatory grounds</text>
-        <text x="260" y="265" text-anchor="middle">Instruments</text>
+        <circle data-ring="0" style="--d:0" cx="260" cy="260" r="250" fill="#141416" stroke="#3a3a40" stroke-width="1.5"/>
+        <circle data-ring="1" style="--d:1" cx="260" cy="260" r="178" fill="#18181b" stroke="#3a3a40" stroke-width="1.5"/>
+        <circle data-ring="2" style="--d:2" cx="260" cy="260" r="110" fill="#1c1c20" stroke="#3a3a40" stroke-width="1.5"/>
+        <circle data-ring="3" style="--d:3" cx="260" cy="260" r="50" fill="#222226" stroke="#3a3a40" stroke-width="1.5"/>
+        <text style="--d:0" x="260" y="40" text-anchor="middle">National Radio Quiet Zone</text>
+        <text style="--d:1" x="260" y="112" text-anchor="middle">10-mile state zone</text>
+        <text style="--d:2" x="260" y="180" text-anchor="middle">Observatory grounds</text>
+        <circle class="gb-pl" style="--p:0" cx="260" cy="260" r="250"/><circle class="gb-pl" style="--p:1" cx="260" cy="260" r="250"/><circle class="gb-pl" style="--p:2" cx="260" cy="260" r="250"/><circle class="gb-ctr" cx="260" cy="260" r="5"/>
+        <text style="--d:3" x="260" y="282" text-anchor="middle">Instruments</text>
         <text x="510" y="510" text-anchor="end" class="gb-nts">Not to scale</text>
       </svg>
       <ol class="gb-ringlist" data-gb-ringlist>
@@ -8836,13 +8856,41 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       { id: "wifi5", hz: 5.5e9, short: "5 GHz", chip: "Wi-Fi 5 GHz", name: "Wi-Fi, 5 GHz band", txt: "The newer Wi-Fi band. Still well inside the telescope’s range." }
     ];
     var bar = root.querySelector("[data-gb-bar]"), chips = root.querySelector("[data-gb-chips]"), out = root.querySelector("[data-gb-specout]");
-    bar.insertAdjacentHTML("beforeend", marks.map(function (m) { return '<button type="button" class="gb-mk' + (m.sky ? " sky" : "") + '" data-id="' + m.id + '" style="left:' + pos(m.hz) + "%;" + (m.id === "mw" ? "top:-14px" : "") + '" aria-label="' + esc(m.name) + '"><em>' + esc(m.short) + "</em><i></i></button>"; }).join(""));
+    var SH = { fm: [58, 13], h: [46, 4.5], wifi: [84, 17], mw: [112, 7], wifi5: [66, 12] };
+    bar.insertAdjacentHTML("beforeend", marks.map(function (m) { var h = SH[m.id][0]; return '<button type="button" class="gb-mk' + (m.sky ? " sky" : "") + (m.id === "wifi" ? " lft" : "") + '" data-id="' + m.id + '" style="left:' + pos(m.hz) + "%;top:" + (134 - h - 24) + "px;height:" + (h + 30) + 'px" aria-label="' + esc(m.name) + '"><em>' + esc(m.short) + "</em><i></i></button>"; }).join(""));
     chips.innerHTML = marks.map(function (m) { return '<button type="button" class="gb-chip" data-id="' + m.id + '">' + esc(m.chip || m.name.split(",")[0]) + "</button>"; }).join("");
     var pick = function (id) { var m = marks.filter(function (x) { return x.id === id; })[0]; all(".gb-mk,.gb-chip").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-id") === id); b.setAttribute("aria-pressed", b.getAttribute("data-id") === id); }); out.innerHTML = "<b>" + esc(m.name) + "</b>" + esc(m.txt); };
-    all(".gb-mk,.gb-chip").forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-id")); }); }); pick("wifi");
+    all(".gb-mk,.gb-chip").forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-id")); }); }); 
+    /* the spectrum in motion: the noise floor shimmers, the spikes rise in turn, the people-made ones flutter, the hydrogen line stays steady, and a listening sweep crosses the band */
+    var wave = root.querySelector("[data-gb-wave]"), NS = "http://www.w3.org/2000/svg", spk = {}, spkG = wave.querySelector("[data-gb-spikes]"), fl = wave.querySelector("[data-gb-fl]"), flf = wave.querySelector("[data-gb-flf]"), scan = wave.querySelector("[data-gb-scan]");
+    var halo = document.createElementNS(NS, "ellipse"); halo.setAttribute("class", "gb-halo"); spkG.appendChild(halo);
+    marks.forEach(function (m, i) { var h = SH[m.id][0], w = SH[m.id][1], x = pos(m.hz) * 10, e = document.createElementNS(NS, "path"); e.setAttribute("class", "gb-sp " + (m.sky ? "sky" : "hum")); e.setAttribute("d", "M" + (-w) + ",0 C" + (-.4 * w) + ",0 " + (-.35 * w) + "," + (-h) + " 0," + (-h) + " C" + (.35 * w) + "," + (-h) + " " + (.4 * w) + ",0 " + w + ",0 Z"); spkG.appendChild(e); spk[m.id] = { el: e, x: x, h: h, w: w, i: i, sky: !!m.sky }; });
+    var hs = spk.h; halo.setAttribute("rx", 26); halo.setAttribute("ry", 40); halo.setAttribute("cx", hs.x); halo.setAttribute("cy", 134 - hs.h * .5);
+    var calmV = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = 0, live = false, raf = 0, selId = "wifi";
+    function ease(u) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3); }
+    function frame(now) {
+      var t = now - t0, sx = ((now * .09) % 1500) - 250;
+      var d = "M0," + 128, k;
+      for (k = 0; k <= 100; k++) { var xx = k * 10, y = 128 + 2.2 * Math.sin(k * 1.9 + now * .004) + 1.8 * Math.sin(k * .7 - now * .0027) + 1.2 * Math.sin(k * 3.1 + now * .009); d += " L" + xx + "," + y.toFixed(1); }
+      fl.setAttribute("d", d); flf.setAttribute("d", d + " L1000,140 L0,140 Z");
+      scan.setAttribute("x1", sx); scan.setAttribute("x2", sx); scan.style.opacity = sx > 0 && sx < 1000 ? 1 : 0;
+      Object.keys(spk).forEach(function (id) {
+        var o = spk[id], rise = calmV ? 1 : ease((t - 250 - o.i * 220) / 800), flut = o.sky ? 1 + .02 * Math.sin(now * .0016) : 1 + .07 * Math.sin(now * .0031 * (1 + o.i * .37) + o.i) + .04 * Math.sin(now * .011 + o.i * 2), boost = 1 + .1 * Math.exp(-Math.pow((sx - o.x) / 42, 2)), sel = id === selId ? 1.06 : 1;
+        o.el.setAttribute("transform", "translate(" + o.x + ",134) scale(1," + (rise * flut * boost * sel).toFixed(3) + ")");
+      });
+      halo.setAttribute("opacity", (.55 + .45 * Math.sin(now * .002)).toFixed(2));
+      if (live) raf = requestAnimationFrame(frame);
+    }
+    function startWave() { if (live) return; live = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }
+    function stopWave() { live = false; cancelAnimationFrame(raf); }
+    if (calmV) { frame(1e4); } else { frame(0); Object.keys(spk).forEach(function (id) { spk[id].el.setAttribute("transform", "translate(" + spk[id].x + ",134) scale(1,0)"); }); if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) startWave(); else stopWave(); }); }, { threshold: 0.35 }).observe(bar); else startWave(); }
+    var pick0 = pick; pick = function (id) { selId = id; Object.keys(spk).forEach(function (k) { spk[k].el.classList.toggle("on", k === id); }); pick0(id); };
+    pick("wifi");
 
     /* rings */
-    var cs = all("[data-gb-ringsvg] circle"), lis = all("[data-gb-ringlist] li");
+    var cs = all("[data-gb-ringsvg] circle[data-ring]"), lis = all("[data-gb-ringlist] li");
+    var rsv = root.querySelector("[data-gb-ringsvg]");
+    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) && "IntersectionObserver" in window) { rsv.classList.add("pre"); new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { rsv.classList.remove("pre"); rsv.classList.add("go"); o.disconnect(); } }); }, { threshold: 0.4 }).observe(rsv); }
     var ring = function (r) { cs.forEach(function (c) { var on = +c.getAttribute("data-ring") === r; c.setAttribute("stroke", on ? "#f2f1ec" : "#3a3a40"); c.setAttribute("stroke-width", on ? "3" : "1.5"); }); lis.forEach(function (l) { var on = +l.getAttribute("data-ring") === r; l.classList.toggle("on", on); l.querySelector("button").setAttribute("aria-expanded", on); }); };
     cs.forEach(function (c) { c.addEventListener("click", function () { ring(+c.getAttribute("data-ring")); }); });
     lis.forEach(function (l) { l.querySelector("button").addEventListener("click", function () { ring(+l.getAttribute("data-ring")); }); }); ring(0);
