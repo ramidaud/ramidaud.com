@@ -1839,6 +1839,9 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="cedarblock"] .cb-chips .cb-enter:hover{background:#000}
 #story[data-e="cedarblock"] .cb-chips :focus-visible{outline:2px solid #ec882d;outline-offset:2px}
 #story[data-e="cedarblock"] .cb-chips [hidden]{display:none}
+#story[data-e="cedarblock"] .cb-run:not(.live) .cb-frame{position:relative;top:auto;height:auto;overflow:visible}
+#story[data-e="cedarblock"] .cb-run:not(.live) .cb-frame iframe{position:relative;inset:auto;height:calc(100svh - var(--offset))}
+#story[data-e="cedarblock"] .cb-run:not(.live) .cb-frame::after{display:none}
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-stops{padding:32px var(--edge) 0;background:var(--paper,#f4f4f6)}
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-stop{padding:22px 0;border-top:1px solid var(--rule)}
 #story[data-e="cedarblock"] .cb-run:not(.live) :is(.cb-rail,.cb-cue){display:none}
