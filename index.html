@@ -1888,6 +1888,7 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 }
 @media (max-width:880px),(max-aspect-ratio:118/100){#story[data-e="cedarblock"] .pf .cb-frame .cb-title .dek{display:none}}
 @media (prefers-reduced-motion: reduce){#story[data-e="cedarblock"] .cb-run.live .cb-stop{transform:none}#story[data-e="cedarblock"] .cb-title{transform:translateY(-50%)}}
+@media (prefers-reduced-motion: reduce) and (max-width:880px),(prefers-reduced-motion: reduce) and (max-aspect-ratio:118/100){#story[data-e="cedarblock"] .cb-run.live .cb-beat{transform:none}#story[data-e="cedarblock"] .cb-title{transform:none}}
 #story[data-e="cedarblock"] .pf .cb-steps{list-style: none; counter-reset: cbs; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 760px;}
 #story[data-e="cedarblock"] .pf .cb-steps li{counter-increment: cbs; position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.6;}
 #story[data-e="cedarblock"] .pf .cb-steps li::before{content: counter(cbs, decimal-leading-zero); position: absolute; left: 0; top: 16px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink-2);}
@@ -10217,8 +10218,10 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       var top = offset(), y = scrollY + run.getBoundingClientRect().top - top + (at[n] + .75) / end * span();
       scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" }); }; });
     run.querySelector(".cb-skip").onclick = function () {
-      var top = offset(); scrollTo({ top: scrollY + run.getBoundingClientRect().top - top + span() - 2, behavior: "auto" });
-      var h = run.querySelector(".cb-final h3"); if (h) { h.tabIndex = -1; setTimeout(function () { try { h.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+      var top = offset(), h = run.querySelector(".cb-final h3");
+      if (!run.classList.contains("live")) { if (h) { h.tabIndex = -1; h.style.scrollMarginTop = (top + 24) + "px"; h.scrollIntoView({ block: "start", behavior: "auto" }); try { h.focus({ preventScroll: true }); } catch (e) {} } return; }
+      scrollTo({ top: scrollY + run.getBoundingClientRect().top - top + span() - 2, behavior: "auto" });
+      if (h) { h.tabIndex = -1; setTimeout(function () { try { h.focus({ preventScroll: true }); } catch (e) {} }, 60); }
     };
     window.addEventListener("message", function (e) {
       if (e.origin !== origin || e.source !== frame.contentWindow || !e.data) return;
