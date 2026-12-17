@@ -264,7 +264,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 
 /* hero */
 #story[data-e="greenbank"] .gb-hero{position: relative; min-height: calc(100svh - 92px); display: flex; align-items: flex-end; background: #000; overflow: hidden;}
-#story[data-e="greenbank"] .gb-hero .gb-herovid{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; background: #000;}
+#story[data-e="greenbank"] .gb-hero img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;}
 #story[data-e="greenbank"] .gb-vctl{position: absolute; z-index: 3; top: 18px; right: 18px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #f2f1ec; background: rgba(0,0,0,.45); border: 1px solid rgba(242,241,236,.35); border-radius: 999px; padding: 9px 14px; cursor: pointer;}
 #story[data-e="greenbank"] .gb-vctl:hover{background: rgba(0,0,0,.7);}
 #story[data-e="greenbank"] .gb-hero::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%);}
@@ -278,6 +278,13 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-road .gb-col > p:first-of-type::first-letter{font: 400 5.4em/.8 var(--serif); float: left; margin: .08em .1em 0 0; color: #f2f1ec;}
 
 /* the pinned stage */
+#story[data-e="greenbank"] .gb-chap{position: relative; height: calc(100svh - var(--gbtop)); min-height: 420px; background: #000; overflow: hidden;}
+#story[data-e="greenbank"] .gb-cv{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;}
+#story[data-e="greenbank"] .gb-chap::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.8) 100%); pointer-events: none;}
+#story[data-e="greenbank"] .gb-cin{position: absolute; z-index: 2; left: var(--gbp); right: var(--gbp); bottom: clamp(28px, 7vh, 72px);}
+#story[data-e="greenbank"] .gb-cn{font: 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #efebe2; text-shadow: 0 1px 8px rgba(0,0,0,.7); margin: 0 0 10px;}
+#story[data-e="greenbank"] .gb-chap h2{font: 400 clamp(48px, 9vw, 132px)/.95 var(--serif); letter-spacing: -.02em; color: #efebe2; margin: 0 0 14px; max-width: none;}
+#story[data-e="greenbank"] .gb-ct{font: 14px/1.4 var(--mono); color: #f2f1ec; margin: 0;}
 #story[data-e="greenbank"] .gb-scrolly{position: relative; background: #000;}
 #story[data-e="greenbank"] .gb-stage{position: sticky; top: var(--gbtop); height: calc(100svh - var(--gbtop)); overflow: hidden;}
 #story[data-e="greenbank"] .gb-stage figure{position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease;}
@@ -286,7 +293,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-stage figure.v{background: #05070d;}
 #story[data-e="greenbank"] .gb-stage figure.v::before{content: ""; position: absolute; inset: -8%; background: var(--bg) center / cover no-repeat; filter: blur(42px) brightness(.45); display: none;}
 @media (min-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-stage figure.v::before{display: block;} #story[data-e="greenbank"] .gb-stage figure.v img{position: relative; object-fit: contain;}}
-@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero .gb-herovid{object-position: 58% 50%;}}
+@media (max-aspect-ratio: 1/1){#story[data-e="greenbank"] .gb-hero{align-items: flex-start;} #story[data-e="greenbank"] .gb-hero img{object-position: 90% 50%;} #story[data-e="greenbank"] .gb-hero::after{background: linear-gradient(180deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%);} #story[data-e="greenbank"] .gb-hero .gb-in{padding-top: clamp(28px, 6vh, 64px); padding-bottom: 0;}}
 #story[data-e="greenbank"] .gb-clock{position: absolute; right: var(--gbp); bottom: 28px; font: 13px/1.5 var(--mono); color: var(--ink); background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: 6px; text-align: right;}
 #story[data-e="greenbank"] .gb-clock span{color: #a3a7ae; display: block;}
 #story[data-e="greenbank"] .gb-steps{position: relative; margin-top: calc(-1 * (100svh - var(--gbtop))); z-index: 2; padding-bottom: 30vh;}
@@ -8071,8 +8078,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 <article class="story gb">
 
 <header class="gb-hero">
-  <video class="gb-herovid" src="assets/motion/pieces/greenbank-supermoon-1080.mp4" poster="assets/ftc/greenbank/gb-hero-moonset.jpg" autoplay muted loop playsinline preload="auto" aria-label="Time-lapse film, 57 seconds: the supermoon over the Green Bank Telescope, from moonrise to morning"></video>
-  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
+  <img src="assets/ftc/greenbank/gb-hero-moonset.jpg" width="3000" height="1998" alt="The full Moon setting beside the Green Bank Telescope before dawn, red lights on the dish and a white barn in the field below">
   <div class="gb-in">
     <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
     <h1>Two kinds <em>of</em> dark</h1>
@@ -8096,16 +8102,15 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </div>
 </section>
 
-<section class="gb-scrolly" aria-label="The night, in photographs">
+<section class="gb-chap" aria-label="Chapter 1 of 4: Moonrise">
+  <video class="gb-cv" src="assets/motion/pieces/gb-ch-moonrise.mp4" poster="assets/motion/pieces/gb-ch-moonrise.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="gb-cin"><p class="gb-cn">Chapter 1 of 4 · Night one</p><h2>Moonrise</h2><p class="gb-ct">Nov. 13 · 5:14 p.m.</p></div>
+  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
+</section>
+<section class="gb-scrolly" aria-label="Moonrise, in photographs">
   <div class="gb-stage" aria-hidden="true">
     <figure class="on" data-i="0" style="--pos: 44%"><img src="assets/ftc/greenbank/gb-s1-moonrise.jpg" alt="" width="1335" height="2000"></figure>
     <figure data-i="1" style="--pos: 60%"><img src="assets/ftc/greenbank/gb-s2-dusk-barn.jpg" alt="" width="1335" height="2000" loading="lazy"></figure>
-    <figure data-i="2" style="--posx: 64%"><img src="assets/ftc/greenbank/gb-s3-summit-sign.jpg" alt="" width="2000" height="1364" loading="lazy"></figure>
-    <figure data-i="3"><img src="assets/ftc/greenbank/gb-s4-summit.jpg" alt="" width="2000" height="1335" loading="lazy"></figure>
-    <figure data-i="4"><img src="assets/ftc/greenbank/gb-s5-tower.jpg" alt="" width="2000" height="1225" loading="lazy"></figure>
-    <figure data-i="5" style="--pos: 80%"><img src="assets/ftc/greenbank/gb-s6-blue-hour.jpg" alt="" width="1335" height="2000" loading="lazy"></figure>
-    <figure class="v" data-i="6" style="--bg: url(assets/ftc/greenbank/gb-s7-moonset-dish.jpg)"><img src="assets/ftc/greenbank/gb-s7-moonset-dish.jpg" alt="" width="1322" height="2000" loading="lazy"></figure>
-    <figure data-i="7"><img src="assets/ftc/greenbank/gb-s9-morning-field.jpg" alt="" width="2000" height="1071" loading="lazy"></figure>
     <div class="gb-clock"><span data-gb-lab>Moonrise</span><b data-gb-time>Nov. 13 · 5:14 p.m.</b></div>
   </div>
   <div class="gb-steps">
@@ -8115,6 +8120,21 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="gb-step gb-r" data-s="1" data-lab="Dusk" data-time="Nov. 13 · 5:26 p.m.">
       <div class="gb-card"><p class="gb-k">Dusk</p><p>Minutes later the Moon stood small and pale in a blue sky over a white barn in the valley. NASA put the November 14 Moon up to 14 percent closer and about 30 percent brighter than an ordinary full moon at its farthest.</p></div>
     </div>
+  </div>
+</section>
+<section class="gb-chap" aria-label="Chapter 2 of 4: The summit">
+  <video class="gb-cv" src="assets/motion/pieces/gb-ch-summit.mp4" poster="assets/motion/pieces/gb-ch-summit.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="gb-cin"><p class="gb-cn">Chapter 2 of 4 · Spruce Knob</p><h2>The summit</h2><p class="gb-ct">Nov. 13 · after dark</p></div>
+  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
+</section>
+<section class="gb-scrolly" aria-label="The summit, in photographs">
+  <div class="gb-stage" aria-hidden="true">
+    <figure class="on" data-i="2" style="--posx: 64%"><img src="assets/ftc/greenbank/gb-s3-summit-sign.jpg" alt="" width="2000" height="1364" loading="lazy"></figure>
+    <figure data-i="3"><img src="assets/ftc/greenbank/gb-s4-summit.jpg" alt="" width="2000" height="1335" loading="lazy"></figure>
+    <figure data-i="4"><img src="assets/ftc/greenbank/gb-s5-tower.jpg" alt="" width="2000" height="1225" loading="lazy"></figure>
+    <div class="gb-clock"><span data-gb-lab>The top</span><b data-gb-time>Nov. 13 · 8:22 p.m.</b></div>
+  </div>
+  <div class="gb-steps">
     <div class="gb-step" data-s="2" data-lab="The top" data-time="Nov. 13 · 8:22 p.m.">
       <div class="gb-card"><p class="gb-k">The top</p><p>Then the light went, and we drove up Spruce Knob between setting up at the telescope and coming back to it later that night. At the top, a sign: highest point in West Virginia, elevation 4,863 feet, observation tower 900 feet up the path.</p></div>
     </div>
@@ -8124,12 +8144,39 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <div class="gb-step" data-s="4" data-lab="The tower" data-time="Night · many frames">
       <div class="gb-card"><p class="gb-k">The tower</p><p>The stone tower on the summit. Many exposures from the night are stacked here, so the stars draw long trails and the red lights show every step of their climb up the stairs and across the deck.</p></div>
     </div>
+  </div>
+</section>
+<section class="gb-chap" aria-label="Chapter 3 of 4: Before dawn">
+  <video class="gb-cv" src="assets/motion/pieces/gb-ch-dawn.mp4" poster="assets/motion/pieces/gb-ch-dawn.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="gb-cin"><p class="gb-cn">Chapter 3 of 4 · The dish</p><h2>Before dawn</h2><p class="gb-ct">Nov. 14 · 6:08 a.m.</p></div>
+  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
+</section>
+<section class="gb-scrolly" aria-label="Before dawn, in photographs">
+  <div class="gb-stage" aria-hidden="true">
+    <figure class="on" data-i="5" style="--pos: 80%"><img src="assets/ftc/greenbank/gb-s6-blue-hour.jpg" alt="" width="1335" height="2000" loading="lazy"></figure>
+    <figure class="v" data-i="6" style="--bg: url(assets/ftc/greenbank/gb-s7-moonset-dish.jpg)"><img src="assets/ftc/greenbank/gb-s7-moonset-dish.jpg" alt="" width="1322" height="2000" loading="lazy"></figure>
+    <div class="gb-clock"><span data-gb-lab>Blue hour</span><b data-gb-time>Nov. 14 · 6:08 a.m.</b></div>
+  </div>
+  <div class="gb-steps">
     <div class="gb-step gb-r" data-s="5" data-lab="Blue hour" data-time="Nov. 14 · 6:08 a.m.">
       <div class="gb-card"><p class="gb-k">Blue hour</p><p>The barn, the tree, the telescope and a moon about to touch the ridge, over grass already glittering with frost. This is the frame the whole trip was for.</p></div>
     </div>
     <div class="gb-step" data-s="6" data-lab="Moonset" data-time="Nov. 14 · 6:14 a.m.">
       <div class="gb-card"><p class="gb-k">Moonset</p><p>By morning the Moon had crossed the whole sky and was coming down beside the dish. The red lights mark the high points of the structure. I stood on the observatory grounds. Overnight I could hear a buck rutting somewhere in the dark. It was a wild night in West Virginia. The exact moment of full moon, 8:52 a.m. Eastern, came after it had already set for most of the country. The closest full moon in 68 years happened below the horizon.</p></div>
     </div>
+  </div>
+</section>
+<section class="gb-chap" aria-label="Chapter 4 of 4: Morning">
+  <video class="gb-cv" src="assets/motion/pieces/gb-ch-morning.mp4" poster="assets/motion/pieces/gb-ch-morning.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="gb-cin"><p class="gb-cn">Chapter 4 of 4 · First light</p><h2>Morning</h2><p class="gb-ct">Nov. 14 · 7:41 a.m.</p></div>
+  <button type="button" class="gb-vctl" data-gb-vctl aria-label="Pause the film" aria-pressed="false"><span aria-hidden="true">Pause</span></button>
+</section>
+<section class="gb-scrolly" aria-label="Morning, in photographs">
+  <div class="gb-stage" aria-hidden="true">
+    <figure class="on" data-i="7"><img src="assets/ftc/greenbank/gb-s9-morning-field.jpg" alt="" width="2000" height="1071" loading="lazy"></figure>
+    <div class="gb-clock"><span data-gb-lab>Morning</span><b data-gb-time>Nov. 14 · 7:41 a.m.</b></div>
+  </div>
+  <div class="gb-steps">
     <div class="gb-step gb-r" data-s="7" data-lab="Morning" data-time="Nov. 14 · 7:41 a.m.">
       <div class="gb-card"><p class="gb-k">Morning</p><p>Sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
     </div>
@@ -8764,17 +8811,18 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
 
-    /* opener film: pause control, and no autoplay for reduced motion */
-    var hv = root.querySelector(".gb-herovid"), vc = root.querySelector("[data-gb-vctl]");
-    if (hv && vc) {
-      var setv = function (paused) { vc.setAttribute("aria-pressed", paused ? "true" : "false"); vc.setAttribute("aria-label", paused ? "Play the film" : "Pause the film"); vc.firstChild.textContent = paused ? "Play" : "Pause"; };
-      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); hv.pause(); setv(true); }
-      vc.addEventListener("click", function () { if (hv.paused) { hv.play(); setv(false); } else { hv.pause(); setv(true); } });
-    }
+    /* chapter films: play while on screen, with a pause control; none autoplay for reduced motion */
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    all(".gb-chap").forEach(function (ch) {
+      var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm;
+      var setb = function () { b.setAttribute("aria-pressed", held ? "true" : "false"); b.setAttribute("aria-label", held ? "Play the film" : "Pause the film"); b.firstChild.textContent = held ? "Play" : "Pause"; };
+      setb();
+      b.addEventListener("click", function () { held = !held; if (held) v.pause(); else v.play(); setb(); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !held) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }); }, { threshold: 0.35 }).observe(ch);
+    });
 
     /* stage: the frame and the night clock follow the card that is mid-screen */
-    var figs = all(".gb-stage figure"), lab = root.querySelector("[data-gb-lab]"), tim = root.querySelector("[data-gb-time]");
-    function show(step) { var i = +step.getAttribute("data-s"); figs.forEach(function (f) { f.classList.toggle("on", +f.getAttribute("data-i") === i); }); lab.textContent = step.getAttribute("data-lab"); tim.textContent = step.getAttribute("data-time"); }
+    function show(step) { var sc = step.closest(".gb-scrolly"), i = +step.getAttribute("data-s"); Array.prototype.forEach.call(sc.querySelectorAll(".gb-stage figure"), function (f) { f.classList.toggle("on", +f.getAttribute("data-i") === i); }); sc.querySelector("[data-gb-lab]").textContent = step.getAttribute("data-lab"); sc.querySelector("[data-gb-time]").textContent = step.getAttribute("data-time"); }
     if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) show(e.target); }); }, { rootMargin: "-45% 0px -45% 0px" }); all(".gb-step").forEach(function (s) { io.observe(s); }); }
 
     /* radio spectrum, log scale from 10 MHz to 200 GHz */
