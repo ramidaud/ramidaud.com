@@ -278,6 +278,11 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-road .gb-col > p:first-of-type::first-letter{font: 400 5.4em/.8 var(--serif); float: left; margin: .08em .1em 0 0; color: #f2f1ec;}
 
 /* the pinned stage */
+#story[data-e="greenbank"] .gb-act{background: #000; text-align: center; padding: clamp(56px, 9vw, 110px) 24px clamp(48px, 7vw, 84px); border-top: 1px solid #1c1c20;}
+#story[data-e="greenbank"] .gb-act .gb-k{margin: 0 0 12px;}
+#story[data-e="greenbank"] .gb-act .gb-actt{font: 400 clamp(30px, 4.4vw, 54px)/1.05 var(--serif); color: #efebe2; margin: 0 0 12px; letter-spacing: -.01em;}
+#story[data-e="greenbank"] .gb-act p:last-child:not(.gb-actt){font-size: 15px; line-height: 1.5; color: #a3a7ae; margin: 0 auto; max-width: 34ch;}
+#story[data-e="greenbank"] .gb-act::after{content: ""; display: block; width: 1px; height: 36px; background: #3a3a40; margin: 28px auto 0;}
 #story[data-e="greenbank"] .gb-chap{position: relative; height: calc(100svh - var(--gbtop)); min-height: 420px; background: #000; overflow: hidden;}
 #story[data-e="greenbank"] .gb-cv{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;}
 #story[data-e="greenbank"] .gb-chap::after{content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.8) 100%); pointer-events: none;}
@@ -8218,6 +8223,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </div>
 </section>
 
+<div class="gb-act" role="separator"><p class="gb-k">Act I</p><p class="gb-actt">The night</p><p>Moonrise, the summit, and the hours before dawn.</p></div>
 <section class="gb-chap" aria-label="Chapter 1 of 4: Moonrise">
   <video class="gb-cv" src="assets/motion/pieces/gb-ch-moonrise.mp4" poster="assets/motion/pieces/gb-ch-moonrise.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
   <div class="gb-cin"><p class="gb-cn">Chapter 1 of 4 · Night one</p><h2>Moonrise</h2><p class="gb-ct">Nov. 13 · 5:14 p.m.</p></div>
@@ -8305,6 +8311,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   </div>
 </section>
+<div class="gb-act" role="separator"><p class="gb-k">Act II</p><p class="gb-actt">The turn</p><p>From the dark to the first light, and what the camera counted.</p></div>
 <section class="gb-turn" aria-label="The night turns into morning, a time-lapse you scroll through">
   <div class="gb-tpin">
     <video class="gb-tv" src="assets/motion/pieces/gb-turn-scrub.mp4" poster="assets/motion/pieces/gb-turn-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" data-gb-tv></video>
@@ -8347,6 +8354,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <p class="gb-frn">3,839 frames in all. Bar height follows the square root of the count so the quiet hours stay visible. Times are camera clocks corrected to Eastern. Frames from the afternoon drive and from after 9 a.m. are not included.</p>
   </div>
 </section>
+<div class="gb-act" role="separator"><p class="gb-k">Act III</p><p class="gb-actt">The place</p><p>Why this valley is quiet, and who keeps it that way.</p></div>
 <section class="gb-sec gb-white" aria-labelledby="gb-why-h">
   <div class="gb-in">
     <p class="gb-k">Why here</p>
@@ -8458,6 +8466,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </div>
 </section>
 
+<div class="gb-act" role="separator"><p class="gb-k">Act IV</p><p class="gb-actt">Go further</p><p>Where to read, watch and visit next.</p></div>
 <section class="gb-sec gb-white" aria-labelledby="gb-more-h">
   <div class="gb-in">
     <p class="gb-k">Read and watch</p>
