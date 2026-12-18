@@ -292,9 +292,10 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-act.gb-nzs p:last-child:not(.gb-actt){color: #d6d3cb;}
 #story[data-e="greenbank"] .gb-nzs::before{content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, 0); animation: gbnz .5s steps(5) infinite;}
 @keyframes gbnz{0%{background-position: 0 0} 20%{background-position: -91px 37px} 40%{background-position: 63px -118px} 60%{background-position: -140px -60px} 80%{background-position: 22px 101px} 100%{background-position: 0 0}}
-#story[data-e="greenbank"] .gb-hnz{position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: .1; animation: gbnz .5s steps(5) infinite, gbsettle 2.6s ease-out both;}
-@keyframes gbsettle{0%{opacity: .62} 100%{opacity: .1}}
-#story[data-e="greenbank"] .gb-tear{position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: 0; animation: gbtearh 2.8s steps(1) both;}
+#story[data-e="greenbank"] .gb-hnz{position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: .2; animation: gbnz .5s steps(5) infinite, gbsettle 2.6s ease-out both;}
+@keyframes gbsettle{0%{opacity: .7} 100%{opacity: .2}}
+#story[data-e="greenbank"] .gb-tear{position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: 0; animation: gbtearh 2.8s steps(1) both, gbtearr 7s steps(1) 3s infinite;}
+@keyframes gbtearr{0%{opacity: .85; transform: translateX(-5%)} 3%{opacity: .6; transform: translateX(4%)} 6%{opacity: 0; transform: none} 100%{opacity: 0}}
 @keyframes gbtearh{0%{opacity: .9; transform: translateX(0)} 12%{transform: translateX(-6%)} 24%{transform: translateX(4%)} 38%{opacity: .7; transform: translateX(-2%)} 52%{opacity: .4; transform: translateX(3%)} 70%{opacity: .15; transform: translateX(0)} 100%{opacity: 0}}
 #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{animation: gbtitle .7s steps(1) both;}
 @keyframes gbtitle{0%{transform: translateX(-8px); text-shadow: 6px 0 rgba(239,235,226,.35), -4px 0 rgba(120,120,128,.5)} 20%{transform: translateX(5px); text-shadow: -5px 0 rgba(239,235,226,.3)} 40%{transform: translateX(-2px); text-shadow: 3px 0 rgba(120,120,128,.4)} 60%{transform: none; text-shadow: none} 100%{transform: none; text-shadow: none}}
@@ -303,6 +304,22 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 .snow .gb-nzr i::after{content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0%); background: #efebe2; transition: width .4s ease;}
 @media (max-width: 560px){.snow .gb-nzr i{display: none;}}
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-nzs::before, #story[data-e="greenbank"] .gb-hnz{animation: none;} #story[data-e="greenbank"] .gb-tear, #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{animation: none; opacity: 0;} #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{opacity: 1;} .snow .gb-nzr i::after{transition: none;}}
+#story[data-e="greenbank"] .gb-band{position: relative; isolation: isolate; height: clamp(150px, 28vh, 280px); background: #050506; overflow: hidden; display: flex; align-items: center; justify-content: center; border-top: 1px solid #1c1c20; border-bottom: 1px solid #1c1c20;}
+#story[data-e="greenbank"] .gb-band::before{content: ""; position: absolute; inset: 0; z-index: -1; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, .5); animation: gbnz .5s steps(5) infinite;}
+#story[data-e="greenbank"] .gb-band::after{content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(0deg, rgba(0,0,0,.45) 0 1px, transparent 1px 3px);}
+#story[data-e="greenbank"] .gb-band-in{display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;}
+#story[data-e="greenbank"] .gb-band-in span, #story[data-e="greenbank"] .gb-band-in em{font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #d6d3cb; background: #000; padding: 6px 10px; font-style: normal;}
+#story[data-e="greenbank"] .gb-band-in b{font: 400 clamp(28px, 4.6vw, 56px)/1 var(--serif); color: #efebe2; background: #000; padding: 6px 16px; font-weight: 400;}
+#story[data-e="greenbank"] .gb-band.in .gb-band-in span{animation: gbblink 1.2s steps(2) 3;}
+@keyframes gbblink{0%{opacity: 1} 50%{opacity: .25}}
+#story[data-e="greenbank"] .gb-meter{display: flex; align-items: center; gap: 14px; justify-content: center; margin: 26px auto 0; max-width: 420px;}
+#story[data-e="greenbank"] .gb-meter b{font: 400 clamp(40px, 6vw, 72px)/1 var(--mono); color: #efebe2; letter-spacing: -.02em; font-weight: 400; min-width: 3.2ch; text-align: right;}
+#story[data-e="greenbank"] .gb-meter span{font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #d6d3cb; text-align: left;}
+#story[data-e="greenbank"] .gb-meter i{display: block; width: 120px; height: 4px; background: #2c2c30; position: relative; margin-top: 8px;}
+#story[data-e="greenbank"] .gb-meter i::after{content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: #efebe2;}
+#story[data-e="greenbank"] .gb-hero .gb-meter{justify-content: flex-start; margin: 22px 0 0;}
+#story[data-e="greenbank"] .gb-hero .gb-meter b{font-size: clamp(28px, 4vw, 44px);}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-band::before{animation: none;} #story[data-e="greenbank"] .gb-band.in .gb-band-in span{animation: none;}}
 #story[data-e="greenbank"] .gb-act{background: #000; text-align: center; padding: clamp(56px, 9vw, 110px) 24px clamp(48px, 7vw, 84px); border-top: 1px solid #1c1c20;}
 #story[data-e="greenbank"] .gb-act .gb-k{margin: 0 0 12px;}
 #story[data-e="greenbank"] .gb-act .gb-actt{font: 400 clamp(30px, 4.4vw, 54px)/1.05 var(--serif); color: #efebe2; margin: 0 0 12px; letter-spacing: -.01em;}
@@ -9029,12 +9046,27 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       var kids = Array.prototype.slice.call(root.children), stop = -1;
       kids.some(function (el, i) { if (el.classList.contains("gb-white")) { stop = i; return true; } return false; });
       if (stop < 0) stop = kids.length;
-      var MAX = 0.3, lv = [];
+      if (stop > 0 && kids[stop - 1].classList.contains("gb-act")) stop -= 1; /* Act III opens in silence */
+      var MAX = 0.42, lv = [];
       kids.forEach(function (el, i) {
         var t = i < stop ? 1 - i / stop : 0, n = i === 0 ? 1 : Math.pow(Math.max(0, t), 1.3);
         lv[i] = n;
         if (i > 0 && i < stop && el.matches(".gb-sec:not(.gb-white):not(.gb-alt), .gb-act, .gb-tri, .gb-scrolly, .gb-fr, .gb-tcard")) { el.classList.add("gb-nzs"); el.style.setProperty("--gbn", (MAX * n * (el.classList.contains("gb-sec") ? 0.45 : 1)).toFixed(3)); /* lighter behind long reading text */ }
       });
+      var pct = function (n) { return Math.round(n * 100); };
+      var meter = function (n, lab) { var m = document.createElement("div"); m.className = "gb-meter"; m.setAttribute("aria-hidden", "true"); m.innerHTML = "<b>" + pct(n) + "%</b><span>" + lab + "<i style=\"--w:" + pct(n) + "%\"></i></span>"; return m; };
+      /* act dividers carry a big noise meter while there is still noise */
+      kids.forEach(function (el, i) { if (el.classList.contains("gb-act")) el.appendChild(meter(i < stop ? lv[i] : 0, i < stop ? "Radio noise,<br>as we head in" : "Radio noise.<br>The valley is quiet.")); });
+      /* a band of static before each chapter film, like tuning between stations; none once the valley goes quiet */
+      kids.forEach(function (el, i) {
+        if (i >= stop || !el.classList.contains("gb-chap") || el.classList.contains("gb-tcard")) return;
+        var h = el.querySelector("h2"), b = document.createElement("div"); b.className = "gb-band"; b.setAttribute("aria-hidden", "true");
+        var n = lv[i]; b.style.setProperty("--gbn", (0.35 + 0.5 * n).toFixed(3));
+        b.innerHTML = '<div class="gb-band-in"><span>Tuning</span><b>' + esc(h ? h.textContent : "") + "</b><em>Noise " + pct(n) + "%</em></div>";
+        el.parentNode.insertBefore(b, el);
+        if ("IntersectionObserver" in window) { var bo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { b.classList.add("in"); bo.disconnect(); } }); }, { threshold: 0.5 }); bo.observe(b); }
+      });
+      var hm = root.querySelector(".gb-hero .gb-in"); if (hm) hm.appendChild(meter(1, "Radio noise<br>where we started"));
       var hero = root.querySelector(".gb-hero");
       if (hero) {
         var hz = document.createElement("div"); hz.className = "gb-hnz"; hz.setAttribute("aria-hidden", "true"); hero.appendChild(hz);
