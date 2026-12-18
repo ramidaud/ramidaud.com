@@ -290,11 +290,11 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 /* Interference fades: static lives in the dark around the photos and thins toward Act III. The photos themselves stay clean. */
 #story[data-e="greenbank"] .gb-nzs{position: relative; isolation: isolate;}
 #story[data-e="greenbank"] .gb-act.gb-nzs p:last-child:not(.gb-actt){color: #d6d3cb;}
-#story[data-e="greenbank"] .gb-nzs::before{content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, 0); animation: gbnz .5s steps(5) infinite;}
+#story[data-e="greenbank"] .gb-nzs::before{content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, 0);}
 @keyframes gbnz{0%{background-position: 0 0} 20%{background-position: -91px 37px} 40%{background-position: 63px -118px} 60%{background-position: -140px -60px} 80%{background-position: 22px 101px} 100%{background-position: 0 0}}
-#story[data-e="greenbank"] .gb-hnz{position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: .2; animation: gbnz .5s steps(5) infinite, gbsettle 2.6s ease-out both;}
-@keyframes gbsettle{0%{opacity: .7} 100%{opacity: .2}}
-#story[data-e="greenbank"] .gb-tear{position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: 0; animation: gbtearh 2.8s steps(1) both, gbtearr 7s steps(1) 3s infinite;}
+#story[data-e="greenbank"] .gb-hnz{position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: .06; animation: gbnz .5s steps(5) 5, gbsettle 2.6s ease-out both;}
+@keyframes gbsettle{0%{opacity: .5} 100%{opacity: .06}}
+#story[data-e="greenbank"] .gb-tear{position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: 0; animation: gbtearh 2.8s steps(1) both;}
 @keyframes gbtearr{0%{opacity: .85; transform: translateX(-5%)} 3%{opacity: .6; transform: translateX(4%)} 6%{opacity: 0; transform: none} 100%{opacity: 0}}
 @keyframes gbtearh{0%{opacity: .9; transform: translateX(0)} 12%{transform: translateX(-6%)} 24%{transform: translateX(4%)} 38%{opacity: .7; transform: translateX(-2%)} 52%{opacity: .4; transform: translateX(3%)} 70%{opacity: .15; transform: translateX(0)} 100%{opacity: 0}}
 #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{animation: gbtitle .7s steps(1) both;}
@@ -305,7 +305,7 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 @media (max-width: 560px){.snow .gb-nzr i{display: none;}}
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-nzs::before, #story[data-e="greenbank"] .gb-hnz{animation: none;} #story[data-e="greenbank"] .gb-tear, #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{animation: none; opacity: 0;} #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{opacity: 1;} .snow .gb-nzr i::after{transition: none;}}
 #story[data-e="greenbank"] .gb-band{position: relative; isolation: isolate; height: clamp(150px, 28vh, 280px); background: #050506; overflow: hidden; display: flex; align-items: center; justify-content: center; border-top: 1px solid #1c1c20; border-bottom: 1px solid #1c1c20;}
-#story[data-e="greenbank"] .gb-band::before{content: ""; position: absolute; inset: 0; z-index: -1; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, .5); animation: gbnz .5s steps(5) infinite;}
+#story[data-e="greenbank"] .gb-band::before{content: ""; position: absolute; inset: 0; z-index: -1; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, .3);}
 #story[data-e="greenbank"] .gb-band::after{content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(0deg, rgba(0,0,0,.45) 0 1px, transparent 1px 3px);}
 #story[data-e="greenbank"] .gb-band-in{display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;}
 #story[data-e="greenbank"] .gb-band-in span, #story[data-e="greenbank"] .gb-band-in em{font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #d6d3cb; background: #000; padding: 6px 10px; font-style: normal;}
@@ -622,6 +622,44 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-coda{display: block; min-height: 0; padding-bottom: var(--sp);}
 #story[data-e="greenbank"] .gb-coda img{position: relative; inset: auto; display: block; width: 100%; height: auto; max-height: 100svh; object-fit: cover; object-position: 60% 50%; opacity: 1;}
 #story[data-e="greenbank"] .gb-coda .gb-in{padding-top: clamp(72px, 10vw, 150px);}
+/* ===== v4 motion: quiet random static, sideways runs for one idea, a vertical grid for the story ===== */
+#story[data-e="greenbank"] .gb-nzs.gb-flick::before, #story[data-e="greenbank"] .gb-band.gb-flick::before{animation: gbnz .1s steps(2) 3; opacity: calc(var(--gbn, .1) * 2.4);}
+.gb-gl{position: fixed; inset: 0; z-index: 27; pointer-events: none; overflow: hidden;}
+.gb-gl i{position: absolute; left: -5%; right: -5%; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen;}
+html.gb-snap{scroll-snap-type: y proximity; scroll-padding-top: var(--gbsnap, 128px);}
+#story[data-e="greenbank"] .gb-hero, #story[data-e="greenbank"] .gb-stand, #story[data-e="greenbank"] .gb-act, #story[data-e="greenbank"] .gb-stmt, #story[data-e="greenbank"] .gb-chap, #story[data-e="greenbank"] .gb-band, #story[data-e="greenbank"] .gb-sec, #story[data-e="greenbank"] .gb-tri, #story[data-e="greenbank"] .gb-fr, #story[data-e="greenbank"] .gb-coda, #story[data-e="greenbank"] .gb-bleed, #story[data-e="greenbank"] .gb-wide{scroll-snap-align: start;}
+/* sideways runs: vertical scroll slides through one idea, panel by panel */
+#story[data-e="greenbank"] .gb-hr{position: relative; margin: clamp(64px, 9vw, 128px) 0 0;}
+#story[data-e="greenbank"] .gb-hr-k{max-width: 1240px; margin: 0 auto 24px; padding: 0 var(--gbp); box-sizing: border-box;}
+#story[data-e="greenbank"] .gb-hr-track{display: grid; gap: 56px;}
+#story[data-e="greenbank"] .gb-hr-nav{display: none;}
+#story[data-e="greenbank"] .gb-hr-fig{margin: 0; padding: 0 var(--gbp); box-sizing: border-box; display: flex; flex-direction: column; align-items: center;}
+#story[data-e="greenbank"] .gb-hr-fig img{display: block; width: auto; max-width: 100%; height: auto; max-height: 72vh; object-fit: contain; border-radius: 3px;}
+#story[data-e="greenbank"] .gb-hr-fig figcaption{margin-top: 16px; display: flex; gap: 14px; align-items: baseline; font: 13.5px/1.5 var(--body); color: var(--ink-2); max-width: 46em; text-align: center; justify-content: center; flex-wrap: wrap;}
+#story[data-e="greenbank"] .gb-hr-fig figcaption b{font: 400 clamp(22px, 2.4vw, 32px)/1 var(--mono); color: #efebe2; letter-spacing: -.01em;}
+#story[data-e="greenbank"] .gb-hr .gb-num{border: 0; padding: 0; display: block;}
+#story[data-e="greenbank"] .gb-hr .gb-num .gb-in{display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 56px); align-items: end;}
+@media (max-width: 760px){#story[data-e="greenbank"] .gb-hr .gb-num .gb-in{grid-template-columns: minmax(0, 1fr); gap: 14px;}}
+#story[data-e="greenbank"] .gb-hr.on{height: calc(var(--n) * 100svh);}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-pin{position: sticky; top: var(--gbtop); height: calc(100svh - var(--gbtop)); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 34px);}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-k{margin-bottom: 0;}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-track{display: flex; gap: 0; width: calc(var(--n) * 100vw); will-change: transform;}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-p{flex: 0 0 100vw; width: 100vw; box-sizing: border-box; transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-p:not(.cur){opacity: .14; transform: scale(.94);}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-fig img{max-height: calc(100svh - var(--gbtop) - 210px);}
+#story[data-e="greenbank"] .gb-hr.on .gb-hr-nav{display: flex; justify-content: center; align-items: center; gap: 4px;}
+#story[data-e="greenbank"] .gb-hr-nav button{appearance: none; border: 0; background: none; padding: 14px 4px; cursor: pointer;}
+#story[data-e="greenbank"] .gb-hr-nav button::before{content: ""; display: block; width: 22px; height: 2px; background: #45454c; transition: background .3s, width .45s cubic-bezier(.2,.7,.2,1);}
+#story[data-e="greenbank"] .gb-hr-nav button[aria-current]::before{background: #efebe2; width: 46px;}
+#story[data-e="greenbank"] .gb-hr-nav button:focus-visible{outline: 2px solid #efebe2; outline-offset: 2px;}
+#story[data-e="greenbank"] .gb-hr-nav span{font: 400 11px/1 var(--mono); letter-spacing: .12em; color: #a3a7ae; margin-left: 12px; min-width: 5ch;}
+#story[data-e="greenbank"] .gb-hr-snap{position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start;}
+#story[data-e="greenbank"] .gb-alt .gb-hr{padding-bottom: 0;}
+/* type and cards slide onto the grid */
+#story[data-e="greenbank"] .gb-rv-x:not(.in){transform: translateX(-48px);}
+#story[data-e="greenbank"] .gb-rv-xr:not(.in){transform: translateX(48px);}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-hr-p, #story[data-e="greenbank"] .gb-hr.on .gb-hr-p:not(.cur){transition: none; transform: none;} #story[data-e="greenbank"] .gb-rv-x:not(.in), #story[data-e="greenbank"] .gb-rv-xr:not(.in){transform: none;}}
+
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-rv, #story[data-e="greenbank"] .gb-rv:not(.in){transition: none; opacity: 1; transform: none;}}
 
 #story{--measure: 66ch; --pad: clamp(20px, 3vw, 44px); --label: var(--ink-2);}
@@ -8330,11 +8368,19 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <figcaption class="gb-cap">The drive, Nov. 13, 2016, 11:13 a.m. to 4:47 p.m. 1,484 frames, one every 15 seconds, sped up to five seconds.</figcaption>
   </figure>
   <div class="gb-in">
-    <div class="gb-nums" role="list" aria-label="Why this Moon was special">
-      <div class="gb-num" role="listitem"><b>1948</b><p>The last time the full Moon came this close to Earth.</p></div>
-      <div class="gb-num" role="listitem"><b>14%</b><p>Wider, and about 30% brighter, than a full Moon at its farthest.</p></div>
-      <div class="gb-num" role="listitem"><b>2034</b><p>The next time it will come this close again.</p></div>
+  </div>
+  <div class="gb-hr" data-gb-hr role="region" aria-label="Why this Moon was special: three numbers">
+    <div class="gb-hr-pin">
+      <p class="gb-k gb-hr-k">Why this Moon</p>
+      <div class="gb-hr-track" role="list">
+        <div class="gb-hr-p gb-num" role="listitem"><div class="gb-in"><b>1948</b><p>The last time the full Moon came this close to Earth.</p></div></div>
+        <div class="gb-hr-p gb-num" role="listitem"><div class="gb-in"><b>14%</b><p>Wider, and about 30% brighter, than a full Moon at its farthest.</p></div></div>
+        <div class="gb-hr-p gb-num" role="listitem"><div class="gb-in"><b>2034</b><p>The next time it will come this close again.</p></div></div>
+      </div>
+      <div class="gb-hr-nav"></div>
     </div>
+  </div>
+  <div class="gb-in">
     <p class="gb-src">Closest approach came at about 6 a.m. on Nov. 14. An astronomical calculation puts the Moon setting at Green Bank at 6:43 a.m., within an hour of it. Sources: <a href="https://www.nasa.gov/missions/november-supermoon-a-spectacular-sight/" target="_blank" rel="noopener">NASA</a>, <a href="https://skyandtelescope.org/astronomy-news/observing-news/see-the-biggest-supermoon-in-68-years/" target="_blank" rel="noopener">Sky &amp; Telescope</a>, <a href="https://www.snopes.com/news/2016/11/09/biggest-supermoon-since-1948/" target="_blank" rel="noopener">Snopes</a>.</p>
     <figure class="gb-wide"><img src="assets/ftc/greenbank/gb-road-1.jpg" width="480" height="360" loading="lazy" alt="A winding mountain road in West Virginia under a clear blue sky, bare trees on both sides"><figcaption class="gb-cap">The road in, Nov. 13, 2016.</figcaption></figure>
   </div>
@@ -8374,11 +8420,19 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       </div>
       <div class="gb-pax" aria-hidden="true"><span style="left: 0">4:50 p.m.</span><span style="left: 100%">5:25 p.m.</span></div>
     </div>
-    <div class="gb-trig" data-gb-trig>
-      <figure><img src="assets/ftc/greenbank/gb-tri-1.jpg" alt="The Moon half hidden behind a dark ridge in a deep blue sky" width="1000" height="1499" loading="lazy"><figcaption><b>5:14 p.m.</b><span>On the ridge</span></figcaption></figure>
-      <figure><img src="assets/ftc/greenbank/gb-tri-2.jpg" alt="The full Moon clear of the ridge, above the pines" width="1000" height="1500" loading="lazy"><figcaption><b>5:17 p.m.</b><span>Clear</span></figcaption></figure>
-      <figure><img src="assets/ftc/greenbank/gb-tri-3.jpg" alt="The Moon higher in the blue sky, well above the ridge" width="1000" height="1500" loading="lazy"><figcaption><b>5:20 p.m.</b><span>Climbing</span></figcaption></figure>
+  </div>
+  <div class="gb-hr" data-gb-hr role="region" aria-label="Three frames, three minutes apart">
+    <div class="gb-hr-pin">
+      <p class="gb-k gb-hr-k">The ridge, minute by minute</p>
+      <div class="gb-hr-track" role="list" data-gb-trig>
+        <figure class="gb-hr-p gb-hr-fig" role="listitem"><img src="assets/ftc/greenbank/gb-tri-1.jpg" alt="The Moon half hidden behind a dark ridge in a deep blue sky" width="1000" height="1499" loading="lazy"><figcaption><b>5:14 p.m.</b><span>On the ridge</span></figcaption></figure>
+        <figure class="gb-hr-p gb-hr-fig" role="listitem"><img src="assets/ftc/greenbank/gb-tri-2.jpg" alt="The full Moon clear of the ridge, above the pines" width="1000" height="1500" loading="lazy"><figcaption><b>5:17 p.m.</b><span>Clear</span></figcaption></figure>
+        <figure class="gb-hr-p gb-hr-fig" role="listitem"><img src="assets/ftc/greenbank/gb-tri-3.jpg" alt="The Moon higher in the blue sky, well above the ridge" width="1000" height="1500" loading="lazy"><figcaption><b>5:20 p.m.</b><span>Climbing</span></figcaption></figure>
+      </div>
+      <div class="gb-hr-nav"></div>
     </div>
+  </div>
+  <div class="gb-in">
     <p class="gb-trin">Nov. 13, 2016. Plan: PhotoPills, moonrise 4:56 p.m. at a bearing of 75.7 degrees. I checked it afterward against an astronomical calculation for Green Bank: 4:58 p.m. at 76.1 degrees. The ridge height is my estimate from the Moon sitting half hidden in the first frame. Each panel combines frames shot seconds apart, one set exposed for the Moon and one for the trees. Photo times come from the camera clock, corrected to Eastern.</p>
   </div>
 </section>
@@ -8569,16 +8623,22 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <div class="gb-in">
     <p class="gb-k">Two kinds of dark</p>
     <h2 id="gb-two-h">We came for the light. The valley protects the silence.</h2>
-    <div class="gb-two">
+    <div class="gb-col gb-twocol">
       <div>
         <p>Photographers chase one kind of dark: no streetlights, no glow on the horizon, nothing between your lens and the sky. The telescope needs a different kind: no radio. Green Bank happens to have plenty of both, and that night we were doing something a little backwards in it, hauling cameras into the radio-quiet valley to photograph the brightest full moon in decades.</p>
         <p>The observatory’s own rule for visitors makes the point better than I can. Film cameras, even disposables, are welcome anywhere in the public areas. Digital cameras, phones included, stay near the Science Center and the observation deck. A roll of film makes no radio noise. I shot digital the whole time, from the observation deck area, where the rule allows it.</p>
       </div>
-      <div class="gb-duo">
-        <figure><img src="assets/ftc/greenbank/gb-night-red-light.jpg" width="2000" height="1335" loading="lazy" alt="A small figure in a red headlamp among the boulders on Spruce Knob under a bright full moon, red light washing the rocks and a spruce in the foreground"><figcaption class="gb-cap">Night. The optical dark, mostly.</figcaption></figure>
-        <figure class="gb-43"><img src="assets/ftc/greenbank/gb-dawn-truss.jpg" width="1336" height="1002" loading="lazy" alt="The white steel truss of the Green Bank Telescope in clear morning light, its dish tipped toward the horizon in front of a wooded ridge"><figcaption class="gb-cap">Dawn. The radio dark never changes.</figcaption></figure>
-        <figure><img src="assets/ftc/greenbank/gb-deck-camera.jpg" width="1024" height="768" loading="lazy" alt="A Nikon on a tripod at the observation deck rail, its back screen showing the Green Bank Telescope, with the dish itself in the distance"><figcaption class="gb-cap">From the observation deck area.</figcaption></figure>
+    </div>
+  </div>
+  <div class="gb-hr" data-gb-hr role="region" aria-label="Two kinds of dark, in three pictures">
+    <div class="gb-hr-pin">
+      <p class="gb-k gb-hr-k">Night, dawn, the deck</p>
+      <div class="gb-hr-track" role="list">
+        <figure class="gb-hr-p gb-hr-fig" role="listitem"><img src="assets/ftc/greenbank/gb-night-red-light.jpg" width="2000" height="1335" loading="lazy" alt="A small figure in a red headlamp among the boulders on Spruce Knob under a bright full moon, red light washing the rocks and a spruce in the foreground"><figcaption class="gb-cap">Night. The optical dark, mostly.</figcaption></figure>
+        <figure class="gb-hr-p gb-hr-fig" role="listitem"><img src="assets/ftc/greenbank/gb-dawn-truss.jpg" width="1336" height="1002" loading="lazy" alt="The white steel truss of the Green Bank Telescope in clear morning light, its dish tipped toward the horizon in front of a wooded ridge"><figcaption class="gb-cap">Dawn. The radio dark never changes.</figcaption></figure>
+        <figure class="gb-hr-p gb-hr-fig" role="listitem"><img src="assets/ftc/greenbank/gb-deck-camera.jpg" width="1024" height="768" loading="lazy" alt="A Nikon on a tripod at the observation deck rail, its back screen showing the Green Bank Telescope, with the dish itself in the distance"><figcaption class="gb-cap">From the observation deck area.</figcaption></figure>
       </div>
+      <div class="gb-hr-nav"></div>
     </div>
   </div>
 </section>
@@ -9112,7 +9172,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       kids.some(function (el, i) { if (el.classList.contains("gb-white")) { stop = i; return true; } return false; });
       if (stop < 0) stop = kids.length;
       if (stop > 0 && kids[stop - 1].classList.contains("gb-act")) stop -= 1; /* Act III opens in silence */
-      var MAX = 0.42, lv = [];
+      var MAX = 0.15, lv = [];
       kids.forEach(function (el, i) {
         var t = i < stop ? 1 - i / stop : 0, n = i === 0 ? 1 : Math.pow(Math.max(0, t), 1.3);
         lv[i] = n;
@@ -9126,14 +9186,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       kids.forEach(function (el, i) {
         if (i >= stop || !el.classList.contains("gb-chap") || el.classList.contains("gb-tcard")) return;
         var h = el.querySelector("h2"), b = document.createElement("div"); b.className = "gb-band"; b.setAttribute("aria-hidden", "true");
-        var n = lv[i]; b.style.setProperty("--gbn", (0.35 + 0.5 * n).toFixed(3));
+        var n = lv[i]; b.style.setProperty("--gbn", (0.12 + 0.26 * n).toFixed(3));
         b.innerHTML = '<div class="gb-band-in"><span>Tuning</span><b>' + esc(h ? h.textContent : "") + "</b><em>Noise " + pct(n) + "%</em></div>";
         el.parentNode.insertBefore(b, el);
         if ("IntersectionObserver" in window) { var bo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { b.classList.add("in"); bo.disconnect(); } }); }, { threshold: 0.5 }); bo.observe(b); }
       });
       var hm = root.querySelector(".gb-stand .gb-in") || root.querySelector(".gb-hero .gb-in"); if (hm) hm.appendChild(meter(1, "Radio noise<br>where we started"));
       /* the big numbers rise in one at a time */
-      if (!calm && "IntersectionObserver" in window) { var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }); }, { threshold: 0.35 }); all(".gb-num, .gb-stmt p").forEach(function (el) { el.classList.add("gb-rv"); ro.observe(el); }); }
+      if (!calm && "IntersectionObserver" in window) { var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }); }, { threshold: 0.35 }); all(".gb-stmt p, .gb-act > p, .gb-sec .gb-in > .gb-k, .gb-sec .gb-in > h2, .gb-tri .gb-in > .gb-k, .gb-tri .gb-in > h2, .gb-fr .gb-in > .gb-k, .gb-fr .gb-in > h2, .gb-stand .gb-in > p").forEach(function (el) { var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0; el.style.transitionDelay = Math.min(sib, 4) * 90 + "ms"; el.classList.add("gb-rv"); ro.observe(el); });
+        /* scrolly cards slide in from the side they sit on */
+        var co = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("in", e.isIntersecting); }); }, { rootMargin: "-30% 0px -30% 0px" });
+        all(".gb-step .gb-card").forEach(function (c) { c.classList.add("gb-rv", c.parentNode.classList.contains("gb-r") ? "gb-rv-xr" : "gb-rv-x"); co.observe(c); }); }
       var hero = root.querySelector(".gb-hero");
       if (hero) {
         var hz = document.createElement("div"); hz.className = "gb-hnz"; hz.setAttribute("aria-hidden", "true"); hero.appendChild(hz);
@@ -9149,17 +9212,66 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         rd = bar.querySelector(".gb-nzr") || document.createElement("span"); rd.className = "gb-nzr"; rd.setAttribute("aria-hidden", "true"); rd.innerHTML = "<span></span><i></i>";
         var nEl = bar.querySelector(".snow-n"); bar.insertBefore(rd, nEl);
       }
-      var tick = false, last = -1;
+      var tick = false, last = -1, curLv = 1;
       function upd() { tick = false;
         if (!rd) return;
         if (!root.isConnected) { rd.remove(); removeEventListener("scroll", onS); return; }
         var line = innerHeight * 0.4, k = 0;
         kids.forEach(function (el, i) { if (el.getBoundingClientRect().top < line) k = i; });
-        var p = Math.round(lv[k] * 100); if (p === last) return; last = p;
+        curLv = lv[k]; var p = Math.round(lv[k] * 100); if (p === last) return; last = p;
         rd.firstChild.textContent = "Noise " + p + "%"; rd.style.setProperty("--w", p + "%");
       }
       function onS() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
       addEventListener("scroll", onS, { passive: true }); upd();
+
+      /* random glitches: brief, at random places and times, rarer and fainter as the noise level falls */
+      if (!calm) {
+        var gl = document.querySelector(".gb-gl") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "gb-gl" })); gl.setAttribute("aria-hidden", "true");
+        var R = function (a, b) { return a + Math.random() * (b - a); };
+        var fire = function () {
+          if (!root.isConnected) { gl.remove(); return; }
+          if (curLv > 0.04 && !document.hidden) {
+            var nStrips = 1 + Math.floor(Math.random() * (curLv > 0.6 ? 3 : 2));
+            for (var q = 0; q < nStrips; q++) { var st = document.createElement("i"); st.style.top = R(8, 92).toFixed(1) + "%"; st.style.height = R(2, 6 + 22 * curLv).toFixed(0) + "px"; st.style.opacity = (R(0.12, 0.35) * (0.4 + curLv)).toFixed(2); st.style.transform = "translateX(" + R(-24, 24).toFixed(0) + "px)"; gl.appendChild(st); (function (x) { setTimeout(function () { x.remove(); }, R(70, 220)); })(st); }
+            if (Math.random() < 0.45) { var vis = all(".gb-nzs, .gb-band").filter(function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (vis.length) { var el = vis[Math.floor(Math.random() * vis.length)]; el.classList.add("gb-flick"); setTimeout(function () { el.classList.remove("gb-flick"); }, 320); } }
+          }
+          setTimeout(fire, R(2600, 8000) / (0.35 + curLv));
+        };
+        setTimeout(fire, 3200);
+      }
+    })();
+
+    /* sideways runs: inside one idea, scrolling down slides the panels sideways and each one locks in place */
+    var gbTop = function () { return parseFloat(getComputedStyle(root).getPropertyValue("--gbtop")) || 128; };
+    all("[data-gb-hr]").forEach(function (hr) {
+      var track = hr.querySelector(".gb-hr-track"), ps = Array.prototype.slice.call(track.children), n = ps.length, nav = hr.querySelector(".gb-hr-nav");
+      if (calm || n < 2) return;
+      hr.classList.add("on"); hr.style.setProperty("--n", n);
+      var marks = [], k;
+      for (k = 0; k < n; k++) { var m = document.createElement("i"); m.className = "gb-hr-snap"; m.setAttribute("aria-hidden", "true"); hr.appendChild(m); marks.push(m); }
+      var span = function () { return hr.offsetHeight - (innerHeight - gbTop()); };
+      var place = function () { var sp = span(); marks.forEach(function (m, j) { m.style.top = (sp * j / (n - 1)).toFixed(0) + "px"; }); };
+      ps.forEach(function (p, j) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", (j + 1) + " of " + n); b.addEventListener("click", function () { var top = hr.getBoundingClientRect().top + scrollY - gbTop(); scrollTo({ top: top + span() * j / (n - 1), behavior: "smooth" }); }); nav.appendChild(b); });
+      var cnt = document.createElement("span"); cnt.setAttribute("aria-hidden", "true"); nav.appendChild(cnt);
+      var bs = nav.querySelectorAll("button"), cur = -1, tk = false;
+      var upd = function () { tk = false;
+        var r = hr.getBoundingClientRect(), sp = span(), t = Math.min(1, Math.max(0, (gbTop() - r.top) / sp)), x = t * (n - 1), i = Math.floor(x), f = x - i;
+        if (i >= n - 1) { i = n - 1; f = 0; }
+        var e = f < 0.2 ? 0 : f > 0.8 ? 1 : (f - 0.2) / 0.6; e = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
+        var pos = i + e; track.style.transform = "translateX(" + (-pos * 100 / n).toFixed(3) + "%)";
+        var c = Math.round(pos); if (c !== cur) { cur = c; ps.forEach(function (p, j) { p.classList.toggle("cur", j === c); }); bs.forEach(function (b, j) { if (j === c) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); cnt.textContent = (c + 1) + " / " + n; }
+      };
+      addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+      addEventListener("resize", function () { place(); upd(); });
+      place(); upd();
+    });
+
+    /* the vertical grid: while this story is open, sections lock to the top of the screen as you stop scrolling */
+    (function () {
+      if (calm) return;
+      var html = document.documentElement; html.style.setProperty("--gbsnap", gbTop() + "px"); html.classList.add("gb-snap");
+      var off = function () { if (!root.isConnected) { html.classList.remove("gb-snap"); removeEventListener("scroll", off); removeEventListener("hashchange", off); } };
+      addEventListener("scroll", off, { passive: true }); addEventListener("hashchange", function () { setTimeout(off, 50); });
     })();
     all(".gb-chap").forEach(function (ch) {
       var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm; if (!v || !b) return;
