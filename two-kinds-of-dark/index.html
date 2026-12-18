@@ -191,7 +191,6 @@ body{font:16px/1.5 var(--sans)}
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><p></p><button type="button" class="x">Close</button><button type="button" class="pv" aria-label="Previous photograph">&#8249;</button><button type="button" class="nx" aria-label="Next photograph">&#8250;</button></div>
 <div id="map" role="dialog" aria-modal="true" aria-label="Chapters"><button type="button" class="x">Close</button><ol></ol><a class="home" href="https://ramidaud.com/">Back to ramidaud.com</a></div>
 <div id="grain" aria-hidden="true"></div>
-<div id="gl" aria-hidden="true"></div>
 
 <div class="layer" id="L-tel" aria-hidden="true"><iframe title="Wireframe model of the Green Bank Telescope" data-src="tel.html?embed&amp;steps"></iframe><button type="button" class="done">Done, back to swiping</button></div>
 <div class="layer" id="L-m31" aria-hidden="true"><iframe title="Andromeda in light and in radio" data-src="m31/index.html?embed&amp;steps"></iframe><button type="button" class="done">Done, back to swiping</button></div>
@@ -609,12 +608,11 @@ function resolve(sec){if(calm||sec._rs)return;sec._rs=1;const c=document.createE
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')showP(k+1);if(e.key==='ArrowLeft')showP(k-1)});
   let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)showP(k+(dx<0?1:-1))},{passive:true});})();
 // glitch: a cut between screens and rare random flickers, both scaled by the noise level
-const gl=document.getElementById('gl'),R=(a,b)=>a+Math.random()*(b-a);
-function cut(k){if(calm||lvl<.03||Math.random()>.35+lvl*.5)return;const n=1+Math.floor(Math.random()*(lvl>.5?4:2));for(let q=0;q<n;q++){const t=document.createElement('i');if(Math.random()<.25*lvl)t.className='cut';t.style.top=R(4,94).toFixed(1)+'%';t.style.height=R(2,8+40*lvl*k).toFixed(0)+'px';t.style.opacity=(R(.15,.45)*(.35+lvl)).toFixed(2);t.style.transform=`translateX(${R(-30,30).toFixed(0)}px)`;gl.appendChild(t);setTimeout(()=>t.remove(),R(60,200));}}
-(function loop(){setTimeout(()=>{if(!document.hidden)cut(.5);loop()},R(2200,7000)/(.3+lvl))})();
+
+function cut(){} // random glitch strips removed: static now lives only in the meter, the grain and the summit film
 // keys: up and down move through the story, left and right through an idea
 addEventListener('keydown',e=>{const s=S[cur];if(!s||document.getElementById('lb').classList.contains('on')||document.getElementById('map').classList.contains('on'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();S[Math.min(S.length-1,cur+1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();S[Math.max(0,cur-1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(s._grp&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const k=+s.dataset.k+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s._grp.length)s._grp[k].scrollIntoView({behavior:calm?'auto':'smooth'})}});
-show(0);if(!calm){gr.style.opacity=.32;setTimeout(()=>gr.style.opacity=(lvl*.11).toFixed(3),1600);for(let q=0;q<5;q++)setTimeout(()=>cut(1.4),q*260+200)}
+show(0);if(!calm){gr.style.opacity=.32;setTimeout(()=>gr.style.opacity=(lvl*.11).toFixed(3),1600);}
 }
 </script>
 </body>
