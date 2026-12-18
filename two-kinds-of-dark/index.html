@@ -100,11 +100,10 @@ body{font:16px/1.5 var(--sans)}
 .mcap p{position:absolute;left:var(--gut);right:var(--gut);bottom:0;margin:0;font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;max-width:30em;opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1);text-shadow:0 1px 2px #000}
 .mcap .lab{display:block;margin-bottom:10px}.mcap small{font:400 12px var(--mono);color:var(--dim)}
 #L-map[data-step="0"] [data-s="0"],#L-map[data-step="1"] [data-s="1"],#L-map[data-step="2"] [data-s="2"]{opacity:1;transform:none}
-/* sideways sweep between chapters */
-#wipe{position:fixed;inset:0;z-index:22;pointer-events:none;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.85) 20%,rgba(0,0,0,.85) 80%,transparent),url(a/gb-noise.png) repeat;background-size:auto,180px;mix-blend-mode:normal;opacity:0}
-#wipe.go{animation:wipe .75s cubic-bezier(.6,0,.4,1)}
-@keyframes wipe{0%{transform:translateX(-110%);opacity:1}100%{transform:translateX(110%);opacity:1}}
-.sx .r{transform:translateX(48px)}.s.sx.on .r{transform:none}
+/* chapter openings move like a camera: the picture glides in from the side as the words arrive */
+.sx .r{transform:translateX(56px)}.s.sx.on .r{transform:none}
+.s.sx.on .bg{animation:dolly 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dolly{from{transform:translateX(7%) scale(1.16)}to{transform:translateX(0) scale(1.04)}}
 /* summit film resolves out of static */
 .rsv{position:absolute;inset:0;width:100%;height:100%;z-index:1;image-rendering:pixelated;pointer-events:none}
 /* words at the top, for pictures whose subject sits low */
@@ -212,7 +211,6 @@ body{font:16px/1.5 var(--sans)}
   <circle class="ak" cx="109.8" cy="175.6" r="4"/><text class="pl" x="118.8" y="179.6">Akron</text><circle class="gb" cx="207.8" cy="380.4" r="4"/><text class="pl gbl" x="216.8" y="384.4">Green Bank</text></g></svg>
   <div class="mcap"><p data-s="0"><span class="lab">Nov. 13 · 11:13 a.m. to 4:47 p.m.</span>South from Akron, into the mountains. <small>Route approximate.</small></p><p data-s="1"><span class="lab">Ring 1 · About 13,000 square miles</span>The National Radio Quiet Zone. Set up by the FCC in 1958. Anyone putting up a new permanent transmitter inside has to coordinate with the zone office first.</p><p data-s="2"><span class="lab">Ring 2 · West Virginia law</span>Within ten miles of the receivers it is unlawful to run electrical equipment that leaks more than tiny limits, unless it is shielded. The rule dates to 1957.</p></div>
 </div>
-<div id="wipe" aria-hidden="true"></div>
 <main id="deck">
 <style>
 .s{background:var(--bg)}
@@ -583,8 +581,7 @@ const toast=document.getElementById('toast');let tt;
 const ch=document.getElementById('ch'),nz=document.getElementById('nz'),pr=document.querySelector('#prog i'),cn=document.getElementById('cnt'),gr=document.getElementById('grain');
 let cur=-1,lvl=1;
 const show=i=>{if(i===cur)return;const prev=cur;cur=i;layers(i);S.forEach((s,j)=>{if(j===i)s.classList.add('on');const v=s.querySelector('video');if(v){if(j===i&&!calm){const p=v.play();p&&p.catch(()=>{})}else v.pause()}});
-  lvl=lv[i];ch.textContent=S[i].dataset.ch||'';nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();if(prev>=0&&!calm&&S[prev].dataset.ch!==S[i].dataset.ch&&!(S[prev]._grp&&S[prev]._grp===S[i]._grp)){const w=document.getElementById('wipe');w.style.opacity=(.35+.65*lvl).toFixed(2);w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
-  if(S[i].hasAttribute('data-resolve'))resolve(S[i]);
+  lvl=lv[i];ch.textContent=S[i].dataset.ch||'';nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();if(S[i].hasAttribute('data-resolve'))resolve(S[i]);
   if(prev>=0){if(act(S[prev])!==act(S[i]))tune();else cue(S[prev]&&S[prev]._grp&&S[prev]._grp===S[i]._grp)}{const a=act(S[i]),L=AC[a];cn.textContent=(a==='Prologue'||a==='End'?a:a)+' · '+(L.indexOf(i)+1)+' of '+L.length;mol.querySelectorAll('button').forEach(b=>{const k=+b.dataset.i;const nx=chs.find(x=>x.i>k);(i>=k&&(!nx||i<nx.i))?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
   pr.style.setProperty('--p',(i/(S.length-1)*100).toFixed(1)+'%');gr.style.opacity=calm?(lvl*.06).toFixed(3):(lvl*.11).toFixed(3);
   if(prev>=0)cut(1);};
