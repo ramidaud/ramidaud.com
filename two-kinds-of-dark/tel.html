@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Bank Telescope wireframe</title>
+<meta name="claude:search" content="A clean 3D wireframe of the Green Bank Telescope, the big offset radio dish in West Virginia, drawn in thin light lines on black. It turns slowly and tips its dish up and down, and glowing dots show radio waves falling into the dish and being reflected up to the receiver. Drag to orbit. Also called a 3D model, line drawing or technical illustration of a radio telescope.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#efebe2;--dim:#a9a49a;--peach:#f2c48d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif}
+#c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.hd{position:fixed;left:0;right:0;top:0;padding:22px max(6vw,20px) 0;pointer-events:none}
+.hd p{margin:0;font:400 12px/1.4 "JetBrains Mono",monospace;color:var(--dim)}
+.hd h1{font:400 clamp(34px,6vw,64px)/1 "Instrument Serif",Georgia,serif;margin:8px 0 0;letter-spacing:-.02em}
+.hd h1 em{color:var(--peach)}
+.ft{position:fixed;left:0;right:0;bottom:0;padding:0 max(6vw,20px) 20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.ft .t{max-width:34em;font:400 clamp(15px,1.5vw,18px)/1.5 Georgia,serif;margin:0;text-shadow:0 1px 12px #000}
+.ft .t b{font-weight:400;color:var(--peach)}
+.ft .n{font:400 11.5px/1.5 "JetBrains Mono",monospace;color:var(--dim);margin:8px 0 0}
+.ctl{display:flex;gap:8px;pointer-events:auto}
+.ctl button{appearance:none;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(239,235,226,.35);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#000}
+.ctl button:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font:13px "JetBrains Mono",monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.embed .hd{padding-top:104px}
+html.steps .ctl{display:none}html.steps .ft{padding-bottom:96px}
+.hd h1,.ft .t,.ft .n{transition:opacity .35s ease}
+</style>
+</head>
+<body>
+<script>if(location.search.indexOf("embed")>-1)document.documentElement.classList.add("embed");if(location.search.indexOf("steps")>-1)document.documentElement.classList.add("steps")</script>
+<canvas id="c" aria-label="Rotating wireframe model of the Green Bank Telescope"></canvas>
+<div id="msg">Building the telescope…</div>
+<div class="hd"><p>Green Bank Telescope · simplified model</p><h1>It doesn't send a beam. <em>It catches one.</em></h1></div>
+<div class="ft">
+  <div><p class="t">Radio waves arrive from the sky in parallel. The dish bounces them to a focus, and the small reflector at the top of the arm sends them down into the <b>receivers</b>. The arm stands off to one side, so nothing blocks the dish.</p>
+  <p class="n">Dish about 100 by 110 m · 485 ft tall · drag to turn it</p></div>
+  <div class="ctl"><button type="button" id="spin" aria-pressed="true">Turning</button><button type="button" id="sig" aria-pressed="true">Signal path</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,3000);
+cam.up.set(0,0,1);cam.position.set(380,-140,150);
+const oc=new THREE.OrbitControls(cam,cv);oc.target.set(0,0,92);oc.enableDamping=true;oc.enablePan=false;oc.minDistance=160;oc.maxDistance=700;oc.update();
+const INK=0xefebe2,lm=(o)=>new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:o});
+const segs=(pts,o)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return new THREE.LineSegments(g,lm(o))};
+const line=(a,b,P)=>P.push(a[0],a[1],a[2],b[0],b[1],b[2]);
+const poly=(arr,P,close)=>{for(let i=0;i<arr.length-1+(close?1:0);i++)line(arr[i],arr[(i+1)%arr.length],P)};
+
+// ---- dish group, in its own frame: parent paraboloid z=(x^2+y^2)/(4f), f=60, axis +z; aperture is an off-axis circle
+const F=60,YC=54,RA=50,zp=(x,y)=>(x*x+y*y)/(4*F);
+const dish=new THREE.Group();
+const S=[],B=[],T=[];
+// surface panels run in rings around the parent vertex, which sits at the dish's lower edge, next to the arm
+const IN=(x,y)=>x*x+(y-YC)*(y-YC)<=RA*RA;
+const runs=(pts)=>{let cur=[];pts.forEach(p=>{if(IN(p[0],p[1]))cur.push([p[0],p[1],zp(p[0],p[1])]);else{if(cur.length>1)poly(cur,S);cur=[]}});if(cur.length>1)poly(cur,S)};
+for(let r=8;r<=104;r+=6){const pts=[];for(let i=0;i<=180;i++){const a=i/180*Math.PI;pts.push([r*Math.cos(a),r*Math.sin(a)])}runs(pts)}
+for(let i=1;i<36;i++){const a=i/36*Math.PI,pts=[];for(let k=0;k<=60;k++){const r=k/60*106;pts.push([r*Math.cos(a),r*Math.sin(a)])}runs(pts)}
+const edge=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2,x=RA*Math.cos(a),y=YC+RA*Math.sin(a);edge.push([x,y,zp(x,y)])}poly(edge,S,true);
+// backup truss behind the surface: a shallow grid of posts and a rear rim
+const rim=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2,x=RA*.92*Math.cos(a),y=YC+RA*.92*Math.sin(a);rim.push([x,y,zp(x,y)-9])}poly(rim,B,true);
+for(let i=0;i<48;i+=2){const a=i/48*Math.PI*2,x=RA*.92*Math.cos(a),y=YC+RA*.92*Math.sin(a),xo=RA*Math.cos(a),yo=YC+RA*Math.sin(a);line([x,y,zp(x,y)-9],[xo,yo,zp(xo,yo)],B);line([x,y,zp(x,y)-9],[0,YC,zp(0,YC)-14],B)}
+// pivot (elevation axis) sits behind the dish
+const PV=[0,YC,-6];
+// feed arm: rises from the near edge of the dish, leans in, ends at the subreflector above the focus
+const base1=[-7,5,zp(-7,5)-2],base2=[7,5,zp(7,5)-2],top=[0,-8,80],elbow1=[-4.5,-5,38],elbow2=[4.5,-5,38];
+[[base1,elbow1],[base2,elbow2],[elbow1,top],[elbow2,top],[base1,base2],[elbow1,elbow2]].forEach(p=>line(p[0],p[1],T));
+for(let k=1;k<6;k++){const t=k/6;const a=[base1[0]+(elbow1[0]-base1[0])*t,base1[1]+(elbow1[1]-base1[1])*t,base1[2]+(elbow1[2]-base1[2])*t],b=[base2[0]+(elbow2[0]-base2[0])*t,base2[1]+(elbow2[1]-base2[1])*t,base2[2]+(elbow2[2]-base2[2])*t];line(a,b,T);if(k%2)line(a,[b[0],b[1],b[2]+5.6],T)}
+for(let k=1;k<6;k++){const t=k/6,a=[elbow1[0]*(1-t)+top[0]*t,elbow1[1]*(1-t)+top[1]*t,elbow1[2]*(1-t)+top[2]*t],b=[elbow2[0]*(1-t)+top[0]*t,elbow2[1]*(1-t)+top[1]*t,elbow2[2]*(1-t)+top[2]*t];line(a,b,T)}
+// receiver room box near the top of the arm
+const bx=(c,s,P)=>{const [x,y,z]=c,[a,b,d]=s,v=[[x-a,y-b,z-d],[x+a,y-b,z-d],[x+a,y+b,z-d],[x-a,y+b,z-d],[x-a,y-b,z+d],[x+a,y-b,z+d],[x+a,y+b,z+d],[x-a,y+b,z+d]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(e=>line(v[e[0]],v[e[1]],P))};
+const RX=[0,-6,66];bx(RX,[4.5,3.5,3.5],T);
+// subreflector: a small tilted ellipse at the top, facing down into the dish
+const SUB=[0,-7,77],sub=[];for(let i=0;i<36;i++){const a=i/36*Math.PI*2;sub.push([SUB[0]+4*Math.cos(a),SUB[1]+3.4*Math.sin(a),SUB[2]+1.6*Math.sin(a)])}poly(sub,T,true);
+// joints from backup to pivot, and the elevation wheel (a big arc below the pivot) with counterweight
+[[0,YC-30],[0,YC+30],[-30,YC],[30,YC]].forEach(([x,y])=>{line([x,y,zp(x,y)-9],PV,B)});
+const W=[],wr=44;for(let i=0;i<=24;i++){const a=-Math.PI/2-0.9+1.8*i/24;W.push([0,PV[1]+wr*Math.cos(a),PV[2]+wr*Math.sin(a)])}
+const W2=W.map(p=>[-10,p[1],p[2]]),W3=W.map(p=>[10,p[1],p[2]]);poly(W2,B);poly(W3,B);W2.forEach((p,i)=>{if(i%3===0){line(p,W3[i],B);line(p,[-10,PV[1],PV[2]],B);line(W3[i],[10,PV[1],PV[2]],B)}});
+bx([0,PV[1],PV[2]-wr+4],[12,8,5],B);
+dish.add(segs(S,.62),segs(B,.26),segs(T,.7));
+
+// ---- signal path, in the dish frame: sky -> surface -> focus -> subreflector -> receiver
+const FOC=[0,0,F],NR=26,paths=[];
+for(let i=0;i<NR;i++){const a=Math.random()*Math.PI*2,r=RA*Math.sqrt(Math.random())*.95,x=r*Math.cos(a),y=YC+r*Math.sin(a),s=[x,y,zp(x,y)];paths.push([[x,y,170],s,FOC,SUB,RX])}
+const L=p=>{let d=[0];for(let i=1;i<p.length;i++)d.push(d[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]));return d};
+const plen=paths.map(L),ph=paths.map(()=>Math.random());
+const DOTS=4,dg=new THREE.BufferGeometry(),dpos=new Float32Array(NR*DOTS*3);dg.setAttribute('position',new THREE.BufferAttribute(dpos,3));
+const dots=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf2c48d,size:2.6,transparent:true,opacity:.95,sizeAttenuation:true}));
+const faint=[];paths.forEach(p=>poly(p,faint));const trail=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(faint,3)),new THREE.LineBasicMaterial({color:0xf2c48d,transparent:true,opacity:.09}));
+dish.add(dots,trail);
+const at=(p,d,s)=>{const T=d[d.length-1],u=s*T;let i=1;while(i<d.length-1&&d[i]<u)i++;const t=(u-d[i-1])/(d[i]-d[i-1]||1),a=p[i-1],b=p[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+
+// place the dish on the pivot so it can tip about the x axis
+const tip=new THREE.Group();dish.position.set(-PV[0],-PV[1],-PV[2]);tip.add(dish);
+// ---- alidade: two towers on a frame, standing on the azimuth track
+const alid=new THREE.Group(),A=[],H=74;tip.position.set(0,0,H);alid.add(tip);
+[-22,22].forEach(x=>{const f=[[x-4,-26,0],[x+4,-26,0],[x+4,26,0],[x-4,26,0]],tp=[[x-3,-4,H],[x+3,-4,H],[x+3,4,H],[x-3,4,H]];poly(f,A,true);poly(tp,A,true);for(let i=0;i<4;i++)line(f[i],tp[i],A);
+  for(let k=1;k<5;k++){const t=k/5,lv=f.map((p,i)=>[p[0]+(tp[i][0]-p[0])*t,p[1]+(tp[i][1]-p[1])*t,p[2]+(tp[i][2]-p[2])*t]);poly(lv,A,true);const prev=f.map((p,i)=>[p[0]+(tp[i][0]-p[0])*(t-.2),p[1]+(tp[i][1]-p[1])*(t-.2),p[2]+(tp[i][2]-p[2])*(t-.2)]);line(prev[0],lv[2],A);line(prev[1],lv[3],A)}});
+poly([[-26,-26,2],[26,-26,2],[26,26,2],[-26,26,2]],A,true);line([-22,0,H],[22,0,H],A);
+alid.add(segs(A,.45));
+// the fixed ground: azimuth track ring and a faint ground grid
+const G=[],Gf=[];const tr=[];for(let i=0;i<96;i++){const a=i/96*Math.PI*2;tr.push([32*Math.cos(a),32*Math.sin(a),0])}poly(tr,G,true);poly(tr.map(p=>[p[0]*.94,p[1]*.94,0]),G,true);
+for(let i=-6;i<=6;i++){line([i*30,-180,0],[i*30,180,0],Gf);line([-180,i*30,0],[180,i*30,0],Gf)}
+sc.add(alid,segs(G,.5),segs(Gf,.07));
+
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?52:38;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+let spin=!calm,sig=true;const bS=document.getElementById('spin'),bG=document.getElementById('sig');
+bS.setAttribute('aria-pressed',spin);bS.textContent=spin?'Turning':'Still';
+bS.addEventListener('click',()=>{spin=!spin;bS.setAttribute('aria-pressed',spin);bS.textContent=spin?'Turning':'Still'});
+bG.addEventListener('click',()=>{sig=!sig;bG.setAttribute('aria-pressed',sig);dots.visible=trail.visible=sig});
+document.getElementById('msg').remove();
+// step mode: the deck sends {step}; 0 shows its size, 1 shows the signal path
+if(document.documentElement.classList.contains('steps')){
+  const h1=document.querySelector('.hd h1'),tx=document.querySelector('.ft .t'),nn=document.querySelector('.ft .n'),
+  TT=[['A telescope that hears <em>a whisper</em> from across the universe.','100 meters across, about 330 feet. <b>2.3 acres</b> of surface, shaped to within 260 microns, about the thickness of a few sheets of paper. It stands 485 feet tall.','Source: Green Bank Observatory'],
+      [h1.innerHTML,tx.innerHTML,'Simplified model']];
+  let sk=-1;const set=k=>{const el=[h1,tx,nn];el.forEach(e=>e.style.opacity=0);setTimeout(()=>{h1.innerHTML=TT[k][0];tx.innerHTML=TT[k][1];nn.textContent=TT[k][2];el.forEach(e=>e.style.opacity=1)},calm?0:350);sig=k===1;dots.visible=trail.visible=sig};
+  set(0);sk=0;addEventListener('message',e=>{const k=e.data&&e.data.step;if(typeof k==='number'&&k!==sk&&TT[k]){sk=k;set(k)}});}
+let t0=performance.now(),az=0,tt=0;
+const loop=now=>{const dt=Math.min(.05,(now-t0)/1000);t0=now;
+  if(spin){tt+=dt;az+=dt*.12}
+  alid.rotation.z=az;
+  const el=calm?55:55+25*Math.sin(tt*.35);tip.rotation.x=-(90-el)*Math.PI/180;
+  if(sig){let k=0;for(let i=0;i<NR;i++){for(let j=0;j<DOTS;j++){const s=((calm?0:now/9000)+ph[i]+j*.03)%1,p=at(paths[i],plen[i],s);dpos[k++]=p[0];dpos[k++]=p[1];dpos[k++]=p[2]}}dg.attributes.position.needsUpdate=true}
+  oc.update();R.render(sc,cam);requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
