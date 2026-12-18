@@ -27,6 +27,8 @@ body{font:16px/1.5 var(--sans)}
 .s{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 88px}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .s.on img.bg{animation:drift 9s ease-out both}
+.seqi{z-index:0;transition:opacity 1.4s ease}.seqi.gone{opacity:0}
+.seqe{z-index:0;opacity:0}.seqe.on{opacity:1}
 @keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
 .act.shade::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55)}
 .shade::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,.9))}
@@ -323,7 +325,9 @@ body{font:16px/1.5 var(--sans)}
 </section>
 
 <section class="s shade end" data-ch="The valley">
-  <img class="bg" src="a/gb-summit-stars.jpg" alt="Stars over spruce trees and a gravel path on Spruce Knob" loading="lazy" style="object-position:43% 50%">
+  <video class="bg" data-seq src="a/gb-spruce-tl.mp4" poster="a/gb-summit-stars.jpg" muted playsinline preload="none" aria-label="Time-lapse: stars wheel over the spruce on Spruce Knob, then stacked frames draw them into trails"></video>
+  <img class="bg seqe" src="a/gb-spruce-tl-end.jpg" alt="" loading="lazy">
+  <img class="bg seqi" src="a/gb-summit-stars.jpg" alt="Stars over spruce trees and a gravel path on Spruce Knob" loading="lazy" style="object-position:43% 50%">
   <div class="txt"><p class="say r">Not the sky you can see.</p><p class="say r" style="--i:2;color:var(--dim)">The other one, the sky that hums in radio.</p></div>
 </section>
 
@@ -580,12 +584,16 @@ const toast=document.getElementById('toast');let tt;
 // HUD, play/pause films, reveal
 const ch=document.getElementById('ch'),nz=document.getElementById('nz'),pr=document.querySelector('#prog i'),cn=document.getElementById('cnt'),gr=document.getElementById('grain');
 let cur=-1,lvl=1;
-const show=i=>{if(i===cur)return;const prev=cur;cur=i;layers(i);S.forEach((s,j)=>{if(j===i)s.classList.add('on');const v=s.querySelector('video');if(v){if(j===i&&!calm){const p=v.play();p&&p.catch(()=>{})}else v.pause()}});
+const show=i=>{if(i===cur)return;const prev=cur;cur=i;layers(i);S.forEach((s,j)=>{if(s._seq&&(j===i)!==!!s._sq){s._sq=j===i;s._seq(j===i)}if(j===i)s.classList.add('on');const v=s.querySelector('video:not([data-seq])');if(v){if(j===i&&!calm){const p=v.play();p&&p.catch(()=>{})}else v.pause()}});
   lvl=lv[i];ch.textContent=S[i].dataset.ch||'';nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();if(S[i].hasAttribute('data-resolve'))resolve(S[i]);
   if(prev>=0){if(act(S[prev])!==act(S[i]))tune();else cue(S[prev]&&S[prev]._grp&&S[prev]._grp===S[i]._grp)}{const a=act(S[i]),L=AC[a];cn.textContent=(a==='Prologue'||a==='End'?a:a)+' · '+(L.indexOf(i)+1)+' of '+L.length;mol.querySelectorAll('button').forEach(b=>{const k=+b.dataset.i;const nx=chs.find(x=>x.i>k);(i>=k&&(!nx||i<nx.i))?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
   pr.style.setProperty('--p',(i/(S.length-1)*100).toFixed(1)+'%');gr.style.opacity=calm?(lvl*.06).toFixed(3):(lvl*.11).toFixed(3);
   if(prev>=0)cut(1);};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(S.indexOf(e.target))}),{root:deck,threshold:.55});S.forEach(s=>io.observe(s));
+// the starry still gives way to the time-lapse: stars wheel, then stack into trails, and it holds on the trails
+S.forEach(s=>{const v=s.querySelector('video[data-seq]');if(!v)return;const im=s.querySelector('.seqi'),ie=s.querySelector('.seqe');v.addEventListener('ended',()=>ie.classList.add('on'));s._seq=on=>{clearTimeout(s._st);if(!on){v.pause();return}
+  if(calm){im.classList.add('gone');ie.classList.add('on');return}
+  im.classList.remove('gone');ie.classList.remove('on');try{v.currentTime=0}catch(e){}s._st=setTimeout(()=>{im.classList.add('gone');const p=v.play();p&&p.catch(()=>{})},1600)}});
 // the summit film comes up out of static
 function resolve(sec){if(calm||sec._rs)return;sec._rs=1;const c=document.createElement('canvas');c.className='rsv';const w=96,h=Math.round(96*innerHeight/innerWidth);c.width=w;c.height=h;sec.insertBefore(c,sec.querySelector('.txt'));const x=c.getContext('2d'),id=x.createImageData(w,h),d=id.data,t0=performance.now(),D=1900;
   const fr=now=>{const t=Math.min(1,(now-t0)/D),k=Math.pow(t,1.3);for(let p=0;p<w*h;p++){const on=Math.random()>k,v=Math.random()*255|0;d[p*4]=d[p*4+1]=d[p*4+2]=v;d[p*4+3]=on?235:0}x.putImageData(id,0,0);if(t<1)requestAnimationFrame(fr);else{c.remove();sec._rs=0}};requestAnimationFrame(fr)}
