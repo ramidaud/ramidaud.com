@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Kinds of Dark · Rami Daud</title>
+<meta name="description" content="A photo story from Green Bank, West Virginia: the closest full moon since 1948, beside a radio telescope in a valley kept quiet by law.">
+<link rel="canonical" href="https://ramidaud.com/two-kinds-of-dark/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two Kinds of Dark">
+<meta property="og:description" content="The closest full moon since 1948, beside a radio telescope in a valley kept quiet by law. A Framing the Cosmos story by Rami Daud.">
+<meta property="og:image" content="https://ramidaud.com/assets/img/og/green-bank.jpg">
+<meta property="og:url" content="https://ramidaud.com/two-kinds-of-dark/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramidaud.com/assets/img/og/green-bank.jpg">
+<meta name="claude:search" content="A full-screen photo story told one screen at a time, like a slide deck: a trip to photograph the 2016 supermoon beside the Green Bank radio telescope in West Virginia. Swipe up through the story and sideways through each idea. Dark, cinematic, with faint radio static that fades as the story reaches the quiet valley. Also called a scrollytelling feature or visual essay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#efebe2;--dim:#a9a49a;--peach:#f2c48d;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--gut:max(6vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:16px/1.5 var(--sans)}
+#deck{height:100svh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.s{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 88px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.s.on img.bg{animation:drift 9s ease-out both}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.act.shade::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55)}
+.shade::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,.9))}
+.txt{position:relative;z-index:2;max-width:1100px;width:100%;margin:0 auto}
+.end{justify-content:flex-end}
+.r{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*140ms + 150ms)}
+.s.on .r{opacity:1;transform:none}
+.big{font:400 clamp(44px,9vw,128px)/.95 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.say{font:400 clamp(34px,6.2vw,84px)/1.04 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:16em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.say em,.big em{font-style:italic;color:var(--peach)}
+.sm{font:400 clamp(17px,1.7vw,21px)/1.5 Georgia,serif;text-wrap:pretty;color:var(--dim);margin:22px 0 0;max-width:34em}
+.lab{font:400 13px/1.4 var(--mono);color:var(--dim);margin:0 0 16px}
+.cap{font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;margin:0;max-width:30em;text-wrap:pretty;text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.7)}
+.center{text-align:center;align-items:center}.center .say,.center .sm{margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+.tl{margin-top:56px;text-align:left}
+.tl .up{position:absolute;left:0;width:20.5%;top:0;bottom:0;background:var(--peach)}
+.tl .t{position:absolute;top:18px;font:400 12px/1.3 var(--mono);color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid rgba(239,235,226,.4);border-radius:999px;color:var(--ink);text-decoration:none;font:500 14px/1 var(--sans)}
+.next a:first-child{background:var(--ink);color:#000;border-color:var(--ink)}
+.next a:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+#snd{position:fixed;z-index:31;left:var(--gut);bottom:10px;appearance:none;background:none;border:0;padding:8px 0;min-height:32px;font:400 12px/1 var(--mono);color:var(--dim);cursor:pointer}
+#snd[aria-pressed=true]{color:var(--ink)}
+#snd:focus-visible,#cnt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#cnt{appearance:none;background:none;border:0;padding:8px 0;min-height:32px;cursor:pointer}
+#toast{position:fixed;z-index:31;left:0;right:0;top:44px;text-align:center;font:400 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .6s ease;pointer-events:none}
+#toast.on{opacity:1}
+#map{position:fixed;z-index:40;inset:0;background:rgba(0,0,0,.96);display:none;flex-direction:column;padding:84px var(--gut) 40px;overflow-y:auto;overscroll-behavior:contain}
+#map.on{display:flex}
+#map ol{list-style:none;margin:0;padding:0;max-width:560px;width:100%;margin:0 auto}
+#map li button{display:flex;justify-content:space-between;gap:16px;width:100%;appearance:none;background:none;border:0;border-bottom:1px solid rgba(239,235,226,.14);color:var(--ink);padding:13px 0;min-height:44px;font:400 clamp(20px,5vw,28px)/1.1 var(--serif);text-align:left;cursor:pointer}
+#map li button span{font:400 12px/1 var(--mono);color:var(--dim);align-self:center}
+#map li button[aria-current]{color:var(--peach)}
+#map .home{display:block;max-width:560px;width:100%;margin:24px auto 0;font:400 13px/1 var(--mono);color:var(--dim);text-underline-offset:3px;padding:12px 0}
+#map .x{position:fixed;z-index:41;background:#000;right:var(--gut);top:18px;appearance:none;background:none;border:1px solid rgba(239,235,226,.4);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 var(--sans);cursor:pointer}
+</style>
+</head>
+<body>
+
+<style>
+#hud{position:fixed;z-index:30;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--gut);pointer-events:none;font:400 12px/1 var(--mono);color:var(--ink);mix-blend-mode:difference}
+#hud b{font-weight:400;opacity:.75}
+#meter{display:flex;align-items:center;gap:8px}
+#meter i{display:block;width:48px;height:2px;background:rgba(239,235,226,.25);position:relative}
+#meter i::after{content:"";position:absolute;inset:0;width:var(--w,100%);background:var(--ink);transition:width .8s ease}
+#prog{position:fixed;z-index:30;left:0;top:0;bottom:0;width:2px;background:rgba(239,235,226,.12)}
+#prog i{display:block;width:100%;height:var(--p,0%);background:var(--ink);transition:height .5s ease}
+#cnt{position:fixed;z-index:30;right:var(--gut);bottom:18px;font:400 12px/1 var(--mono);color:var(--dim);mix-blend-mode:difference}
+#grain{position:fixed;inset:0;z-index:20;pointer-events:none;background:url(a/gb-noise.png) repeat;background-size:180px;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s ease}
+#gl{position:fixed;inset:0;z-index:21;pointer-events:none;overflow:hidden}
+#gl i{position:absolute;left:-6%;right:-6%;background:url(a/gb-noise.png) repeat;background-size:180px;mix-blend-mode:screen}
+#gl i.cut{background:none;backdrop-filter:invert(1) hue-rotate(180deg) saturate(0);-webkit-backdrop-filter:invert(1) saturate(0)}
+.cue{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);font:400 12px/1 var(--mono);color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue::after{content:"";width:1px;height:40px;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
+</style>
+<div id="prog" aria-hidden="true"><i></i></div>
+<div id="hud" aria-hidden="true"><span><b id="ch">Two kinds of dark</b></span><span id="meter"><span id="nz">Noise 100%</span><i></i></span></div>
+<button type="button" id="cnt" aria-label="Open chapter list"></button>
+<button type="button" id="snd" aria-pressed="false">Sound off</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="map" role="dialog" aria-modal="true" aria-label="Chapters"><button type="button" class="x">Close</button><ol></ol><a class="home" href="https://ramidaud.com/">Back to ramidaud.com</a></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="gl" aria-hidden="true"></div>
+
+<div class="layer" id="L-tel" aria-hidden="true"><iframe title="Wireframe model of the Green Bank Telescope" data-src="tel.html?embed&amp;steps"></iframe><button type="button" class="done">Done, back to swiping</button></div>
+<div class="layer" id="L-m31" aria-hidden="true"><iframe title="Andromeda in light and in radio" data-src="m31/index.html?embed&amp;steps"></iframe><button type="button" class="done">Done, back to swiping</button></div>
+<main id="deck">
+<style>
+.s{background:var(--bg)}
+.s.stp{background:transparent}
+#deck{position:relative;z-index:1}
+.layer{position:fixed;inset:0;z-index:0;background:#000;visibility:hidden}
+.layer.near{visibility:visible}
+.layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.layer.live{z-index:25}
+.layer .done{display:none;position:absolute;z-index:2;right:var(--gut);top:46px}
+.layer.live .done{display:block}
+.int,.layer .done{appearance:none;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(239,235,226,.4);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 var(--sans);cursor:pointer}
+.int{position:absolute;z-index:6;right:var(--gut);top:46px}
+.layer .done{background:var(--ink);color:#000}
+.int:focus-visible,.layer .done:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+.stp .dots{bottom:auto;top:40px}
+</style>
+<style>
+.title h1{font:400 clamp(72px,17vw,250px)/.82 var(--serif);letter-spacing:-.035em;margin:0}
+.title h1 em{font-style:italic}
+.title .by{font:500 15px/1.4 var(--sans);margin:28px 0 4px}
+.title .dl{font:400 13px/1.5 var(--mono);color:var(--dim);margin:0}
+</style>
+<style>
+.moonsec{justify-content:flex-start;padding-top:22svh}.moon{position:absolute;z-index:1;right:-14vmin;bottom:-22vmin;width:min(78vmin,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff4e2,#f2c48d 45%,#b8875a 80%,#7a5636);box-shadow:0 0 120px rgba(242,196,141,.25)}
+.s.on .moon{animation:grow 3.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:translateY(12%) scale(.86)}to{transform:none}}
+</style>
+<style>
+.h,.hp{padding:0}
+.hp>.p{position:absolute;inset:0}
+.hp.side>.p{opacity:0;transform:translateX(16%);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hp.side.on>.p{opacity:1;transform:none}
+.hp .dots button{pointer-events:auto}
+.row{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.row::-webkit-scrollbar{display:none}
+.p{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 110px;overflow:hidden}
+.dots{position:absolute;z-index:5;left:0;right:0;bottom:56px;display:flex;justify-content:center;align-items:center;gap:2px}
+.dots button{appearance:none;border:0;background:none;padding:12px 3px;cursor:pointer}
+.dots button::before{content:"";display:block;width:20px;height:2px;background:rgba(239,235,226,.3);transition:width .4s,background .3s}
+.dots button[aria-current]::before{width:40px;background:var(--ink)}
+.dots button:focus-visible{outline:2px solid var(--ink)}
+.swipe{position:absolute;z-index:5;right:var(--gut);bottom:62px;font:400 12px/1 var(--mono);color:var(--dim)}
+.num b{display:block;font:400 clamp(120px,30vw,380px)/.78 var(--serif);letter-spacing:-.05em}
+.num p{font:400 clamp(22px,3vw,36px)/1.2 var(--serif);text-wrap:balance;margin:24px 0 0;max-width:14em;color:var(--ink)}
+.num small{display:block;font:400 13px/1.4 var(--mono);color:var(--dim);margin-top:14px}
+.ph .bg{object-fit:cover}
+.ph.fit .bg{object-fit:contain;background:#000}
+.ph .t{position:relative;z-index:2;margin-top:auto}
+.ph .t b{display:block;font:400 clamp(52px,12vw,112px)/.95 var(--serif);letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.ph .t span{font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;display:block;margin-top:12px;max-width:28em;text-wrap:pretty;text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.7)}
+.p.ph::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.88))}
+</style>
+<style>
+.act .k{font:400 13px/1 var(--mono);color:var(--dim);margin:0 0 18px}
+.act h2{font:400 clamp(72px,16vw,220px)/.82 var(--serif);letter-spacing:-.04em;margin:0}
+.act p.d{font:400 clamp(18px,2vw,24px)/1.4 Georgia,serif;color:var(--dim);margin:22px 0 0}
+</style>
+<style>
+.vs .say{max-width:none}
+.vs .a{color:var(--dim)}
+.bar{position:relative;height:3px;background:rgba(239,235,226,.15);margin:42px 0 0;max-width:780px}
+.bar i{position:absolute;top:-9px;width:2px;height:21px;background:var(--ink)}
+.bar .hid{position:absolute;left:17%;width:51%;top:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(239,235,226,.5) 0 3px,transparent 3px 7px);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .7s}
+.s.on .bar .hid{transform:scaleX(1)}
+.bar span{position:absolute;top:18px;font:400 12px/1.3 var(--mono);color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+</style>
+<style>
+.chap h2{font:400 clamp(72px,16vw,220px)/.82 var(--serif);letter-spacing:-.04em;margin:0}
+.chap .k{font:400 13px/1.4 var(--mono);margin:0 0 14px}
+</style>
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:40px;max-width:900px}
+.stats b{display:block;font:400 clamp(48px,8vw,96px)/.9 var(--serif);letter-spacing:-.03em}
+.stats span{font:400 14px/1.4 var(--sans);color:var(--dim)}
+</style>
+<style>
+.ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1100px;margin:0 auto;width:100%}
+.ring svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ring h3{font:400 clamp(36px,5vw,64px)/1 var(--serif);margin:0 0 6px}
+.ring .m{font:400 13px/1.4 var(--mono);color:var(--dim);margin:0 0 18px}
+.ring p{font:400 clamp(17px,1.7vw,20px)/1.55 Georgia,serif;text-wrap:pretty;margin:0;max-width:30em}
+@media (max-width:720px){.ring{grid-template-columns:minmax(0,1fr);gap:18px}.ring svg{max-width:min(62vw,300px)}}
+</style>
+<style>
+.coda .bg{object-position:60% 40%}
+.coda h2{font:400 clamp(64px,14vw,200px)/.84 var(--serif);letter-spacing:-.035em;margin:0}
+.coda h2 em{font-style:italic}
+</style>
+<style>
+.cred p{font:400 14px/1.6 var(--sans);color:var(--dim);margin:0 0 14px;max-width:44em}
+.cred a{color:var(--ink)}
+.made{margin-top:26px;border-top:1px solid rgba(239,235,226,.18);padding-top:18px}
+.made .ai{color:#d9b25c}.made .hu{color:#e0715f}
+</style>
+<section class="s title shade end" data-ch="Two kinds of dark">
+  <video class="bg" src="a/gb-ch-moonrise.mp4" poster="a/gb-ch-moonrise.jpg" muted loop playsinline preload="auto" aria-label="The Moon rising over the ridge at Green Bank" style="object-position:62% 50%"></video>
+  <div class="txt">
+    <p class="lab r">Framing the Cosmos · Deep Field 02</p>
+    <h1 class="r" style="--i:1">Two kinds <em>of</em> dark</h1>
+    <p class="by r" style="--i:2">By Rami Daud, with Andrew Dolph</p>
+    <p class="dl r" style="--i:3">Green Bank, West Virginia · Nov. 13 and 14, 2016</p>
+  </div>
+  <span class="cue" aria-hidden="true">Swipe up</span>
+</section>
+
+<section class="s shade end" data-ch="The valley">
+  <img class="bg" src="a/gb-valley-moon.jpg" alt="Moonlight over farm fields, barns and a silo in the valley at Green Bank, a road on the left" loading="lazy" style="object-position:61% 50%">
+  <div class="txt"><p class="say r">There is a valley in West Virginia where the sky is kept quiet by law.</p></div>
+</section>
+
+<section class="s shade end" data-ch="The valley">
+  <img class="bg" src="a/gb-summit-stars.jpg" alt="Stars over spruce trees and a gravel path on Spruce Knob" loading="lazy" style="object-position:43% 50%">
+  <div class="txt"><p class="say r">Not the sky you can see.</p><p class="say r" style="--i:2;color:var(--dim)">The other one, the sky that hums in radio.</p></div>
+</section>
+
+<section class="s shade end" data-ch="The Moon">
+  <img class="bg" src="a/gb-moon-barn-v.jpg" alt="The full Moon high in a deep blue sky over a dark barn" loading="lazy" style="object-position:69% 50%">
+  <div class="txt"><p class="lab r">November 2016</p><p class="say r" style="--i:1">The Moon was about to come closer than it had in <em>68 years.</em></p></div>
+</section>
+
+<section class="s h" data-ch="Why this Moon" aria-label="Why this Moon: three numbers, swipe sideways">
+  <div class="row">
+    <div class="p num"><div class="txt"><b class="r">1948</b><p class="r" style="--i:1">The last time the full Moon came this close to Earth.</p></div></div>
+    <div class="p num"><div class="txt"><b>14%</b><p>Wider, and about 30% brighter, than a full Moon at its farthest.</p><small>NASA</small></div></div>
+    <div class="p num"><div class="txt"><b>2034</b><p>The next time it comes this close.</p><small>NASA, Sky &amp; Telescope</small></div></div>
+  </div>
+  <div class="dots"></div>
+</section>
+
+<section class="s shade end" data-ch="The road">
+  <video class="bg" src="a/gb-drive.mp4" poster="a/gb-drive.jpg" muted loop playsinline preload="none" aria-label="Time-lapse from inside the car on the drive to West Virginia" style="object-position:40% 50%"></video>
+  <div class="txt"><p class="lab r">Nov. 13 · 11:13 a.m. to 4:47 p.m. · 1,484 frames</p><p class="cap r" style="--i:1">My friend Andrew Dolph and I drove south from Akron to photograph it beside the largest fully steerable radio telescope in the world.</p></div>
+</section>
+
+<section class="s shade end" data-ch="The road">
+  <img class="bg" src="a/gb-road-1.jpg" alt="A winding mountain road in West Virginia under a clear blue sky" loading="lazy" style="object-position:35% 60%">
+  <div class="txt"><p class="cap r">The last stretch was a winding mountain road under a clear blue sky. The engineers here drive these roads every week, listening for stray radio noise.</p></div>
+</section>
+
+
+<section class="s h" data-ch="The quiet zone" aria-label="Entering the quiet zone, swipe sideways">
+  <div class="row" id="ringsA"></div>
+  <div class="dots"></div>
+</section>
+
+<section class="s act center" data-ch="I · The night">
+  <div class="txt"><p class="k r">Act I</p><h2 class="r" style="--i:1">The night</h2><p class="d r" style="--i:2">Moonrise, the summit, and the hours before dawn.</p></div>
+</section>
+
+<section class="s shade end" data-ch="I · Moonrise">
+  <img class="bg" src="a/gb-barn-pink.jpg" alt="A white barn and silo under a pink sky, a wooded ridge behind" loading="lazy" style="object-position:73% 50%">
+  <div class="txt"><p class="lab r">5:12 p.m.</p><p class="cap r" style="--i:1">The sky went pink over the barns. The Moon was due, and a ridge stood in the way.</p></div>
+</section>
+<section class="s vs" data-ch="I · Moonrise">
+  <div class="txt">
+    <p class="say r a">The app said <em style="color:var(--dim)">4:56.</em></p>
+    <p class="say r" style="--i:3">The ridge said <em>5:14.</em></p>
+    <div class="bar r" style="--i:4" aria-label="The Moon was behind the ridge for 18 minutes"><span class="hid"></span><i style="left:17%"></i><i style="left:68%"></i><span style="left:17%">4:56 planned</span><span style="left:68%">5:14 first frame</span><span style="left:42%;top:-28px">18 minutes behind the ridge</span></div>
+  </div>
+</section>
+
+<section class="s h" data-ch="I · Moonrise" aria-label="Three frames three minutes apart, swipe sideways">
+  <div class="row">
+    <figure class="p ph fit" style="margin:0"><img class="bg" src="a/gb-tri-1.jpg" alt="The Moon half hidden behind a dark ridge in a deep blue sky" loading="lazy"><figcaption class="t"><b>5:14</b><span>On the ridge. It had to climb about two and a half degrees before it showed.</span></figcaption></figure>
+    <figure class="p ph fit" style="margin:0"><img class="bg" src="a/gb-tri-2.jpg" alt="The full Moon clear of the ridge, above the pines" loading="lazy"><figcaption class="t"><b>5:17</b><span>Clear.</span></figcaption></figure>
+    <figure class="p ph fit" style="margin:0"><img class="bg" src="a/gb-tri-3.jpg" alt="The Moon higher in the blue sky, well above the ridge" loading="lazy"><figcaption class="t"><b>5:20</b><span>Climbing, fast.</span></figcaption></figure>
+  </div>
+  <div class="dots"></div>
+</section>
+
+<section class="s shade end" data-ch="I · Moonrise">
+  <img class="bg" src="a/gb-s1-moonrise.jpg" alt="The Moon rising peach-colored over a forested ridge" loading="lazy" style="object-position:50% 44%">
+  <div class="txt"><p class="cap r">The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon: low on the horizon its light crosses far more air, and the air scatters the blue out first.</p></div>
+</section>
+
+<section class="s shade end" data-ch="I · Moonrise">
+  <img class="bg" src="a/gb-s2-dusk-barn.jpg" alt="A small pale Moon in a blue sky over a white barn in the valley" loading="lazy" style="object-position:50% 60%">
+  <div class="txt"><p class="lab r">5:26 p.m.</p><p class="cap r" style="--i:1">Minutes later it stood small and pale over a white barn in the valley.</p></div>
+</section>
+<section class="s shade end" data-ch="I · The neighbors">
+  <img class="bg" src="a/gb-house-dish.jpg" alt="A farmhouse behind bare branches, the Green Bank Telescope and a smaller dish rising over the trees beyond" loading="lazy" style="object-position:90% 50%">
+  <div class="txt"><p class="lab r">5:35 p.m.</p><p class="say r">Everything electric leaks a little radio.</p><p class="cap r" style="--i:2;margin-top:18px">Phones. Wi-Fi routers. Microwave ovens. Even the spark plugs in a gasoline engine. Up close, that noise can bury the signal from a distant galaxy completely.</p></div>
+</section>
+
+<section class="s chap shade end" data-ch="I · The summit">
+  <video class="bg" src="a/gb-ch-summit.mp4" poster="a/gb-ch-summit.jpg" muted loop playsinline preload="none" aria-label="The Spruce Knob observation tower at night" style="object-position:36% 50%"></video>
+  <div class="txt"><p class="k r">Spruce Knob · 4,863 feet · after dark</p><h2 class="r" style="--i:1">The summit</h2></div>
+</section>
+
+<section class="s h" data-ch="I · The summit" aria-label="The summit in six photographs, swipe sideways">
+  <div class="row">
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-s3-summit-sign.jpg" alt="The Spruce Knob summit sign at night" loading="lazy" style="object-position:60% 50%"><figcaption class="t"><b>8:22 p.m.</b><span>Highest point in West Virginia. We drove up between setting up at the telescope and coming back to it.</span></figcaption></figure>
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-summit-bench.jpg" alt="A bench on a gravel path among spruce trees, lit by the Moon" loading="lazy" style="object-position:57% 50%"><figcaption class="t"><b>8:48 p.m.</b><span>Ten seconds of moonlight. In a long exposure the full Moon lights the summit like day. The dots overhead are stars.</span></figcaption></figure>
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-summit-trail.jpg" alt="A red light trail curving across a starry sky above spruce trees" loading="lazy" style="object-position:43% 50%"><figcaption class="t"><b>9:01 p.m.</b><span>A red headlamp, moving through a 30-second exposure.</span></figcaption></figure>
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-s4-summit.jpg" alt="A figure with a red headlamp on the summit rocks under the Moon" loading="lazy" style="object-position:53% 50%"><figcaption class="t"><b>9:19 p.m.</b><span>Andrew in the red headlamp. Red light keeps your eyes adjusted to the dark.</span></figcaption></figure>
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-summit-deck.jpg" alt="The railed deck on top of the tower under a sky full of stars" loading="lazy" style="object-position:68% 50%"><figcaption class="t"><b>11:51 p.m.</b><span>The top of the tower, near midnight.</span></figcaption></figure>
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-s5-tower.jpg" alt="The stone tower with star trails and red light trails up its stairs" loading="lazy" style="object-position:67% 50%"><figcaption class="t"><b>All night</b><span>Many exposures stacked: the stars draw trails, the red lights climb the stairs.</span></figcaption></figure>
+  </div>
+  <div class="dots"></div>
+</section>
+
+<section class="s chap shade end" data-ch="I · Before dawn">
+  <video class="bg" src="a/gb-ch-dawn.mp4" poster="a/gb-ch-dawn.jpg" muted loop playsinline preload="none" aria-label="The telescope before dawn" style="object-position:95% 50%"></video>
+  <div class="txt"><p class="k r">The dish · Nov. 14 · 6:08 a.m.</p><h2 class="r" style="--i:1">Before dawn</h2></div>
+</section>
+
+<section class="s shade end" data-ch="I · Before dawn">
+  <img class="bg" src="a/gb-s6-blue-hour.jpg" alt="The Moon about to touch the ridge beside a bare tree, a white barn and the telescope, over a frosted field" loading="lazy" style="object-position:50% 80%">
+  <div class="txt"><p class="cap r">The barn, the tree, the telescope and a Moon about to touch the ridge, over grass already glittering with frost.</p><p class="say r" style="--i:2;margin-top:18px;font-size:clamp(30px,5vw,60px)">This is the frame the whole trip was for.</p></div>
+</section>
+
+<section class="s shade end" data-ch="I · Before dawn">
+  <img class="bg" src="a/gb-s7-moonset-dish.jpg" alt="The Moon coming down beside the telescope dish, red lights on its arm" loading="lazy">
+  <div class="txt"><p class="lab r">6:14 a.m.</p><p class="cap r" style="--i:1">By morning the Moon had crossed the whole sky and was coming down beside the dish. Overnight I could hear a buck rutting somewhere in the dark.</p></div>
+</section>
+
+<section class="s center" data-ch="I · Before dawn">
+  <div class="txt"><p class="say r">Here, the closest full moon in 68 years happened <em>below the horizon.</em></p><p class="sm r" style="--i:2">Full moon came at 8:52 a.m. Eastern. A calculation puts moonset at Green Bank at 6:43 a.m.</p>
+    <div class="bar tl r" style="--i:3" aria-label="Timeline: the Moon set at 6:43 a.m., and the full moon came at 8:52 a.m., about two hours later, below the horizon"><span class="up"></span><span class="hid" style="left:20.5%;width:61.4%"></span><i style="left:20.5%"></i><i style="left:81.9%"></i><span class="t" style="left:20.5%">6:43 moonset</span><span class="t" style="left:81.9%">8:52 full</span><span class="t" style="left:51%;top:-28px">2 hours 9 minutes below the horizon</span></div></div>
+</section>
+
+<section class="s act center shade" data-ch="II · The turn">
+  <img class="bg" src="a/gb-dawn-barn-dish.jpg" alt="The telescope and a white barn across a frosted field at first light" loading="lazy" style="object-position:58% 50%">
+  <div class="txt"><p class="k r">Act II</p><h2 class="r" style="--i:1">The turn</h2><p class="d r" style="--i:2">From the dark to the first light.</p></div>
+</section>
+
+<section class="s chap shade end" data-ch="II · Morning">
+  <video class="bg" src="a/gb-ch-morning.mp4" poster="a/gb-ch-morning.jpg" muted loop playsinline preload="none" aria-label="The telescope in first light"></video>
+  <div class="txt"><p class="k r">First light · 7:41 a.m.</p><h2 class="r" style="--i:1">Morning</h2></div>
+</section>
+
+<section class="s shade end" data-ch="II · Morning">
+  <img class="bg" src="a/gb-s9-morning-field.jpg" alt="Sun on the field and on the white steel of the telescope" loading="lazy" style="object-position:57% 50%">
+  <div class="txt"><p class="cap r">Sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
+</section>
+
+<section class="s stp" data-ch="II · The telescope" data-layer="tel" data-step="0" aria-label="The Green Bank Telescope, turning, with its size"></section>
+<section class="s stp" data-ch="II · The telescope" data-layer="tel" data-step="1" aria-label="How the dish catches radio waves and sends them to the receivers"><button type="button" class="int" data-layer="tel">Turn it yourself</button></section>
+
+
+<section class="s h" data-ch="II · The rules" aria-label="Closer to the telescope, swipe sideways">
+  <div class="row" id="ringsB"></div>
+  <div class="dots"></div>
+</section>
+
+<section class="s center" data-ch="II · The rules">
+  <div class="txt"><p class="say r">A roll of film makes no radio noise.</p><p class="sm r" style="--i:2">Film cameras are welcome anywhere in the public areas. I shot digital the whole time, so I stayed on the observation deck.</p></div>
+</section>
+
+<section class="s shade end" data-ch="II · The deck">
+  <img class="bg" src="a/gb-deck-camera.jpg" alt="The telescope across a frosted field, seen from the observation deck rail" loading="lazy" style="object-position:97% 50%">
+  <div class="txt"><p class="lab r">The observation deck</p><p class="cap r" style="--i:1">The one place a digital camera is allowed, a long field away from the dish.</p></div>
+</section>
+
+<section class="s act center" data-ch="III · What it hears" data-quiet>
+  <div class="txt"><p class="k r">Act III</p><h2 class="r" style="--i:1">What it hears</h2><p class="d r" style="--i:2">The sky you cannot see, mapped one patch at a time.</p></div>
+</section>
+
+<section class="s stp" data-ch="III · Two kinds of light" data-layer="m31" data-step="0" aria-label="Andromeda in my photograph"></section>
+<section class="s stp" data-ch="III · Two kinds of light" data-layer="m31" data-step="1" aria-label="The Green Bank Telescope scanning Andromeda"></section>
+<section class="s stp" data-ch="III · Two kinds of light" data-layer="m31" data-step="2" aria-label="The hydrogen map from Green Bank"></section>
+<section class="s stp" data-ch="III · Two kinds of light" data-layer="m31" data-step="3" aria-label="The sharper hydrogen map, with the Very Large Array added"><button type="button" class="int" data-layer="m31">Drag to compare</button></section>
+
+
+<section class="s h" data-ch="III · Two kinds of dark" aria-label="Two kinds of dark in two pictures, swipe sideways">
+  <div class="row">
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-night-red-light.jpg" alt="A small figure in a red headlamp among the boulders on Spruce Knob under a bright full moon" loading="lazy" style="object-position:51% 50%"><figcaption class="t"><b>Night</b><span>The optical dark, mostly.</span></figcaption></figure>
+    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-dawn-truss.jpg" alt="The white steel truss of the telescope in clear morning light" loading="lazy" style="object-position:62% 50%"><figcaption class="t"><b>Dawn</b><span>The radio dark never changes.</span></figcaption></figure>
+  </div>
+  <div class="dots"></div>
+</section>
+
+<section class="s center" data-ch="III · Two kinds of dark">
+  <div class="txt"><p class="say r">We came for the light.</p><p class="say r" style="--i:2;color:var(--dim)">The valley protects the silence.</p></div>
+</section>
+
+<section class="s coda shade end" data-ch="Two kinds of dark">
+  <img class="bg" src="a/gb-coda-dish.jpg" alt="The telescope in deep blue light, red warning lights on its arm, the Moon low on the ridge" loading="lazy" style="object-position:38% 50%">
+  <div class="txt"><h2 class="r">Two kinds <em>of</em> dark.</h2><p class="cap r" style="--i:2;margin-top:22px">Packing up that morning, everything was covered in frost and I could not feel my fingers. It felt great. I had made my own picture of it.</p></div>
+</section>
+
+<section class="s cred" data-ch="Credits">
+  <div class="txt">
+    <p class="lab">Photographs and film</p>
+    <p style="color:var(--ink);font-size:18px">Rami Daud. Andrew Dolph shot his own set that night (<a href="https://andrewdolphphotography.com">andrewdolphphotography.com</a>).</p>
+    <p>Several images combine exposures, and the tower picture stacks many frames from across the night. Times are camera clocks corrected to Eastern. Moon facts: NASA, Sky &amp; Telescope. Telescope and quiet zone facts: Green Bank Observatory, West Virginia Code 37A-1-3. Andromeda: my photograph from Nov. 4, 2026, with hydrogen data from the Local Group L-band Survey (Koch et al. 2025), VLA combined with Green Bank Telescope data. The telescope model is simplified.</p>
+    <div class="made"><p class="lab">How this was made</p><p><span class="ai">Claude helped lay out the story, build the graphics and check facts against the sources.</span> <span class="hu">The photographs are mine, and so is every call about what made it in.</span></p><p style="font-size:12px">Gold: what a tool did · Red: where a person decided</p></div>
+    <div class="next"><a href="https://ramidaud.substack.com">Read Framing the Cosmos</a><a href="https://ramidaud.com">More work at ramidaud.com</a></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const deck=document.getElementById('deck'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// rings, drawn from data
+const RG=[['National Radio Quiet Zone','About 13,000 square miles','Set up by the FCC in 1958, a box of land about the size of Maryland. Anyone putting up a new permanent transmitter inside has to coordinate with the zone office first.'],['Ten miles out','West Virginia law','It is unlawful to run electrical equipment within ten miles of the receivers if it leaks more than tiny limits, unless it is shielded. The rule dates to 1957.'],['Observatory grounds','Zone 2','No Wi-Fi and no microwave ovens without a waiver. Visitors can use digital cameras, phones included, only around the Science Center and the deck.'],['Near the instruments','Zone 1','Only approved diesel vehicles. A gasoline engine throws off radio noise, so gas cars stay out. Phones and cameras are left behind or switched off.']];
+const RR=[150,112,74,34],RO=[.55,.32,.14,0];
+const svg=k=>`<svg viewBox="0 0 320 320" role="img" aria-label="Ring ${k+1} of 4 highlighted"><defs><pattern id="nz${k}" patternUnits="userSpaceOnUse" width="90" height="90"><image href="a/gb-noise.png" width="90" height="90"/></pattern></defs>${RR.map((r,j)=>`<circle cx="160" cy="160" r="${r}" fill="#0b0b0c" stroke="${j===k?'#efebe2':'#3a3a40'}" stroke-width="${j===k?2:1}"/>${RO[j]?`<circle cx="160" cy="160" r="${r}" fill="url(#nz${k})" fill-opacity="${j<k?RO[j]*.35:RO[j]}"/>`:''}`).join('')}<circle cx="160" cy="160" r="5" fill="#efebe2"/></svg>`;
+const ring=(g,k)=>`<div class="p"><div class="ring">${svg(k)}<div><p class="m">Ring ${k+1} of 4 · ${g[1]}</p><h3>${g[0]}</h3><p>${g[2]}</p></div></div></div>`;
+document.getElementById('ringsA').innerHTML=RG.slice(0,2).map((g,k)=>ring(g,k)).join('');document.getElementById('ringsB').innerHTML=RG.slice(2).map((g,k)=>ring(g,k+2)).join('');
+// sideways rows become one screen per card, in order, so scrolling down walks through every card
+document.querySelectorAll('.h').forEach(h=>{const ps=[...h.querySelector('.row').children],n=ps.length,lab=(h.getAttribute('aria-label')||'').replace(/, swipe sideways/,'');
+  const secs=ps.map((p,i)=>{const x=document.createElement('section');x.className='s hp'+(i?' side':'');x.dataset.ch=h.dataset.ch;x.dataset.k=i;x.setAttribute('aria-label',lab+', '+(i+1)+' of '+n);
+    x.appendChild(p);const d=document.createElement('div');d.className='dots';d.innerHTML=ps.map((q,j)=>`<button type="button" aria-label="Show ${j+1} of ${n}"${j===i?' aria-current="true"':''}></button>`).join('');x.appendChild(d);return x;});
+  secs.forEach(x=>{x._grp=secs;[...x.querySelectorAll('.dots button')].forEach((b,j)=>b.addEventListener('click',()=>secs[j].scrollIntoView({behavior:calm?'auto':'smooth'})))});
+  h.replaceWith(...secs);});
+// stepped screens: one layer stays put behind the deck while each swipe moves it to its next stage
+const stg={};document.querySelectorAll('.stp').forEach(x=>(stg[x.dataset.layer]=stg[x.dataset.layer]||[]).push(x));
+Object.values(stg).forEach(g=>g.forEach((x,i)=>{x._grp=g;x.dataset.k=i;const d=document.createElement('div');d.className='dots';d.innerHTML=g.map((q,j)=>`<button type="button" aria-label="Show ${j+1} of ${g.length}"${j===i?' aria-current="true"':''}></button>`).join('');x.appendChild(d);[...d.children].forEach((b,j)=>b.addEventListener('click',()=>g[j].scrollIntoView({behavior:calm?'auto':'smooth'})))}));
+const S=[...document.querySelectorAll('.s')];
+const LY={};Object.keys(stg).forEach(k=>{const el=document.getElementById('L-'+k),f=el.querySelector('iframe');LY[k]={el,f,first:S.indexOf(stg[k][0]),last:S.indexOf(stg[k][stg[k].length-1]),step:0};
+  f.addEventListener('load',()=>{if(f.src.indexOf('steps')>-1)f.contentWindow.postMessage({step:LY[k].step},'*')});
+  el.querySelector('.done').addEventListener('click',()=>el.classList.remove('live'));});
+document.querySelectorAll('.stp .int').forEach(b=>b.addEventListener('click',()=>LY[b.dataset.layer].el.classList.add('live')));
+const layers=i=>{Object.values(LY).forEach(L=>{const near=i>=L.first-2&&i<=L.last+2;if(near&&!L.f.getAttribute('src'))L.f.src=L.f.dataset.src;if(!near&&L.f.getAttribute('src')){L.f.removeAttribute('src')}
+  L.el.classList.toggle('near',i>=L.first-1&&i<=L.last+1);if(i<L.first||i>L.last)L.el.classList.remove('live');
+  const st=i<L.first?0:i>L.last?L.last-L.first:i-L.first;if(st!==L.step||1){L.step=st;try{L.f.contentWindow&&L.f.contentWindow.postMessage({step:st},'*')}catch(e){}}})};
+// a sideways swipe on a card moves to the next or previous card
+const step=d=>{const i=Math.max(0,Math.min(S.length-1,cur+d));S[i].scrollIntoView({behavior:calm?'auto':'smooth'})};
+let tx=0,ty=0;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+deck.addEventListener('touchend',e=>{const s=S[cur];if(!s||!s._grp)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const k=+s.dataset.k+(dx<0?1:-1);if(k>=0&&k<s._grp.length)s._grp[k].scrollIntoView({behavior:calm?'auto':'smooth'})}},{passive:true});
+// noise level per screen: full at the start, nothing from Act III on
+// noise follows the story: loud on the road, a sharp drop entering the quiet zone, nothing from Act III on
+const qi=S.findIndex(s=>s.hasAttribute('data-quiet')),zi=S.findIndex(s=>s.dataset.ch==='The quiet zone'),a2=S.findIndex(s=>/^II /.test(s.dataset.ch||''));
+const lv=S.map((s,i)=>i>=qi?0:i<zi?1-.12*i/zi:i<a2?.42-(.42-.16)*(i-zi)/(a2-zi):.16-.16*(i-a2)/(qi-a2));
+const NOTE={[zi]:'Entering the National Radio Quiet Zone',[qi]:'Quiet'};
+// chapters: act-based counter and a map to jump around
+const act=s=>{const c=s.dataset.ch||'';return /^III /.test(c)?'Act III':/^II /.test(c)?'Act II':/^I /.test(c)?'Act I':S.indexOf(s)>=qi?'End':'Prologue'};
+const AC={};S.forEach((s,i)=>{const a=act(s);(AC[a]=AC[a]||[]).push(i)});
+const chs=[];S.forEach((s,i)=>{const c=(s.dataset.ch||'').replace(/^(I|II|III) · /,'');if(!chs.length||chs[chs.length-1].c!==c)chs.push({c,i,a:act(s)})});
+const map=document.getElementById('map'),mol=map.querySelector('ol');
+mol.innerHTML=chs.map(x=>`<li><button type="button" data-i="${x.i}">${x.c}<span>${x.a}</span></button></li>`).join('');
+const closeMap=()=>{map.classList.remove('on');document.getElementById('cnt').focus()};
+document.getElementById('cnt').addEventListener('click',()=>{map.classList.add('on');const b=mol.querySelector('[aria-current]')||mol.querySelector('button');b&&b.focus()});
+map.querySelector('.x').addEventListener('click',closeMap);addEventListener('keydown',e=>{if(e.key==='Escape'&&map.classList.contains('on'))closeMap()});
+mol.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{map.classList.remove('on');S[+b.dataset.i].scrollIntoView({behavior:'auto'})}));
+// sound: soft radio hiss that follows the noise level, off until tapped
+let AX=null,G=null;const snd=document.getElementById('snd');
+const hiss=()=>{AX=new (window.AudioContext||window.webkitAudioContext)();const n=AX.sampleRate*2,bf=AX.createBuffer(1,n,AX.sampleRate),d=bf.getChannelData(0);let b0=0,b1=0,b2=0;for(let k=0;k<n;k++){const w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;d[k]=(b0+b1+b2+w*.1848)*.11}
+  const src=AX.createBufferSource();src.buffer=bf;src.loop=true;const bp=AX.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=.6;G=AX.createGain();G.gain.value=0;src.connect(bp);bp.connect(G);G.connect(AX.destination);src.start()};
+const setVol=()=>{if(!G)return;const on=snd.getAttribute('aria-pressed')==='true';G.gain.setTargetAtTime(on?lvl*.22:0,AX.currentTime,.6)};
+snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='true';if(on&&!AX)hiss();if(AX&&AX.state==='suspended')AX.resume();snd.setAttribute('aria-pressed',String(on));snd.textContent=on?'Sound on':'Sound off';setVol()});
+const toast=document.getElementById('toast');let tt;
+// HUD, play/pause films, reveal
+const ch=document.getElementById('ch'),nz=document.getElementById('nz'),mi=document.querySelector('#meter i'),pr=document.querySelector('#prog i'),cn=document.getElementById('cnt'),gr=document.getElementById('grain');
+let cur=-1,lvl=1;
+const show=i=>{if(i===cur)return;const prev=cur;cur=i;layers(i);S.forEach((s,j)=>{if(j===i)s.classList.add('on');const v=s.querySelector('video');if(v){if(j===i&&!calm){const p=v.play();p&&p.catch(()=>{})}else v.pause()}});
+  lvl=lv[i];ch.textContent=S[i].dataset.ch||'';nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();{const a=act(S[i]),L=AC[a];cn.textContent=(a==='Prologue'||a==='End'?a:a)+' · '+(L.indexOf(i)+1)+' of '+L.length;mol.querySelectorAll('button').forEach(b=>{const k=+b.dataset.i;const nx=chs.find(x=>x.i>k);(i>=k&&(!nx||i<nx.i))?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}mi.style.setProperty('--w',Math.round(lvl*100)+'%');
+  pr.style.setProperty('--p',(i/(S.length-1)*100).toFixed(1)+'%');gr.style.opacity=calm?(lvl*.06).toFixed(3):(lvl*.11).toFixed(3);
+  if(prev>=0)cut(1);};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(S.indexOf(e.target))}),{root:deck,threshold:.55});S.forEach(s=>io.observe(s));
+// glitch: a cut between screens and rare random flickers, both scaled by the noise level
+const gl=document.getElementById('gl'),R=(a,b)=>a+Math.random()*(b-a);
+function cut(k){if(calm||lvl<.03||Math.random()>.35+lvl*.5)return;const n=1+Math.floor(Math.random()*(lvl>.5?4:2));for(let q=0;q<n;q++){const t=document.createElement('i');if(Math.random()<.25*lvl)t.className='cut';t.style.top=R(4,94).toFixed(1)+'%';t.style.height=R(2,8+40*lvl*k).toFixed(0)+'px';t.style.opacity=(R(.15,.45)*(.35+lvl)).toFixed(2);t.style.transform=`translateX(${R(-30,30).toFixed(0)}px)`;gl.appendChild(t);setTimeout(()=>t.remove(),R(60,200));}}
+(function loop(){setTimeout(()=>{if(!document.hidden)cut(.5);loop()},R(2200,7000)/(.3+lvl))})();
+// keys: up and down move through the story, left and right through an idea
+addEventListener('keydown',e=>{const s=S[cur];if(!s)return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();S[Math.min(S.length-1,cur+1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();S[Math.max(0,cur-1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(s._grp&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const k=+s.dataset.k+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s._grp.length)s._grp[k].scrollIntoView({behavior:calm?'auto':'smooth'})}});
+show(0);if(!calm){gr.style.opacity=.32;setTimeout(()=>gr.style.opacity=(lvl*.11).toFixed(3),1600);for(let q=0;q<5;q++)setTimeout(()=>cut(1.4),q*260+200)}
+}
+</script>
+</body>
+</html>

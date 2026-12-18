@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andromeda in two kinds of light</title>
+<meta name="claude:search" content="An animated screen comparing an optical photograph of the Andromeda galaxy with what a radio telescope sees. A listening circle sweeps the photo row by row and builds a soft radio map of hydrogen gas, then a sharper hydrogen map reveals a ring of gas reaching beyond the stars. Dark, phone-first, with a drag slider to compare. Also called a radio versus optical explainer.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#efebe2;--dim:#a9a49a;--hi:#96e2f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif}
+#st{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:44px}
+#cv{display:block;max-width:100%;max-height:100%;touch-action:pan-y}
+.hd{position:fixed;left:0;right:0;top:0;padding:18px max(6vw,20px);pointer-events:none;display:flex;justify-content:space-between;gap:12px;font:400 12px/1.3 "JetBrains Mono",monospace;color:var(--dim)}
+.ft{position:fixed;left:0;right:0;bottom:0;padding:70px max(6vw,20px) 18px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 45%)}
+#cap{font:400 clamp(22px,4.4vw,38px)/1.12 "Instrument Serif",Georgia,serif;margin:0;max-width:20em;min-height:2.3em;transition:opacity .5s}
+#cap em{font-style:italic;color:var(--hi)}
+#sub{font:400 clamp(14px,1.6vw,17px)/1.5 Georgia,serif;color:#d6d3cb;margin:8px 0 0;max-width:34em;min-height:3em;transition:opacity .5s}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.row button{appearance:none;background:rgba(0,0,0,.55);color:var(--ink);border:1px solid rgba(239,235,226,.35);border-radius:999px;padding:10px 15px;min-height:44px;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+.row button[aria-pressed=true]{background:var(--ink);color:#000}
+.row button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.src{font:400 11px/1.5 "JetBrains Mono",monospace;color:#8f8a80;margin:12px 0 0;max-width:60em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html.steps .row{display:none}html.embed .hd{display:none}html.embed #st{padding-top:56px}
+</style>
+</head>
+<body>
+<script>if(location.search.indexOf("embed")>-1)document.documentElement.classList.add("embed");if(location.search.indexOf("steps")>-1)document.documentElement.classList.add("steps")</script>
+<div id="st"><canvas id="cv" width="900" height="1320" role="img" aria-label="Andromeda galaxy: optical photograph and radio hydrogen map"></canvas></div>
+<div class="hd"><span>Andromeda · M31</span><span id="mode">Optical</span></div>
+<div class="ft">
+  <p id="cap">This is Andromeda the way <em>your eye</em> knows it.</p>
+  <p id="sub">Starlight, gathered over 4 hours and 18 minutes.</p>
+  <div class="row" role="group" aria-label="Choose a view">
+    <button type="button" data-s="0">Eye</button>
+    <button type="button" data-s="1">Green Bank</button>
+    <button type="button" data-s="2">Sharper</button>
+    <button type="button" id="replay">Replay</button>
+  </div>
+  <p class="src">Photo: Rami Daud, 516 frames of 30 s, Nov. 4, 2026. Hydrogen: Local Group L-band Survey (Koch et al. 2025), VLA combined with Green Bank Telescope data. The Green Bank view is that map smoothed to the telescope's 9.1-arcminute beam.</p>
+</div>
+
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),W=900,H=1320;
+const cap=document.getElementById('cap'),sub=document.getElementById('sub'),mode=document.getElementById('mode');
+const bs=[...document.querySelectorAll('[data-s]')];
+const fit=()=>{const s=Math.min(innerWidth/W,(innerHeight-44)*(innerWidth<700?.74:1)/H);cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px'};addEventListener('resize',fit);fit();
+const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+const TXT=[
+ ['This is Andromeda the way <em>your eye</em> knows it.','Starlight, gathered over 4 hours and 18 minutes.','Optical'],
+ ['Green Bank hears it <em>one patch at a time.</em>','The circle is the patch of sky the dish listens to: 9 arcminutes across, about a third of a full Moon. It sweeps in rows and builds the map dot by dot.','Radio · 21 cm'],
+ ['What it hears is <em>hydrogen</em>, not stars.','Cold gas that no camera can see, glowing at a wavelength of 21 centimeters.','Radio · 21 cm'],
+ ['Add 27 dishes in New Mexico and the gas <em>sharpens.</em>','A ring of hydrogen wraps the galaxy and reaches past the starlight, with a gap where the stars are brightest. Drag across the picture to compare.','Radio · VLA + Green Bank']];
+let cur=-1;const say=i=>{if(i===cur)return;cur=i;cap.style.opacity=sub.style.opacity=0;setTimeout(()=>{cap.innerHTML=TXT[i][0];sub.textContent=TXT[i][1];mode.textContent=TXT[i][2];cap.style.opacity=sub.style.opacity=1},calm?0:250);
+ bs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===(i>=2?(i===3?2:1):i))))};
+
+Promise.all([load('opt_900.jpg'),load('hi_sharp.png'),fetch('gbt_scan.json').then(r=>r.json())]).then(([opt,hi,scan])=>{
+  const pts=scan.rows.flat(),N=pts.length,sg=scan.beam/2.3548,R=scan.beam/2;
+  const acc=document.createElement('canvas');acc.width=W;acc.height=H;const a=acc.getContext('2d');a.globalCompositeOperation='lighter';
+  const blob=(p)=>{if(p[2]<=0)return;const g=a.createRadialGradient(p[0],p[1],0,p[0],p[1],sg*2.6);const k=p[2]*0.3;g.addColorStop(0,`rgba(150,226,240,${k})`);g.addColorStop(.45,`rgba(150,226,240,${k*.42})`);g.addColorStop(1,'rgba(150,226,240,0)');a.fillStyle=g;a.fillRect(p[0]-sg*2.6,p[1]-sg*2.6,sg*5.2,sg*5.2)};
+  let done=0;const upto=n=>{while(done<n){blob(pts[done]);done++}};
+  const reset=()=>{a.clearRect(0,0,W,H);done=0};
+  // timeline
+  const T={eye:2400,dim:900,scan:9500,hold:2600,xf:2200};
+  const t1=T.eye,t2=t1+T.dim,t3=t2+T.scan,t4=t3+T.hold,t5=t4+T.xf;
+  let start=performance.now(),manual=null,split=null;
+  const ease=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2,cl=v=>Math.max(0,Math.min(1,v));
+  const draw=(ph,dimP,scanP,showBeam,hiP)=>{
+    x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+    x.globalAlpha=1-.72*dimP;x.drawImage(opt,0,0,W,H);
+    x.globalAlpha=1-hiP;x.drawImage(acc,0,0);
+    x.globalAlpha=hiP;x.drawImage(hi,0,0,W,H);
+    if(split!==null){x.globalAlpha=1;x.save();x.beginPath();x.rect(0,0,split,H);x.clip();x.drawImage(opt,0,0,W,H);x.restore();x.fillStyle='#efebe2';x.fillRect(split-1,0,2,H)}
+    if(showBeam&&done<N){const p=pts[Math.max(0,done-1)];x.globalAlpha=1;x.strokeStyle='#efebe2';x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],R,0,Math.PI*2);x.stroke();x.globalAlpha=.35;x.beginPath();x.moveTo(p[0],p[1]-R-14);x.lineTo(p[0],p[1]-R-4);x.moveTo(p[0],p[1]+R+4);x.lineTo(p[0],p[1]+R+14);x.moveTo(p[0]-R-14,p[1]);x.lineTo(p[0]-R-4,p[1]);x.moveTo(p[0]+R+4,p[1]);x.lineTo(p[0]+R+14,p[1]);x.stroke()}
+    x.globalAlpha=1};
+  const setStage=s=>{manual=s;split=null;if(s===0){reset();say(0)}else{upto(N);say(s===1?2:3)}};
+  bs.forEach(b=>b.addEventListener('click',()=>setStage(+b.dataset.s)));
+  document.getElementById('replay').addEventListener('click',()=>{manual=null;split=null;reset();start=performance.now();cur=-1});
+  // drag to compare once the sharp map is up
+  const pos=e=>{const r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
+  let drag=false;cv.addEventListener('pointerdown',e=>{if(manual===2||(manual===null&&performance.now()-start>t5)||(steps&&sk===3)){drag=true;split=pos(e);cv.setPointerCapture(e.pointerId)}});
+  cv.addEventListener('pointermove',e=>{if(drag)split=Math.max(0,Math.min(W,pos(e)))});cv.addEventListener('pointerup',()=>drag=false);
+  // step mode: the deck sends {step}, each swipe moves to the next stage
+  const steps=document.documentElement.classList.contains('steps');let sk=-1,s0=0,prevK=-1,prevHi=0,prevDim=0;
+  if(steps){manual=-1;addEventListener('message',e=>{const k=e.data&&e.data.step;if(typeof k!=='number'||k===sk)return;prevK=sk;sk=k;s0=performance.now();split=null;if(k===0)reset();if(k>=2)upto(N);say(k)});}
+  const stepDraw=now=>{const t=now-s0;if(sk<0){draw(0,0,0,false,0);return}
+    if(sk===0){draw(0,calm?0:prevDim*(1-cl(t/700)),0,false,0);prevDim=0;return}
+    if(sk===1){if(prevK>1||done>=N){upto(N);draw(3,1,1,false,calm?0:prevHi*(1-cl(t/700)))}else{const dm=calm?1:ease(cl(t/T.dim));upto(calm?N:Math.floor(N*cl((t-T.dim)/T.scan)));draw(2,dm,0,!calm&&done<N,0)}prevDim=1;return}
+    if(sk===2){const h=prevK===3&&!calm?1-ease(cl(t/800)):0;draw(3,1,1,false,h);prevHi=0;prevDim=1;return}
+    if(sk===3){const h=calm?1:ease(cl(t/T.xf));draw(4,1,1,false,h);prevHi=h;prevDim=1}};
+  if(calm&&!steps)setStage(0);
+  const loop=now=>{
+    if(steps){stepDraw(now)}
+    else if(manual!==null){draw(0,manual?1:0,1,false,manual===2?1:0)}
+    else{const t=now-start;
+      if(t<t1){say(0);draw(0,0,0,false,0)}
+      else if(t<t2){say(1);draw(1,ease(cl((t-t1)/T.dim)),0,false,0)}
+      else if(t<t3){say(1);upto(Math.floor(N*cl((t-t2)/T.scan)));draw(2,1,0,true,0)}
+      else if(t<t4){upto(N);say(2);draw(3,1,1,false,0)}
+      else{say(3);draw(4,1,1,false,ease(cl((t-t4)/T.xf)))}}
+    requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}).catch(()=>{cap.textContent='The images could not load.'});
+}
+</script>
+</body>
+</html>
