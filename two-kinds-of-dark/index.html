@@ -537,6 +537,8 @@ const layers=i=>{Object.values(LY).forEach(L=>{const near=i>=L.first-2&&i<=L.las
   const st=i<L.first?0:i>L.last?L.last-L.first:i-L.first;if(st!==L.step||1){L.step=st;L.el.dataset.step=st;try{L.f&&L.f.contentWindow&&L.f.contentWindow.postMessage({step:st},'*')}catch(e){}}})};
 // chapter starts get a sideways reveal
 S.forEach((s,i)=>{if(i&&!s.classList.contains('stp')&&s.dataset.ch!==S[i-1].dataset.ch)s.classList.add('sx')});
+// the map keeps both ends of the drive on wide screens
+{const mv=document.querySelector('#L-map .map');const fit=()=>mv&&mv.setAttribute('preserveAspectRatio',innerWidth>innerHeight*.75?'xMidYMid meet':'xMidYMid slice');addEventListener('resize',fit);fit();}
 // a sideways swipe on a card moves to the next or previous card
 const step=d=>{const i=Math.max(0,Math.min(S.length-1,cur+d));S[i].scrollIntoView({behavior:calm?'auto':'smooth'})};
 let tx=0,ty=0;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
@@ -606,7 +608,7 @@ const gl=document.getElementById('gl'),R=(a,b)=>a+Math.random()*(b-a);
 function cut(k){if(calm||lvl<.03||Math.random()>.35+lvl*.5)return;const n=1+Math.floor(Math.random()*(lvl>.5?4:2));for(let q=0;q<n;q++){const t=document.createElement('i');if(Math.random()<.25*lvl)t.className='cut';t.style.top=R(4,94).toFixed(1)+'%';t.style.height=R(2,8+40*lvl*k).toFixed(0)+'px';t.style.opacity=(R(.15,.45)*(.35+lvl)).toFixed(2);t.style.transform=`translateX(${R(-30,30).toFixed(0)}px)`;gl.appendChild(t);setTimeout(()=>t.remove(),R(60,200));}}
 (function loop(){setTimeout(()=>{if(!document.hidden)cut(.5);loop()},R(2200,7000)/(.3+lvl))})();
 // keys: up and down move through the story, left and right through an idea
-addEventListener('keydown',e=>{const s=S[cur];if(!s)return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();S[Math.min(S.length-1,cur+1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();S[Math.max(0,cur-1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(s._grp&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const k=+s.dataset.k+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s._grp.length)s._grp[k].scrollIntoView({behavior:calm?'auto':'smooth'})}});
+addEventListener('keydown',e=>{const s=S[cur];if(!s||document.getElementById('lb').classList.contains('on')||document.getElementById('map').classList.contains('on'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();S[Math.min(S.length-1,cur+1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();S[Math.max(0,cur-1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(s._grp&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const k=+s.dataset.k+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s._grp.length)s._grp[k].scrollIntoView({behavior:calm?'auto':'smooth'})}});
 show(0);if(!calm){gr.style.opacity=.32;setTimeout(()=>gr.style.opacity=(lvl*.11).toFixed(3),1600);for(let q=0;q<5;q++)setTimeout(()=>cut(1.4),q*260+200)}
 }
 </script>
