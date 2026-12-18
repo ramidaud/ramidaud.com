@@ -287,6 +287,22 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-road .gb-col > p:first-of-type::first-letter{font: 400 5.4em/.8 var(--serif); float: left; margin: .08em .1em 0 0; color: #f2f1ec;}
 
 /* the pinned stage */
+/* Interference fades: static lives in the dark around the photos and thins toward Act III. The photos themselves stay clean. */
+#story[data-e="greenbank"] .gb-nzs{position: relative; isolation: isolate;}
+#story[data-e="greenbank"] .gb-act.gb-nzs p:last-child:not(.gb-actt){color: #d6d3cb;}
+#story[data-e="greenbank"] .gb-nzs::before{content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; opacity: var(--gbn, 0); animation: gbnz .5s steps(5) infinite;}
+@keyframes gbnz{0%{background-position: 0 0} 20%{background-position: -91px 37px} 40%{background-position: 63px -118px} 60%{background-position: -140px -60px} 80%{background-position: 22px 101px} 100%{background-position: 0 0}}
+#story[data-e="greenbank"] .gb-hnz{position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: .1; animation: gbnz .5s steps(5) infinite, gbsettle 2.6s ease-out both;}
+@keyframes gbsettle{0%{opacity: .62} 100%{opacity: .1}}
+#story[data-e="greenbank"] .gb-tear{position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; background: url(assets/ftc/greenbank/gb-noise.png) repeat; background-size: 192px; mix-blend-mode: screen; opacity: 0; animation: gbtearh 2.8s steps(1) both;}
+@keyframes gbtearh{0%{opacity: .9; transform: translateX(0)} 12%{transform: translateX(-6%)} 24%{transform: translateX(4%)} 38%{opacity: .7; transform: translateX(-2%)} 52%{opacity: .4; transform: translateX(3%)} 70%{opacity: .15; transform: translateX(0)} 100%{opacity: 0}}
+#story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{animation: gbtitle .7s steps(1) both;}
+@keyframes gbtitle{0%{transform: translateX(-8px); text-shadow: 6px 0 rgba(239,235,226,.35), -4px 0 rgba(120,120,128,.5)} 20%{transform: translateX(5px); text-shadow: -5px 0 rgba(239,235,226,.3)} 40%{transform: translateX(-2px); text-shadow: 3px 0 rgba(120,120,128,.4)} 60%{transform: none; text-shadow: none} 100%{transform: none; text-shadow: none}}
+.snow .gb-nzr{flex: none; display: inline-flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 14px; font: 400 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a3a7ae;}
+.snow .gb-nzr i{display: block; width: 44px; height: 3px; background: #2c2c30; position: relative;}
+.snow .gb-nzr i::after{content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0%); background: #efebe2; transition: width .4s ease;}
+@media (max-width: 560px){.snow .gb-nzr i{display: none;}}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-nzs::before, #story[data-e="greenbank"] .gb-hnz{animation: none;} #story[data-e="greenbank"] .gb-tear, #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{animation: none; opacity: 0;} #story[data-e="greenbank"] .gb-act.gb-tearin .gb-actt{opacity: 1;} .snow .gb-nzr i::after{transition: none;}}
 #story[data-e="greenbank"] .gb-act{background: #000; text-align: center; padding: clamp(56px, 9vw, 110px) 24px clamp(48px, 7vw, 84px); border-top: 1px solid #1c1c20;}
 #story[data-e="greenbank"] .gb-act .gb-k{margin: 0 0 12px;}
 #story[data-e="greenbank"] .gb-act .gb-actt{font: 400 clamp(30px, 4.4vw, 54px)/1.05 var(--serif); color: #efebe2; margin: 0 0 12px; letter-spacing: -.01em;}
@@ -460,7 +476,8 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 #story[data-e="greenbank"] .gb-rings .gb-pl{fill: none; stroke: #f2f1ec; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; transform-box: view-box; transform-origin: 50% 50%; pointer-events: none;}
 #story[data-e="greenbank"] .gb-rings svg.go .gb-pl{animation: gbpulse 6s ease-out infinite; animation-delay: calc(var(--p) * 2s + 1.6s);}
 @keyframes gbpulse{0%{transform: scale(.04); opacity: .55;} 80%{opacity: .08;} 100%{transform: scale(1); opacity: 0;}}
-#story[data-e="greenbank"] .gb-rings svg.pre circle[data-ring], #story[data-e="greenbank"] .gb-rings svg.pre text{opacity: 0;}
+#story[data-e="greenbank"] .gb-rings svg.pre circle[data-ring], #story[data-e="greenbank"] .gb-rings svg.pre text, #story[data-e="greenbank"] .gb-rings svg.pre .gb-rn{opacity: 0;}
+#story[data-e="greenbank"] .gb-rings .gb-rn{pointer-events: none;} #story[data-e="greenbank"] .gb-rings svg.go .gb-rn{animation: gbfade .6s ease both; animation-delay: calc(.5s + var(--d) * .22s);}
 #story[data-e="greenbank"] .gb-rings svg.go circle[data-ring]{animation: gbgrow 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * .22s);}
 #story[data-e="greenbank"] .gb-rings svg.go text{animation: gbfade .6s ease both; animation-delay: calc(.9s + var(--d) * .22s);}
 @keyframes gbgrow{from{transform: scale(.05); opacity: 0;} to{transform: scale(1); opacity: 1;}}
@@ -8418,10 +8435,10 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     <h2 id="gb-rings-h">Four rings of quiet, from the size of Maryland down to a parking lot</h2>
     <div class="gb-col"><p>The quiet works like rings around the telescope. The farther in you go, the stricter it gets. Tap a ring.</p></div>
     <div class="gb-rings">
-      <svg viewBox="0 0 520 520" data-gb-ringsvg role="img" aria-label="Four nested rings showing the quiet zone rules, not to scale">
-        <circle data-ring="0" style="--d:0" cx="260" cy="260" r="250" fill="#141416" stroke="#3a3a40" stroke-width="1.5"/>
-        <circle data-ring="1" style="--d:1" cx="260" cy="260" r="178" fill="#18181b" stroke="#3a3a40" stroke-width="1.5"/>
-        <circle data-ring="2" style="--d:2" cx="260" cy="260" r="110" fill="#1c1c20" stroke="#3a3a40" stroke-width="1.5"/>
+      <svg viewBox="0 0 520 520" data-gb-ringsvg role="img" aria-label="Four nested rings showing the quiet zone rules, not to scale"><defs><pattern id="gbnzp" patternUnits="userSpaceOnUse" width="96" height="96"><image href="assets/ftc/greenbank/gb-noise.png" width="96" height="96"/></pattern></defs>
+        <circle data-ring="0" style="--d:0" cx="260" cy="260" r="250" fill="#141416" stroke="#3a3a40" stroke-width="1.5"/><circle class="gb-rn" style="--d:0" cx="260" cy="260" r="250" fill="url(#gbnzp)" fill-opacity="0.55"/>
+        <circle data-ring="1" style="--d:1" cx="260" cy="260" r="178" fill="#18181b" stroke="#3a3a40" stroke-width="1.5"/><circle class="gb-rn" style="--d:1" cx="260" cy="260" r="178" fill="url(#gbnzp)" fill-opacity="0.32"/>
+        <circle data-ring="2" style="--d:2" cx="260" cy="260" r="110" fill="#1c1c20" stroke="#3a3a40" stroke-width="1.5"/><circle class="gb-rn" style="--d:2" cx="260" cy="260" r="110" fill="url(#gbnzp)" fill-opacity="0.14"/>
         <circle data-ring="3" style="--d:3" cx="260" cy="260" r="50" fill="#222226" stroke="#3a3a40" stroke-width="1.5"/>
         <text style="--d:0" x="260" y="40" text-anchor="middle">National Radio Quiet Zone</text>
         <text style="--d:1" x="260" y="112" text-anchor="middle">10-mile state zone</text>
@@ -8437,7 +8454,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         <li data-ring="3"><button type="button" aria-expanded="false"><h3>Near the instruments <small>Zone 1</small></h3><p>Only approved diesel vehicles. A gasoline engine’s ignition throws off radio noise, so gas cars stay out. Phones, digital cameras and fitness trackers are left behind or switched off.</p></button></li>
       </ol>
     </div>
-    <p class="gb-cap">Sources: Green Bank Observatory, National Radio Quiet Zone and Visit pages and its on-site RFI policy; West Virginia Code 37A-1-3; Washingtonian, 2015.</p>
+    <p class="gb-cap">The static in each ring shows the idea, not a measurement. Sources: Green Bank Observatory, National Radio Quiet Zone and Visit pages and its on-site RFI policy; West Virginia Code 37A-1-3; Washingtonian, 2015.</p>
   </div>
 </section>
 
@@ -9007,6 +9024,44 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     all(".gb-hv, .gb-dv").forEach(function (hv) { if (calm) { hv.removeAttribute("autoplay"); hv.pause(); return; }
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } else hv.pause(); }); }, { threshold: 0.2 }).observe(hv); });
+    /* Interference fades: the dark between photos carries static that thins as the story nears the valley's quiet (Act III). A readout in the section bar names the level. */
+    (function () {
+      var kids = Array.prototype.slice.call(root.children), stop = -1;
+      kids.some(function (el, i) { if (el.classList.contains("gb-white")) { stop = i; return true; } return false; });
+      if (stop < 0) stop = kids.length;
+      var MAX = 0.3, lv = [];
+      kids.forEach(function (el, i) {
+        var t = i < stop ? 1 - i / stop : 0, n = i === 0 ? 1 : Math.pow(Math.max(0, t), 1.3);
+        lv[i] = n;
+        if (i > 0 && i < stop && el.matches(".gb-sec:not(.gb-white):not(.gb-alt), .gb-act, .gb-tri, .gb-scrolly, .gb-fr, .gb-tcard")) { el.classList.add("gb-nzs"); el.style.setProperty("--gbn", (MAX * n * (el.classList.contains("gb-sec") ? 0.45 : 1)).toFixed(3)); /* lighter behind long reading text */ }
+      });
+      var hero = root.querySelector(".gb-hero");
+      if (hero) {
+        var hz = document.createElement("div"); hz.className = "gb-hnz"; hz.setAttribute("aria-hidden", "true"); hero.appendChild(hz);
+        if (!calm) [[18, 2.2, 0], [41, 1.1, .35], [63, 3.4, .7]].forEach(function (t) { var d = document.createElement("i"); d.className = "gb-tear"; d.setAttribute("aria-hidden", "true"); d.style.top = t[0] + "%"; d.style.height = t[1] + "%"; d.style.animationDelay = t[2] + "s"; hero.appendChild(d); });
+      }
+      /* act titles tear once as they arrive, only while there is still noise */
+      if (!calm && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("gb-tearin"); io.unobserve(e.target); } }); }, { threshold: 0.6 });
+        kids.forEach(function (el, i) { if (i < stop && el.classList.contains("gb-act")) io.observe(el); });
+      }
+      var bar = document.querySelector(".snow .in"), rd = null;
+      if (bar) {
+        rd = bar.querySelector(".gb-nzr") || document.createElement("span"); rd.className = "gb-nzr"; rd.setAttribute("aria-hidden", "true"); rd.innerHTML = "<span></span><i></i>";
+        var nEl = bar.querySelector(".snow-n"); bar.insertBefore(rd, nEl);
+      }
+      var tick = false, last = -1;
+      function upd() { tick = false;
+        if (!rd) return;
+        if (!root.isConnected) { rd.remove(); removeEventListener("scroll", onS); return; }
+        var line = innerHeight * 0.4, k = 0;
+        kids.forEach(function (el, i) { if (el.getBoundingClientRect().top < line) k = i; });
+        var p = Math.round(lv[k] * 100); if (p === last) return; last = p;
+        rd.firstChild.textContent = "Noise " + p + "%"; rd.style.setProperty("--w", p + "%");
+      }
+      function onS() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
+      addEventListener("scroll", onS, { passive: true }); upd();
+    })();
     all(".gb-chap").forEach(function (ch) {
       var v = ch.querySelector(".gb-cv"), b = ch.querySelector("[data-gb-vctl]"), held = calm; if (!v || !b) return;
       var setb = function () { b.setAttribute("aria-pressed", held ? "true" : "false"); b.setAttribute("aria-label", held ? "Play the film" : "Pause the film"); b.firstChild.textContent = held ? "Play" : "Pause"; };
