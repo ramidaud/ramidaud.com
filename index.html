@@ -566,6 +566,64 @@ html.rv [data-r].in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-stage figure{transition: none;}}
 
+/* ===== v3 layout: one editorial system. Serif reading column, full-bleed film, statement screens, giant numbers. ===== */
+#story[data-e="greenbank"]{--measure: 33rem; --sp: clamp(96px, 12vw, 190px);}
+#story[data-e="greenbank"] .gb-sec{padding: var(--sp) 0;}
+#story[data-e="greenbank"] .gb-col{max-width: var(--measure); margin-left: auto; margin-right: auto;}
+#story[data-e="greenbank"] .gb-col p, #story[data-e="greenbank"] .gb-two p, #story[data-e="greenbank"] .gb-lede{font: 400 clamp(18px, 1.35vw, 20.5px)/1.68 var(--read, Georgia, serif);}
+#story[data-e="greenbank"] .gb h2{font-size: clamp(40px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -.015em;}
+#story[data-e="greenbank"] .gb-k{font-size: 11.5px; letter-spacing: .16em;}
+#story[data-e="greenbank"] .gb-cap{font: 400 13.5px/1.55 var(--body); letter-spacing: 0;}
+/* hero: the title alone over the film */
+#story[data-e="greenbank"] .gb-hero{min-height: 100svh; align-items: flex-end;}
+#story[data-e="greenbank"] .gb-hero .gb-in{text-align: center; padding-bottom: clamp(56px, 11vh, 120px);}
+#story[data-e="greenbank"] .gb-hero h1{font-size: clamp(66px, 15.5vw, 250px); line-height: .84; margin: 0; letter-spacing: -.03em;}
+#story[data-e="greenbank"] .gb-hero .gb-k{margin-bottom: 22px;}
+/* standfirst and byline, newspaper style */
+#story[data-e="greenbank"] .gb-stand{padding: clamp(72px, 10vw, 150px) 0 clamp(24px, 4vw, 56px); text-align: center; background: #000;}
+#story[data-e="greenbank"] .gb-stand .gb-dek{font: 400 clamp(23px, 2.7vw, 34px)/1.32 var(--serif); color: #efebe2; max-width: 24em; margin: 0 auto 34px; text-wrap: balance;}
+#story[data-e="greenbank"] .gb-byline{font: 600 15px/1.4 var(--body); color: #efebe2; margin: 0 0 6px;}
+#story[data-e="greenbank"] .gb-stand .gb-meta{font: 13px/1.6 var(--mono); color: #a3a7ae; margin: 0;}
+#story[data-e="greenbank"] .gb-stand .gb-meter{margin-top: 40px;}
+#story[data-e="greenbank"] .gb-stand .gb-in::after{content: ""; display: block; width: 1px; height: 64px; background: #3a3a40; margin: 48px auto 0;}
+#story[data-e="greenbank"] .gb-road{padding-top: clamp(24px, 4vw, 56px);}
+/* full-bleed film */
+#story[data-e="greenbank"] .gb-bleed{margin: clamp(64px, 9vw, 128px) 0 0; width: 100%;}
+#story[data-e="greenbank"] .gb-bleed .gb-dv{border-radius: 0; aspect-ratio: 21 / 9;}
+#story[data-e="greenbank"] .gb-bleed figcaption{max-width: 1240px; margin: 14px auto 0; padding: 0 var(--gbp); box-sizing: border-box;}
+@media (max-width: 760px){#story[data-e="greenbank"] .gb-bleed .gb-dv{aspect-ratio: 4 / 3;}}
+/* the numbers, one per row */
+#story[data-e="greenbank"] .gb-nums{margin: clamp(80px, 11vw, 160px) 0 0; border-top: 1px solid #2a2a30;}
+#story[data-e="greenbank"] .gb-num{display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 56px); align-items: end; padding: clamp(28px, 4vw, 60px) 0; border-bottom: 1px solid #2a2a30;}
+#story[data-e="greenbank"] .gb-num b{font: 400 clamp(92px, 17vw, 250px)/.8 var(--serif); letter-spacing: -.045em; color: #efebe2;}
+#story[data-e="greenbank"] .gb-num p{font: 400 clamp(19px, 2vw, 27px)/1.35 var(--serif); color: #d6d3cb; margin: 0 0 .35em; max-width: 17em;}
+@media (max-width: 760px){#story[data-e="greenbank"] .gb-num{grid-template-columns: minmax(0, 1fr); gap: 12px;}}
+#story[data-e="greenbank"] .gb-rv{transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1);}
+#story[data-e="greenbank"] .gb-rv:not(.in){opacity: 0; transform: translateY(28px);}
+#story[data-e="greenbank"] .gb-wide{margin: clamp(80px, 11vw, 160px) 0 0;}
+#story[data-e="greenbank"] .gb-wide img{display: block; width: 100%; height: auto; max-height: 82vh; object-fit: cover; border-radius: 4px;}
+/* act dividers become full-screen statements */
+#story[data-e="greenbank"] .gb-act{min-height: 92svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 96px 24px; box-sizing: border-box;}
+#story[data-e="greenbank"] .gb-act::after{display: none;}
+#story[data-e="greenbank"] .gb-act .gb-actt{font-size: clamp(60px, 11.5vw, 176px); line-height: .88; letter-spacing: -.03em; margin: 0 0 24px;}
+#story[data-e="greenbank"] .gb-act p:not(.gb-actt):not(.gb-k){font: 400 clamp(19px, 2vw, 25px)/1.4 var(--serif); max-width: 24em; margin: 0 auto;}
+#story[data-e="greenbank"] .gb-act .gb-meter{margin-top: 48px;}
+/* pull statements in your own words */
+#story[data-e="greenbank"] .gb-stmt{min-height: 82svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 96px var(--gbp); background: #000; box-sizing: border-box;}
+#story[data-e="greenbank"] .gb-stmt p{font: 400 clamp(38px, 6.2vw, 96px)/1.04 var(--serif); letter-spacing: -.02em; color: #efebe2; max-width: 14em; margin: 0 0 30px; text-wrap: balance;}
+#story[data-e="greenbank"] .gb-stmt .gb-k{margin: 0; max-width: 40em;}
+/* chapter openers */
+#story[data-e="greenbank"] .gb-chap .gb-cin h2{font-size: clamp(64px, 12.5vw, 190px); line-height: .86; letter-spacing: -.03em; margin: 0 0 14px;}
+#story[data-e="greenbank"] .gb-tcard{padding: clamp(80px, 14vh, 160px) 0;}
+/* scrolly captions: quieter, narrower, reading type */
+#story[data-e="greenbank"] .gb-card{max-width: 400px; border-radius: 3px; border: 0; border-top: 1px solid rgba(239,235,226,.55); background: rgba(6,6,8,.82); padding: 22px 24px 8px;}
+#story[data-e="greenbank"] .gb-card p:not(.gb-k){font: 400 18px/1.6 var(--read, Georgia, serif);}
+/* coda on the new frame */
+#story[data-e="greenbank"] .gb-coda{display: block; min-height: 0; padding-bottom: var(--sp);}
+#story[data-e="greenbank"] .gb-coda img{position: relative; inset: auto; display: block; width: 100%; height: auto; max-height: 100svh; object-fit: cover; object-position: 60% 50%; opacity: 1;}
+#story[data-e="greenbank"] .gb-coda .gb-in{padding-top: clamp(72px, 10vw, 150px);}
+@media (prefers-reduced-motion: reduce){#story[data-e="greenbank"] .gb-rv, #story[data-e="greenbank"] .gb-rv:not(.in){transition: none; opacity: 1; transform: none;}}
+
 #story{--measure: 66ch; --pad: clamp(20px, 3vw, 44px); --label: var(--ink-2);}
 #story .story{font-size: 18px; line-height: 1.65;}
 #story .story .sheet-head{margin-bottom: var(--s6);}
@@ -8246,11 +8304,17 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   <div class="gb-in">
     <p class="gb-k">Framing the Cosmos · Deep Field 02</p>
     <h1>Two kinds <em>of</em> dark</h1>
-    <p class="gb-dek">A road trip to photograph the closest full moon since 1948, beside a radio telescope that needs the whole valley to stay quiet.</p>
-    <p class="gb-meta">Green Bank, West Virginia · Nov. 13 and 14, 2016 · Rami Daud with Andrew Dolph</p>
   </div>
   <span class="gb-cue" aria-hidden="true"></span>
 </header>
+
+<section class="gb-stand" aria-label="About this story">
+  <div class="gb-in">
+    <p class="gb-dek">A road trip to photograph the closest full moon since 1948, beside a radio telescope that needs the whole valley to stay quiet.</p>
+    <p class="gb-byline">By Rami Daud, with Andrew Dolph</p>
+    <p class="gb-meta">Green Bank, West Virginia · Nov. 13 and 14, 2016</p>
+  </div>
+</section>
 
 <section class="gb-sec gb-road" aria-labelledby="gb-road-h">
   <div class="gb-in">
@@ -8260,20 +8324,19 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       <p>In November 2016 the Moon was about to make its closest full approach to Earth since 1948. NASA said we would not see one that close again until 2034. My friend Andrew Dolph and I decided the best place on the planet to photograph it was next to the Green Bank Telescope, the largest fully steerable radio telescope in the world, in a town where the observatory’s engineers drive the roads every week, listening for stray radio noise.<span class="sn">Observatory engineer Chuck Niday told NPR in 2013 that he drives a 20-mile radius around the telescope each week, policing for interference.</span></p>
       <p>We left from Akron and drove south and east into the mountains of West Virginia. The last stretch was a winding mountain road under a clear blue sky.</p>
     </div>
-    <figure class="gb-drive">
-      <video class="gb-dv" src="assets/motion/pieces/gb-drive.mp4" poster="assets/motion/pieces/gb-drive.jpg" muted loop playsinline preload="metadata" aria-label="Time-lapse from inside the car: two men driving through West Virginia, ending in low sun flaring through the windshield"></video>
-      <figcaption class="gb-cap">The drive, Nov. 13, 2016, 11:13 a.m. to 4:47 p.m. 1,484 frames, one every 15 seconds, sped up to five seconds.</figcaption>
-    </figure>
-    <div class="gb-facts" role="list" aria-label="Why this Moon was special">
-      <p role="listitem"><b>1948</b><span>The last time the full Moon came this close to Earth.</span></p>
-      <p role="listitem"><b>14%</b><span>Wider, and about 30% brighter, than a full Moon at its farthest.</span></p>
-      <p role="listitem"><b>2034</b><span>The next time it will come this close again.</span></p>
+  </div>
+  <figure class="gb-bleed gb-drive">
+    <video class="gb-dv" src="assets/motion/pieces/gb-drive.mp4" poster="assets/motion/pieces/gb-drive.jpg" muted loop playsinline preload="metadata" aria-label="Time-lapse from inside the car: two men driving through West Virginia, ending in low sun flaring through the windshield"></video>
+    <figcaption class="gb-cap">The drive, Nov. 13, 2016, 11:13 a.m. to 4:47 p.m. 1,484 frames, one every 15 seconds, sped up to five seconds.</figcaption>
+  </figure>
+  <div class="gb-in">
+    <div class="gb-nums" role="list" aria-label="Why this Moon was special">
+      <div class="gb-num" role="listitem"><b>1948</b><p>The last time the full Moon came this close to Earth.</p></div>
+      <div class="gb-num" role="listitem"><b>14%</b><p>Wider, and about 30% brighter, than a full Moon at its farthest.</p></div>
+      <div class="gb-num" role="listitem"><b>2034</b><p>The next time it will come this close again.</p></div>
     </div>
     <p class="gb-src">Closest approach came at about 6 a.m. on Nov. 14. An astronomical calculation puts the Moon setting at Green Bank at 6:43 a.m., within an hour of it. Sources: <a href="https://www.nasa.gov/missions/november-supermoon-a-spectacular-sight/" target="_blank" rel="noopener">NASA</a>, <a href="https://skyandtelescope.org/astronomy-news/observing-news/see-the-biggest-supermoon-in-68-years/" target="_blank" rel="noopener">Sky &amp; Telescope</a>, <a href="https://www.snopes.com/news/2016/11/09/biggest-supermoon-since-1948/" target="_blank" rel="noopener">Snopes</a>.</p>
-    <div class="gb-pair">
-      <figure class="gb-ph"><img src="assets/ftc/greenbank/gb-road-1.jpg" width="480" height="360" loading="lazy" alt="A winding mountain road in West Virginia under a clear blue sky, bare trees on both sides"><figcaption class="gb-cap">The road in, Nov. 13, 2016.</figcaption></figure>
-      <figure class="gb-ph"><img src="assets/ftc/greenbank/gb-rig.jpg" width="480" height="360" loading="lazy" alt="Camera bodies, long lenses, tripods and heads laid out on a table, with an iPad showing a planning app"><figcaption class="gb-cap">Everything we packed, with the PhotoPills plan on the tablet.</figcaption></figure>
-    </div>
+    <figure class="gb-wide"><img src="assets/ftc/greenbank/gb-road-1.jpg" width="480" height="360" loading="lazy" alt="A winding mountain road in West Virginia under a clear blue sky, bare trees on both sides"><figcaption class="gb-cap">The road in, Nov. 13, 2016.</figcaption></figure>
   </div>
 </section>
 
@@ -8363,6 +8426,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
     </div>
   </div>
 </section>
+<div class="gb-stmt" role="note"><p>Here, the closest full moon in 68 years happened below the horizon.</p><span class="gb-k">Moonset at Green Bank 6:43 a.m. (calculated) · Full moon 8:52 a.m. Eastern</span></div>
 <div class="gb-act" role="separator"><p class="gb-k">Act II</p><p class="gb-actt">The turn</p><p>From the dark to the first light, and what the camera counted.</p></div>
 <section class="gb-turn" aria-label="The night turns into morning, a time-lapse you scroll through">
   <div class="gb-tpin">
@@ -8500,6 +8564,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
   </div>
 </section>
 
+<div class="gb-stmt" role="note"><p>A roll of film makes no radio noise.</p><span class="gb-k">From the observatory&rsquo;s camera rules for visitors</span></div>
 <section class="gb-sec gb-alt" aria-labelledby="gb-two-h">
   <div class="gb-in">
     <p class="gb-k">Two kinds of dark</p>
@@ -8553,7 +8618,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
 </section>
 
 <section class="gb-coda" aria-label="Ending">
-  <img src="assets/ftc/greenbank/gb-s6-blue-hour.jpg" width="1335" height="2000" loading="lazy" alt="The full moon about to touch the ridge beside a bare tree, a white barn and the Green Bank Telescope, over a frosted field lit red">
+  <img src="assets/ftc/greenbank/gb-coda-dish.jpg" width="2000" height="1335" loading="lazy" alt="The Green Bank Telescope in deep blue light, red warning lights glowing on its arm, with the Moon low on the ridge to the right">
   <div class="gb-in">
     <p class="gb-big">Two kinds <i>of</i> dark.</p>
     <div class="gb-col"><p>Packing up that morning, everything was covered in frost and I could not feel my fingers. It felt great. I had come to see one of the most iconic structures in astronomy, and I had made my own picture of it.</p></div>
@@ -9051,7 +9116,7 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
       kids.forEach(function (el, i) {
         var t = i < stop ? 1 - i / stop : 0, n = i === 0 ? 1 : Math.pow(Math.max(0, t), 1.3);
         lv[i] = n;
-        if (i > 0 && i < stop && el.matches(".gb-sec:not(.gb-white):not(.gb-alt), .gb-act, .gb-tri, .gb-scrolly, .gb-fr, .gb-tcard")) { el.classList.add("gb-nzs"); el.style.setProperty("--gbn", (MAX * n * (el.classList.contains("gb-sec") ? 0.45 : 1)).toFixed(3)); /* lighter behind long reading text */ }
+        if (i > 0 && i < stop && el.matches(".gb-sec:not(.gb-white):not(.gb-alt), .gb-act, .gb-tri, .gb-scrolly, .gb-fr, .gb-tcard, .gb-stand, .gb-stmt")) { el.classList.add("gb-nzs"); el.style.setProperty("--gbn", (MAX * n * (el.classList.contains("gb-sec") ? 0.45 : 1)).toFixed(3)); /* lighter behind long reading text */ }
       });
       var pct = function (n) { return Math.round(n * 100); };
       var meter = function (n, lab) { var m = document.createElement("div"); m.className = "gb-meter"; m.setAttribute("aria-hidden", "true"); m.innerHTML = "<b>" + pct(n) + "%</b><span>" + lab + "<i style=\"--w:" + pct(n) + "%\"></i></span>"; return m; };
@@ -9066,7 +9131,9 @@ Constraints: [style rules, what it must not invent, what to flag]</pre>
         el.parentNode.insertBefore(b, el);
         if ("IntersectionObserver" in window) { var bo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { b.classList.add("in"); bo.disconnect(); } }); }, { threshold: 0.5 }); bo.observe(b); }
       });
-      var hm = root.querySelector(".gb-hero .gb-in"); if (hm) hm.appendChild(meter(1, "Radio noise<br>where we started"));
+      var hm = root.querySelector(".gb-stand .gb-in") || root.querySelector(".gb-hero .gb-in"); if (hm) hm.appendChild(meter(1, "Radio noise<br>where we started"));
+      /* the big numbers rise in one at a time */
+      if (!calm && "IntersectionObserver" in window) { var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }); }, { threshold: 0.35 }); all(".gb-num, .gb-stmt p").forEach(function (el) { el.classList.add("gb-rv"); ro.observe(el); }); }
       var hero = root.querySelector(".gb-hero");
       if (hero) {
         var hz = document.createElement("div"); hz.className = "gb-hnz"; hz.setAttribute("aria-hidden", "true"); hero.appendChild(hz);
