@@ -22,6 +22,7 @@
     var data = null, svgEl = null, W = 1, H = 1, viewer = null, seq = [], end = 0, prev = -1, pending = 0, cur = -1, ready = false, vis = false;
     var els = { cities: [], sites: {}, insetSites: {}, line: null, dim: null, trav: null, lake: null };
     var imgs = [];
+    var xvs = arr(run.querySelectorAll(".nm-xv"));
 
     Promise.all([
       fetch(root + "assets/nasa360/map.json").then(function (r) { return r.json(); }),
@@ -85,6 +86,7 @@
       stops.forEach(function (s, i) {
         var site = s.getAttribute("data-site");
         if (lastSite && site !== lastSite) add("travel", 2.2, { from: lastSite, to: site });
+        var xv = s.getAttribute("data-xv"); if (xv) add("xv", 2.8, { id: xv, site: site });
         add("stop", 2.0, { i: i, site: site }); lastSite = site;
       });
       add("outro", 1.3, { from: lastSite });
@@ -144,6 +146,8 @@
         cam = s.site === "atf" ? atf : lf; var g = groupEdge(s);
         dark = g.first ? sm(t0 / .18) : 1; if (g.last) dark = Math.min(dark, 1 - sm((t0 - .82) / .18));
         po = sm(t0 / .12) * (1 - sm((t0 - .88) / .12)); io = dark; activeSite = s.site;
+      } else if (s.k === "xv") {
+        cam = s.site === "atf" ? atf : lf; activeSite = null;
       } else if (s.k === "travel") {
         var from = s.from === "atf" ? atf : lf, to = s.to === "atf" ? atf : lf, e = reduce ? (t0 > .5 ? 1 : 0) : sm(t0);
         cam = mix(from, to, e, wide.w - lerp(from.w, to.w, .5) + 200);
@@ -175,7 +179,7 @@
 
       /* panorama: load the one we are in, or the one coming next while the map is showing */
       var want = -1;
-      if (s.k === "stop") want = s.i; else if ((s.k === "zoom" && t0 > .35) || (s.k === "travel" && t0 > .5)) { var ns = nextStop(s); if (ns) want = ns.i; }
+      if (s.k === "stop") want = s.i; else if ((s.k === "zoom" && t0 > .35) || (s.k === "travel" && t0 > .5) || (s.k === "xv" && t0 > .55)) { var ns = nextStop(s); if (ns) want = ns.i; }
       preload(s);
       if (want >= 0 && want !== cur) { cur = want; ready = false; var d = stops[cur]; viewer.load(root + d.getAttribute("data-src"), +d.getAttribute("data-yaw") || 0, +d.getAttribute("data-pitch") || 0); }
       if (s.k === "stop") {
@@ -189,6 +193,12 @@
       stops.forEach(function (st, n) {
         var o = 0; if (s.k === "stop" && s.i === n) o = bin(sm((t0 - .08) / .14) * (1 - sm((t0 - .84) / .12)));
         st.style.setProperty("--o", o.toFixed(3)); st.style.setProperty("--v", o > .02 ? "visible" : "hidden");
+      });
+      xvs.forEach(function (x) {
+        var on = s.k === "xv" && s.id === x.getAttribute("data-id"), o = 0, e = 1;
+        if (on) { o = bin(sm(t0 / .14) * (1 - sm((t0 - .9) / .1))); e = reduce ? 1 : sm((t0 - .12) / .5); }
+        x.style.setProperty("--o", o.toFixed(3)); x.style.setProperty("--v", o > .02 ? "visible" : "hidden"); x.style.setProperty("--e", e.toFixed(3));
+        x.style.pointerEvents = o > .5 ? "auto" : "none";
       });
       hops.forEach(function (h) { var o = s.k === "travel" ? bin(sm((t0 - .2) / .2) * (1 - sm((t0 - .8) / .15))) : 0; h.style.setProperty("--o", o.toFixed(3)); h.style.setProperty("--v", o > .02 ? "visible" : "hidden"); });
       beats.forEach(function (b, n) {
