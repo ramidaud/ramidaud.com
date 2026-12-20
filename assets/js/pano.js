@@ -1,6 +1,8 @@
 /* 360 panorama viewer. Plain JS + WebGL, no library.
    RDPano.mount(container, { src, poster, yaw, pitch, label }) returns a viewer with:
      .load(src, yaw, pitch)   swap to another panorama in the same viewer
+     .look(yaw, pitch, fov)   point the view from code (degrees; fov in radians, optional)
+     .onready                 optional callback, called each time a panorama has been uploaded
      .gyro()                  ask to follow the phone's motion (iOS shows its own permission prompt)
      .destroy()               stop, free the GPU texture, remove the canvas
    The panorama image is only requested when mount() or load() runs, so nothing heavy loads until someone opens it.
@@ -86,6 +88,7 @@
       if (pot) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
       else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       st.ready = true; el.classList.remove("pano-loading"); kick();
+      if (api && api.onready) api.onready();
     }
     function load(src, yaw, pitch) {
       st.yaw = (yaw || 0) * Math.PI / 180; st.pitch = (pitch || 0) * Math.PI / 180;
@@ -149,8 +152,14 @@
     }
 
     if (o.src) load(o.src, o.yaw, o.pitch);
-    return {
-      load: load, gyro: gyro, canvas: canvas,
+    /* look(yawDeg, pitchDeg, fovRad): point the view from code, as the scroll-driven NASA 360 story does. fov is optional. */
+    function look(yaw, pitch, fov) {
+      st.yaw = yaw * Math.PI / 180; st.pitch = clamp(pitch * Math.PI / 180, -1.5, 1.5);
+      if (fov != null) st.fov = fov;
+      kick();
+    }
+    var api = {
+      load: load, look: look, gyro: gyro, canvas: canvas, onready: null,
       destroy: function () {
         st.gone = true; if (st.raf) cancelAnimationFrame(st.raf);
         if (ro) ro.disconnect(); window.removeEventListener("resize", kick);
@@ -160,6 +169,7 @@
         canvas.remove();
       }
     };
+    return api;
   }
 
   function fallback(el, o) {
