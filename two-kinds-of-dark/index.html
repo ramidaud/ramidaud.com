@@ -14,180 +14,238 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ramidaud.com/assets/img/og/green-bank.jpg">
 <meta name="claude:search" content="A full-screen photo story told one screen at a time, like a slide deck: a trip to photograph the 2016 supermoon beside the Green Bank radio telescope in West Virginia. Swipe up through the story and sideways through each idea. Dark, cinematic, with faint radio static that fades as the story reaches the quiet valley. Also called a scrollytelling feature or visual essay.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="f/is.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="f/type.css">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#efebe2;--dim:#a9a49a;--peach:#f2c48d;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--gut:max(6vw,20px)}
+:root{color-scheme:dark;--ink:#f2efe7;--dim:#b4afa4;--line:rgba(242,239,231,.2);--peach:#f2c48d;--display:"Instrument Serif",Georgia,serif;--text:"Source Serif 4",Georgia,serif;--ui:"Manrope",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--gut:clamp(24px,6vw,104px);--foot:104px;--ease:cubic-bezier(.19,1,.22,1)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
-body{font:16px/1.5 var(--sans)}
-#deck{height:100svh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden}
+body{font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#deck{position:relative;z-index:1;height:100svh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 #deck::-webkit-scrollbar{display:none}
-.s{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 88px}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.s.on img.bg{animation:drift 9s ease-out both}
-.seqi{z-index:0;transition:opacity 1.4s ease}.seqi.gone{opacity:0}
-.seqe{z-index:0;opacity:0}.seqe.on{opacity:1}
-@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
-.act.shade::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55)}
-.shade::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,.9))}
-.txt{position:relative;z-index:2;max-width:1100px;width:100%;margin:0 auto}
-.end{justify-content:flex-end}
-.r{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*140ms + 150ms)}
-.s.on .r{opacity:1;transform:none}
-.big{font:400 clamp(44px,9vw,128px)/.95 var(--serif);letter-spacing:-.02em;margin:0;text-wrap:balance}
-.say{font:400 clamp(34px,6.2vw,84px)/1.04 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:16em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.say em,.big em{font-style:italic;color:var(--peach)}
-.sm{font:400 clamp(17px,1.7vw,21px)/1.5 Georgia,serif;text-wrap:pretty;color:var(--dim);margin:22px 0 0;max-width:34em}
-.lab{font:400 13px/1.4 var(--mono);color:var(--dim);margin:0 0 16px}
-.cap{font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;margin:0;max-width:30em;text-wrap:pretty;text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.7)}
-.center{text-align:center;align-items:center}.center .say,.center .sm{margin-left:auto;margin-right:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
 
-/* stepped layers drawn in the page */
-.ly{display:flex;flex-direction:column}
-#meter canvas{width:56px;height:16px;display:block}
-/* numbers */
-.nu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 120px;max-width:1100px;margin:0 auto}
-.big3,.cap3{position:relative}
-.big3{height:clamp(110px,30vw,320px)}
-.big3 b{position:absolute;left:0;top:0;font:400 clamp(120px,30vw,380px)/.78 var(--serif);letter-spacing:-.05em;opacity:0;transform:translateY(40%);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.cap3{min-height:5.2em;margin-top:22px}
-.cap3 p{position:absolute;left:0;top:0;margin:0;font:400 clamp(22px,3vw,36px)/1.2 var(--serif);max-width:14em;text-wrap:balance;opacity:0;transform:translateY(16px);transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.7,.2,1) .1s}
-.cap3 small{display:block;font:400 13px/1.4 var(--mono);color:var(--dim);margin-top:12px}
-#L-num[data-step="0"] [data-s="0"],#L-num[data-step="1"] [data-s="1"],#L-num[data-step="2"] [data-s="2"]{opacity:1;transform:none}
-#L-num[data-step="0"] .big3 [data-s="1"],#L-num[data-step="0"] .big3 [data-s="2"],#L-num[data-step="1"] .big3 [data-s="2"]{transform:translateY(40%)}
-#L-num[data-step="1"] .big3 [data-s="0"],#L-num[data-step="2"] .big3 [data-s="0"],#L-num[data-step="2"] .big3 [data-s="1"]{transform:translateY(-40%)}
-.viz{position:relative;height:130px;margin-top:28px;max-width:420px}
-.viz svg{position:absolute;left:0;top:0;width:100%;height:auto;transition:opacity .6s ease}
-.tline line{stroke:rgba(239,235,226,.35);stroke-width:1.5}
-.tline circle{fill:var(--ink)}.tline .now circle{fill:var(--peach)}
-.tline text,.discs text{font:400 11px var(--mono);fill:var(--dim);text-anchor:middle}
-.tline .mk{fill:none;stroke:var(--peach);stroke-width:1.5;transition:cx 1s cubic-bezier(.2,.7,.2,1)}
-#L-num[data-step="2"] .mk{cx:330px}
-.discs circle{fill:#2a2724;stroke:rgba(239,235,226,.4)}
-.discs .near{fill:var(--peach);stroke:none;transform-origin:235px 65px;transform:scale(.877);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .3s}
-#L-num[data-step="1"] .discs .near{transform:none}
-.discs{opacity:0}#L-num[data-step="1"] .discs{opacity:1}#L-num[data-step="1"] .tline{opacity:0}
-/* moonrise triptych */
-.vsb{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-#L-tri .bar .hid{transform:none}
-.vsb .say{max-width:none}.vsb .a{color:var(--dim)}
-#L-tri:not([data-step="0"]) .vsb{opacity:0;transform:translateY(-30px);pointer-events:none}
-.strips{position:absolute;left:var(--gut);right:var(--gut);top:84px;bottom:190px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.strips figure{margin:0;position:relative;overflow:hidden;opacity:0;transform:translateX(60px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.strips img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.strips figcaption{position:absolute;left:8px;bottom:8px;font:400 12px/1 var(--mono);text-shadow:0 1px 6px #000}
-#L-tri[data-step="1"] [data-n="1"],#L-tri[data-step="2"] [data-n="1"],#L-tri[data-step="2"] [data-n="2"],#L-tri[data-step="3"] figure{opacity:1;transform:none}
-.tcap{position:absolute;left:var(--gut);right:var(--gut);bottom:72px;min-height:110px}
-.tcap p{position:absolute;left:0;bottom:0;margin:0;font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;max-width:28em;opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.tcap b{display:block;font:400 clamp(52px,12vw,112px)/.95 var(--serif);letter-spacing:-.02em;margin-bottom:8px}
-#L-tri[data-step="1"] .tcap [data-s="1"],#L-tri[data-step="2"] .tcap [data-s="2"],#L-tri[data-step="3"] .tcap [data-s="3"]{opacity:1;transform:none}
-/* map */
-.map{position:absolute;inset:0;width:100%;height:100%}
-.map .zm{transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
-#L-map[data-step="2"] .zm{transform:scale(3.4)}
-.map .sts path{fill:#121214;stroke:rgba(239,235,226,.28);stroke-width:.7;vector-effect:non-scaling-stroke}
-.map .lbl text{font:400 11px var(--mono);fill:rgba(239,235,226,.4);letter-spacing:.08em}
-.map .nzf{opacity:0;transition:opacity 1.2s ease}#L-map:not([data-step="0"]) .nzf{opacity:.3}#L-map[data-step="2"] .nzf{opacity:.18}
-.map .box{fill:none;stroke:var(--peach);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .8s ease .3s}#L-map:not([data-step="0"]) .box{opacity:1}
-.map .circ{fill:rgba(242,196,141,.12);stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .8s ease 1s}#L-map[data-step="2"] .circ{opacity:1}
-.map .route{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;transition:stroke-dashoffset 2.6s ease .3s}
-#L-map.near .route{stroke-dashoffset:0}
-.map .ak{fill:var(--ink)}.map .gb{fill:var(--peach)}
-.map .pl{font:400 11px var(--mono);fill:var(--ink)}
-#L-map[data-step="2"] .pl,#L-map[data-step="2"] .lbl{opacity:0}
-.mcap{z-index:2;pointer-events:none;position:absolute;left:var(--gut);right:var(--gut);bottom:72px;min-height:150px;background:linear-gradient(transparent,rgba(0,0,0,.8) 30%);margin:0 calc(-1*var(--gut));padding:0 var(--gut)}
-.mcap p{position:absolute;left:var(--gut);right:var(--gut);bottom:0;margin:0;font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;max-width:30em;opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1);text-shadow:0 1px 2px #000}
-.mcap .lab{display:block;margin-bottom:10px}.mcap small{font:400 12px var(--mono);color:var(--dim)}
-#L-map[data-step="0"] [data-s="0"],#L-map[data-step="1"] [data-s="1"],#L-map[data-step="2"] [data-s="2"]{opacity:1;transform:none}
-/* chapter openings move like a camera: the picture glides in from the side as the words arrive */
-.sx .r{transform:translateX(56px)}.s.sx.on .r{transform:none}
-.s.sx.on .bg{animation:dolly 2.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes dolly{from{transform:translateX(7%) scale(1.16)}to{transform:translateX(0) scale(1.04)}}
-/* summit film resolves out of static */
+/* one screen */
+.s{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:88px var(--gut) var(--foot);background:#000}
+.s.stp{background:transparent}
+.end{justify-content:flex-end}
+.txt{position:relative;z-index:2;width:100%}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.s.on img.bg:not(.pn){animation:settle 7s var(--ease) both}
+@keyframes settle{from{transform:scale(1.05)}to{transform:none}}
+.shade::after,.p.ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.28) 58%,rgba(0,0,0,.86) 92%,#000)}
+.act.shade::after{background:radial-gradient(120% 70% at 50% 42%,rgba(0,0,0,.62),rgba(0,0,0,.34) 60%,rgba(0,0,0,.6))}
+.r{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1.3s var(--ease);transition-delay:calc(var(--i,0)*150ms + 200ms)}
+.s.on .r{opacity:1;transform:none}
+
+/* type: one display face, one reading face, one face for times and numbers */
+.say{font:400 clamp(35px,5.3vw,80px)/1.03 var(--display);letter-spacing:-.012em;margin:0;text-wrap:balance;max-width:15em}
+.say em{color:var(--peach)}
+.say+.say{margin-top:.3em}
+.cap,.ph .t span,.tcap p,.mcap p,.ring p{font:400 clamp(18px,1.55vw,23px)/1.48 var(--text);margin:0;max-width:31em;text-wrap:pretty}
+.say+.cap{margin-top:16px}
+.sm{font:400 clamp(17px,1.4vw,20px)/1.55 var(--text);color:var(--dim);margin:20px 0 0;max-width:33em;text-wrap:pretty}
+.lab,.act .k,.chap .k,.ring .m{font:400 13px/1.4 var(--mono);letter-spacing:-.01em;color:var(--dim);margin:0 0 12px}
+.act h2,.chap h2,.coda h2,.title h1{font:400 clamp(68px,13.5vw,212px)/.9 var(--display);letter-spacing:-.028em;margin:0;padding-bottom:.06em}
+.ph .t b,.tcap b{display:block;font:400 clamp(46px,7vw,104px)/1 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.shade .txt,.ph .t{text-shadow:0 0 28px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.4)}
+.center .txt{text-align:center}.center .say,.center .sm{margin-left:auto;margin-right:auto}
+.act p.d{font:400 clamp(18px,1.6vw,23px)/1.45 var(--text);color:var(--dim);margin:16px auto 0;max-width:20em;text-wrap:balance}
+.act.shade .k,.act.shade p.d{color:var(--ink)}
+.title{padding-bottom:158px}
+.title h1{font-size:clamp(84px,15.5vw,240px);line-height:.84}
+.title .by{font:600 16px/1.4 var(--ui);margin:24px 0 4px}
+.title .dl{font:400 13px/1.6 var(--mono);color:var(--dim);margin:0}
+.open{object-position:80% 50%}
+.title.shade::after{background:linear-gradient(180deg,transparent 46%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.78) 100%)}
+@media (orientation:landscape){.title{justify-content:flex-start;padding-top:13vh}.title h1{font-size:min(12.4vw,26vh)}.title.shade::after{background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 55%)}}
+.coda h2{font-size:clamp(56px,9vw,150px)}
+.cue{position:absolute;z-index:3;left:0;right:0;bottom:66px;text-align:center;font:500 13px/1 var(--ui);color:var(--ink)}
+.cue::after{content:"";display:block;margin:10px auto 0;width:1px;height:30px;background:var(--ink);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.mse{display:none}@media (hover:hover) and (pointer:fine){.mse{display:inline}.tch{display:none}}
+.sig{position:absolute;z-index:1;left:0;width:100%;top:calc(50% + 118px);height:92px;pointer-events:none}
+.act .txt{transform:translateY(-34px)}
+.act.shade .sig{top:calc(50% - 236px)}
+.chap .k{color:var(--ink)}
+
+/* the frame the trip was for: close on the subject, then back until the sky takes over */
+.shadetop::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.45),transparent 50%,transparent 82%,rgba(0,0,0,.7))}
+@media (orientation:portrait){.top{justify-content:flex-start;padding-top:96px}.s.reveal .bg{transform-origin:50% 76%}.s.reveal.on img.bg{animation:back 7s cubic-bezier(.5,0,.1,1) .5s both}.reveal .r{transition-delay:calc(var(--i,0)*500ms + 1.2s)}}
+@keyframes back{from{transform:scale(2.7)}to{transform:none}}
+
+/* phone: wide photographs hang as plates, with the words on the black below them */
+@media (orientation:portrait){
+  .plate>.bg,.plate.p>.bg{height:67svh;bottom:auto;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+  .plate::after,.p.ph.plate::after{display:none}
+  .plate .txt,.plate .t{text-shadow:0 0 20px #000,0 1px 3px rgba(0,0,0,.6)}
+  .bg.pn{right:auto;max-width:none;will-change:transform}
+}
+/* wide screens: tall photographs stand at the right, whole, with the words beside them */
+@media (orientation:landscape){
+  .tall>.bg{left:auto;right:0;width:auto;height:100%;max-width:60vw;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+  .coda .txt{margin-left:57%;width:43%}.coda h2{font-size:clamp(56px,7vw,120px)}.tall::after{display:none}.tall .txt{max-width:38vw}.tall{justify-content:center}
+  .shade::after,.p.ph::after{background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.18) 56%,rgba(0,0,0,.78) 88%,rgba(0,0,0,.92)),linear-gradient(90deg,rgba(0,0,0,.35),transparent 46%)}
+}
+
+/* chapter openings: the picture glides in from the side */
+.sx .r{transform:translateX(44px)}.s.sx.on .r{transform:none}
+.s.sx.on img.bg:not(.pn),.s.sx.on video.bg{animation:dolly 2.4s var(--ease) both}
+@keyframes dolly{from{transform:translateX(5%) scale(1.11)}to{transform:none}}
+.seqi{transition:opacity 1.6s ease}.seqi.gone{opacity:0}.seqe{opacity:0}.seqe.on{opacity:1}
 .rsv{position:absolute;inset:0;width:100%;height:100%;z-index:1;image-rendering:pixelated;pointer-events:none}
-/* words at the top, for pictures whose subject sits low */
-.top{justify-content:flex-start;padding-top:112px}
-.shadetop::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
-/* rings, animated */
-.hp.on .ring svg circle{stroke-dasharray:1000;stroke-dashoffset:1000;animation:rdraw 1.6s cubic-bezier(.2,.7,.2,1) forwards}
-.hp.on .ring svg circle:nth-of-type(n+3){animation-delay:.15s}.hp.on .ring svg circle:nth-of-type(n+5){animation-delay:.3s}.hp.on .ring svg circle:nth-of-type(n+7){animation-delay:.45s}
+
+/* cards inside one idea */
+.hp{padding:0}
+.p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:88px var(--gut) var(--foot);overflow:hidden;margin:0}
+.hp>.p>.t,.hp>.p>.ring{opacity:0;transform:translateX(44px);transition:opacity .9s ease .15s,transform 1.2s var(--ease) .15s}
+.hp.on>.p>.t,.hp.on>.p>.ring{opacity:1;transform:none}
+.ph .t{position:relative;z-index:2;margin-top:auto}.ph .t span{display:block}
+.dots{position:absolute;z-index:5;left:calc(var(--gut) - 3px);top:44px;display:flex}
+.dots button{appearance:none;border:0;background:none;padding:14px 3px;cursor:pointer}
+.dots button::before{content:"";display:block;width:16px;height:2px;border-radius:2px;background:rgba(242,239,231,.38);transition:width .5s var(--ease),background .3s}
+.dots button[aria-current]::before{width:32px;background:var(--ink)}
+
+/* chrome */
+#hud{position:fixed;z-index:30;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--gut) 34px;pointer-events:none;font:500 13px/1 var(--ui);background:linear-gradient(rgba(0,0,0,.5),transparent)}
+#hud b{font-weight:500;white-space:nowrap;text-shadow:0 0 8px rgba(0,0,0,.6)}
+#meter{display:flex;align-items:center;gap:10px;font:400 12px/1 var(--mono);white-space:nowrap;text-shadow:0 0 8px rgba(0,0,0,.6)}
+#meter canvas{width:56px;height:16px;display:block}
+#foot{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:0 var(--gut) 6px;display:grid;grid-template-columns:auto auto;justify-content:space-between;pointer-events:none}
+#foot button{pointer-events:auto;appearance:none;background:none;border:0;padding:0;min-height:44px;font:500 13px/1 var(--ui);color:var(--ink);cursor:pointer;text-shadow:0 0 8px rgba(0,0,0,.7)}
+#cnt{text-align:right}
+#snd{display:flex;align-items:center;gap:8px}#snd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#snd .off{opacity:1}#snd .onn{display:none}#snd[aria-pressed=true] .off{display:none}#snd[aria-pressed=true] .onn{display:inline}
+#prog{grid-column:1/-1;display:flex;gap:4px}
+#prog span{flex:1 1 0;height:2px;border-radius:2px;background:rgba(242,239,231,.26);overflow:hidden}
+#prog i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+#toast{position:fixed;z-index:31;left:0;right:0;top:84px;text-align:center;font:italic 400 24px/1.1 var(--display);color:var(--peach);opacity:0;transition:opacity .8s ease;pointer-events:none;text-shadow:0 0 16px #000,0 0 4px #000}
+#toast.on{opacity:1}
+#grain{position:fixed;inset:0;z-index:20;pointer-events:none;background:url(a/gb-noise.png) repeat;background-size:180px;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s ease}
+.x,.int,.layer .done,.next a,#lb button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid rgba(242,239,231,.38);border-radius:999px;background:rgba(0,0,0,.5);color:var(--ink);font:600 14px/1 var(--ui);text-decoration:none;cursor:pointer}
+.int,.layer .done{position:absolute;z-index:6;right:var(--gut);bottom:62px}
+.layer .done,.next a:first-child{background:var(--ink);color:#000;border-color:var(--ink)}
+.layer .done{display:none}.layer.live .done{display:inline-flex}
+@media (orientation:landscape){.int,.layer .done{bottom:76px}}
+
+/* layers that hold still while a swipe moves them on a step */
+.layer{position:fixed;inset:0;z-index:0;background:#000;visibility:hidden}
+.layer.near{visibility:visible}.layer.live{z-index:25}
+.layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+
+/* the numbers */
+.nu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:88px var(--gut) var(--foot)}
+.nl{position:relative;height:20px;margin-bottom:10px}.nl p{position:absolute;margin:0;opacity:0;transition:opacity .5s ease}
+.big3{position:relative;height:clamp(130px,25vw,330px)}
+.big3 b{position:absolute;left:-.03em;top:0;font:400 clamp(150px,28vw,370px)/.86 var(--display);letter-spacing:-.045em;opacity:0;transform:translateY(24%);transition:opacity .5s ease,transform 1.1s var(--ease)}
+.cap3{position:relative;min-height:92px;margin-top:14px}
+.cap3 p{position:absolute;left:0;top:0;margin:0;font:400 clamp(27px,2.7vw,40px)/1.12 var(--display);max-width:13em;text-wrap:balance;opacity:0;transition:opacity .6s ease .1s}
+.cap3 small{display:block;font:400 13px/1.4 var(--mono);color:var(--dim);margin-top:10px}
+#L-num[data-step="0"] [data-s="0"],#L-num[data-step="1"] [data-s="1"],#L-num[data-step="2"] [data-s="2"]{opacity:1;transform:none}
+#L-num[data-step="1"] .big3 [data-s="0"],#L-num[data-step="2"] .big3 [data-s="0"],#L-num[data-step="2"] .big3 [data-s="1"]{transform:translateY(-24%)}
+.viz{position:relative;height:210px;margin-top:22px;max-width:440px}
+.tline{position:absolute;left:0;top:44px;width:100%;overflow:visible;transition:opacity .5s ease}
+.tline line{stroke:rgba(242,239,231,.35);stroke-width:1.5}.tline circle{fill:var(--ink)}.tline .now circle{fill:var(--peach)}
+.tline text{font:400 13px var(--mono);fill:var(--dim);text-anchor:middle}
+.tline .mk{fill:none;stroke:var(--ink);stroke-width:1.5;transition:transform 1.2s var(--ease)}#L-num[data-step="2"] .mk{transform:translateX(316px)}
+.moons{position:absolute;inset:0;display:flex;align-items:center;gap:22px;opacity:0;transition:opacity .6s ease}
+.moons figure{margin:0;text-align:center}.moons figcaption{font:400 13px/1 var(--mono);color:var(--dim);margin-top:12px}
+.moons .bx{height:171px;display:flex;align-items:center;justify-content:center}
+.mn{display:block;width:150px;height:150px}.far{filter:brightness(.77)}
+.near.mn{width:171px;height:171px;transform:scale(.877);transition:transform 1.5s var(--ease) .35s}
+#L-num[data-step="1"] .moons{opacity:1}#L-num[data-step="1"] .near.mn{transform:none}#L-num[data-step="1"] .tline{opacity:0}
+@media (orientation:landscape){.nu{padding-right:52vw}.viz{position:absolute;left:56vw;right:var(--gut);top:50%;transform:translateY(-50%);margin:0;height:340px;max-width:none}.tline{top:120px}.mn{width:min(17vw,250px);height:min(17vw,250px)}.near.mn{width:min(19.4vw,285px);height:min(19.4vw,285px)}.moons .bx{height:min(19.4vw,285px)}.moons{gap:3vw}}
+
+/* moonrise, three frames */
+.vsb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:88px var(--gut) var(--foot);transition:opacity .6s ease,transform .9s var(--ease)}
+.vsb .a{color:var(--dim)}.vsb .say{font-size:clamp(44px,7vw,108px)}
+#L-tri:not([data-step="0"]) .vsb{opacity:0;transform:translateY(-24px);pointer-events:none}
+.strips{position:absolute;left:var(--gut);right:var(--gut);top:92px;bottom:252px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.strips figure{margin:0;position:relative;overflow:hidden;opacity:0;transform:translateX(44px);transition:opacity .8s ease,transform 1.2s var(--ease),filter .8s ease}
+.strips img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#L-tri[data-step="1"] [data-n="1"],#L-tri[data-step="2"] [data-n="1"],#L-tri[data-step="2"] [data-n="2"],#L-tri[data-step="3"] figure{opacity:1;transform:none}
+#L-tri[data-step="2"] [data-n="1"]{filter:brightness(.6)}#L-tri[data-step="3"] [data-n="1"],#L-tri[data-step="3"] [data-n="2"]{filter:none}
+.tcap{position:absolute;left:var(--gut);right:var(--gut);top:calc(100% - 232px);height:130px}
+.tcap p{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s ease}
+#L-tri[data-step="1"] .tcap [data-s="1"],#L-tri[data-step="2"] .tcap [data-s="2"],#L-tri[data-step="3"] .tcap [data-s="3"]{opacity:1}
+@media (orientation:landscape){.strips{left:40vw;top:84px;bottom:84px;gap:8px}.tcap{right:63vw;top:auto;bottom:calc(var(--foot) + 90px)}.tcap p{top:auto;bottom:0}}
+/* timelines */
+.bar{position:relative;height:2px;background:var(--line);margin:58px 0 30px;max-width:780px}
+.bar i{position:absolute;top:-8px;width:2px;height:18px;background:var(--ink)}
+.bar .hid{position:absolute;left:17%;width:51%;top:0;bottom:0;background:var(--peach);transform-origin:left;transform:scaleX(0);transition:transform 1.8s var(--ease) .7s}
+.s.on .bar .hid,#L-tri .bar .hid{transform:none}
+.bar .n,.tl .t{position:absolute;top:18px;font:400 13px/1.3 var(--mono);color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+.bar .o{top:-32px;color:var(--ink)}
+.tl{margin:64px auto 0;text-align:left}.tl .up{position:absolute;left:0;width:20.5%;top:0;bottom:0;background:var(--ink)}
+.tl .hid{background:repeating-linear-gradient(90deg,rgba(242,239,231,.75) 0 4px,transparent 4px 9px)}
+
+/* the map caption */
+.mcap{z-index:2;pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:460px;background:linear-gradient(transparent,rgba(0,0,0,.8) 40%,#000 80%)}
+.mcap p{position:absolute;left:var(--gut);right:var(--gut);bottom:var(--foot);opacity:0;transition:opacity .6s ease}
+.mcap .lab{display:block;margin-bottom:8px}.mcap small{display:block;font:400 12px/1.45 var(--mono);color:var(--dim);margin-top:10px}
+.mcap b{display:block;font:400 clamp(35px,4.2vw,64px)/1.02 var(--display);letter-spacing:-.012em;margin-bottom:10px;text-wrap:balance}
+#L-map[data-step="0"] [data-s="0"],#L-map[data-step="1"] [data-s="1"],#L-map[data-step="2"] [data-s="2"]{opacity:1}
+@media (orientation:landscape){.mcap{top:0;height:auto;right:auto;width:60vw;background:linear-gradient(90deg,rgba(0,0,0,.86) 34%,transparent)}.mcap p{right:auto;max-width:27vw;min-width:320px}}
+
+/* rules of the ground */
+.ring{display:grid;gap:26px;width:100%}
+.ring svg{width:min(66vw,40svh);height:auto;overflow:visible}
+.ring h3{font:400 clamp(35px,4.6vw,72px)/1.02 var(--display);letter-spacing:-.012em;margin:0 0 12px}
+.hp.on .ring svg circle{stroke-dasharray:1000;stroke-dashoffset:1000;animation:rdraw 1.8s var(--ease) forwards}
 @keyframes rdraw{to{stroke-dashoffset:0}}
-.hp.on .ring svg circle[stroke="#efebe2"]{animation:rdraw 1.6s cubic-bezier(.2,.7,.2,1) forwards,rpulse 2.4s ease-in-out 1.6s infinite}
-@keyframes rpulse{50%{stroke-width:5;stroke-opacity:.6}}
-.ring svg circle[fill^="url"]{animation:flick .18s steps(2) infinite}
-@keyframes flick{50%{opacity:.75}}
-/* further reading */
-.coda2 .say{font-size:clamp(30px,6vw,72px)}
-.reads h2{font:400 clamp(44px,9vw,96px)/.95 var(--serif);letter-spacing:-.02em;margin:0 0 22px}
-.rl{list-style:none;margin:0;padding:0;max-width:640px}
-.rl li{border-top:1px solid rgba(239,235,226,.14);padding:10px 0}
-.rl a{display:block;color:var(--ink);font:400 clamp(18px,2vw,22px)/1.3 Georgia,serif;text-decoration:none;min-height:24px}
-.rl a::after{content:" \2197";color:var(--dim);font-size:.8em}
-.rl span{display:block;font:400 12px/1.45 var(--mono);color:var(--dim);margin-top:3px}
-.rl a:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
-@media (max-height:760px){.rl li:nth-child(n+7){display:none}}
-/* gallery */
+@media (orientation:landscape){.ring{grid-template-columns:1fr 1fr;align-items:center}.ring svg{width:min(38vw,64svh);order:2;justify-self:center}}
+
+/* further reading, credits */
+.reads .txt,.cred .txt{max-height:100%;}
+.reads h2{font:400 clamp(48px,6vw,96px)/1 var(--display);letter-spacing:-.02em;margin:0 0 14px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{border-top:1px solid var(--line)}
+.rl a{display:block;padding:9px 0 10px;color:var(--ink);font:500 17px/1.3 var(--text);text-decoration:none}
+.rl span{display:block;font:400 13px/1.4 var(--ui);color:var(--dim);margin-top:2px}
+@media (max-height:780px) and (orientation:portrait){.rl li:nth-child(n+7){display:none}}
+@media (max-height:700px) and (orientation:portrait){.rl li:nth-child(n+6){display:none}}
+.cred p{font:400 14px/1.55 var(--ui);color:var(--dim);margin:0 0 12px;max-width:50em}
+.cred a{color:var(--ink);text-underline-offset:3px}.cred p.who{font:400 20px/1.4 var(--text);color:var(--ink)}
+.cred p.lab{font:400 13px/1.4 var(--mono)}.cred p.key{font-size:13px}
+.made .hw{font:400 clamp(30px,3.6vw,54px)/1.1 var(--display);letter-spacing:-.01em;margin:0 0 18px;max-width:17em;text-wrap:balance}.made .ai{color:#d9b25c}.made .hu{color:#ee8a78}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.next a{text-shadow:none}
+@media (orientation:landscape){.rl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
+
+/* gallery: every picture in its own shape */
 .gal{padding:0}
-.gwrap{position:absolute;inset:0;overflow-y:auto;padding:72px var(--gut) 72px;-webkit-overflow-scrolling:touch}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-@media (min-width:800px){.grid{grid-template-columns:repeat(5,1fr)}}
-.grid button{appearance:none;border:0;padding:0;margin:0;background:#111;aspect-ratio:1;overflow:hidden;cursor:pointer}
-.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
-.grid button:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+.gwrap{position:absolute;inset:0;overflow-y:auto;padding:76px var(--gut) 96px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(transparent 40px,#000 76px,#000 calc(100% - 96px),transparent calc(100% - 56px));mask-image:linear-gradient(transparent 40px,#000 76px,#000 calc(100% - 96px),transparent calc(100% - 56px))}
+.gwrap h2{font:400 clamp(48px,6vw,96px)/1 var(--display);letter-spacing:-.02em;margin:0 0 18px}
+.grid{display:flex;flex-wrap:wrap;gap:5px;--rh:118px}.grid::after{content:"";flex:99 1 0}
+@media (min-width:800px){.grid{--rh:240px;gap:8px}}
+.grid button{appearance:none;border:0;padding:0;background:#141414;flex:var(--ar) 1 calc(var(--ar)*var(--rh));aspect-ratio:var(--ar);overflow:hidden;cursor:pointer}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
+@media (hover:hover){.grid button:hover img{transform:scale(1.03)}}
 #lb{position:fixed;inset:0;z-index:45;background:#000;display:none;flex-direction:column;justify-content:center}
 #lb.on{display:flex}
-#lb img{width:100%;max-height:78svh;object-fit:contain}
-#lb p{font:400 15px/1.45 Georgia,serif;color:var(--dim);margin:16px var(--gut) 0;max-width:40em}
-#lb button{position:absolute;appearance:none;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(239,235,226,.4);border-radius:999px;min-height:44px;min-width:44px;font:500 13px/1 var(--sans);cursor:pointer;padding:10px 16px}
-#lb .x{right:var(--gut);top:18px}#lb .pv{left:var(--gut);bottom:24px;font-size:22px;padding:6px 14px}#lb .nx{right:var(--gut);bottom:24px;font-size:22px;padding:6px 14px}
-#lb button:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
-.tl{margin-top:56px;text-align:left}
-.tl .up{position:absolute;left:0;width:20.5%;top:0;bottom:0;background:var(--peach)}
-.tl .t{position:absolute;top:18px;font:400 12px/1.3 var(--mono);color:var(--dim);transform:translateX(-50%);white-space:nowrap}
-.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.next a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid rgba(239,235,226,.4);border-radius:999px;color:var(--ink);text-decoration:none;font:500 14px/1 var(--sans)}
-.next a:first-child{background:var(--ink);color:#000;border-color:var(--ink)}
-.next a:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
-#snd{position:fixed;z-index:31;left:var(--gut);bottom:10px;appearance:none;background:none;border:0;padding:8px 0;min-height:32px;font:400 12px/1 var(--mono);color:var(--dim);cursor:pointer}
-#snd[aria-pressed=true]{color:var(--ink)}
-#snd:focus-visible,#cnt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#cnt{appearance:none;background:none;border:0;padding:8px 0;min-height:32px;cursor:pointer}
-#toast{position:fixed;z-index:31;left:0;right:0;top:44px;text-align:center;font:400 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .6s ease;pointer-events:none}
-#toast.on{opacity:1}
-#map{position:fixed;z-index:40;inset:0;background:rgba(0,0,0,.96);display:none;flex-direction:column;padding:84px var(--gut) 40px;overflow-y:auto;overscroll-behavior:contain}
-#map.on{display:flex}
-#map ol{list-style:none;margin:0;padding:0;max-width:560px;width:100%;margin:0 auto}
-#map li button{display:flex;justify-content:space-between;gap:16px;width:100%;appearance:none;background:none;border:0;border-bottom:1px solid rgba(239,235,226,.14);color:var(--ink);padding:13px 0;min-height:44px;font:400 clamp(20px,5vw,28px)/1.1 var(--serif);text-align:left;cursor:pointer}
-#map li button span{font:400 12px/1 var(--mono);color:var(--dim);align-self:center}
+#lb img{width:100%;max-height:calc(100svh - 230px);object-fit:contain}
+#lb p{font:400 17px/1.45 var(--text);color:var(--ink);margin:18px var(--gut) 0;min-height:52px}
+#lb p b{display:block;font:400 13px/1.4 var(--mono);color:var(--dim);margin-bottom:2px}
+#lb button{position:absolute}#lb .x{right:var(--gut);top:18px}
+#lb .pv,#lb .nx{bottom:22px;width:48px;height:48px;padding:0 0 3px;font-size:24px}#lb .pv{left:var(--gut)}#lb .nx{left:calc(var(--gut) + 58px)}
+
+/* chapter list */
+#map{position:fixed;z-index:40;inset:0;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:none;padding:80px var(--gut) 40px;overflow-y:auto;overscroll-behavior:contain}
+#map.on{display:block}
+#map ol{list-style:none;margin:0 auto;padding:0;max-width:620px}
+#map li button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;appearance:none;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:10px 0;min-height:48px;font:400 25px/1.1 var(--display);text-align:left;cursor:pointer}
+#map li button span{font:400 13px/1 var(--mono);color:var(--dim)}
 #map li button[aria-current]{color:var(--peach)}
-#map .home{display:block;max-width:560px;width:100%;margin:24px auto 0;font:400 13px/1 var(--mono);color:var(--dim);text-underline-offset:3px;padding:12px 0}
-#map .x{position:fixed;z-index:41;background:#000;right:var(--gut);top:18px;appearance:none;background:none;border:1px solid rgba(239,235,226,.4);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 var(--sans);cursor:pointer}
+#map .home{display:flex;align-items:center;min-height:44px;max-width:620px;margin:18px auto 0;font:500 14px/1 var(--ui);color:var(--ink);text-underline-offset:4px}
+#map .x{position:fixed;z-index:41;right:var(--gut);top:18px;background:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r,.hp>.p>.t,.hp>.p>.ring{opacity:1;transform:none!important}.hp .ring svg circle{stroke-dasharray:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-#hud{position:fixed;z-index:30;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--gut);pointer-events:none;font:400 12px/1 var(--mono);color:var(--ink);mix-blend-mode:difference}
-#hud b{font-weight:400;opacity:.75}
-#meter{display:flex;align-items:center;gap:8px}
-#prog{position:fixed;z-index:30;left:0;top:0;bottom:0;width:2px;background:rgba(239,235,226,.12)}
-#prog i{display:block;width:100%;height:var(--p,0%);background:var(--ink);transition:height .5s ease}
-#cnt{position:fixed;z-index:30;right:var(--gut);bottom:18px;font:400 12px/1 var(--mono);color:var(--dim);mix-blend-mode:difference}
-#grain{position:fixed;inset:0;z-index:20;pointer-events:none;background:url(a/gb-noise.png) repeat;background-size:180px;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s ease}
-#gl{position:fixed;inset:0;z-index:21;pointer-events:none;overflow:hidden}
-#gl i{position:absolute;left:-6%;right:-6%;background:url(a/gb-noise.png) repeat;background-size:180px;mix-blend-mode:screen}
-#gl i.cut{background:none;backdrop-filter:invert(1) hue-rotate(180deg) saturate(0);-webkit-backdrop-filter:invert(1) saturate(0)}
-.cue{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);font:400 12px/1 var(--mono);color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px}
-.cue::after{content:"";width:1px;height:40px;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1)}}
-</style>
-<div id="prog" aria-hidden="true"><i></i></div>
-<div id="hud" aria-hidden="true"><span><b id="ch">Two kinds of dark</b></span><span id="meter"><span id="nz">Noise 100%</span><canvas id="wave" width="112" height="32"></canvas></span></div>
-<button type="button" id="cnt" aria-label="Open chapter list"></button>
-<button type="button" id="snd" aria-pressed="false">Sound off</button>
+<div id="hud" aria-hidden="true"><b id="ch">Two kinds of dark</b><span id="meter"><span id="nz">Noise 100%</span><canvas id="wave" width="112" height="32"></canvas></span></div>
+<div id="foot"><div id="prog" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+<button type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.2v3.6h2.4L8 12.8V3.2L4.4 6.2z"/><path class="off" d="M10.8 6.2l3.6 3.6M14.4 6.2l-3.6 3.6"/><path class="onn" d="M10.6 5.8a3.2 3.2 0 010 4.4M12.6 4a5.8 5.8 0 010 8"/></svg><span>Sound off</span></button>
+<button type="button" id="cnt" aria-label="Open chapter list"></button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photograph"><img alt=""><p></p><button type="button" class="x">Close</button><button type="button" class="pv" aria-label="Previous photograph">&#8249;</button><button type="button" class="nx" aria-label="Next photograph">&#8250;</button></div>
 <div id="map" role="dialog" aria-modal="true" aria-label="Chapters"><button type="button" class="x">Close</button><ol></ol><a class="home" href="https://ramidaud.com/">Back to ramidaud.com</a></div>
@@ -195,130 +253,36 @@ body{font:16px/1.5 var(--sans)}
 
 <div class="layer" id="L-tel" aria-hidden="true"><iframe title="Wireframe model of the Green Bank Telescope" data-src="tel.html?embed&amp;steps"></iframe><button type="button" class="done">Done, back to swiping</button></div>
 <div class="layer" id="L-m31" aria-hidden="true"><iframe title="Andromeda in light and in radio" data-src="m31/index.html?embed&amp;steps"></iframe><button type="button" class="done">Done, back to swiping</button></div>
-<div class="layer ly" id="L-num" aria-hidden="true"><div class="nu">
-  <p class="lab">The closest full moon since</p>
+<div class="layer" id="L-num" aria-hidden="true"><div class="nu">
+  <div class="nl"><p class="lab" data-s="0">The closest full moon since</p><p class="lab" data-s="1">Closest against farthest</p><p class="lab" data-s="2">Not again until</p></div>
   <div class="big3"><b data-s="0">1948</b><b data-s="1">14%</b><b data-s="2">2034</b></div>
   <div class="cap3"><p data-s="0">The last time the full Moon came this close to Earth.</p><p data-s="1">Wider, and about 30% brighter, than a full Moon at its farthest. <small>NASA</small></p><p data-s="2">The next time it comes this close. <small>NASA, Sky &amp; Telescope</small></p></div>
-  <div class="viz"><svg class="tline" viewBox="-22 0 384 60" aria-hidden="true"><line x1="10" y1="30" x2="330" y2="30"/><g><circle cx="10" cy="30" r="5"/><text x="10" y="56">1948</text></g><g class="now"><circle cx="186" cy="30" r="7"/><text x="186" y="56">2016</text></g><g><circle cx="330" cy="30" r="5"/><text x="330" y="56">2034</text></g><circle class="mk" cx="10" cy="30" r="10"/></svg>
-  <svg class="discs" viewBox="0 0 340 130" aria-hidden="true"><circle cx="95" cy="65" r="50"/><circle class="near" cx="235" cy="65" r="57"/><text x="95" y="128">Farthest</text><text x="235" y="128">Closest</text></svg></div>
+  <div class="viz"><svg class="tline" viewBox="0 0 344 60"><line x1="14" y1="16" x2="330" y2="16"/><circle cx="14" cy="16" r="4.5"/><text x="14" y="48">1948</text><g class="now"><circle cx="264" cy="16" r="6"/><text x="264" y="48">2016</text></g><circle cx="330" cy="16" r="4.5"/><text x="330" y="48">2034</text><circle class="mk" cx="14" cy="16" r="10"/></svg>
+  <div class="moons"><figure><div class="bx"><img class="mn far" src="a/moon-cut.webp" alt=""></div><figcaption>Farthest</figcaption></figure><figure><div class="bx"><img class="mn near" src="a/moon-cut.webp" alt=""></div><figcaption>Closest</figcaption></figure></div></div>
 </div></div>
-<div class="layer ly" id="L-tri" aria-hidden="true">
-  <div class="vsb"><p class="say a">The app said <em style="color:var(--dim)">4:56.</em></p><p class="say">The ridge said <em>5:14.</em></p><div class="bar" aria-hidden="true"><span class="hid"></span><i style="left:17%"></i><i style="left:68%"></i><span style="left:17%">4:56 planned</span><span style="left:68%">5:14 first frame</span><span style="left:42%;top:-28px">18 minutes behind the ridge</span></div></div>
-  <div class="strips"><figure data-n="1"><img src="a/gb-tri-1.jpg" alt="" style="object-position:45% 50%"><figcaption>5:14</figcaption></figure><figure data-n="2"><img src="a/gb-tri-2.jpg" alt="" style="object-position:66% 50%"><figcaption>5:17</figcaption></figure><figure data-n="3"><img src="a/gb-tri-3.jpg" alt="" style="object-position:81% 50%"><figcaption>5:20</figcaption></figure></div>
+<div class="layer" id="L-tri" aria-hidden="true">
+  <div class="vsb"><p class="say a">The app said <em style="color:inherit">4:56.</em></p><p class="say">The ridge said <em>5:14.</em></p><div class="bar"><span class="hid"></span><i style="left:17%"></i><i style="left:68%"></i><span class="n" style="left:17%">4:56 planned</span><span class="n" style="left:68%">5:14 first frame</span><span class="n o" style="left:42.5%">18 minutes behind the ridge</span></div></div>
+  <div class="strips"><figure data-n="1"><img src="a/gb-tri-1.jpg" alt="" style="object-position:43% 50%"></figure><figure data-n="2"><img src="a/gb-tri-2.jpg" alt="" style="object-position:62% 50%"></figure><figure data-n="3"><img src="a/gb-tri-3.jpg" alt="" style="object-position:78% 50%"></figure></div>
   <div class="tcap"><p data-s="1"><b>5:14</b>On the ridge. It had to climb about two and a half degrees before it showed.</p><p data-s="2"><b>5:17</b>Clear.</p><p data-s="3"><b>5:20</b>Climbing, fast.</p></div>
 </div>
 <div class="layer" id="L-map" aria-hidden="true">
-  <iframe title="Three-dimensional map of the drive into the National Radio Quiet Zone" data-src="map3d/index.html?embed&amp;steps"></iframe>
-  <div class="mcap"><p data-s="0"><span class="lab">Nov. 13 · 11:13 a.m. to 4:47 p.m.</span>South from Akron, into the mountains. <small>Route approximate. Terrain: elevation data, heights exaggerated.</small></p><p data-s="1"><span class="lab">Ring 1 · About 13,000 square miles</span>The National Radio Quiet Zone. Set up by the FCC in 1958. Anyone putting up a new permanent transmitter inside has to coordinate with the zone office first.</p><p data-s="2"><span class="lab">Ring 2 · West Virginia law</span>Within ten miles of the receivers it is unlawful to run electrical equipment that leaks more than tiny limits, unless it is shielded. The rule dates to 1957.</p></div>
+  <iframe title="Three-dimensional relief map of the drive into the National Radio Quiet Zone" data-src="map3d/index.html?embed&amp;steps"></iframe>
+  <div class="mcap"><p data-s="0"><span class="lab">Nov. 13 · 11:13 a.m. to 4:47 p.m.</span><b>South from Akron, into the mountains.</b><small>Each light is a town, sized by population. Route approximate, heights exaggerated.</small></p><p data-s="1"><span class="lab">About 13,000 square miles</span><b>The National Radio Quiet Zone</b>Set up by the FCC in 1958. Anyone putting up a new permanent transmitter inside has to coordinate with the zone office first.</p><p data-s="2"><span class="lab">West Virginia law</span><b>Ten miles out</b>Within ten miles of the receivers it is unlawful to run electrical equipment that leaks more than tiny limits, unless it is shielded. The rule dates to 1957.</p></div>
 </div>
 <main id="deck">
-<style>
-.s{background:var(--bg)}
-.s.stp{background:transparent}
-#deck{position:relative;z-index:1}
-.layer{position:fixed;inset:0;z-index:0;background:#000;visibility:hidden}
-.layer.near{visibility:visible}
-.layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.layer.live{z-index:25}
-.layer .done{display:none;position:absolute;z-index:2;right:var(--gut);top:46px}
-.layer.live .done{display:block}
-.int,.layer .done{appearance:none;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(239,235,226,.4);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 var(--sans);cursor:pointer}
-.int{position:absolute;z-index:6;right:var(--gut);top:46px}
-.layer .done{background:var(--ink);color:#000}
-.int:focus-visible,.layer .done:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
-.stp .dots{bottom:auto;top:40px}
-</style>
-<style>
-.title h1{font:400 clamp(72px,17vw,250px)/.82 var(--serif);letter-spacing:-.035em;margin:0}
-.title h1 em{font-style:italic}
-.title .by{font:500 15px/1.4 var(--sans);margin:28px 0 4px}
-.title .dl{font:400 13px/1.5 var(--mono);color:var(--dim);margin:0}
-</style>
-<style>
-.moonsec{justify-content:flex-start;padding-top:22svh}.moon{position:absolute;z-index:1;right:-14vmin;bottom:-22vmin;width:min(78vmin,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff4e2,#f2c48d 45%,#b8875a 80%,#7a5636);box-shadow:0 0 120px rgba(242,196,141,.25)}
-.s.on .moon{animation:grow 3.5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes grow{from{transform:translateY(12%) scale(.86)}to{transform:none}}
-</style>
-<style>
-.h,.hp{padding:0}
-.hp>.p{position:absolute;inset:0}
-.hp.side>.p{opacity:0;transform:translateX(16%);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.hp.side.on>.p{opacity:1;transform:none}
-.hp .dots button{pointer-events:auto}
-.row{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.row::-webkit-scrollbar{display:none}
-.p{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:96px var(--gut) 110px;overflow:hidden}
-.dots{position:absolute;z-index:5;left:0;right:0;bottom:56px;display:flex;justify-content:center;align-items:center;gap:2px}
-.dots button{appearance:none;border:0;background:none;padding:12px 3px;cursor:pointer}
-.dots button::before{content:"";display:block;width:20px;height:2px;background:rgba(239,235,226,.3);transition:width .4s,background .3s}
-.dots button[aria-current]::before{width:40px;background:var(--ink)}
-.dots button:focus-visible{outline:2px solid var(--ink)}
-.swipe{position:absolute;z-index:5;right:var(--gut);bottom:62px;font:400 12px/1 var(--mono);color:var(--dim)}
-.num b{display:block;font:400 clamp(120px,30vw,380px)/.78 var(--serif);letter-spacing:-.05em}
-.num p{font:400 clamp(22px,3vw,36px)/1.2 var(--serif);text-wrap:balance;margin:24px 0 0;max-width:14em;color:var(--ink)}
-.num small{display:block;font:400 13px/1.4 var(--mono);color:var(--dim);margin-top:14px}
-.ph .bg{object-fit:cover}
-.ph.fit .bg{object-fit:contain;background:#000}
-.ph .t{position:relative;z-index:2;margin-top:auto}
-.ph .t b{display:block;font:400 clamp(52px,12vw,112px)/.95 var(--serif);letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
-.ph .t span{font:400 clamp(19px,2vw,24px)/1.45 Georgia,serif;display:block;margin-top:12px;max-width:28em;text-wrap:pretty;text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.7)}
-.p.ph::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.88))}
-</style>
-<style>
-.act .k{font:400 13px/1 var(--mono);color:var(--dim);margin:0 0 18px}
-.act h2{font:400 clamp(72px,16vw,220px)/.82 var(--serif);letter-spacing:-.04em;margin:0}
-.act p.d{font:400 clamp(18px,2vw,24px)/1.4 Georgia,serif;color:var(--dim);margin:22px 0 0}
-</style>
-<style>
-.vs .say{max-width:none}
-.vs .a{color:var(--dim)}
-.bar{position:relative;height:3px;background:rgba(239,235,226,.15);margin:42px 0 0;max-width:780px}
-.bar i{position:absolute;top:-9px;width:2px;height:21px;background:var(--ink)}
-.bar .hid{position:absolute;left:17%;width:51%;top:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(239,235,226,.5) 0 3px,transparent 3px 7px);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .7s}
-.s.on .bar .hid{transform:scaleX(1)}
-.bar span{position:absolute;top:18px;font:400 12px/1.3 var(--mono);color:var(--dim);transform:translateX(-50%);white-space:nowrap}
-</style>
-<style>
-.chap h2{font:400 clamp(72px,16vw,220px)/.82 var(--serif);letter-spacing:-.04em;margin:0}
-.chap .k{font:400 13px/1.4 var(--mono);margin:0 0 14px}
-</style>
-<style>
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:40px;max-width:900px}
-.stats b{display:block;font:400 clamp(48px,8vw,96px)/.9 var(--serif);letter-spacing:-.03em}
-.stats span{font:400 14px/1.4 var(--sans);color:var(--dim)}
-</style>
-<style>
-.ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1100px;margin:0 auto;width:100%}
-.ring svg{width:100%;max-width:440px;height:auto;justify-self:center}
-.ring h3{font:400 clamp(36px,5vw,64px)/1 var(--serif);margin:0 0 6px}
-.ring .m{font:400 13px/1.4 var(--mono);color:var(--dim);margin:0 0 18px}
-.ring p{font:400 clamp(17px,1.7vw,20px)/1.55 Georgia,serif;text-wrap:pretty;margin:0;max-width:30em}
-@media (max-width:720px){.ring{grid-template-columns:minmax(0,1fr);gap:18px}.ring svg{max-width:min(62vw,300px)}}
-</style>
-<style>
-.coda .bg{object-position:60% 40%}
-.coda h2{font:400 clamp(64px,14vw,200px)/.84 var(--serif);letter-spacing:-.035em;margin:0}
-.coda h2 em{font-style:italic}
-</style>
-<style>
-.cred p{font:400 14px/1.6 var(--sans);color:var(--dim);margin:0 0 14px;max-width:44em}
-.cred a{color:var(--ink)}
-.made{margin-top:26px;border-top:1px solid rgba(239,235,226,.18);padding-top:18px}
-.made .ai{color:#d9b25c}.made .hu{color:#e0715f}
-</style>
 <section class="s title shade end" data-ch="Two kinds of dark">
-  <video class="bg" src="a/gb-ch-moonrise.mp4" poster="a/gb-ch-moonrise.jpg" muted loop playsinline preload="auto" aria-label="The Moon rising over the ridge at Green Bank" style="object-position:62% 50%"></video>
+  <video class="bg open" poster="a/gb-open-tall.jpg" muted playsinline preload="auto" aria-label="Time-lapse: the full Moon breaks over a forested ridge the color of a peach, then climbs and turns white as dusk goes to deep blue"><source src="a/gb-open-wide.mp4" type="video/mp4" media="(orientation:landscape)"><source src="a/gb-open-tall.mp4" type="video/mp4"></video>
   <div class="txt">
     <p class="lab r">Framing the Cosmos · Deep Field 02</p>
-    <h1 class="r" style="--i:1">Two kinds <em>of</em> dark</h1>
+    <h1 class="r" style="--i:1">Two kinds<br><em>of</em> dark</h1>
     <p class="by r" style="--i:2">By Rami Daud</p>
-    <p class="dl r" style="--i:3">Green Bank, West Virginia · Nov. 13 and 14, 2016</p>
+    <p class="dl r" style="--i:3">Green Bank, West Virginia<br>Nov. 13 and 14, 2016</p>
   </div>
-  <span class="cue" aria-hidden="true">Swipe up</span>
+  <span class="cue" aria-hidden="true"><span class="tch">Swipe up</span><span class="mse">Scroll</span></span>
 </section>
 
-<section class="s shade end" data-ch="The valley">
-  <img class="bg" src="a/gb-valley-moon.jpg" alt="Moonlight over farm fields, barns and a silo in the valley at Green Bank, a road on the left" loading="lazy" style="object-position:61% 50%">
+<section class="s shade end plate" data-ch="The valley">
+  <img class="bg" data-pan=".05,.62" src="a/gb-valley-moon.jpg" alt="Moonlight over farm fields, barns and a silo in the valley at Green Bank, a road on the left" loading="lazy" style="object-position:61% 50%">
   <div class="txt"><p class="say r">There is a valley in West Virginia where the sky is kept quiet by law.</p></div>
 </section>
 
@@ -329,7 +293,7 @@ body{font:16px/1.5 var(--sans)}
   <div class="txt"><p class="say r">Not the sky you can see.</p><p class="say r" style="--i:2;color:var(--dim)">The other one, the sky that hums in radio.</p></div>
 </section>
 
-<section class="s shade end" data-ch="The Moon">
+<section class="s shade end tall" data-ch="The Moon">
   <img class="bg" src="a/gb-moon-barn-v.jpg" alt="The full Moon high in a deep blue sky over a dark barn" loading="lazy" style="object-position:69% 50%">
   <div class="txt"><p class="lab r">November 2016</p><p class="say r" style="--i:1">The Moon was about to come closer than it had in <em>68 years.</em></p></div>
 </section>
@@ -338,12 +302,12 @@ body{font:16px/1.5 var(--sans)}
 <section class="s stp" data-ch="Why this Moon" data-layer="num" data-step="1" aria-label="14 percent wider and about 30 percent brighter than a full Moon at its farthest"></section>
 <section class="s stp" data-ch="Why this Moon" data-layer="num" data-step="2" aria-label="2034: the next time it comes this close"></section>
 
-<section class="s shade end" data-ch="The road">
+<section class="s shade end plate" data-ch="The road">
   <video class="bg" src="a/gb-drive.mp4" poster="a/gb-drive.jpg" muted loop playsinline preload="none" aria-label="Time-lapse from inside the car on the drive to West Virginia" style="object-position:40% 50%"></video>
-  <div class="txt"><p class="lab r">Nov. 13 · 11:13 a.m. to 4:47 p.m. · 1,484 frames</p><p class="cap r" style="--i:1">My friend Andrew Dolph and I drove south from Akron to photograph it beside the largest fully steerable radio telescope in the world.</p></div>
+  <div class="txt"><p class="lab r">11:13 a.m. to 4:47 p.m. · 1,484 frames</p><p class="cap r" style="--i:1">My friend Andrew Dolph and I drove south from Akron to photograph it beside the largest fully steerable radio telescope in the world.</p></div>
 </section>
 
-<section class="s shade end" data-ch="The road">
+<section class="s shade end plate tall" data-ch="The road">
   <img class="bg" src="a/gb-road-1.jpg" alt="A winding mountain road in West Virginia under a clear blue sky" loading="lazy" style="object-position:35% 60%">
   <div class="txt"><p class="cap r">The last stretch was a winding mountain road under a clear blue sky. The engineers here drive these roads every week, listening for stray radio noise.</p></div>
 </section>
@@ -354,11 +318,11 @@ body{font:16px/1.5 var(--sans)}
 <section class="s stp" data-ch="The quiet zone" data-layer="map" data-step="2" aria-label="Map: the ten-mile circle around the telescope set by West Virginia law"></section>
 
 <section class="s act center" data-ch="I · The night">
-  <div class="txt"><p class="k r">Act I</p><h2 class="r" style="--i:1">The night</h2><p class="d r" style="--i:2">Moonrise, the summit, and the hours before dawn.</p></div>
+  <canvas class="sig" aria-hidden="true"></canvas><div class="txt"><p class="k r">Act I</p><h2 class="r" style="--i:1">The night</h2><p class="d r" style="--i:2">Moonrise, the summit, and the hours before dawn.</p></div>
 </section>
 
-<section class="s shade end" data-ch="I · Moonrise">
-  <img class="bg" src="a/gb-barn-pink.jpg" alt="A white barn and silo under a pink sky, a wooded ridge behind" loading="lazy" style="object-position:73% 50%">
+<section class="s shade end plate" data-ch="I · Moonrise">
+  <img class="bg" data-pan=".35,.80" src="a/gb-barn-pink.jpg" alt="A white barn and silo under a pink sky, a wooded ridge behind" loading="lazy" style="object-position:73% 50%">
   <div class="txt"><p class="lab r">5:12 p.m.</p><p class="cap r" style="--i:1">The sky went pink over the barns. The Moon was due, and a ridge stood in the way.</p></div>
 </section>
 <section class="s stp" data-ch="I · Moonrise" data-layer="tri" data-step="0" aria-label="The app said moonrise at 4:56. The ridge said 5:14: the Moon was 18 minutes behind the ridge"></section>
@@ -367,18 +331,18 @@ body{font:16px/1.5 var(--sans)}
 <section class="s stp" data-ch="I · Moonrise" data-layer="tri" data-step="3" aria-label="5:20: the Moon climbing fast"></section>
 
 
-<section class="s shade end" data-ch="I · Moonrise">
-  <img class="bg" src="a/gb-s1-moonrise.jpg" alt="The Moon rising peach-colored over a forested ridge" loading="lazy" style="object-position:50% 44%">
+<section class="s shade end tall" data-ch="I · Moonrise">
+  <img class="bg" src="a/gb-moonrise-peach.jpg" alt="The Moon rising peach-colored through the trees on a forested ridge, under a pink and blue sky" loading="lazy" style="object-position:42% 40%">
   <div class="txt"><p class="cap r">The Moon came over the ridge the color of a peach. That color is the atmosphere, not the Moon: low on the horizon its light crosses far more air, and the air scatters the blue out first.</p></div>
 </section>
 
-<section class="s shade end" data-ch="I · Moonrise">
+<section class="s shade end plate tall" data-ch="I · Moonrise">
   <img class="bg" src="a/gb-s2-dusk-barn.jpg" alt="A small pale Moon in a blue sky over a white barn in the valley" loading="lazy" style="object-position:50% 60%">
   <div class="txt"><p class="lab r">5:26 p.m.</p><p class="cap r" style="--i:1">Minutes later it stood small and pale over a white barn in the valley.</p></div>
 </section>
-<section class="s shade end" data-ch="I · The neighbors">
-  <img class="bg" src="a/gb-house-dish.jpg" alt="A farmhouse behind bare branches, the Green Bank Telescope and a smaller dish rising over the trees beyond" loading="lazy" style="object-position:90% 50%">
-  <div class="txt"><p class="lab r">5:35 p.m.</p><p class="say r">Everything electric leaks a little radio.</p><p class="cap r" style="--i:2;margin-top:18px">Phones. Wi-Fi routers. Microwave ovens. Even the spark plugs in a gasoline engine. Up close, that noise can bury the signal from a distant galaxy completely.</p></div>
+<section class="s shade end plate" data-ch="I · The neighbors">
+  <img class="bg" data-pan=".12,.97" src="a/gb-house-dish.jpg" alt="A farmhouse behind bare branches, the Green Bank Telescope and a smaller dish rising over the trees beyond" loading="lazy" style="object-position:90% 50%">
+  <div class="txt"><p class="lab r">5:35 p.m.</p><p class="say r" style="--i:1">Everything electric leaks a little radio.</p><p class="cap r" style="--i:2;margin-top:18px">Phones. Wi-Fi routers. Microwave ovens. Even the spark plugs in a gasoline engine. Up close, that noise can bury the signal from a distant galaxy completely.</p></div>
 </section>
 
 <section class="s chap shade end" data-ch="I · The summit" data-resolve>
@@ -388,12 +352,12 @@ body{font:16px/1.5 var(--sans)}
 
 <section class="s h" data-ch="I · The summit" aria-label="The summit in six photographs, swipe sideways">
   <div class="row">
-    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-s3-summit-sign.jpg" alt="The Spruce Knob summit sign at night" loading="lazy" style="object-position:60% 50%"><figcaption class="t"><b>8:22 p.m.</b><span>Highest point in West Virginia. We drove up between setting up at the telescope and coming back to it.</span></figcaption></figure>
-    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-summit-bench.jpg" alt="A bench on a gravel path among spruce trees, lit by the Moon" loading="lazy" style="object-position:57% 50%"><figcaption class="t"><b>8:48 p.m.</b><span>Ten seconds of moonlight. In a long exposure the full Moon lights the summit like day. The dots overhead are stars.</span></figcaption></figure>
-    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-summit-trail.jpg" alt="A red light trail curving across a starry sky above spruce trees" loading="lazy" style="object-position:43% 50%"><figcaption class="t"><b>9:01 p.m.</b><span>A red headlamp, moving through a 30-second exposure.</span></figcaption></figure>
-    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-s4-summit.jpg" alt="A figure with a red headlamp on the summit rocks under the Moon" loading="lazy" style="object-position:53% 50%"><figcaption class="t"><b>9:19 p.m.</b><span>Andrew in the red headlamp. Red light keeps your eyes adjusted to the dark.</span></figcaption></figure>
-    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-summit-deck.jpg" alt="The railed deck on top of the tower under a sky full of stars" loading="lazy" style="object-position:68% 50%"><figcaption class="t"><b>11:51 p.m.</b><span>The top of the tower, near midnight.</span></figcaption></figure>
-    <figure class="p ph" style="margin:0"><img class="bg" src="a/gb-s5-tower.jpg" alt="The stone tower with star trails and red light trails up its stairs" loading="lazy" style="object-position:67% 50%"><figcaption class="t"><b>All night</b><span>Many exposures stacked: the stars draw trails, the red lights climb the stairs.</span></figcaption></figure>
+    <figure class="p ph plate" style="margin:0"><img class="bg" src="a/gb-s3-summit-sign.jpg" alt="The Spruce Knob summit sign at night" loading="lazy" style="object-position:60% 50%"><figcaption class="t"><b>8:22 p.m.</b><span>Highest point in West Virginia. We drove up between setting up at the telescope and coming back to it.</span></figcaption></figure>
+    <figure class="p ph plate" style="margin:0"><img class="bg" data-pan=".25,.62" src="a/gb-summit-bench.jpg" alt="A bench on a gravel path among spruce trees, lit by the Moon" loading="lazy" style="object-position:57% 50%"><figcaption class="t"><b>8:48 p.m.</b><span>Ten seconds of moonlight. In a long exposure the full Moon lights the summit like day. The dots overhead are stars.</span></figcaption></figure>
+    <figure class="p ph plate" style="margin:0"><img class="bg" data-pan=".0,.5" src="a/gb-summit-trail.jpg" alt="A red light trail curving across a starry sky above spruce trees" loading="lazy" style="object-position:43% 50%"><figcaption class="t"><b>9:01 p.m.</b><span>A red headlamp, moving through a 30-second exposure.</span></figcaption></figure>
+    <figure class="p ph plate" style="margin:0"><img class="bg" src="a/gb-s4-summit.jpg" alt="A figure with a red headlamp on the summit rocks under the Moon" loading="lazy" style="object-position:53% 50%"><figcaption class="t"><b>9:19 p.m.</b><span>Andrew in the red headlamp. Red light keeps your eyes adjusted to the dark.</span></figcaption></figure>
+    <figure class="p ph plate" style="margin:0"><img class="bg" src="a/gb-summit-deck.jpg" alt="The railed deck on top of the tower under a sky full of stars" loading="lazy" style="object-position:68% 50%"><figcaption class="t"><b>11:51 p.m.</b><span>The top of the tower, near midnight.</span></figcaption></figure>
+    <figure class="p ph plate" style="margin:0"><img class="bg" data-pan=".45,.80" src="a/gb-s5-tower.jpg" alt="The stone tower with star trails and red light trails up its stairs" loading="lazy" style="object-position:67% 50%"><figcaption class="t"><b>All night</b><span>Many exposures stacked: the stars draw trails, the red lights climb the stairs.</span></figcaption></figure>
   </div>
   <div class="dots"></div>
 </section>
@@ -403,13 +367,13 @@ body{font:16px/1.5 var(--sans)}
   <div class="txt"><p class="k r">The dish · Nov. 14 · 6:08 a.m.</p><h2 class="r" style="--i:1">Before dawn</h2></div>
 </section>
 
-<section class="s shadetop top" data-ch="I · Before dawn">
+<section class="s shadetop top tall reveal" data-ch="I · Before dawn">
   <img class="bg" src="a/gb-s6-blue-hour.jpg" alt="The Moon about to touch the ridge beside a bare tree, a white barn and the telescope, over a frosted field" loading="lazy" style="object-position:50% 80%">
-  <div class="txt"><p class="cap r">The barn, the tree, the telescope and a Moon about to touch the ridge, over grass already glittering with frost.</p><p class="say r" style="--i:2;margin-top:18px;font-size:clamp(30px,5vw,60px)">This is the frame the whole trip was for.</p></div>
+  <div class="txt"><p class="cap r">The barn, the tree, the telescope and a Moon about to touch the ridge, over grass already glittering with frost.</p><p class="say r" style="--i:2;margin-top:16px">This is the frame the whole trip was for.</p></div>
 </section>
 
-<section class="s shade end" data-ch="I · Before dawn">
-  <img class="bg" src="a/gb-s7-moonset-dish.jpg" alt="The Moon coming down beside the telescope dish, red lights on its arm" loading="lazy">
+<section class="s shade end plate tall" data-ch="I · Before dawn">
+  <img class="bg" data-pan=".78,.42" src="a/gb-s7-moonset-dish.jpg" alt="The Moon coming down beside the telescope dish, red lights on its arm" loading="lazy">
   <div class="txt"><p class="lab r">6:14 a.m.</p><p class="cap r" style="--i:1">By morning the Moon had crossed the whole sky and was coming down beside the dish. Overnight I could hear a buck rutting somewhere in the dark.</p></div>
 </section>
 
@@ -419,7 +383,7 @@ body{font:16px/1.5 var(--sans)}
 </section>
 
 <section class="s act center shade" data-ch="II · The turn">
-  <img class="bg" src="a/gb-dawn-barn-dish.jpg" alt="The telescope and a white barn across a frosted field at first light" loading="lazy" style="object-position:58% 50%">
+  <img class="bg" src="a/gb-dawn-barn-dish.jpg" alt="The telescope and a white barn across a frosted field at first light" loading="lazy" style="object-position:58% 50%"><canvas class="sig" aria-hidden="true"></canvas>
   <div class="txt"><p class="k r">Act II</p><h2 class="r" style="--i:1">The turn</h2><p class="d r" style="--i:2">From the dark to the first light.</p></div>
 </section>
 
@@ -428,7 +392,7 @@ body{font:16px/1.5 var(--sans)}
   <div class="txt"><p class="k r">First light · 7:41 a.m.</p><h2 class="r" style="--i:1">Morning</h2></div>
 </section>
 
-<section class="s shade end" data-ch="II · Morning">
+<section class="s shade end plate" data-ch="II · Morning">
   <img class="bg" src="a/gb-s9-morning-field.jpg" alt="Sun on the field and on the white steel of the telescope" loading="lazy" style="object-position:57% 50%">
   <div class="txt"><p class="cap r">Sun on the field and on 17 million pounds of steel. In daylight it looks almost ordinary, like farm equipment that got out of hand.</p></div>
 </section>
@@ -446,20 +410,20 @@ body{font:16px/1.5 var(--sans)}
   <div class="txt"><p class="say r">A roll of film makes no radio noise.</p><p class="sm r" style="--i:2">Film cameras are welcome anywhere in the public areas. I shot digital the whole time, so I stayed on the observation deck.</p></div>
 </section>
 
-<section class="s shade end" data-ch="II · The deck">
-  <img class="bg" src="a/gb-deck-camera.jpg" alt="The back of a camera at the observation deck rail, its screen showing the telescope, the real one across the field" loading="lazy" style="object-position:12% 50%">
+<section class="s shade end plate" data-ch="II · The deck">
+  <img class="bg" data-pan=".08,.80" src="a/gb-deck-camera.jpg" alt="The back of a camera at the observation deck rail, its screen showing the telescope, the real one across the field" loading="lazy" style="object-position:12% 50%">
   <div class="txt"><p class="lab r">The observation deck</p><p class="cap r" style="--i:1">The one place a digital camera is allowed, a long field away from the dish.</p></div>
 </section>
 
 <section class="s act center" data-ch="III · What it hears" data-quiet>
-  <div class="txt"><p class="k r">Act III</p><h2 class="r" style="--i:1">What it hears</h2><p class="d r" style="--i:2">The sky you cannot see, mapped one patch at a time.</p></div>
+  <canvas class="sig" aria-hidden="true"></canvas><div class="txt"><p class="k r">Act III</p><h2 class="r" style="--i:1">What it hears</h2><p class="d r" style="--i:2">The sky you cannot see, mapped one patch at a time.</p></div>
 </section>
 <section class="s bridge" data-ch="III · Ten years later">
   <div class="txt">
     <p class="lab r">Nov. 4, 2026</p>
     <p class="say r" style="--i:1">Ten years later, I photographed Andromeda with a telescope in Texas.</p>
     <p class="sm r" style="--i:2">It sits at Starfront Observatories in Rockwood, under some of the darkest skies in the country. I run it from Kent, Ohio, about 1,200 miles away.</p>
-    <p class="cap r" style="--i:3;margin-top:22px;color:var(--peach)">Then I wanted to know what Green Bank would see.</p>
+    <p class="cap r" style="--i:3;margin-top:26px;color:var(--peach)">Then I wanted to know what Green Bank would see.</p>
   </div>
 </section>
 
@@ -481,13 +445,13 @@ body{font:16px/1.5 var(--sans)}
   <div class="txt"><p class="say r">We came for the light.</p><p class="say r" style="--i:2;color:var(--dim)">The valley protects the silence.</p></div>
 </section>
 
-<section class="s coda shade end" data-ch="Two kinds of dark">
-  <img class="bg" src="a/gb-coda-dish.jpg" alt="The telescope in deep blue light, red warning lights on its arm, the Moon low on the ridge" loading="lazy" style="object-position:38% 50%">
+<section class="s coda shade end plate" data-ch="Two kinds of dark">
+  <img class="bg" data-pan=".60,.30" src="a/gb-coda-dish.jpg" alt="The telescope in deep blue light, red warning lights on its arm, the Moon low on the ridge" loading="lazy" style="object-position:38% 50%">
   <div class="txt"><h2 class="r">Two kinds <em>of</em> dark.</h2><p class="cap r" style="--i:2;margin-top:22px">Packing up that morning, everything was covered in frost and I could not feel my fingers. It felt great. I had made my own picture of it.</p></div>
 </section>
 
-<section class="s shade end coda2" data-ch="The valley">
-  <img class="bg" src="a/gb-valley-moon.jpg" alt="Moonlight over the farm fields and barns of the valley at Green Bank, the same view as the start" loading="lazy" style="object-position:61% 50%">
+<section class="s shade end coda2 plate" data-ch="The valley">
+  <img class="bg" data-pan=".62,.62" src="a/gb-valley-moon.jpg" alt="Moonlight over the farm fields and barns of the valley at Green Bank, the same view as the start" loading="lazy" style="object-position:61% 50%">
   <div class="txt"><p class="lab r">The valley, quiet</p><p class="say r" style="--i:1">I went to West Virginia chasing the Moon.</p><p class="say r" style="--i:3;color:var(--peach)">I came home in love with a telescope.</p></div>
 </section>
 <section class="s reads" data-ch="Further reading">
@@ -509,9 +473,13 @@ body{font:16px/1.5 var(--sans)}
 <section class="s cred" data-ch="Credits">
   <div class="txt">
     <p class="lab">Photographs and film</p>
-    <p style="color:var(--ink);font-size:18px">Rami Daud. Andrew Dolph shot his own set that night (<a href="https://andrewdolphphotography.com">andrewdolphphotography.com</a>).</p>
-    <p>Several images combine exposures, and the tower picture stacks many frames from across the night. Times are camera clocks corrected to Eastern. Moon facts: NASA, Sky &amp; Telescope. Telescope and quiet zone facts: Green Bank Observatory, West Virginia Code 37A-1-3. Andromeda: my photograph from Nov. 4, 2026, made at Starfront Observatories in Rockwood, Texas, and run remotely from Kent, with hydrogen data from the Local Group L-band Survey (Koch et al. 2025), VLA combined with Green Bank Telescope data. The telescope model is simplified.</p>
-    <div class="made"><p class="lab">How this was made</p><p><span class="ai">Claude helped lay out the story, build the graphics and check facts against the sources.</span> <span class="hu">The photographs are mine, and so is every call about what made it in.</span></p><p style="font-size:12px">Gold: what a tool did · Red: where a person decided</p></div>
+    <p class="who">Rami Daud. Andrew Dolph shot his own set that night (<a href="https://andrewdolphphotography.com">andrewdolphphotography.com</a>).</p>
+    <p>Several images combine exposures, and the tower picture stacks many frames from across the night. Times are camera clocks corrected to Eastern. Moon facts: NASA, Sky &amp; Telescope. Telescope and quiet zone facts: Green Bank Observatory, West Virginia Code 37A-1-3. Andromeda: my photograph from Nov. 4, 2026, made at Starfront Observatories in Rockwood, Texas, and run remotely from Kent, with hydrogen data from the Local Group L-band Survey (Koch et al. 2025), VLA combined with Green Bank Telescope data; the Green Bank view is that map smoothed to the telescope's 9.1-arcminute beam. The map uses public elevation data, GeoNames towns and OpenStreetMap roads, with heights exaggerated. The telescope model is simplified.</p>
+    </div>
+</section>
+<section class="s cred two" data-ch="Credits">
+  <div class="txt">
+    <div class="made"><p class="lab">How this was made</p><p class="hw"><span class="ai">Claude helped lay out the story, build the graphics and check facts against the sources.</span></p><p class="hw"><span class="hu">The photographs are mine, and so is every call about what made it in.</span></p><p class="key">Gold: what a tool did · Red: where a person decided</p></div>
     <div class="next"><a href="https://ramidaud.substack.com">Read Framing the Cosmos</a><a href="https://ramidaud.com">More work at ramidaud.com</a></div>
   </div>
 </section>
@@ -527,7 +495,7 @@ const deck=document.getElementById('deck'),calm=matchMedia('(prefers-reduced-mot
 // rings, drawn from data
 const RG=[['National Radio Quiet Zone','About 13,000 square miles','Set up by the FCC in 1958, a box of land about the size of Maryland. Anyone putting up a new permanent transmitter inside has to coordinate with the zone office first.'],['Ten miles out','West Virginia law','It is unlawful to run electrical equipment within ten miles of the receivers if it leaks more than tiny limits, unless it is shielded. The rule dates to 1957.'],['Observatory grounds','Zone 2','No Wi-Fi and no microwave ovens without a waiver. Visitors can use digital cameras, phones included, only around the Science Center and the deck.'],['Near the instruments','Zone 1','Only approved diesel vehicles. A gasoline engine throws off radio noise, so gas cars stay out. Phones and cameras are left behind or switched off.']];
 const RR=[150,112,74,34],RO=[.55,.32,.14,0];
-const svg=k=>`<svg viewBox="0 0 320 320" role="img" aria-label="Ring ${k+1} of 4 highlighted"><defs><pattern id="nz${k}" patternUnits="userSpaceOnUse" width="90" height="90"><image href="a/gb-noise.png" width="90" height="90"/></pattern></defs>${RR.map((r,j)=>`<circle cx="160" cy="160" r="${r}" fill="#0b0b0c" stroke="${j===k?'#efebe2':'#3a3a40'}" stroke-width="${j===k?2:1}"/>${RO[j]?`<circle cx="160" cy="160" r="${r}" fill="url(#nz${k})" fill-opacity="${j<k?RO[j]*.35:RO[j]}"/>`:''}`).join('')}<circle cx="160" cy="160" r="5" fill="#efebe2"/></svg>`;
+const svg=k=>`<svg viewBox="0 0 320 320" role="img" aria-label="Ring ${k+1} of 4 highlighted"><defs><pattern id="nz${k}" patternUnits="userSpaceOnUse" width="90" height="90"><image href="a/gb-noise.png" width="90" height="90"/></pattern></defs>${RR.map((r,j)=>`<circle cx="160" cy="160" r="${r}" fill="#0b0b0c" stroke="${j===k?'#f2efe7':'#3a3a40'}" stroke-width="${j===k?2:1}"/>${RO[j]?`<circle cx="160" cy="160" r="${r}" fill="url(#nz${k})" fill-opacity="${j<k?RO[j]*.35:RO[j]}"/>`:''}`).join('')}<circle cx="160" cy="160" r="5" fill="#f2efe7"/></svg>`;
 const ring=(g,k)=>`<div class="p"><div class="ring">${svg(k)}<div><p class="m">Ring ${k+1} of 4 · ${g[1]}</p><h3>${g[0]}</h3><p>${g[2]}</p></div></div></div>`;
 document.getElementById('ringsB').innerHTML=RG.slice(2).map((g,k)=>ring(g,k+2)).join('');
 // sideways rows become one screen per card, in order, so scrolling down walks through every card
@@ -541,16 +509,14 @@ const stg={};document.querySelectorAll('.stp').forEach(x=>(stg[x.dataset.layer]=
 Object.values(stg).forEach(g=>g.forEach((x,i)=>{x._grp=g;x.dataset.k=i;const d=document.createElement('div');d.className='dots';d.innerHTML=g.map((q,j)=>`<button type="button" aria-label="Show ${j+1} of ${g.length}"${j===i?' aria-current="true"':''}></button>`).join('');x.appendChild(d);[...d.children].forEach((b,j)=>b.addEventListener('click',()=>g[j].scrollIntoView({behavior:calm?'auto':'smooth'})))}));
 const S=[...document.querySelectorAll('.s')];
 const LY={};Object.keys(stg).forEach(k=>{const el=document.getElementById('L-'+k),f=el.querySelector('iframe');LY[k]={el,f,first:S.indexOf(stg[k][0]),last:S.indexOf(stg[k][stg[k].length-1]),step:0};el.dataset.step=0;
-  if(f)f.addEventListener('load',()=>{if(f.src.indexOf('steps')>-1)f.contentWindow.postMessage({step:LY[k].step},'*')});
+  if(f)f.addEventListener('load',()=>{if(f.src.indexOf('steps')>-1)f.contentWindow.postMessage({step:LY[k].step,live:LY[k].el.classList.contains('near')},'*')});
   const dn=el.querySelector('.done');dn&&dn.addEventListener('click',()=>el.classList.remove('live'));});
 document.querySelectorAll('.stp .int').forEach(b=>b.addEventListener('click',()=>LY[b.dataset.layer].el.classList.add('live')));
 const layers=i=>{Object.values(LY).forEach(L=>{const near=i>=L.first-2&&i<=L.last+2;if(L.f){if(near&&!L.f.getAttribute('src'))L.f.src=L.f.dataset.src;if(!near&&L.f.getAttribute('src')){L.f.removeAttribute('src')}}
   L.el.classList.toggle('near',i>=L.first-1&&i<=L.last+1);if(i<L.first||i>L.last)L.el.classList.remove('live');
-  const st=i<L.first?0:i>L.last?L.last-L.first:i-L.first;if(st!==L.step||1){L.step=st;L.el.dataset.step=st;try{L.f&&L.f.contentWindow&&L.f.contentWindow.postMessage({step:st},'*')}catch(e){}}})};
+  const st=i<L.first?0:i>L.last?L.last-L.first:i-L.first;if(st!==L.step||1){L.step=st;L.el.dataset.step=st;try{L.f&&L.f.contentWindow&&L.f.contentWindow.postMessage({step:st,live:L.el.classList.contains('near')},'*')}catch(e){}}})};
 // chapter starts get a sideways reveal
 S.forEach((s,i)=>{if(i&&!s.classList.contains('stp')&&s.dataset.ch!==S[i-1].dataset.ch)s.classList.add('sx')});
-// the map keeps both ends of the drive on wide screens
-{const mv=document.querySelector('#L-map .map');const fit=()=>mv&&mv.setAttribute('preserveAspectRatio',innerWidth>innerHeight*.75?'xMidYMid meet':'xMidYMid slice');addEventListener('resize',fit);fit();}
 // a sideways swipe on a card moves to the next or previous card
 const step=d=>{const i=Math.max(0,Math.min(S.length-1,cur+d));S[i].scrollIntoView({behavior:calm?'auto':'smooth'})};
 let tx=0,ty=0;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
@@ -571,7 +537,7 @@ document.getElementById('cnt').addEventListener('click',()=>{map.classList.add('
 map.querySelector('.x').addEventListener('click',closeMap);addEventListener('keydown',e=>{if(e.key==='Escape'&&map.classList.contains('on'))closeMap()});
 mol.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{map.classList.remove('on');S[+b.dataset.i].scrollIntoView({behavior:'auto'})}));
 // sound: soft radio hiss that follows the noise level, off until tapped
-let AX=null,G=null;const snd=document.getElementById('snd');
+let AX=null,G=null;const snd=document.getElementById('snd'),sndT=snd.querySelector('span');
 const hiss=()=>{AX=new (window.AudioContext||window.webkitAudioContext)();const n=AX.sampleRate*2,bf=AX.createBuffer(1,n,AX.sampleRate),d=bf.getChannelData(0);let b0=0,b1=0,b2=0;for(let k=0;k<n;k++){const w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;d[k]=(b0+b1+b2+w*.1848)*.11}
   const src=AX.createBufferSource();src.buffer=bf;src.loop=true;const bp=AX.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=.6;G=AX.createGain();G.gain.value=0;src.connect(bp);bp.connect(G);G.connect(AX.destination);src.start()};
 // a cue on every screen change: a crackle of static while it is noisy, a clean soft tone once it is quiet
@@ -589,16 +555,27 @@ const tune=()=>{if(!AX||snd.getAttribute('aria-pressed')!=='true')return;const t
   const o=AX.createOscillator(),og=AX.createGain();o.type='sine';o.frequency.setValueAtTime(2600,t+.15);o.frequency.exponentialRampToValueAtTime(880,t+.75);
   og.gain.setValueAtTime(0,t+.15);og.gain.linearRampToValueAtTime(.03,t+.3);og.gain.setValueAtTime(.03,t+.75);og.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(og);og.connect(AX.destination);o.start(t+.15);o.stop(t+1.55)};
 const setVol=()=>{if(!G)return;const on=snd.getAttribute('aria-pressed')==='true';G.gain.setTargetAtTime(on?lvl*.22:0,AX.currentTime,.6)};
-snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='true';if(on&&!AX)hiss();if(AX&&AX.state==='suspended')AX.resume();snd.setAttribute('aria-pressed',String(on));snd.textContent=on?'Sound on':'Sound off';setVol()});
+snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='true';if(on&&!AX)hiss();if(AX&&AX.state==='suspended')AX.resume();snd.setAttribute('aria-pressed',String(on));sndT.textContent=on?'Sound on':'Sound off';setVol()});
 const toast=document.getElementById('toast');let tt;
 // HUD, play/pause films, reveal
-const ch=document.getElementById('ch'),nz=document.getElementById('nz'),pr=document.querySelector('#prog i'),cn=document.getElementById('cnt'),gr=document.getElementById('grain');
-let cur=-1,lvl=1;
+const ch=document.getElementById('ch'),nz=document.getElementById('nz'),segs=[...document.querySelectorAll('#prog i')],cn=document.getElementById('cnt'),gr=document.getElementById('grain');
+let cur=-1,lvl=1,sigT=0;
+{const o=document.querySelector('.open');if(o&&innerWidth>innerHeight)o.poster='a/gb-open-wide.jpg'}
+// Low Power Mode blocks autoplay on iPhones: the first touch starts the film
+['touchend','pointerup','keydown'].forEach(e=>addEventListener(e,()=>{const v=S[cur]&&S[cur].querySelector('video:not([data-seq])');if(v&&!calm&&v.paused&&!v.ended)v.play().catch(()=>{})},{passive:true}));
+[...document.querySelectorAll('#prog span')].forEach((e,n)=>{e.style.flexGrow=AC[Object.keys(AC)[n]].length});
+// on a phone, wide photographs travel: the frame moves from one subject to the next
+const pan=(i,on)=>{const im=S[i]&&S[i].querySelector('img[data-pan]');if(!im)return;if(im._an){im._an.cancel();im._an=null}
+  if(innerWidth>=innerHeight){im.style.width='';im.classList.remove('pn');return}
+  const go=()=>{const h=im.clientHeight,w=Math.max(innerWidth,h*im.naturalWidth/im.naturalHeight),[a,b]=im.dataset.pan.split(',').map(Number),m=w-innerWidth,T=k=>'translate3d('+(-k*m).toFixed(1)+'px,0,0)';im.classList.add('pn');im.style.width=w+'px';
+    if(calm||!on||a===b){im.style.transform=T(calm||a===b?b:a);return}im.style.transform=T(a);im._an=im.animate([{transform:T(a)},{transform:T(b)}],{duration:7500,delay:700,easing:'cubic-bezier(.45,0,.15,1)',fill:'both'})};
+  if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',()=>{if(!on||cur===i)go()},{once:true})};
+addEventListener('resize',()=>{S.forEach((s,i)=>pan(i,i===cur))});S.forEach((s,i)=>i&&pan(i));
 const show=i=>{if(i===cur)return;const prev=cur;cur=i;layers(i);S.forEach((s,j)=>{if(s._seq&&(j===i)!==!!s._sq){s._sq=j===i;s._seq(j===i)}if(j===i)s.classList.add('on');const v=s.querySelector('video:not([data-seq])');if(v){if(j===i&&!calm){const p=v.play();p&&p.catch(()=>{})}else v.pause()}});
-  lvl=lv[i];ch.textContent=S[i].dataset.ch||'';nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();if(S[i].hasAttribute('data-resolve'))resolve(S[i]);
+  lvl=lv[i];ch.textContent=(S[i].dataset.ch||'').replace(/^(I|II|III) · /,'');nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();if(S[i].hasAttribute('data-resolve'))resolve(S[i]);
   if(prev>=0){if(act(S[prev])!==act(S[i]))tune();else cue(S[prev]&&S[prev]._grp&&S[prev]._grp===S[i]._grp)}{const a=act(S[i]),L=AC[a];cn.textContent=(a==='Prologue'||a==='End'?a:a)+' · '+(L.indexOf(i)+1)+' of '+L.length;mol.querySelectorAll('button').forEach(b=>{const k=+b.dataset.i;const nx=chs.find(x=>x.i>k);(i>=k&&(!nx||i<nx.i))?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
-  pr.style.setProperty('--p',(i/(S.length-1)*100).toFixed(1)+'%');gr.style.opacity=calm?(lvl*.06).toFixed(3):(lvl*.11).toFixed(3);
-  if(prev>=0)cut(1);};
+  const ks=Object.keys(AC);ks.forEach((a,n)=>{const L=AC[a],d=i<L[0]?0:i>L[L.length-1]?1:(i-L[0]+1)/L.length;segs[n].style.transform='scaleX('+d.toFixed(3)+')'});gr.style.opacity=(lvl*(i?calm?.06:.11:.045)).toFixed(3);
+  pan(prev);pan(i,1);sigT=performance.now();};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(S.indexOf(e.target))}),{root:deck,threshold:.55});S.forEach(s=>io.observe(s));
 // the starry still gives way to the time-lapse: stars wheel, then stack into trails, and it holds on the trails
 S.forEach(s=>{const v=s.querySelector('video[data-seq]');if(!v)return;const im=s.querySelector('.seqi'),ie=s.querySelector('.seqe');v.addEventListener('ended',()=>ie.classList.add('on'));s._seq=on=>{clearTimeout(s._st);if(!on){v.pause();return}
@@ -608,19 +585,19 @@ S.forEach(s=>{const v=s.querySelector('video[data-seq]');if(!v)return;const im=s
 function resolve(sec){if(calm||sec._rs)return;sec._rs=1;const c=document.createElement('canvas');c.className='rsv';const w=96,h=Math.round(96*innerHeight/innerWidth);c.width=w;c.height=h;sec.insertBefore(c,sec.querySelector('.txt'));const x=c.getContext('2d'),id=x.createImageData(w,h),d=id.data,t0=performance.now(),D=1900;
   const fr=now=>{const t=Math.min(1,(now-t0)/D),k=Math.pow(t,1.3);for(let p=0;p<w*h;p++){const on=Math.random()>k,v=Math.random()*255|0;d[p*4]=d[p*4+1]=d[p*4+2]=v;d[p*4+3]=on?235:0}x.putImageData(id,0,0);if(t<1)requestAnimationFrame(fr);else{c.remove();sec._rs=0}};requestAnimationFrame(fr)}
 // the noise meter draws its own signal: ragged while it is noisy, a clean wave once it is quiet
-(function(){const c=document.getElementById('wave');if(!c)return;const x=c.getContext('2d');let ph=0,last=0;const draw=now=>{if(now-last>33&&!document.hidden){last=now;ph+=.18;x.clearRect(0,0,112,32);x.strokeStyle='#efebe2';x.lineWidth=2;x.beginPath();for(let k=0;k<=112;k+=2){const q=lvl,y=16+Math.sin(k*.11+ph)*7*(1-q*.6)+(Math.random()*2-1)*12*q;k?x.lineTo(k,y):x.moveTo(k,y)}x.stroke()}requestAnimationFrame(draw)};if(calm){lvl=lvl;x.strokeStyle='#efebe2';x.beginPath();x.moveTo(0,16);x.lineTo(112,16);x.stroke()}else requestAnimationFrame(draw)})();
+(function(){const c=document.getElementById('wave');if(!c)return;const x=c.getContext('2d');let ph=0,last=0;const draw=now=>{if(now-last>33&&!document.hidden){last=now;ph+=.18;x.clearRect(0,0,112,32);x.strokeStyle='#f2efe7';x.lineWidth=2;x.beginPath();for(let k=0;k<=112;k+=2){const q=lvl,y=16+Math.sin(k*.11+ph)*7*(1-q*.6)+(Math.random()*2-1)*12*q;k?x.lineTo(k,y):x.moveTo(k,y)}x.stroke()}requestAnimationFrame(draw)};if(calm){lvl=lvl;x.strokeStyle='#f2efe7';x.beginPath();x.moveTo(0,16);x.lineTo(112,16);x.stroke()}else requestAnimationFrame(draw)})();
+// each act opens on the signal itself: ragged at night, steadier at the turn, and in Act III it goes still
+(function(){let last=0;const draw=now=>{requestAnimationFrame(draw);if(now-last<33||document.hidden)return;last=now;const c=S[cur]&&S[cur].querySelector('.sig');if(!c)return;const r=Math.min(devicePixelRatio,2),w=c.clientWidth*r|0,h=c.clientHeight*r|0;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const x=c.getContext('2d'),t=(now-sigT)/1000,quiet=S[cur].hasAttribute('data-quiet'),set=quiet?Math.max(0,1-Math.max(0,t-.6)/2.4):1,q=quiet?.5*set*set:Math.min(.8,lvl*1.5),am=quiet?set:1,grow=Math.min(1,t/1.3),e=1-Math.pow(1-grow,3);
+  x.clearRect(0,0,w,h);x.strokeStyle='rgba(242,239,231,.8)';x.lineWidth=1.5*r;x.lineJoin='round';x.beginPath();const st=3*r,N=w/st*e|0;for(let k=0;k<=N;k++){const X=k*st,u=X/w,env=Math.sin(Math.PI*Math.min(1,Math.max(0,u)))**.7,y=h/2+(Math.sin(u*34+now/420)*h*.10*(1-q*.6)+(calm?Math.sin(k*2.3)*.5:Math.random()-.5)*h*.85*q)*env*am;k?x.lineTo(X,y):x.moveTo(X,y)}x.stroke()};requestAnimationFrame(draw)})();
 // gallery of every photograph, with a lightbox
-(function(){const g=document.getElementById('grid'),lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');const seen=new Set(),P=[];
-  document.querySelectorAll('img.bg,.strips img').forEach(im=>{const sr=im.getAttribute('src');if(seen.has(sr))return;seen.add(sr);const al=im.getAttribute('alt')||(im.closest('figure')&&im.closest('figure').querySelector('figcaption')?im.closest('figure').querySelector('figcaption').textContent:'')||'';P.push([sr,al])});
-  g.innerHTML=P.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${(p[1]||'Photograph').replace(/"/g,'&quot;')}"><img src="${p[0]}" alt="" loading="lazy"></button>`).join('');
-  let k=0,op=null;const showP=n=>{k=(n+P.length)%P.length;li.src=P[k][0];li.alt=P[k][1];lp.textContent=P[k][1]};
+(function(){const g=document.getElementById('grid'),lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');const P=[["a/gb-barn-pink.jpg","White barn and silo, waiting on the Moon.","5:12 p.m.",1.335],["a/gb-moonrise-peach.jpg","The Moon on the ridge.","5:14 p.m.",0.666],["a/gb-tri-2.jpg","Clear of the ridge.","5:17 p.m.",0.667],["a/gb-tri-3.jpg","Climbing.","5:20 p.m.",0.667],["a/gb-s2-dusk-barn.jpg","Over a white barn in the valley.","5:26 p.m.",0.667],["a/gb-house-dish.jpg","A farmhouse and its neighbor.","5:35 p.m.",1.501],["a/gb-s3-summit-sign.jpg","The summit sign, Spruce Knob.","8:22 p.m.",1.466],["a/gb-summit-bench.jpg","Ten seconds of moonlight.","8:48 p.m.",1.498],["a/gb-summit-trail.jpg","A red headlamp in a 30-second exposure.","9:01 p.m.",1.501],["a/gb-s4-summit.jpg","Andrew on the summit rocks.","9:19 p.m.",1.498],["a/gb-summit-stars.jpg","Stars over the spruce.","Night",1.5],["a/gb-spruce-tl-end.jpg","The same stars, stacked into trails.","Night",0.667],["a/gb-summit-deck.jpg","The top of the tower.","11:51 p.m.",1.498],["a/gb-s5-tower.jpg","The tower, many exposures stacked.","All night",1.633],["a/gb-night-red-light.jpg","Among the boulders on Spruce Knob.","Night",1.498],["a/gb-moon-barn-v.jpg","The Moon high over the barn.","Night",0.808],["a/gb-valley-moon.jpg","The valley by moonlight.","Night",1.501],["a/gb-s6-blue-hour.jpg","The frame the whole trip was for.","Before dawn",0.667],["a/gb-s7-moonset-dish.jpg","The Moon coming down beside the dish.","6:14 a.m.",0.661],["a/gb-coda-dish.jpg","Red lights on the arm, the Moon on the ridge.","Before dawn",1.499],["a/gb-dawn-barn-dish.jpg","Across the frosted field.","First light",1.499],["a/gb-s9-morning-field.jpg","Sun on the steel.","Morning",1.867],["a/gb-dawn-truss.jpg","The truss.","Morning",1.333],["a/gb-deck-camera.jpg","From the observation deck.","Morning",1.333],["a/gb-road-1.jpg","The last stretch in.","The road",1.333]];
+  g.innerHTML=P.map((p,k)=>`<button type="button" data-k="${k}" aria-label="${p[2]}: ${p[1]}" style="--ar:${p[3]}"><img src="${p[0]}" alt="" loading="lazy"></button>`).join('');
+  let k=0,op=null;const showP=n=>{k=(n+P.length)%P.length;li.src=P[k][0];li.alt=P[k][1];lp.innerHTML='<b>'+P[k][2]+'</b>'+P[k][1]};
   g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{op=b;showP(+b.dataset.k);lb.classList.add('on');lb.querySelector('.x').focus()}));
   const close=()=>{lb.classList.remove('on');op&&op.focus()};lb.querySelector('.x').addEventListener('click',close);lb.querySelector('.pv').addEventListener('click',()=>showP(k-1));lb.querySelector('.nx').addEventListener('click',()=>showP(k+1));
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')showP(k+1);if(e.key==='ArrowLeft')showP(k-1)});
   let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)showP(k+(dx<0?1:-1))},{passive:true});})();
-// glitch: a cut between screens and rare random flickers, both scaled by the noise level
-
-function cut(){} // random glitch strips removed: static now lives only in the meter, the grain and the summit film
 // keys: up and down move through the story, left and right through an idea
 addEventListener('keydown',e=>{const s=S[cur];if(!s||document.getElementById('lb').classList.contains('on')||document.getElementById('map').classList.contains('on'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();S[Math.min(S.length-1,cur+1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();S[Math.max(0,cur-1)].scrollIntoView({behavior:calm?'auto':'smooth'})}else if(s._grp&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const k=+s.dataset.k+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<s._grp.length)s._grp[k].scrollIntoView({behavior:calm?'auto':'smooth'})}});
 show(0);if(!calm){gr.style.opacity=.32;setTimeout(()=>gr.style.opacity=(lvl*.11).toFixed(3),1600);}

@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andromeda in two kinds of light</title>
 <meta name="claude:search" content="An animated screen comparing an optical photograph of the Andromeda galaxy with what a radio telescope sees. A listening circle sweeps the photo row by row and builds a soft radio map of hydrogen gas, then a sharper hydrogen map reveals a ring of gas reaching beyond the stars. Dark, phone-first, with a drag slider to compare. Also called a radio versus optical explainer.">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../f/type.css">
 <style>
-:root{color-scheme:dark;--ink:#efebe2;--dim:#a9a49a;--hi:#96e2f0}
+:root{color-scheme:dark;--ink:#f2efe7;--dim:#b4afa4;--hi:#96e2f0;--gut:clamp(24px,6vw,104px)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Manrope,system-ui,sans-serif}
 #st{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:44px}
-#cv{display:block;max-width:100%;max-height:100%;touch-action:pan-y}
-.hd{position:fixed;left:0;right:0;top:0;padding:18px max(6vw,20px);pointer-events:none;display:flex;justify-content:space-between;gap:12px;font:400 12px/1.3 "JetBrains Mono",monospace;color:var(--dim)}
-.ft{position:fixed;left:0;right:0;bottom:0;padding:70px max(6vw,20px) 18px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 45%)}
-#cap{font:400 clamp(22px,4.4vw,38px)/1.12 "Instrument Serif",Georgia,serif;margin:0;max-width:20em;min-height:2.3em;transition:opacity .5s}
+#cv{display:block;touch-action:pan-y;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hd{position:fixed;left:0;right:0;top:0;padding:18px var(--gut);pointer-events:none;display:flex;justify-content:space-between;gap:12px;font:500 13px/1.3 Manrope,sans-serif;color:var(--dim)}
+.ft{position:fixed;left:0;right:0;bottom:0;padding:0 var(--gut) 104px;min-height:290px;text-shadow:0 0 16px #000,0 0 4px #000}
+#cap{font:400 clamp(35px,4.4vw,72px)/1.03 "Instrument Serif",Georgia,serif;letter-spacing:-.012em;margin:0;max-width:13em;text-wrap:balance;transition:opacity .5s}
 #cap em{font-style:italic;color:var(--hi)}
-#sub{font:400 clamp(14px,1.6vw,17px)/1.5 Georgia,serif;color:#d6d3cb;margin:8px 0 0;max-width:34em;min-height:3em;transition:opacity .5s}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
-.row button{appearance:none;background:rgba(0,0,0,.55);color:var(--ink);border:1px solid rgba(239,235,226,.35);border-radius:999px;padding:10px 15px;min-height:44px;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+#sub{font:400 clamp(17px,1.4vw,21px)/1.45 "Source Serif 4",Georgia,serif;margin:10px 0 0;max-width:31em;text-wrap:pretty;transition:opacity .5s}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row button{appearance:none;background:rgba(0,0,0,.55);color:var(--ink);border:1px solid rgba(242,239,231,.35);border-radius:999px;padding:10px 18px;min-height:44px;font:600 14px/1 Manrope,sans-serif;cursor:pointer}
 .row button[aria-pressed=true]{background:var(--ink);color:#000}
 .row button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
-.src{font:400 11px/1.5 "JetBrains Mono",monospace;color:#8f8a80;margin:12px 0 0;max-width:60em}
+.src{font:400 12px/1.45 "Geist Mono",monospace;color:var(--dim);margin:10px 0 0;transition:opacity .5s}
+@media (orientation:landscape){#st{justify-content:flex-end;align-items:center;padding:0 7vw 0 0!important}.ft{right:auto;width:46vw;top:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:0}.row{align-self:flex-start}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-html.steps .row{display:none}html.embed .hd{display:none}html.embed #st{padding-top:56px}
+html.steps .row{display:none}html.embed .hd{display:none}html:not(.embed) .ft{padding-bottom:24px}
 </style>
 </head>
 <body>
@@ -39,29 +40,29 @@ html.steps .row{display:none}html.embed .hd{display:none}html.embed #st{padding-
     <button type="button" data-s="2">Sharper</button>
     <button type="button" id="replay">Replay</button>
   </div>
-  <p class="src">Photo: Rami Daud, 516 frames of 30 s, Nov. 4, 2026, Starfront Observatories, Rockwood, Texas, run remotely from Kent, Ohio. Hydrogen: Local Group L-band Survey (Koch et al. 2025), VLA combined with Green Bank Telescope data. The Green Bank view is that map smoothed to the telescope's 9.1-arcminute beam.</p>
+  <p class="src">Rami Daud, Nov. 4, 2026</p>
 </div>
 
 <script>
 {
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=document.getElementById('cv'),x=cv.getContext('2d'),W=900,H=1320;
-const cap=document.getElementById('cap'),sub=document.getElementById('sub'),mode=document.getElementById('mode');
+const cap=document.getElementById('cap'),sub=document.getElementById('sub'),mode=document.getElementById('mode'),srcE=document.querySelector('.src');
 const bs=[...document.querySelectorAll('[data-s]')];
-const fit=()=>{const s=Math.min(innerWidth/W,(innerHeight-44)*(innerWidth<700?.74:1)/H);cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px'};addEventListener('resize',fit);fit();
+const fit=()=>{const wide=innerWidth>innerHeight,s=wide?Math.min(innerWidth*.46/W,innerHeight/H):Math.min(innerWidth*1.12/W,(innerHeight-300)/H);cv.style.width=Math.round(W*s)+'px';cv.style.height=Math.round(H*s)+'px'};addEventListener('resize',fit);fit();
 const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
 const TXT=[
- ['This is Andromeda the way <em>your eye</em> knows it.','Starlight, gathered over 4 hours and 18 minutes.','Optical'],
- ['Green Bank hears it <em>one patch at a time.</em>','The circle is the patch of sky the dish listens to: 9 arcminutes across, about a third of a full Moon. It sweeps in rows and builds the map dot by dot.','Radio · 21 cm'],
- ['What it hears is <em>hydrogen</em>, not stars.','Cold gas that no camera can see, glowing at a wavelength of 21 centimeters.','Radio · 21 cm'],
- ['Add 27 dishes in New Mexico and the gas <em>sharpens.</em>','A ring of hydrogen wraps the galaxy and reaches past the starlight, with a gap where the stars are brightest. Drag across the picture to compare.','Radio · VLA + Green Bank']];
-let cur=-1;const say=i=>{if(i===cur)return;cur=i;cap.style.opacity=sub.style.opacity=0;setTimeout(()=>{cap.innerHTML=TXT[i][0];sub.textContent=TXT[i][1];mode.textContent=TXT[i][2];cap.style.opacity=sub.style.opacity=1},calm?0:250);
+ ['This is Andromeda the way <em>your eye</em> knows it.','Starlight, gathered over 4 hours and 18 minutes.','Optical','Rami Daud, Nov. 4, 2026'],
+ ['Green Bank hears it <em>one patch at a time.</em>','The circle is what the dish hears at once: 9 arcminutes of sky, about a third of a full Moon. Row by row, it builds the map.','Radio · 21 cm','Survey map, smoothed to Green Bank\'s view'],
+ ['What it hears is <em>hydrogen</em>, not stars.','Cold gas that no camera can see, glowing at a wavelength of 21 centimeters.','Radio · 21 cm','Survey map, smoothed to Green Bank\'s view'],
+ ['Add 27 dishes in New Mexico and the gas <em>sharpens.</em>','A ring of hydrogen wraps the galaxy and reaches past the starlight, with a gap where the stars are brightest. Drag across the picture to compare.','Radio · VLA + Green Bank','Koch et al. 2025']];
+let cur=-1;const say=i=>{if(i===cur)return;cur=i;cap.style.opacity=sub.style.opacity=0;setTimeout(()=>{cap.innerHTML=TXT[i][0];sub.textContent=TXT[i][1];mode.textContent=TXT[i][2];srcE.textContent=TXT[i][3];cap.style.opacity=sub.style.opacity=1},calm?0:250);
  bs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===(i>=2?(i===3?2:1):i))))};
 
 Promise.all([load('opt_900.jpg'),load('hi_sharp.png'),fetch('gbt_scan.json').then(r=>r.json())]).then(([opt,hi,scan])=>{
   const pts=scan.rows.flat(),N=pts.length,sg=scan.beam/2.3548,R=scan.beam/2;
   const acc=document.createElement('canvas');acc.width=W;acc.height=H;const a=acc.getContext('2d');a.globalCompositeOperation='lighter';
-  const blob=(p)=>{if(p[2]<=0)return;const g=a.createRadialGradient(p[0],p[1],0,p[0],p[1],sg*2.6);const k=p[2]*0.3;g.addColorStop(0,`rgba(150,226,240,${k})`);g.addColorStop(.45,`rgba(150,226,240,${k*.42})`);g.addColorStop(1,'rgba(150,226,240,0)');a.fillStyle=g;a.fillRect(p[0]-sg*2.6,p[1]-sg*2.6,sg*5.2,sg*5.2)};
+  const blob=(p)=>{if(p[2]<=0)return;const RR=sg*3.2,g=a.createRadialGradient(p[0],p[1],0,p[0],p[1],RR),k=Math.min(1,p[2]*.21);for(let n=0;n<=12;n++){const u=n/12*3.2;g.addColorStop(n/12,`rgba(150,226,240,${n===12?0:(k*Math.exp(-u*u/2)).toFixed(4)})`)}a.fillStyle=g;a.fillRect(p[0]-RR,p[1]-RR,RR*2,RR*2)};
   let done=0;const upto=n=>{while(done<n){blob(pts[done]);done++}};
   const reset=()=>{a.clearRect(0,0,W,H);done=0};
   // timeline
@@ -74,8 +75,8 @@ Promise.all([load('opt_900.jpg'),load('hi_sharp.png'),fetch('gbt_scan.json').the
     x.globalAlpha=1-.72*dimP;x.drawImage(opt,0,0,W,H);
     x.globalAlpha=1-hiP;x.drawImage(acc,0,0);
     x.globalAlpha=hiP;x.drawImage(hi,0,0,W,H);
-    if(split!==null){x.globalAlpha=1;x.save();x.beginPath();x.rect(0,0,split,H);x.clip();x.drawImage(opt,0,0,W,H);x.restore();x.fillStyle='#efebe2';x.fillRect(split-1,0,2,H)}
-    if(showBeam&&done<N){const p=pts[Math.max(0,done-1)];x.globalAlpha=1;x.strokeStyle='#efebe2';x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],R,0,Math.PI*2);x.stroke();x.globalAlpha=.35;x.beginPath();x.moveTo(p[0],p[1]-R-14);x.lineTo(p[0],p[1]-R-4);x.moveTo(p[0],p[1]+R+4);x.lineTo(p[0],p[1]+R+14);x.moveTo(p[0]-R-14,p[1]);x.lineTo(p[0]-R-4,p[1]);x.moveTo(p[0]+R+4,p[1]);x.lineTo(p[0]+R+14,p[1]);x.stroke()}
+    if(split!==null){x.globalAlpha=1;x.save();x.beginPath();x.rect(0,0,split,H);x.clip();x.drawImage(opt,0,0,W,H);x.restore();x.fillStyle='#f2efe7';x.fillRect(split-1,0,2,H)}
+    if(showBeam&&done<N){const p=pts[Math.max(0,done-1)];x.globalAlpha=1;x.strokeStyle='#f2efe7';x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],R,0,Math.PI*2);x.stroke();x.globalAlpha=.35;x.beginPath();x.moveTo(p[0],p[1]-R-14);x.lineTo(p[0],p[1]-R-4);x.moveTo(p[0],p[1]+R+4);x.lineTo(p[0],p[1]+R+14);x.moveTo(p[0]-R-14,p[1]);x.lineTo(p[0]-R-4,p[1]);x.moveTo(p[0]+R+4,p[1]);x.lineTo(p[0]+R+14,p[1]);x.stroke()}
     x.globalAlpha=1};
   const setStage=s=>{manual=s;split=null;if(s===0){reset();say(0)}else{upto(N);say(s===1?2:3)}};
   bs.forEach(b=>b.addEventListener('click',()=>setStage(+b.dataset.s)));
@@ -93,7 +94,8 @@ Promise.all([load('opt_900.jpg'),load('hi_sharp.png'),fetch('gbt_scan.json').the
     if(sk===2){const h=prevK===3&&!calm?1-ease(cl(t/800)):0;draw(3,1,1,false,h);prevHi=0;prevDim=1;return}
     if(sk===3){const h=calm?1:ease(cl(t/T.xf));draw(4,1,1,false,h);prevHi=h;prevDim=1}};
   if(calm&&!steps)setStage(0);
-  const loop=now=>{
+  let live=true;addEventListener('message',e=>{if(e.data&&'live' in e.data)live=e.data.live});
+  const loop=now=>{if(!live){requestAnimationFrame(loop);return}
     if(steps){stepDraw(now)}
     else if(manual!==null){draw(0,manual?1:0,1,false,manual===2?1:0)}
     else{const t=now-start;
