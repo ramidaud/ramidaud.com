@@ -11,7 +11,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Manrope,system-ui,sans-serif}
 #c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
-.hd{position:fixed;left:0;right:0;top:0;padding:92px var(--gut) 0;pointer-events:none}
+.hd{position:fixed;left:0;right:0;top:0;padding:124px var(--gut) 0;pointer-events:none}
 .hd p{display:none}
 .hd h1{font:400 clamp(35px,4.8vw,78px)/1.03 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.012em;max-width:12em;text-wrap:balance}
 .hd h1 em{color:var(--peach)}
@@ -112,7 +112,7 @@ const G=[],Gf=[];const tr=[];for(let i=0;i<96;i++){const a=i/96*Math.PI*2;tr.pus
 for(let i=-6;i<=6;i++){line([i*30,-180,0],[i*30,180,0],Gf);line([-180,i*30,0],[180,i*30,0],Gf)}
 sc.add(alid,segs(G,.5),segs(Gf,.07));
 
-const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?59:36;if(w>h)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,h*.035,w,h);cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?(h<700?70:59):36;if(w>h)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,h*.035,w,h);cam.updateProjectionMatrix()};addEventListener('resize',size);size();
 let spin=!calm,sig=true;const bS=document.getElementById('spin'),bG=document.getElementById('sig');
 bS.setAttribute('aria-pressed',spin);bS.textContent=spin?'Turning':'Still';
 bS.addEventListener('click',()=>{spin=!spin;bS.setAttribute('aria-pressed',spin);bS.textContent=spin?'Turning':'Still'});
