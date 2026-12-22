@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Green Bank Telescope wireframe</title>
 <meta name="claude:search" content="A clean 3D wireframe of the Green Bank Telescope, the big offset radio dish in West Virginia, drawn in thin light lines on black. It turns slowly and tips its dish up and down, and glowing dots show radio waves falling into the dish and being reflected up to the receiver. Drag to orbit. Also called a 3D model, line drawing or technical illustration of a radio telescope.">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="f/type.css">
 <style>
-:root{color-scheme:dark;--ink:#efebe2;--dim:#a9a49a;--peach:#f2c48d}
+:root{color-scheme:dark;--ink:#f2efe7;--dim:#b4afa4;--gut:clamp(24px,6vw,104px);--peach:#f2c48d}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font:15px/1.5 Manrope,system-ui,sans-serif}
 #c{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
-.hd{position:fixed;left:0;right:0;top:0;padding:22px max(6vw,20px) 0;pointer-events:none}
-.hd p{margin:0;font:400 12px/1.4 "JetBrains Mono",monospace;color:var(--dim)}
-.hd h1{font:400 clamp(34px,6vw,64px)/1 "Instrument Serif",Georgia,serif;margin:8px 0 0;letter-spacing:-.02em}
+.hd{position:fixed;left:0;right:0;top:0;padding:92px var(--gut) 0;pointer-events:none}
+.hd p{display:none}
+.hd h1{font:400 clamp(35px,4.8vw,78px)/1.03 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.012em;max-width:12em;text-wrap:balance}
 .hd h1 em{color:var(--peach)}
-.ft{position:fixed;left:0;right:0;bottom:0;padding:0 max(6vw,20px) 20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;pointer-events:none}
-.ft .t{max-width:34em;font:400 clamp(15px,1.5vw,18px)/1.5 Georgia,serif;margin:0;text-shadow:0 1px 12px #000}
+.ft{position:fixed;left:0;right:0;bottom:0;padding:60px var(--gut) 20px;background:linear-gradient(transparent,rgba(0,0,0,.85) 40%);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.ft .t{max-width:30em;font:400 clamp(17px,1.4vw,21px)/1.46 "Source Serif 4",Georgia,serif;margin:0;text-shadow:0 0 14px #000,0 0 4px #000;text-wrap:pretty}
 .ft .t b{font-weight:400;color:var(--peach)}
-.ft .n{font:400 11.5px/1.5 "JetBrains Mono",monospace;color:var(--dim);margin:8px 0 0}
+.ft .n{font:400 12px/1.45 "Geist Mono",monospace;color:var(--dim);margin:10px 0 0}
 .ctl{display:flex;gap:8px;pointer-events:auto}
-.ctl button{appearance:none;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(239,235,226,.35);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+.ctl button{appearance:none;background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(239,235,226,.35);border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px/1 Manrope,sans-serif;cursor:pointer}
 .ctl button[aria-pressed=true]{background:var(--ink);color:#000}
 .ctl button:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
-#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font:13px "JetBrains Mono",monospace}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font:13px "Geist Mono",monospace}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-html.embed .hd{padding-top:104px}
-html.steps .ctl{display:none}html.steps .ft{padding-bottom:96px}
+html.steps .ctl{display:none}html.steps .ft{padding-bottom:104px}
+@media (orientation:landscape){.ft{background:none}.hd{width:46vw;padding-top:24vh}.ft{width:42vw}html.steps .ft{padding-bottom:17vh}}
 .hd h1,.ft .t,.ft .n{transition:opacity .35s ease}
 </style>
 </head>
@@ -51,7 +51,7 @@ R.setPixelRatio(Math.min(devicePixelRatio,2));
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,3000);
 cam.up.set(0,0,1);cam.position.set(380,-140,150);
 const oc=new THREE.OrbitControls(cam,cv);oc.target.set(0,0,92);oc.enableDamping=true;oc.enablePan=false;oc.minDistance=160;oc.maxDistance=700;oc.update();
-const INK=0xefebe2,lm=(o)=>new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:o});
+const INK=0xefebe2,lm=(o)=>new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false});
 const segs=(pts,o)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return new THREE.LineSegments(g,lm(o))};
 const line=(a,b,P)=>P.push(a[0],a[1],a[2],b[0],b[1],b[2]);
 const poly=(arr,P,close)=>{for(let i=0;i<arr.length-1+(close?1:0);i++)line(arr[i],arr[(i+1)%arr.length],P)};
@@ -112,7 +112,7 @@ const G=[],Gf=[];const tr=[];for(let i=0;i<96;i++){const a=i/96*Math.PI*2;tr.pus
 for(let i=-6;i<=6;i++){line([i*30,-180,0],[i*30,180,0],Gf);line([-180,i*30,0],[180,i*30,0],Gf)}
 sc.add(alid,segs(G,.5),segs(Gf,.07));
 
-const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?52:38;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?59:36;if(w>h)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,h*.035,w,h);cam.updateProjectionMatrix()};addEventListener('resize',size);size();
 let spin=!calm,sig=true;const bS=document.getElementById('spin'),bG=document.getElementById('sig');
 bS.setAttribute('aria-pressed',spin);bS.textContent=spin?'Turning':'Still';
 bS.addEventListener('click',()=>{spin=!spin;bS.setAttribute('aria-pressed',spin);bS.textContent=spin?'Turning':'Still'});
@@ -125,8 +125,8 @@ if(document.documentElement.classList.contains('steps')){
       [h1.innerHTML,tx.innerHTML,'Simplified model']];
   let sk=-1;const set=k=>{const el=[h1,tx,nn];el.forEach(e=>e.style.opacity=0);setTimeout(()=>{h1.innerHTML=TT[k][0];tx.innerHTML=TT[k][1];nn.textContent=TT[k][2];el.forEach(e=>e.style.opacity=1)},calm?0:350);sig=k===1;dots.visible=trail.visible=sig};
   set(0);sk=0;addEventListener('message',e=>{const k=e.data&&e.data.step;if(typeof k==='number'&&k!==sk&&TT[k]){sk=k;set(k)}});}
-let t0=performance.now(),az=0,tt=0;
-const loop=now=>{const dt=Math.min(.05,(now-t0)/1000);t0=now;
+let t0=performance.now(),az=0,tt=0,live=true;addEventListener('message',e=>{if(e.data&&'live' in e.data)live=e.data.live});
+const loop=now=>{if(!live){t0=now;requestAnimationFrame(loop);return}const dt=Math.min(.05,(now-t0)/1000);t0=now;
   if(spin){tt+=dt;az+=dt*.12}
   alid.rotation.z=az;
   const el=calm?55:55+25*Math.sin(tt*.35);tip.rotation.x=-(90-el)*Math.PI/180;
