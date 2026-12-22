@@ -57,6 +57,9 @@ button{font-family:inherit}
 .title h1{font-size:clamp(84px,15.5vw,240px);line-height:.84}
 .title .by{font:600 16px/1.4 var(--ui);margin:24px 0 4px}
 .title .dl{font:400 13px/1.6 var(--mono);color:var(--dim);margin:0}
+.open{object-position:80% 50%}
+.title.shade::after{background:linear-gradient(180deg,transparent 46%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.78) 100%)}
+@media (orientation:landscape){.title{justify-content:flex-start;padding-top:13vh}.title h1{font-size:min(12.4vw,26vh)}.title.shade::after{background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 55%)}}
 .coda h2{font-size:clamp(56px,9vw,150px)}
 .cue{position:absolute;z-index:3;left:0;right:0;bottom:66px;text-align:center;font:500 13px/1 var(--ui);color:var(--ink)}
 .cue::after{content:"";display:block;margin:10px auto 0;width:1px;height:30px;background:var(--ink);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
@@ -268,7 +271,7 @@ button{font-family:inherit}
 </div>
 <main id="deck">
 <section class="s title shade end" data-ch="Two kinds of dark">
-  <video class="bg" src="a/gb-ch-moonrise.mp4" poster="a/gb-ch-moonrise.jpg" muted loop playsinline preload="auto" aria-label="The Moon rising over the ridge at Green Bank" style="object-position:62% 50%"></video>
+  <video class="bg open" poster="a/gb-open-tall.jpg" muted playsinline preload="auto" aria-label="Time-lapse: the full Moon breaks over a forested ridge the color of a peach, then climbs and turns white as dusk goes to deep blue"><source src="a/gb-open-wide.mp4" type="video/mp4" media="(orientation:landscape)"><source src="a/gb-open-tall.mp4" type="video/mp4"></video>
   <div class="txt">
     <p class="lab r">Framing the Cosmos · Deep Field 02</p>
     <h1 class="r" style="--i:1">Two kinds<br><em>of</em> dark</h1>
@@ -557,6 +560,9 @@ const toast=document.getElementById('toast');let tt;
 // HUD, play/pause films, reveal
 const ch=document.getElementById('ch'),nz=document.getElementById('nz'),segs=[...document.querySelectorAll('#prog i')],cn=document.getElementById('cnt'),gr=document.getElementById('grain');
 let cur=-1,lvl=1,sigT=0;
+{const o=document.querySelector('.open');if(o&&innerWidth>innerHeight)o.poster='a/gb-open-wide.jpg'}
+// Low Power Mode blocks autoplay on iPhones: the first touch starts the film
+['touchend','pointerup','keydown'].forEach(e=>addEventListener(e,()=>{const v=S[cur]&&S[cur].querySelector('video:not([data-seq])');if(v&&!calm&&v.paused&&!v.ended)v.play().catch(()=>{})},{passive:true}));
 [...document.querySelectorAll('#prog span')].forEach((e,n)=>{e.style.flexGrow=AC[Object.keys(AC)[n]].length});
 // on a phone, wide photographs travel: the frame moves from one subject to the next
 const pan=(i,on)=>{const im=S[i]&&S[i].querySelector('img[data-pan]');if(!im)return;if(im._an){im._an.cancel();im._an=null}
@@ -568,7 +574,7 @@ addEventListener('resize',()=>{S.forEach((s,i)=>pan(i,i===cur))});S.forEach((s,i
 const show=i=>{if(i===cur)return;const prev=cur;cur=i;layers(i);S.forEach((s,j)=>{if(s._seq&&(j===i)!==!!s._sq){s._sq=j===i;s._seq(j===i)}if(j===i)s.classList.add('on');const v=s.querySelector('video:not([data-seq])');if(v){if(j===i&&!calm){const p=v.play();p&&p.catch(()=>{})}else v.pause()}});
   lvl=lv[i];ch.textContent=(S[i].dataset.ch||'').replace(/^(I|II|III) · /,'');nz.textContent='Noise '+Math.round(lvl*100)+'%';if(NOTE[i]&&i>prev){toast.textContent=NOTE[i];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}setVol();if(S[i].hasAttribute('data-resolve'))resolve(S[i]);
   if(prev>=0){if(act(S[prev])!==act(S[i]))tune();else cue(S[prev]&&S[prev]._grp&&S[prev]._grp===S[i]._grp)}{const a=act(S[i]),L=AC[a];cn.textContent=(a==='Prologue'||a==='End'?a:a)+' · '+(L.indexOf(i)+1)+' of '+L.length;mol.querySelectorAll('button').forEach(b=>{const k=+b.dataset.i;const nx=chs.find(x=>x.i>k);(i>=k&&(!nx||i<nx.i))?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
-  const ks=Object.keys(AC);ks.forEach((a,n)=>{const L=AC[a],d=i<L[0]?0:i>L[L.length-1]?1:(i-L[0]+1)/L.length;segs[n].style.transform='scaleX('+d.toFixed(3)+')'});gr.style.opacity=calm?(lvl*.06).toFixed(3):(lvl*.11).toFixed(3);
+  const ks=Object.keys(AC);ks.forEach((a,n)=>{const L=AC[a],d=i<L[0]?0:i>L[L.length-1]?1:(i-L[0]+1)/L.length;segs[n].style.transform='scaleX('+d.toFixed(3)+')'});gr.style.opacity=(lvl*(i?calm?.06:.11:.045)).toFixed(3);
   pan(prev);pan(i,1);sigT=performance.now();};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(S.indexOf(e.target))}),{root:deck,threshold:.55});S.forEach(s=>io.observe(s));
 // the starry still gives way to the time-lapse: stars wheel, then stack into trails, and it holds on the trails
