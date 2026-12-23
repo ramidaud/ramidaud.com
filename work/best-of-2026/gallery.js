@@ -212,19 +212,22 @@
     }).join("");
     shootItems = [...shootTrack.querySelectorAll(".shoot-item")];
     shootTrack.scrollLeft = 0;
-    root.classList.add("shoot-open");
+    root.classList.add("shoot-open"); shelve(true);
     shootEl.classList.add("open");
     shootEl.setAttribute("aria-hidden", "false");
     syncShoot();
     requestAnimationFrame(() => { syncShoot(); if (shootBack) shootBack.focus({ preventScroll: true }); });
   }
 
+  // while a shoot is open, the page behind it can't be reached by keyboard or screen reader
+  function shelve(v) { [...document.body.children].forEach((el) => { if (el !== shootEl && !/^(SCRIPT|STYLE)$/.test(el.tagName)) el.inert = v; }); }
+
   function closeShoot() {
     if (!shootOpen || !shootEl) return;
     shootOpen = false;
     shootEl.classList.remove("open");
     shootEl.setAttribute("aria-hidden", "true");
-    root.classList.remove("shoot-open");
+    root.classList.remove("shoot-open"); shelve(false);
     if (shootTrigger && shootTrigger.focus) shootTrigger.focus({ preventScroll: true });
     shootTrigger = null;
   }
@@ -692,7 +695,7 @@
     if (st.type === "timelapse-sky") {
       const F = st.frames, f = p < .42 ? ramp(p, .04, .42) * (F.cut - 1) : F.cut - 1 + ramp(p, .42, .84) * (F.count - F.cut);
       const ok = draw(c, f), end = ease(ramp(p, .84, .95));
-      c.cv.style.opacity = ok ? 1 : 0; c.photo.style.opacity = ok ? end.toFixed(3) : 1;
+      c.cv.style.opacity = ok ? (1 - end).toFixed(3) : 0; c.photo.style.opacity = !ok || end > 0 ? 1 : 0; // ends on the original photo
       c.photo.style.zIndex = 1; c.cv.style.zIndex = 2; c.big.style.zIndex = 3;
     }
   }
