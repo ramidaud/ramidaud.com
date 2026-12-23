@@ -36,6 +36,7 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 
 - `work/best-of-2026/` is a page of its own: 24 photographs moved by the scroll, each with a gallery from the same shoot. Plain HTML, CSS and JS, no build step.
 - `stories.js` holds every title, caption, alt text and photo list. `gallery.js` builds the page from it. Photos live in `assets/<story id>/`, with the shoot gallery in `more/`.
+- `year.js` and `year.css` are the closing screens, "The year in numbers". The figures are typed in at the top of `year.js`, counted from the Lightroom catalog through Nov. 25, 2026 and Instagram likes on Dec. 23, 2026.
 - Bump the `?v=` numbers in its `index.html` after changing a script or stylesheet.
 - Share card: `python3 tools/og/make_og_best_of_2026.py`.
 

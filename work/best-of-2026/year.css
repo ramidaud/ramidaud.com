@@ -1,0 +1,359 @@
+/* The year in numbers: six posters after the last photo. Each one holds while the next slides over it.
+   Colors come from the photographs: the firefighter's shirt, the night sky, the culture under the microscope. */
+.year {
+  position: relative;
+  z-index: 2;
+}
+
+.yr {
+  position: relative;
+  height: 260vh;
+  height: 260svh;
+}
+
+.yr:not(:first-child) {
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+.yr:last-child {
+  height: 130svh;
+}
+
+.yp {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--bar) + 2.5svh) clamp(20px, 4.6vw, 76px) clamp(22px, 4svh, 44px);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.yr {
+  --paper: #f2f1ec;
+  --ink: #0b0c0e;
+  --quiet: #55575c;
+}
+
+.yr[data-k="glass"] { --paper: #c4260f; --ink: #fff; --quiet: #ffe3dd; }
+.yr[data-k="hours"] { --paper: #1b3a72; --ink: #fff; --quiet: #cfdcf5; }
+.yr[data-k="light"] { --paper: #000; --ink: #fff; --quiet: #b6b9be; }
+.yr[data-k="picks"] { --paper: #0c5a36; --ink: #fff; --quiet: #cdeadb; }
+
+.yk {
+  margin: 0 0 clamp(6px, 1.4svh, 14px);
+  font: 600 clamp(15px, 1.3vw, 19px)/1.35 var(--sans);
+}
+
+.yh {
+  margin: 0 0 0 -0.045em;
+  font: 900 clamp(76px, min(19vw, 34svh), 340px)/0.84 "Inter Tight", var(--sans);
+  letter-spacing: -0.036em;
+  word-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.yh.two {
+  font-size: clamp(64px, min(15.5vw, 26svh), 280px);
+}
+
+.ys {
+  margin: clamp(12px, 2.6svh, 28px) 0 0;
+  max-width: 31em;
+  font: 500 clamp(17px, 1.6vw, 24px)/1.36 var(--sans);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.yr[data-k="frames"] .ys { margin-top: clamp(26px, 5.4svh, 56px); }
+
+.yn {
+  margin: 0;
+  font: 500 13px/1.45 var(--sans);
+  color: var(--quiet);
+}
+
+.yv {
+  flex: 1;
+  min-height: 0;
+  margin-top: clamp(14px, 3svh, 34px);
+  position: relative;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 1. every day of the year */
+.days {
+  display: flex;
+  flex-direction: column;
+}
+
+.days svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.days rect { fill: var(--ink); }
+.days rect.top, .days rect.at { fill: #d62d13; }
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 0 0 10px;
+  padding: 7px 0 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+  font: 600 13px/1.3 var(--sans);
+}
+
+.foot2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 40px;
+}
+
+.foot2 .yn:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* 2. focal lengths */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: clamp(4px, 1vw, 16px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cols li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.cols i {
+  display: block;
+  height: calc(var(--v) * (100% - 58px));
+  min-height: 2px;
+  background: var(--ink);
+  opacity: 0.55;
+  border-radius: 4px 4px 0 0;
+  transform-origin: 50% 100%;
+}
+
+.cols .on i { opacity: 1; }
+
+.cols b, .cols span {
+  font: 700 clamp(13px, 1.7vw, 26px)/1.2 "Inter Tight", var(--sans);
+  letter-spacing: -0.02em;
+}
+
+.cols b { padding-top: 7px; border-top: 2px solid var(--ink); }
+.cols span { font: 500 clamp(11px, 1vw, 15px)/1.3 var(--sans); padding-bottom: 5px; }
+
+.yr[data-k="glass"] .yv { margin-top: clamp(20px, 5.4svh, 60px); }
+
+/* 3. hours */
+.yr[data-k="hours"] .yv {
+  position: absolute;
+  margin: 0;
+  right: clamp(20px, 4.6vw, 76px);
+  top: calc(var(--bar) + 3svh);
+  bottom: 5svh;
+  width: 42vw;
+}
+
+.yr[data-k="hours"] svg {
+  width: 100%;
+  height: 100%;
+}
+
+.clk { stroke: var(--ink); stroke-linecap: butt; stroke-width: 8.5; opacity: 0.6; }
+.clk.on { opacity: 1; }
+.clt { fill: var(--ink); font: 600 8.6px var(--sans); }
+
+.yr[data-k="hours"] .yh, .yr[data-k="hours"] .ys, .yr[data-k="hours"] .yk { position: relative; z-index: 1; }
+.yr[data-k="hours"] .ys { max-width: 18em; }
+
+/* 4. light */
+.lightbar {
+  display: flex;
+  gap: 3px;
+  height: 100%;
+}
+
+.lightbar > div {
+  flex: var(--m) 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbar i {
+  flex: 1;
+  background: #fff;
+  opacity: var(--o);
+  border-radius: 2px;
+  transform-origin: 0 50%;
+}
+
+.lightbar p { margin: 0; display: flex; flex-direction: column; }
+
+.lightbar b {
+  padding-top: 10px;
+  font: 800 clamp(20px, 3vw, 44px)/1.05 "Inter Tight", var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.lightbar span {
+  font: 500 clamp(12.5px, 1.1vw, 16px)/1.35 var(--sans);
+  color: var(--quiet);
+  min-height: 2.8em;
+}
+
+/* 5. picks */
+.picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 70px);
+}
+
+.picks svg { width: 100%; height: 100%; }
+.picks circle { fill: #fff; opacity: 0.24; }
+.picks circle.k { opacity: 1; }
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-self: end;
+}
+
+.steps li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(6px, 1.4svh, 13px) 0;
+  border-top: 2px solid var(--ink);
+  font: 500 clamp(14px, 1.15vw, 17px)/1.3 var(--sans);
+}
+
+.steps b {
+  font: 800 clamp(22px, 2.7vw, 42px)/1 "Inter Tight", var(--sans);
+  letter-spacing: -0.03em;
+}
+
+/* 6. most liked */
+.liked {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.liked a {
+  display: grid;
+  grid-template-columns: 2.3em minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(8px, 1.4vw, 22px);
+  min-height: 44px;
+  padding: clamp(5px, 1.5svh, 18px) 0;
+  border-bottom: 1px solid rgba(11, 12, 14, 0.28);
+  text-decoration: none;
+  font: 700 clamp(17px, min(2.5vw, 4.4svh), 40px)/1.12 "Inter Tight", var(--sans);
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.liked a:hover em, .liked a:focus-visible em { text-decoration: underline; text-underline-offset: 4px; }
+.liked em { font-style: normal; }
+.liked small { display: block; font: 500 clamp(12.5px, 1vw, 15px)/1.4 var(--sans); letter-spacing: 0; color: var(--quiet); }
+
+.liked a > i {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 5px;
+  width: calc(var(--v) * 100%);
+  background: #d62d13;
+  border-radius: 0 3px 3px 0;
+  transform-origin: 0 50%;
+}
+
+.year :focus-visible { outline-color: currentColor; }
+
+/* the page header adapts while a poster fills the window */
+html.in-year .rail { opacity: 0; visibility: hidden; }
+html.in-year .bar { background: none; }
+html.in-year .bar-title { color: var(--bar-ink, #fff); }
+html.in-year .bar-tools button { background: rgba(11, 12, 14, 0.9); color: #f2f1ec; }
+
+@media (max-width: 760px) {
+  .yh { font-size: clamp(72px, 25.5vw, 190px); }
+  .yh.two { font-size: clamp(60px, 21vw, 170px); }
+  .yr[data-k="light"] .yh { font-size: 16.4vw; }
+  .yr[data-k="frames"] .ys { margin-top: 5svh; }
+  .lightbar { flex-direction: column; }
+  .lightbar > div { flex-direction: row; gap: 14px; }
+  .lightbar i { flex: 0 0 46%; }
+  .lightbar p { align-self: end; }
+  .lightbar b { padding: 0; }
+  .lightbar span { min-height: 0; margin-top: 3px; }
+  .months li:nth-child(even) { visibility: hidden; }
+  .yr[data-k="hours"] .yv { position: relative; inset: auto; right: auto; top: auto; bottom: auto; width: 100%; margin-top: 2svh; }
+  .yr[data-k="hours"] .ys { max-width: none; }
+  .picks { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .foot2 .yn:last-child { font-size: 12px; }
+}
+
+@media (max-width: 760px) and (max-height: 740px) {
+  .steps li { padding: 3px 0; }
+  .steps b { font-size: 19px; }
+  .yr[data-k="picks"] .yh { font-size: 21vw; }
+  .picks { gap: 12px; }
+}
+
+/* short windows, such as a phone on its side: plain sections, nothing held in place */
+@media (max-height: 560px) {
+  .yr, .yr:last-child { height: auto; }
+  .yr:not(:first-child) { margin-top: 0; }
+  .yp { position: relative; height: auto; min-height: 100svh; }
+  .yv { flex: none; height: 250px; }
+  .yv.picks, .yr[data-k="light"] .yv { height: 230px; }
+  .liked { height: auto; }
+  .yr[data-k="picks"] .yv, .yr[data-k="liked"] .yv { height: auto; }
+  .picks svg { height: 200px; }
+  .yh { font-size: 110px; }
+  .yh.two { font-size: 90px; }
+}
+
+@media (max-height: 560px) {
+  html.in-year .bar-title { visibility: hidden; }
+}
+
+@media (max-height: 560px) and (min-width: 761px) {
+  .yr[data-k="hours"] .yv { height: auto; width: 300px; }
+}
