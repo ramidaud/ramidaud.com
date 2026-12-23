@@ -10311,7 +10311,7 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     if (id !== storyOn) { if (id && !openStory(id)) id = ""; storyOn = id; storyEl.hidden = !id; mainEl.hidden = !!id; intro.hidden = !!id; document.body.classList.toggle("reading", !!id); if (id && typeof closeChat === "function") closeChat(true); if (!id) document.title = baseTitle; if (id) { window.scrollTo(0, 0); var sh = storyBody.querySelector("h1"); if (sh) document.title = sh.textContent.replace(/\s+/g, " ").trim() + " \u00b7 Rami Daud"; if (sh) { sh.setAttribute("tabindex", "-1"); try { sh.focus({ preventScroll: true }); } catch (e) {} } } else { closeStory(); if (lastStory) { var bk2 = mainEl.querySelector('a[href="#story-' + lastStory + '"]'); if (bk2 && bk2.offsetParent) try { bk2.focus({ preventScroll: true }); } catch (e) {} } } if (id) lastStory = id; onScroll(); snowSetup(); kick(); }
     if (!id && !leaving) origin = null;
     if (leaving && origin && h === origin.href) { var w0 = /^#work-(\w+)$/.exec(h); if (w0) setTab(w0[1]); var oy = origin.y; settleTo(null, oy); return; }
-    var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
+    var w = /^#work-(\w+)(?:-([\w-]+))?$/.exec(h); if (w) { setTab(w[1]); var album = w[1] === "photography"; if (w[2] && album && window.gPick) window.gPick(w[2]); else if (w[2] && window.mPick) window.mPick(w[2]); settleTo(w[2] && !album && $("wp-" + w[1]) || $("work")); } else if (!id && h.length > 1) { var t = document.getElementById(h.slice(1)); if (t) settleTo(t); } }
   /* Scroll-driven parts of the home page (menu colour, the opening hold, Cover and dim, the Latest deck) only update on scroll.
      Coming back from a story, or measuring with the holds switched off, can leave them computed for a page that is no longer there
      (Rami, Dec 9: light menu over the dark Latest card, wrong section lit). Nudge them once the layout has settled. */
@@ -10519,6 +10519,8 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
     Array.prototype.forEach.call(rows.querySelectorAll("img"), function (im) { im.addEventListener("load", gSync); });
     gLayout(); }
   GAL.forEach(function (G) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = G.t; b._g = G; var c = document.createElement("sup"); c.textContent = G.p.length; b.appendChild(c); b.addEventListener("click", function () { showGal(G); }); gtabs.appendChild(b); });
+  /* #work-photography-<album id> opens that album, so an old address can land on the right photos (Dec 22) */
+  window.gPick = function (id) { var G = GAL.filter(function (x) { return x.id === id; })[0]; if (G && G !== cur) showGal(G); };
   showGal(GAL[0]); setView(store("rd-proto-gview") || "strip"); fromHash();
   /* phones (Rami, Dec 9 mobile notes): the gallery's one-line description reads awkwardly above the photos, so it sits under them */
   (function () { var gbar = gdesc.parentNode, stage = $("gstage"), mq = matchMedia("(max-width: 760px)");
