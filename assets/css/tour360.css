@@ -82,3 +82,11 @@ html.t360-lock,html.t360-lock body{overflow:hidden}
 /* every caption shares one cell, so the stage never jumps when the film changes */
 .fpk-caps .fpk-c{grid-area:1/1}
 .fpk-caps .fpk-c[hidden]{display:block!important;visibility:hidden}
+/* NASA films on Vimeo: cover image first, player on press */
+.fpk-v .vmo{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#000;cursor:pointer}
+.fpk-v .vmo img{display:block;width:100%;height:100%;object-fit:contain}
+.fpk-v .vmo span{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:76px;height:76px;margin:-38px 0 0 -38px;border:1px solid rgba(242,241,236,.55);border-radius:50%;background:rgba(12,13,15,.66);color:#f2f1ec;transition:background .2s}
+.fpk-v .vmo:hover span{background:rgba(12,13,15,.9)}
+.fpk-v .vmo:focus-visible{outline:2px solid #f2f1ec;outline-offset:-3px}
+.fpk-v iframe{display:block;width:100%;height:100%;border:0;background:#000}
+@media (max-width:640px){.fpk-v .vmo,.fpk-v iframe{aspect-ratio:16/9;height:auto}.fpk-v.vert .vmo,.fpk-v.vert iframe{aspect-ratio:9/16;height:72svh;max-width:100%;width:auto;margin:0 auto}}

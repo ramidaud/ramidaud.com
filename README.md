@@ -49,6 +49,7 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - Writing index: `assets/data/writing.json` feeds the Writing page.
 - `assets/img/photos/` web exports only: sRGB, 2400 px long edge, about 300 to 500 KB.
 - Full-resolution files, drafts and Resolve exports live in `../ramidaud-source/`, never in this repo.
+- Seven NASA films in the Motion picker play from Vimeo (`data-vimeo` on each `.vmo` button in `index.html`). The player loads only on press. Covers stay in `assets/motion/pieces/`. Published GitHub Pages sites are limited to 1 GB, so keep long video there.
 - Video: short reels under about 10 MB can be self-hosted (as in `assets/astro/` and `assets/ftc/`); anything longer goes on Vimeo.
 - All external links open in a new window, with a hidden "(opens in a new window)" note for screen readers. No em dashes.
 
