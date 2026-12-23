@@ -122,6 +122,8 @@ class Checker:
         }
         if "nasa-films" in self.motion:
             self.motion.update(homepage.films)
+        _, galleries = json_assignment((ROOT / HOME).read_text(encoding="utf-8"), "GAL")
+        self.subtabs = {"motion": self.motion, "photography": {gallery["id"] for gallery in galleries}}
         self.errors = []
         self.checked = 0
 
@@ -159,7 +161,7 @@ class Checker:
             tab, separator, subtab = fragment[5:].partition("-")
             if tab not in self.tabs:
                 return f"unknown Work tab {tab!r}"
-            if separator and (tab != "motion" or subtab not in self.motion):
+            if separator and subtab not in self.subtabs.get(tab, ()):
                 return f"unknown Work subtab {fragment[5:]!r}"
         return None
 
