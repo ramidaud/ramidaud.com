@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#0b0c0e">
+<title>Best of 2026 · Rami Daud</title>
+<meta name="description" content="24 photographs from a year at Kent State University, by Rami Daud. Scroll to move through each one, then open the rest of the shoot.">
+<link rel="canonical" href="https://ramidaud.com/work/best-of-2026/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rami Daud">
+<meta property="og:title" content="Best of 2026">
+<meta property="og:description" content="24 photographs from a year at Kent State University, by Rami Daud. Scroll to move through each one, then open the rest of the shoot.">
+<meta property="og:image" content="https://ramidaud.com/assets/img/og/best-of-2026.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Star trails circling over the domed Kent State observatory at night.">
+<meta property="og:url" content="https://ramidaud.com/work/best-of-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramidaud.com/assets/img/og/best-of-2026.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="year.css?v=1">
+</head>
+<body>
+<header class="bar">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="bar-name" href="#top">
+    <span class="bar-title">Best of 2026</span>
+  </a>
+  <div class="bar-tools">
+    <button type="button" id="layers" aria-pressed="false">Layers</button>
+    <button type="button" id="motion" aria-pressed="false">Pause motion</button>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Photos"></nav>
+<section class="cover" id="top">
+  <div class="cover-inner">
+    <p class="cover-kicker">Kent State University · 24 photographs</p>
+    <h1><em>Best of</em><span>2026</span></h1>
+    <p class="cover-deck">Photographs by <a href="../../">Rami Daud</a>.</p>
+    <a class="cover-go" href="#prairie-burn">
+      <span class="cover-line" aria-hidden="true"></span>
+      <span>Start</span>
+    </a>
+  </div>
+</section>
+<main id="gallery"></main>
+<div class="year" id="year"></div>
+<footer class="end">
+  <div class="end-card">
+    <p class="end-kicker">How this was made</p>
+    <h2 class="end-title">Real photographs, built in layers</h2>
+    <p class="end-copy">
+      All 24 photographs were shot by Rami Daud on Nikon Z 9 and Z 7II cameras in 2026. When a photo comes to rest, the page shows the original frame exactly as shot.
+    </p>
+    <p class="end-ai">
+      AI transparency: while a photo is moving, the areas hidden behind people and objects were filled in with Nano Banana 3. In Twenty seconds, it made the view of the fountain before the light trails. In Prairie burn and Stream life, it also filled in parts of the firefighter and the microscope that something else was covering. A $55 hand includes an AI animation generated from several photographs. Seventy-four minutes is a real time-lapse of 497 frames shot over one night.
+    </p>
+    <p class="end-foot"><a href="#top">Back to the top</a> <a href="../../#work-photography">More photography</a> <a href="../../">ramidaud.com</a></p>
+  </div>
+</footer>
+<aside class="shoot" id="shoot" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="shoot-title">
+  <header class="shoot-bar">
+    <button type="button" class="shoot-back" id="shoot-back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5L6 8l4.5 4.5"/></svg>
+      <span>Back to story</span>
+    </button>
+    <div class="shoot-meta">
+      <p class="shoot-kicker" id="shoot-kicker"></p>
+      <h2 class="shoot-title" id="shoot-title"></h2>
+    </div>
+    <div class="shoot-nav">
+      <span class="shoot-count" id="shoot-count" aria-live="polite"></span>
+      <button type="button" class="shoot-step" id="shoot-prev" aria-label="Previous photo">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5L6 8l4.5 4.5"/></svg>
+      </button>
+      <button type="button" class="shoot-step" id="shoot-next" aria-label="Next photo">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L10 8l-4.5 4.5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="shoot-track" id="shoot-track" tabindex="0" aria-label="More photographs from this shoot"></div>
+  <footer class="shoot-foot">
+    <div class="shoot-rail" aria-hidden="true"><div class="shoot-rail-fill" id="shoot-fill"></div></div>
+    <p class="shoot-hint">Scroll sideways, drag, or use arrow keys</p>
+  </footer>
+</aside>
+<script src="stories.js?v=15"></script>
+<script src="gallery.js?v=12"></script>
+<script src="year.js?v=1"></script>
+</body>
+</html>

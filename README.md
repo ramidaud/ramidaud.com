@@ -32,6 +32,14 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - `ucm-style.json` is a copy of Proof's rule file (`rules/ucm-style.json` in the app). The demo runs it as-is, so copy it again when the rules change.
 - Frames live in `assets/proof-demo/` (1600 px plus 480 px thumbs, metadata stripped).
 
+## Best of 2026
+
+- `work/best-of-2026/` is a page of its own: 24 photographs moved by the scroll, each with a gallery from the same shoot. Plain HTML, CSS and JS, no build step.
+- `stories.js` holds every title, caption, alt text and photo list. `gallery.js` builds the page from it. Photos live in `assets/<story id>/`, with the shoot gallery in `more/`.
+- `year.js` and `year.css` are the closing screens, "The year in numbers". The figures are typed in at the top of `year.js`, counted from the Lightroom catalog through Nov. 25, 2026 and Instagram likes on Dec. 23, 2026.
+- Bump the `?v=` numbers in its `index.html` after changing a script or stylesheet.
+- Share card: `python3 tools/og/make_og_best_of_2026.py`.
+
 ## Older inner pages
 
 `writing/`, `guides/`, `cv/`, `contact/` and `work/` still use the earlier design: `assets/css/e1.css`, `assets/css/e1-pages.css` and `assets/js/e1.js`.
@@ -41,6 +49,7 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - Writing index: `assets/data/writing.json` feeds the Writing page.
 - `assets/img/photos/` web exports only: sRGB, 2400 px long edge, about 300 to 500 KB.
 - Full-resolution files, drafts and Resolve exports live in `../ramidaud-source/`, never in this repo.
+- Seven NASA films in the Motion picker play from Vimeo (`data-vimeo` on each `.vmo` button in `index.html`). The player loads only on press. Covers stay in `assets/motion/pieces/`. Published GitHub Pages sites are limited to 1 GB, so keep long video there.
 - Video: short reels under about 10 MB can be self-hosted (as in `assets/astro/` and `assets/ftc/`); anything longer goes on Vimeo.
 - All external links open in a new window, with a hidden "(opens in a new window)" note for screen readers. No em dashes.
 
