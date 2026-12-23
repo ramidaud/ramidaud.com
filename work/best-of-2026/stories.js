@@ -22,7 +22,7 @@ window.STORIES = [
       { src: "more/08.webp", alt: "A curving road leads toward smoke rising from the prairie under a cloudy sky.", camera: "Nikon Z 9, 24mm, f/8, 1/1250, ISO 160", size: [2000, 1333] }
     ] },
 
-  { id: "basketball", title: "Under the rim", big: "Under\nthe rim", date: "January 6, 2026", place: "Memorial Athletic and Convocation Center",
+  { id: "basketball", card: "tr", title: "Under the rim", big: "Under\nthe rim", date: "January 6, 2026", place: "Memorial Athletic and Convocation Center",
     caption: { text: "Kent State beat Bowling Green, 96-93, in a game that came down to the last 20 seconds. It was head coach Rob Senderoff's 300th win." },
     alt: "Kent State and Bowling Green players crowd together under the basket, all looking up toward the rim.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 150mm, f/2.8, 1/2000, ISO 4000",
@@ -42,7 +42,7 @@ window.STORIES = [
       { src: "more/11.webp", alt: "A Kent State player goes up for a shot against a Bowling Green defender, seen from high above the baseline.", camera: "Nikon Z 9, 115mm, f/2.8, 1/1250, ISO 3200", size: [1265, 2000] }
     ] },
 
-  { id: "ashanti-mallit", title: "A year with a Flash", big: "A year\nwith a\nFlash", date: "January 30, 2026", place: "Kent State Airport",
+  { id: "ashanti-mallit", card: "br", title: "A year with a Flash", big: "A year\nwith a\nFlash", date: "January 30, 2026", place: "Kent State Airport",
     caption: { text: "Ashanti Mallit came from Chicago to become a pilot. Learning to fly through an Ohio winter, she found, means a lot of waiting for the clouds to lift." },
     alt: "Aviation student Ashanti Mallit smiles while standing beside a white single-engine airplane numbered 53 inside a hangar overlooking the airfield.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 24mm, f/8, 1/250, ISO 50",
@@ -79,7 +79,7 @@ window.STORIES = [
       { src: "more/07.webp", alt: "Anthony Sherry smiles beside a tall architectural model with red mesh panels.", camera: "Nikon Z 7II, 27.5mm, f/3.2, 1/250, ISO 500", size: [2000, 1333] }
     ] },
 
-  { id: "future-flashes-day", title: "First flight", big: "First\nflight", date: "February 13, 2026", place: "Kent State University",
+  { id: "future-flashes-day", card: "br", title: "First flight", big: "First\nflight", date: "February 13, 2026", place: "Kent State University",
     caption: { text: "A very large paper airplane gets its last fold at Future Flashes Day, when students and their families come to see what Kent State is like." },
     alt: "A young man in a gray Kent State hoodie folds a very large paper airplane at a table.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 70mm, f/2.8, 1/320, ISO 160",
@@ -325,7 +325,7 @@ window.STORIES = [
       { src: "more/04.webp", alt: "Chris Loeser laughs with his arms folded on a street of theater marquees at Playhouse Square.", camera: "Nikon Z 9, 24mm, f/9, 1/200, ISO 64", size: [2000, 1333] }
     ] },
 
-  { id: "pete-goodyear-pilot", title: "Lighter than air", big: "Lighter\nthan air", date: "August 7, 2026", place: "Goodyear facility near Kent",
+  { id: "pete-goodyear-pilot", card: "tl", title: "Lighter than air", big: "Lighter\nthan air", date: "August 7, 2026", place: "Goodyear facility near Kent",
     caption: { text: "Pete Kovach, '22, followed his father into Kent State's flight program. Now he's training to fly the Goodyear Blimp, and his younger brother is close behind." },
     alt: "Goodyear pilot Pete Kovach crouches in uniform beside a tarmac puddle reflecting the blue and yellow Goodyear blimp behind him under overcast skies.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 60mm, f/7.1, 1/200, ISO 64",
@@ -342,7 +342,7 @@ window.STORIES = [
       { src: "more/08.webp", alt: "Pete Kovach smiles beside a large window with a campus far below.", camera: "Nikon Z 9, 24mm, f/5.6, 1/30, ISO 80", size: [2000, 1333] }
     ] },
 
-  { id: "maci-nelson", title: "Back in the garden", big: "Back in\nthe\ngarden", date: "September 3, 2026", place: "Angie's Garden, UH Rainbow Babies and Children's Hospital",
+  { id: "maci-nelson", card: "br", title: "Back in the garden", big: "Back in\nthe\ngarden", date: "September 3, 2026", place: "Angie's Garden, UH Rainbow Babies and Children's Hospital",
     caption: { text: "Maci Nelson was a landscaper when she helped plant this rooftop garden at a Cleveland children's hospital. She came back to it with a Kent State degree in landscape architecture." },
     alt: "Maci Nelson smiles in profile as she reaches toward a bright wall of sunflowers and cutout flowers.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 94mm, f/2.8, 1/2000, ISO 100",
@@ -362,7 +362,7 @@ window.STORIES = [
       { src: "more/11.webp", alt: "Close portrait of Maci Nelson smiling, with blurred garden colors behind her.", camera: "Nikon Z 9, 140mm, f/2.8, 1/800, ISO 100", size: [2000, 1333] }
     ] },
 
-  { id: "homecoming", title: "Quick step", big: "Quick\nstep", date: "October 3, 2026", place: "Homecoming",
+  { id: "homecoming", card: "tr", title: "Quick step", big: "Quick\nstep", date: "October 3, 2026", place: "Homecoming",
     caption: { text: "A slow shutter, 1/13 of a second, moving at the same speed as the marching band." },
     alt: "Motion-blurred panning photograph keeping a Kent State marching band musician playing a brass horn sharp against the streaking crowd and band.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 24mm, f/22, 1/13, ISO 64",
@@ -383,7 +383,7 @@ window.STORIES = [
       { src: "more/12.webp", alt: "A family with a stroller and a balloon animal stands in a plaza scattered with confetti.", camera: "Nikon Z 7II, 70mm, f/2.8, 1/500, ISO 200", size: [2000, 1333] }
     ] },
 
-  { id: "saya-woolfalk", title: "Studio visit", big: "Studio\nvisit", date: "October 15, 2026", place: "Center for the Visual Arts",
+  { id: "saya-woolfalk", card: "tl", title: "Studio visit", big: "Studio\nvisit", date: "October 15, 2026", place: "Center for the Visual Arts",
     caption: { text: "Visiting artist Saya Woolfalk looks over prints with a graduate student in the printmaking studio, part of her Thomas Schroth Visiting Artist Series residency." },
     alt: "Visiting artist Saya Woolfalk appears in soft-focus profile in the foreground, gesturing over a table of prints in the Center for the Visual Arts studio.",
     credit: "Rami Daud / Kent State University", camera: "Nikon Z 9, 120mm, f/2.8, 1/400, ISO 64",

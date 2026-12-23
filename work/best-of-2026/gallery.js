@@ -90,15 +90,15 @@
             ${st.type === "animated-subject" ? seq : ""}
           </div>
           ${s.generated.length ? `<p class="note" aria-hidden="true">AI animation</p>` : ""}
-          ${s.more.length ? `<button type="button" class="shoot-go" data-shoot="${s.id}" aria-label="Explore ${s.more.length} more photographs from ${esc(s.title)}"><span>Explore more from this shoot</span><span class="shoot-go-n">${s.more.length}</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></button>` : ""}
+          ${s.more.length ? `<button type="button" class="shoot-go${s.card === "br" ? " to-left" : ""}" data-shoot="${s.id}" aria-label="Explore ${s.more.length} more photographs from ${esc(s.title)}"><span>Explore more from this shoot</span><span class="shoot-go-n">${s.more.length}</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></button>` : ""}
         </div>
-        <div class="info" data-open="true">
+        <div class="info${s.card ? ` at-${s.card}` : ""}" data-open="true">
           <button type="button" class="dot" aria-expanded="false" aria-controls="card-${s.id}" aria-label="About this photo: ${esc(s.title)}"><span></span></button>
           <article class="card" id="card-${s.id}">
             <p class="when">${esc(s.date)} · ${esc(s.place)}</p>
             <h2>${esc(s.title)}</h2>
             <p class="say">${esc(s.caption.text)}</p>
-            <p class="tech">${esc(s.credit)}<br>${esc(s.camera)}</p>
+            <p class="tech">${esc(s.credit)}<span class="cam-line">${esc(s.camera)}</span></p>
             ${s.generated.map((g) => `<p class="made">${esc(g)}</p>`).join("")}
             ${s.more.length ? `<button type="button" class="card-more" data-shoot="${s.id}"><span>Explore more from this shoot</span><span class="card-more-right"><span>${s.more.length}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>` : ""}
             <button type="button" class="shut" aria-label="Close this box"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>

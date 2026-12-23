@@ -451,10 +451,10 @@ button {
 
 .info {
   position: absolute;
-  left: calc(50% - 50vw + 24px);
-  bottom: 18px;
+  left: 14px;
+  bottom: 14px;
   z-index: 5;
-  width: 380px;
+  width: clamp(316px, calc(var(--w) * 0.34), 380px);
 }
 
 .card {
@@ -594,6 +594,20 @@ button {
 }
 
 /* The box sits over the photo on wide and short screens, so it waits for the type to finish */
+/* the box sits on the photo, bottom left unless a story says otherwise: card: "br", "tr" or "tl" */
+@media (min-width: 1001px), (max-height: 599px) {
+  .info.at-br, .info.at-tr { left: auto; right: max(14px, calc(78px - (100vw - var(--w)) / 2)); } /* stay clear of the dot menu on very wide photos */
+  .info.at-tl, .info.at-tr { bottom: calc(var(--w) / var(--ar) - 14px); transform: translateY(100%); }
+  .at-br .dot, .at-tr .dot { left: auto; right: 0; }
+  .at-tl .dot, .at-tr .dot { bottom: auto; top: 0; }
+  .at-br .card { transform-origin: calc(100% - 22px) calc(100% - 22px); }
+  .at-tr .card { transform-origin: calc(100% - 22px) 22px; }
+  .at-tl .card { transform-origin: 22px 22px; }
+  .shoot-go.to-left { right: auto; left: 14px; }
+}
+
+.cam-line { display: block; }
+
 @media (min-width: 1001px), (max-height: 599px) {
   .info[data-wait] .card {
     opacity: 0;
@@ -677,6 +691,12 @@ button {
 .rail a:hover i {
   border-color: var(--text);
 }
+
+/* only the dots take clicks: the hidden labels used to block the photo beside them */
+.rail,
+.rail a { pointer-events: none; }
+.rail i { pointer-events: auto; position: relative; }
+.rail i::after { content: ""; position: absolute; inset: -11px -14px; }
 
 .rail a[aria-current="true"] i {
   background: var(--text);
@@ -1004,8 +1024,8 @@ button {
   }
 
   .info {
-    left: calc(50% - 50vw + 16px);
-    bottom: 12px;
+    left: 10px;
+    bottom: 10px;
     width: 320px;
   }
 
@@ -1401,4 +1421,20 @@ html.shoot-open .rail {
   .shoot-hint {
     display: none;
   }
+}
+
+/* on the photo, one "explore more" button is enough */
+@media (min-width: 1001px), (max-height: 599px) {
+  .card-more { display: none; }
+}
+
+/* small laptop windows: a compact box, since the camera line already sits above the photo */
+@media (min-width: 1001px) and (max-height: 820px) {
+  .info { width: clamp(270px, calc(var(--w) * 0.33), 340px); }
+  .card { padding: 13px 16px 12px; }
+  .card h2 { font-size: 22px; }
+  .card .when { font-size: 11px; padding-right: 26px; }
+  .card .say { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.45; }
+  .card .tech { font-size: 11px; padding-top: 8px; }
+  .cam-line { display: none; }
 }
