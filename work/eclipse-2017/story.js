@@ -66,6 +66,13 @@ const when=s=>s.dataset.clock?clock(+s.dataset.clock,s.hasAttribute('data-sec'))
 const MP=$('#map');$('.mA').innerHTML=ACT.map((a,n)=>`<li><button type="button" data-i="${AI[n][0]}" aria-label="${a[0]}, ${a[1]}"><span class="im"><img src="${A+a[2]}" alt="" loading="lazy"></span><span class="nu">${a[0]}<span>${a[1]}</span></span></button><div><span class="nu mob" aria-hidden="true">${a[0]}<span>${a[1]}</span></span><ol>${CH.filter(c=>c.a===n).map(c=>`<li><button type="button" data-i="${c.i}">${c.c}</button></li>`).join('')}</ol></div></li>`).join('');
 $('#dial').addEventListener('click',e=>{let c=null;CH.forEach(x=>{if(x.i<=cur)c=x});$$('.mA ol button').forEach(b=>+b.dataset.i===c.i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));show_(MP,e.currentTarget);const q=$('[aria-current]',MP);q&&q.scrollIntoView({block:'center'})});
 MP.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){back=null;hide();go(+b.dataset.i,1)}else if(e.target.closest('.x'))hide()});
+
+/* ---------- the opening card: what the story is, how to move, the sound choice, and the chapters. Once per visit, only when the story opens at its top ---------- */
+const IN=$('#intro'),INC=[['My role','The mount slips'],['Planned on a phone','23 stops, five weeks','Getting ready','The forecast said storms'],['Where each camera was'],['Everyone looked up','The air dropped three degrees','Seven black frames'],['Totality','Inside totality','The diamond ring','Live from our stage'],['The next morning','The team','What I’d do differently','Every frame, one dot','The same Sun, two ways','Day to night'],['Seven years later','How an eclipse works','From the balcony','Day to night, 2024','If it’s your first','The next total eclipses','Where it ran']];
+$('ol',IN).innerHTML=ACT.map((a,n)=>`<li><button type="button" data-i="${AI[n][0]}"><b>${a[0]}</b><span>${a[1]}</span></button><ul>${INC[n].map(t=>CH.find(c=>c.a===n&&c.c===t)).filter(Boolean).map(c=>`<li><button type="button" data-i="${c.i}">${c.c}</button></li>`).join('')}</ul></li>`).join('');
+const inDone=(snd,i)=>{if(open!==IN)return;hide();if(snd&&!son)setS(true);if(i)go(i,1)};
+IN.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('sw'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');else if(b.dataset.snd)inDone(b.dataset.snd==='1');else inDone($('.sw',IN).getAttribute('aria-pressed')==='true',+b.dataset.i)});
+IN.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===$('.icard',IN)){e.preventDefault();inDone(true)}});
 $('#prog').innerHTML=AI.map(a=>`<span style="flex-grow:${a.length}"><i></i></span>`).join('');const PG=$$('#prog i');
 
 /* ---------- the Sun, in real frames. Times were measured from how much of the disc each frame shows ---------- */
@@ -289,7 +296,7 @@ const show=i=>{if(i===cur)return;const p=cur,s=S[i],o=S[p];cur=i;const g=s.close
   ambient()};
 new Set(S.map(s=>s.closest('.g')).filter(Boolean)).forEach(g=>$$('.st',g).forEach(e=>{if(+e.dataset.s)e.inert=true}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(S.indexOf(e.target))}),{root:deck,threshold:.55});
-const h0=location.hash.slice(1),at0=h0&&S.findIndex(s=>s.id===h0);if(at0>0)S[at0].scrollIntoView({behavior:'instant'});
+const h0=location.hash.slice(1),at0=h0&&S.findIndex(s=>s.id===h0);if(at0>0)S[at0].scrollIntoView({behavior:'instant'});else{B.classList.add('met');show_(IN);$('.icard',IN).focus({preventScroll:true})}
 S.forEach((s,i)=>inX(i)||io.observe(s));addEventListener('hashchange',()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,1)});
 addEventListener('resize',()=>{const i=cur;if(!show._p)show._p={v:Xp.frac()};S.forEach((s,j)=>pan(j,j===cur));clearTimeout(show._r);show._r=setTimeout(()=>{const p=show._p;show._p=null;inX(i)?Xp.place(p.v):go(i,1)},120)});S.forEach((s,i)=>i&&pan(i));
 /* a screen whose words don't fit is allowed to scroll inside itself */
