@@ -32,6 +32,13 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - `ucm-style.json` is a copy of Proof's rule file (`rules/ucm-style.json` in the app). The demo runs it as-is, so copy it again when the rules change.
 - Frames live in `assets/proof-demo/` (1600 px plus 480 px thumbs, metadata stripped).
 
+## Best of 2026
+
+- `work/best-of-2026/` is a page of its own: 24 photographs moved by the scroll, each with a gallery from the same shoot. Plain HTML, CSS and JS, no build step.
+- `stories.js` holds every title, caption, alt text and photo list. `gallery.js` builds the page from it. Photos live in `assets/<story id>/`, with the shoot gallery in `more/`.
+- Bump the `?v=` numbers in its `index.html` after changing a script or stylesheet.
+- Share card: `python3 tools/og/make_og_best_of_2026.py`.
+
 ## Older inner pages
 
 `writing/`, `guides/`, `cv/`, `contact/` and `work/` still use the earlier design: `assets/css/e1.css`, `assets/css/e1-pages.css` and `assets/js/e1.js`.
