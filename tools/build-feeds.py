@@ -153,7 +153,7 @@ for G in WR:
                 it["page_body"] = it["body"]
         elif not frag and url.startswith(SITE) and os.path.exists(os.path.join(ROOT, url[len(SITE):], "index.html")):  # a story with its own page: summary only, the page is left alone
             it.update({k: v for k, v in share_meta(url[len(SITE):]).items() if v})
-            it["body"] = (f'<p><img src="{it["img"]}" alt=""></p>' if it.get("img") else "") + f'<p>{html.escape(it.get("desc", ""))}</p><p><em>A full-screen photo story. It reads best on ramidaud.com.</em></p>'
+            it["body"] = (f'<p><img src="{it["img"]}" alt="{html.escape(it.get("alt") or "")}"></p>' if it.get("img") else "") + f'<p>{html.escape(it.get("desc", ""))}</p><p><em>{SUMMARY_ONLY["eclipse"] if "/work/eclipse-2017/" in url else "A full-screen photo story. It reads best on ramidaud.com."}</em></p>'
         items.append(it)
 
 # Midlife Survivors memos, from the devlog's own feed

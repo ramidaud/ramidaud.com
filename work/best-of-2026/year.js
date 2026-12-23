@@ -69,7 +69,6 @@
     el, k: el.dataset.k, p: -1, head: el.querySelector("[data-count]"), pane: el.querySelector(".yp"),
     bars: [...el.querySelectorAll(".days rect, .cols i, .clk, .lightbar i, .picks circle, .liked a > i")]
   }));
-  const DARK = new Set(["frames", "liked"]);
   function draw(c, p) {
     if (Math.abs(p - c.p) < .0005) return; c.p = p;
     const N = c.bars.length, spread = c.k === "light" ? .66 : .7;
@@ -86,15 +85,13 @@
   let queued = false;
   function frame() {
     queued = false;
-    const vh = innerHeight, calm = root.classList.contains("calm"), H0 = host.getBoundingClientRect(); let cover = null;
+    const vh = innerHeight, calm = root.classList.contains("calm"), H0 = host.getBoundingClientRect();
     P.forEach((c) => {
-      const t = c.pane.getBoundingClientRect(), w = c.el.getBoundingClientRect().top;
-      if (t.top < 40 && t.bottom > 40) cover = c;
+      const w = c.el.getBoundingClientRect().top;
       if (w > vh * 1.2 || w < -vh * 2.7) { if (w < 0) draw(c, 1); else if (!calm) draw(c, 0); else draw(c, 1); return; }
       draw(c, calm ? 1 : clamp((vh * .55 - w) / (vh * .8)));
     });
     root.classList.toggle("in-year", H0.top < vh * .5 && H0.bottom > vh * .5);
-    root.style.setProperty("--bar-ink", cover && DARK.has(cover.k) ? "#0b0c0e" : "#fff");
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);

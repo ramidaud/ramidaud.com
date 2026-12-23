@@ -23,19 +23,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="type.css">
-<link rel="stylesheet" href="styles.css?v=12">
-<link rel="stylesheet" href="year.css?v=1">
+<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="year.css?v=2">
 </head>
 <body>
-<header class="bar">
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <a class="bar-name" href="#top">
-    <span class="bar-title">Best of 2026</span>
-  </a>
-  <div class="bar-tools">
-    <button type="button" id="layers" aria-pressed="false">Layers</button>
-    <button type="button" id="motion" aria-pressed="false">Pause motion</button>
+<a class="skip" href="#prairie-burn">Skip to the photographs</a>
+<header class="bar" id="bar">
+  <a class="bar-brand" href="https://ramidaud.com/"><img src="assets/rami-avatar.jpg" alt="" width="28" height="28">Rami Daud</a>
+  <button type="button" class="bar-tog" id="bar-tog" aria-expanded="false" aria-controls="bar-menu">Menu <i aria-hidden="true"></i></button>
+  <div class="bar-menu" id="bar-menu">
+    <div class="bar-page">
+      <a class="bar-title" href="#top">Best of 2026</a>
+      <button type="button" id="layers" aria-pressed="false">Layers</button>
+      <button type="button" id="motion" aria-pressed="false">Pause motion</button>
+    </div>
+    <nav class="bar-site" aria-label="Main"><ul><li><a href="https://ramidaud.com/#practice">AI in practice</a></li><li><a href="https://ramidaud.com/#work">Work</a></li><li class="sub"><a href="https://ramidaud.com/#work-projects">Projects</a></li><li class="sub"><a href="https://ramidaud.com/#work-photography">Photography</a></li><li class="sub"><a href="https://ramidaud.com/#work-motion">Motion &amp; XR</a></li><li class="sub"><a href="https://ramidaud.com/#work-writing">Writing</a></li><li><a href="https://ramidaud.com/#about">About</a></li><li><a href="https://ramidaud.com/#contact">Contact</a></li></ul></nav>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 <nav class="rail" id="rail" aria-label="Photos"></nav>
 <section class="cover" id="top">
@@ -90,8 +94,20 @@
     <p class="shoot-hint">Scroll sideways, drag, or use arrow keys</p>
   </footer>
 </aside>
+<script>
+/* the site menu on small screens */
+(() => {
+  const bar = document.getElementById("bar"), tog = document.getElementById("bar-tog"), menu = document.getElementById("bar-menu");
+  const set = (v) => { bar.classList.toggle("open", v); tog.setAttribute("aria-expanded", v); };
+  tog.addEventListener("click", () => set(!bar.classList.contains("open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a, button")) set(false); });
+  addEventListener("pointerdown", (e) => { if (!bar.contains(e.target)) set(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("open")) { e.stopImmediatePropagation(); set(false); tog.focus(); } });
+  bar.addEventListener("focusout", (e) => { if (e.relatedTarget && !bar.contains(e.relatedTarget)) set(false); });
+})();
+</script>
 <script src="stories.js?v=15"></script>
 <script src="gallery.js?v=13"></script>
-<script src="year.js?v=1"></script>
+<script src="year.js?v=2"></script>
 </body>
 </html>

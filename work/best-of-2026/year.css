@@ -305,11 +305,8 @@
 
 .year :focus-visible { outline-color: currentColor; }
 
-/* the page header adapts while a poster fills the window */
+/* the photo dots step aside while a poster fills the window */
 html.in-year .rail { opacity: 0; visibility: hidden; }
-html.in-year .bar { background: none; }
-html.in-year .bar-title { color: var(--bar-ink, #fff); }
-html.in-year .bar-tools button { background: rgba(11, 12, 14, 0.9); color: #f2f1ec; }
 
 @media (max-width: 760px) {
   .yh { font-size: clamp(72px, 25.5vw, 190px); }
@@ -350,9 +347,6 @@ html.in-year .bar-tools button { background: rgba(11, 12, 14, 0.9); color: #f2f1
   .yh.two { font-size: 90px; }
 }
 
-@media (max-height: 560px) {
-  html.in-year .bar-title { visibility: hidden; }
-}
 
 @media (max-height: 560px) and (min-width: 761px) {
   .yr[data-k="hours"] .yv { height: auto; width: 300px; }
