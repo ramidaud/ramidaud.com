@@ -318,6 +318,7 @@
     el.style.letterSpacing = extra > 0.0005 ? `${(-0.024 + extra).toFixed(4)}em` : "";
   };
 
+  const phone = matchMedia("(max-width: 760px) and (orientation: portrait)");
   const ACTS = {
     // Prairie burn: steady thermal rise from the burn line into clean lock
     burn: (c, a, e) => lines(c, a, e, (n, t, o) => {
@@ -455,7 +456,7 @@
       const t = quintOut(clamp((a - i * .18) / (1 - i * .18)));
       const o = expoIn(clamp((e - i * .12) / (1 - i * .12)));
       if (i === 0) n.style.fontWeight = Math.round(340 - 150 * t); // gets physically lighter as it lifts!
-      put(n, "0", cq((1 - t) * (44 + i * 12) - o * (54 - i * 6) - (p - .4) * (3.2 - i * 1.4)), clamp(t * 4) * (1 - o));
+      put(n, "0", cq((1 - t) * (16 + i * 8) - o * (54 - i * 6) - (p - .4) * (3.2 - i * 1.4)), clamp(t * 4) * (1 - o));
     }),
 
     // Back in the garden: blooms upward from bottom to top right beside Maci's reaching hand with variable weight swell
@@ -485,10 +486,10 @@
 
     // Night vision: optical dark adaptation (brightness + Inter Tight weight rise together)
     adapt: (c, a, e, p) => {
-      const t = Math.pow(ramp(p, -.45, .32), 1.4);
+      const early = phone.matches ? .3 : 0, t = Math.pow(ramp(p, -.45 - early, .32 - early), 1.4);
       const f = t < 1 ? `brightness(${(.12 + .88 * t).toFixed(3)})` : "";
       [c.photo, c.plate, c.subject].forEach((el) => { if (el) el.style.filter = f; });
-      const w = expoOut(ramp(p, -.06, .34));
+      const w = expoOut(ramp(p, -.06 - early, .34 - early));
       lines(c, a, e, (n, x, o) => {
         n.style.fontWeight = Math.round(300 + 600 * w);
         put(n, "0", em(-o * H), clamp(.18 + w * .82) * (1 - o));
@@ -561,7 +562,7 @@
       const lift = inn - out * .65;
       const bx = -lift * 2.8 + c.mx * 1.55 * active;
       const by = -lift * 3.8 - c.my * 1.45 * hover;
-      c.big.style.transform = `translate3d(${(-c.mx * 1.0).toFixed(3)}cqw,${(s * d * 14 - c.my * .6 - (p - .4) * 2.2).toFixed(3)}cqw,0)`;
+      c.big.style.transform = `translate3d(${(-c.mx * 1.0).toFixed(3)}cqw,${(s * d * 6 - c.my * .6 - (p - .4) * 2.2).toFixed(3)}cqw,0)`;
       for (const el of [c.photo, c.plate, c.blimp, c.reflect, c.subject]) {
         if (el) el.style.transformOrigin = "50% 50%";
       }
@@ -569,7 +570,7 @@
       const bgX = -c.mx * 1.4 * active, bgY = d * 2.8 - c.my * .9 * hover;
       set(c.photo, bgScale, bgY, bgX, activeOn);
       set(c.plate, bgScale, bgY, bgX, activeOn);
-      set(c.blimp, 1 + .14 * d + pad * 1.08, by, bx, activeOn);
+      set(c.blimp, 1 + .26 * d + pad * 1.25, d * 5 + c.my * 1.1 * hover, c.mx * 2.4 * active, activeOn); // same as the cutout below, which holds the blimp too
       set(c.reflect, 1 + .14 * d + pad * 1.08, -by + d * 1.8, bx, activeOn);
       set(c.subject, 1 + .26 * d + pad * 1.25, d * 5 + c.my * 1.1 * hover, c.mx * 2.4 * active, activeOn);
       const vis = clamp(active * 12).toFixed(3);
@@ -674,7 +675,7 @@
 
   function render(c) {
     const p = c.p, st = c.s.stage;
-    const [i0, i1, o0, o1] = { "animated-subject": [-.45, .05, .17, .24], "timelapse-sky": [-.15, .14, .90, .99] }[st.type] || [-.5, .28, .44, .66];
+    const [i0, i1, o0, o1] = { "animated-subject": [-.45, .05, .17, .24], "timelapse-sky": [-.15, .14, .90, .99] }[st.type] || (phone.matches ? [-.8, -.1, .44, .62] : [-.5, .28, .44, .66]); // on a phone the whole photo is in view early, so its title settles sooner
     depth(c, p);
     {
       const a = ramp(p, i0, i1), e = ramp(p, o0, o1), show = a > 0 && e < 1;

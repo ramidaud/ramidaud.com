@@ -374,13 +374,6 @@ button {
   clip-path: inset(-0.06em -100vw -0.22em -100vw);
 }
 
-/* Crisp vertical Swiss shutter windows for horizontal acts */
-.act-slide .ln,
-.act-meet .ln,
-.act-slip .ln {
-  clip-path: inset(-0.08em -0.06em -0.22em -0.06em);
-}
-
 .big .in,
 .big .wd,
 .big b {
@@ -415,6 +408,9 @@ button {
 }
 
 .act-launch .ln,
+.act-slide .ln, /* the people in the photo hide these letters, not an edge */
+.act-meet .ln,
+.act-slip .ln,
 .act-float .ln,
 .act-part .ln,
 .act-bloom .ln,
@@ -1016,6 +1012,9 @@ button {
     right: 10px;
     top: 10px;
   }
+
+  /* the open card has its own "Explore more" button, so the one on the photo steps aside and stops covering the title */
+  .frame:has(> .info[data-open="true"]) .shoot-go { display: none; }
 }
 
 /* Landscape phone: keep full frame clean, card tucked compactly */
