@@ -39,6 +39,7 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - `year.js` and `year.css` are the closing screens, "The year in numbers". The figures are typed in at the top of `year.js`, counted from the Lightroom catalog through Nov. 25, 2026 and Instagram likes on Dec. 23, 2026.
 - Bump the `?v=` numbers in its `index.html` after changing a script or stylesheet.
 - Share card: `python3 tools/og/make_og_best_of_2026.py`.
+- On the home page it is the first Photography tab: eight photos (`next/ph/best-2026-*.jpg`) and a closing card that opens the page. Both come from the `best-2026` entry in `var GAL` and its row in `LAY`.
 
 ## Older inner pages
 
