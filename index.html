@@ -10334,14 +10334,17 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
      Coming back from a story, or measuring with the holds switched off, can leave them computed for a page that is no longer there
      (Rami, Dec 9: light menu over the dark Latest card, wrong section lit). Nudge them once the layout has settled. */
   function kick() { var f = function () { try { dispatchEvent(new Event("scroll")); } catch (e) {} }; requestAnimationFrame(function () { requestAnimationFrame(f); }); setTimeout(f, 350); }
-  /* keep a deep-linked section in place while images and fonts above it finish layout */
-  var settleOff = null;
-  function settleTo(el, y) { if (settleOff) settleOff(); var go = function () { if (el && el.id === "top") window.scrollTo(0, 0); else if (el) { /* held sections are measured in normal flow, or the target lands short */ var de0 = document.documentElement; de0.classList.add("nohold"); el.scrollIntoView(); requestAnimationFrame(function () { de0.classList.remove("nohold"); kick(); }); } else window.scrollTo(0, y); }, done = false, ro = null;
+  /* keep a deep-linked section in place while images and fonts above it finish layout.
+     A page opened straight at a section jumps there and holds until loading is done (Dec 23: a slow start interrupted the smooth glide partway down). Clicks still glide. */
+  var settleOff = null, arriving = true, arrived = function () { arriving = false; };
+  if (document.readyState === "complete") arrived(); else addEventListener("load", function () { setTimeout(arrived, 0); }, { once: true });
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, arrived, { capture: true, once: true, passive: true }); });
+  function settleTo(el, y) { if (settleOff) settleOff(); var fast = arriving, how = fast ? "instant" : "auto", go = function () { if (el && el.id === "top") window.scrollTo({ top: 0, behavior: how }); else if (el) { /* held sections are measured in normal flow, or the target lands short */ var de0 = document.documentElement; de0.classList.add("nohold"); el.scrollIntoView({ behavior: how }); requestAnimationFrame(function () { de0.classList.remove("nohold"); kick(); }); } else window.scrollTo({ top: y, behavior: how }); }, done = false, ro = null;
     var stop = function () { if (done) return; done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { removeEventListener(ev, stop, true); }); settleOff = null; };
     settleOff = stop; go(); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, stop, true); });
     if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!done) go(); }); ro.observe(document.body); }
     addEventListener("load", function () { if (!done) go(); }, { once: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) go(); });
-    setTimeout(stop, 2500); }
+    if (fast) { addEventListener("load", function () { setTimeout(stop, 2500); }, { once: true }); setTimeout(stop, 30000); } else setTimeout(stop, 2500); }
   /* Back and Forward between two addresses with different paths (a story's share address and the home page) fire popstate, and in Chrome no hashchange, so popstate routes when hashchange has not */
   var popT = 0, popH = null;
   window.addEventListener("hashchange", function () { clearTimeout(popT); if (popH === location.hash) { popH = null; addr(); return; } fromHash(); });
