@@ -3,7 +3,7 @@
    look    x, y and size in percent of the photo's width (y in percent of height); optional `weights` array per line
    act     how the type moves (see ACTS in gallery.js)
    nb      true (Nano Banana 3 2400px plate), "blimp" (4-plane blimp + reflection), or "exposure" (20s reveal)
-   Captions marked approved: false still need Rami's yes. */
+   card    corner for the info box: "br", "tr" or "tl" (bottom left when left out) */
 window.STORIES = [
   { id: "prairie-burn", title: "Prairie burn", big: "Prairie\nburn", date: "April 24, 2026", place: "Beside the Warren Student Recreation and Wellness Center",
     caption: { text: "Rain pushed back the first date, and on the second the wet grass wouldn't light. On the third, Kent firefighters burned half of the campus prairie so new growth could come in." },
