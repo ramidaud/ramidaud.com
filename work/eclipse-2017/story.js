@@ -41,19 +41,21 @@ $('.cl',LB).addEventListener('click',hide);$('.pv',LB).addEventListener('click',
 {let x=0,y=0,n=0;lbox.addEventListener('touchstart',e=>{n=e.touches.length;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});lbox.addEventListener('touchend',e=>{if(n>1||lbox.classList.contains('big')||(window.visualViewport&&visualViewport.scale>1.05))return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.4)lbGo(dx<0?1:-1);else if(dy>90)hide()},{passive:true})}
 
 /* ---------- moving around: swipe, scroll, arrow keys, page keys ---------- */
-const go=(i,jump)=>{i=clamp(i,0,S.length-1);S[i].scrollIntoView({behavior:calm||jump?'instant':'smooth',block:'start'})};
+const go=(i,jump)=>{i=clamp(i,0,S.length-1);if(inX(i)){deck.scrollTo({top:XG.offsetTop+(cur>=X0+XS.length&&!jump?Xp.max():0),behavior:calm||jump?'instant':'smooth'});return}S[i].scrollIntoView({behavior:calm||jump?'instant':'smooth',block:'start'})};
 addEventListener('keydown',e=>{if(open||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target,tag=t.tagName;if(tag==='INPUT'||tag==='VIDEO'||t.getAttribute('role')==='slider')return;
   const k=e.key,rail=$('.rail',S[cur]);if((k==='ArrowRight'||k==='ArrowLeft')&&rail){e.preventDefault();railGo(k==='ArrowRight'?1:-1);return}
   if(k===' '&&(tag==='BUTTON'||tag==='A'))return;
   const d=k==='ArrowDown'||k==='PageDown'||k==='ArrowRight'||(k===' '&&!e.shiftKey)?1:k==='ArrowUp'||k==='PageUp'||k==='ArrowLeft'||(k===' '&&e.shiftKey)?-1:0;
-  if(d){e.preventDefault();go(cur+d)}else if(k==='Home'){e.preventDefault();go(0,1)}else if(k==='End'){e.preventDefault();go(S.length-1,1)}});
+  if(d){e.preventDefault();if(!(inX(cur)&&Xp.step(d)))go(cur+d)}else if(k==='Home'){e.preventDefault();go(0,1)}else if(k==='End'){e.preventDefault();go(S.length-1,1)}});
 /* wheel and trackpad: one gesture, one screen. A coasting flick counts once; a wheel that keeps turning keeps going */
-{let acc=0,last=0,lt=0,lock=0;deck.addEventListener('wheel',e=>{if(e.ctrlKey||open)return;const side=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(side)return;const m=e.deltaMode===1?18:1,d=e.deltaY*m,ad=Math.abs(d),dir=d>0?1:-1,now=performance.now(),s=S[cur];
+{let acc=0,last=0,lt=0,lock=0,hold=false;deck.addEventListener('wheel',e=>{if(e.ctrlKey||open)return;const side=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(side)return;const m=e.deltaMode===1?18:1,d=e.deltaY*m,ad=Math.abs(d),dir=d>0?1:-1,now=performance.now(),s=S[cur];
   if(s.classList.contains('long')&&(dir>0?s.scrollTop+s.clientHeight<s.scrollHeight-2:s.scrollTop>1)){return}
-  e.preventDefault();const quiet=now-lt>140,fresh=quiet||ad>last*1.35+6||(ad>=60&&ad>=last-1);lt=now;last=ad;if(quiet)acc=0;if(now<lock)return;if(!fresh&&!acc)return;acc+=d;if(Math.abs(acc)<(ad>=60?1:26))return;acc=0;lock=now+(calm?250:760);go(cur+dir)},{passive:false})}
+  e.preventDefault();const quiet=now-lt>140,fresh=quiet||ad>last*1.35+6||(ad>=60&&ad>=last-1);lt=now;last=ad;if(quiet)acc=0;if(now<lock){hold=true;return}if(fresh)hold=false;
+  /* inside the explainer the wheel scrubs. A flick that runs into either end stops there; the next one moves on */
+  if(inX(cur)){if(hold)return;const y=Xp.at(),mx=Xp.max();if(dir>0?y<mx-2:y>2){deck.scrollTop=XG.offsetTop+clamp(y+d*1.5,0,mx);if(dir>0?y+d*1.5>=mx:y+d*1.5<=0){hold=true;lock=now+320}return}}if(!fresh&&!acc)return;acc+=d;if(Math.abs(acc)<(ad>=60?1:26))return;acc=0;lock=now+(calm?250:760);go(cur+dir)},{passive:false})}
 /* a sideways swipe on a screen that has steps moves through the steps */
 {let x=0,y=0,ok=false;deck.addEventListener('touchstart',e=>{ok=e.touches.length===1&&!e.target.closest('.rail,.chips,.cmp,input,.plot,.vfh,#spots,.cvw,.tw');x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-deck.addEventListener('touchend',e=>{if(!ok||!S[cur].closest('.g'))return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.6){const n=cur+(dx<0?1:-1);if(S[n]&&S[n].closest('.g')===S[cur].closest('.g'))go(n)}},{passive:true})}
+deck.addEventListener('touchend',e=>{if(!ok||!S[cur].closest('.g'))return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.6){const n=cur+(dx<0?1:-1);if(inX(cur)){Xp.step(dx<0?1:-1);return}if(S[n]&&S[n].closest('.g')===S[cur].closest('.g'))go(n)}},{passive:true})}
 {const n=$('#site'),t=$('#mtog'),set=o=>{n.classList.toggle('open',o);t.setAttribute('aria-expanded',o)};t.addEventListener('click',()=>set(!n.classList.contains('open')));addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);t.focus()}});addEventListener('pointerdown',e=>{if(!n.contains(e.target))set(false)});deck.addEventListener('scroll',()=>{if(n.classList.contains('open'))set(false)},{passive:true})}
 $('#again').addEventListener('click',()=>go(0,1));
 
@@ -219,10 +221,30 @@ $$('.film').forEach(s=>{const v=$('video',s),kind=s.dataset.film,hud=$('.hud',s)
 /* films with sound wait for a press, and quiet the background while they run */
 $$('.vid:has(.big-play)').forEach(f=>{const v=$('video',f),b=$('.big-play',f);b.addEventListener('click',()=>{src_(v);v.controls=true;v.play().catch(()=>{});v.focus({preventScroll:true})});v.addEventListener('play',()=>{b.hidden=true;b.style.display='none';hushAudio()});v.addEventListener('pause',ambient);v.addEventListener('ended',()=>{b.style.display='';b.hidden=false;v.controls=false})});
 
-/* ---------- the explainer: each swipe plays its part, then rests ---------- */
-{const v=$('#exppin video'),M=[0,11.95,16.65,21.45,27.72,33.1];let k0=-1,end=0,raf=0;const set=()=>{const u=A+'m/explainer-'+(wide.matches?'wide':'tall')+'.mp4';if(v.getAttribute('src')!==u){v.src=u;v.load();k0=-1}};
-  const watch=()=>{if(v.currentTime>=end-.03){v.pause();return}raf=requestAnimationFrame(watch)};
-  G.exp={near(){v.preload='auto';set()},step(k){set();cancelAnimationFrame(raf);const back=k<k0;end=M[k+1]-.04;const run=()=>{if(calm||back){v.pause();v.currentTime=end;return}if(k!==k0+1||Math.abs(v.currentTime-M[k])>.4)v.currentTime=M[k]+.02;v.play().then(()=>{raf=requestAnimationFrame(watch)}).catch(()=>{v.currentTime=end})};if(v.readyState>=1)run();else v.addEventListener('loadedmetadata',run,{once:true});k0=k},leave(d){cancelAnimationFrame(raf);v.pause();if(d<0)k0=-1}};wide.addEventListener('change',()=>{if(v.getAttribute('src'))set()})}
+/* ---------- the explainer: the scroll plays it, forward and back. The shown frame eases toward the scroll and blends its two neighbours ---------- */
+const XG=$('#g-exp'),XS=$$('.stop',XG),X0=S.indexOf(XS[0]),inX=i=>i>=X0&&i<X0+XS.length;let Xp=null;
+{const cv=$('.xst canvas'),x=cv.getContext('2d'),labs=$$('.xl span'),hint=$('.xh'),M=[84,268,399,514,665,782],IM={sd:[],sp:[]};
+  let kind='',map=null,pos=0,goal=0,raf=0,last=0,drawn='',seen=false,intro=false,q=[],busy=0,py=0;
+  const url=(k,i)=>A+'explainer/'+k+'/'+String(i).padStart(3,'0')+'.webp';
+  const ok=i=>IM[kind][i]&&IM[kind][i]._ok,near=i=>{for(let d=0;d<map.length;d++){if(i>=d&&ok(map[i-d]))return map[i-d];if(i+d<map.length&&ok(map[i+d]))return map[i+d]}return -1};
+  const pump=()=>{while(busy<8&&q.length){const i=q.shift(),k=kind;if(IM[k][i])continue;const m=IM[k][i]=new Image();busy++;m.src=url(k,i);const end=y=>{busy--;m._ok=y;if(y&&k===kind){drawn='';wake()}pump()};m.decode().then(()=>end(true),()=>end(!!m.naturalWidth))}};
+  const load=()=>{const k=wide.matches?'sd':'sp';if(k===kind)return;kind=k;map=EXPMAP[k];cv.width=k==='sd'?1600:960;cv.height=k==='sd'?900:1200;drawn='';const u=new Set();for(let s=32;s>=1;s/=2)for(let i=0;i<map.length;i+=s)u.add(map[i]);q=[...u];pump()};
+  const max=()=>Math.max(1,XG.offsetHeight-deck.clientHeight),edges=()=>{let y=0;const e=[0];XS.forEach((s,i)=>{y+=s.offsetHeight;e.push(i===XS.length-1?max()-deck.clientHeight*.18:y)});return e};
+  const at=()=>deck.scrollTop-XG.offsetTop;
+  const paint=()=>{const n=map.length,i=clamp(Math.floor(pos),0,n-1),a=ok(map[i])?map[i]:near(i);if(a<0)return;const b=i+1<n&&ok(map[i+1])&&ok(map[i])?map[i+1]:a;let f=a===b?0:Math.round((pos-i)*12)/12;const key=a+':'+b+':'+f;if(key!==drawn){drawn=key;x.globalAlpha=1;x.drawImage(IM[kind][a],0,0,cv.width,cv.height);if(f>0){x.globalAlpha=f;x.drawImage(IM[kind][b],0,0,cv.width,cv.height);x.globalAlpha=1}}
+    labs.forEach(l=>{const r=l.dataset.f.split(',');l.classList.toggle('on',pos>=+r[0]&&pos<=+r[1])});hint.classList.toggle('off',at()>deck.clientHeight*.12)};
+  /* where the film holds still, the scroll passes through quickly */
+  const warp=(k,u)=>{const a=M[k],b=M[k+1]-1,w=i=>map[i]===map[i-1]?.15:1;let s=0,i;for(i=a+1;i<=b;i++)s+=w(i);let t=u*s;for(i=a+1;i<=b;i++){const v=w(i);if(t<=v)return i-1+t/v;t-=v}return b};
+  const tick=t=>{raf=0;const dt=Math.min(60,t-last||16);last=t;const g=goal-pos;if(calm||Math.abs(g)<.04)pos=goal;else{const st=g*(1-Math.exp(-dt/95));pos+=intro?Math.min(st,dt*.055):st;if(intro&&Math.abs(goal-pos)<1)intro=false}paint();if(pos!==goal)raf=requestAnimationFrame(tick)};
+  const wake=()=>{if(!raf&&map){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const track=()=>{const y=at(),h=deck.clientHeight,mx=max();if(y<-h*.45||y>mx+h*.45)return;load();const e=edges();let k=0;while(k<XS.length-1&&y>=e[k+1]-1)k++;const u=clamp((y-e[k])/(e[k+1]-e[k]),0,1);goal=calm?M[k+1]-2:warp(k,u);if(!seen){seen=intro=!calm&&y<h;pos=intro?0:goal;seen=true}if(y>h*.05)intro=false;wake();show(X0+k);py=clamp(y/mx,0,1)};
+  deck.addEventListener('scroll',track,{passive:true});wide.addEventListener('change',()=>{if(kind){kind='';load();wake()}});
+  /* keys and sideways swipes play to the end of a part, then rest */
+  let an=0;const stop=()=>{cancelAnimationFrame(an);an=0},glide=(to,ms)=>{stop();const y0=at(),t0=performance.now(),f=t=>{const u=clamp((t-t0)/ms,0,1);deck.scrollTop=XG.offsetTop+y0+(to-y0)*(u<.5?2*u*u:1-2*(1-u)*(1-u));an=u<1?requestAnimationFrame(f):0};an=requestAnimationFrame(f)};let to=0;
+  ['wheel','touchstart'].forEach(n=>deck.addEventListener(n,stop,{passive:true}));
+  Xp={load,at,max,stop,place(p){deck.scrollTo({top:XG.offsetTop+p*max(),behavior:'instant'})},frac:()=>py,
+    step(d){const y=an?to:at(),mx=max(),e=edges(),r=[0,...e.slice(1,-1).map(v=>v-4),mx],n=d>0?r.find(v=>v>y+6):r.filter(v=>v<y-6).pop();if(n===undefined)return false;to=n;if(calm)deck.scrollTop=XG.offsetTop+n;else glide(n,clamp(Math.abs(n-at())/deck.clientHeight*1500,700,2800));return true}};
+  G.exp={near:load,leave(){stop()}}}
 
 /* ---------- the timeline rail ---------- */
 const rl=$('.rail'),rc=$$('li',rl);const railAt=()=>{const c=rl.scrollLeft+rl.clientWidth/2;let b=0,d=1e9;rc.forEach((l,i)=>{const q=Math.abs(l.offsetLeft+l.offsetWidth/2-c);if(q<d){d=q;b=i}});if(rl.scrollLeft<8)b=0;if(rl.scrollLeft>rl.scrollWidth-rl.clientWidth-8)b=rc.length-1;return b};
@@ -250,7 +272,7 @@ let lt=[];function liveSound(){lt.forEach(clearTimeout);lt=[];if(!son)setS(true)
 /* ---------- arriving on a screen ---------- */
 const mt=$('meta[name=theme-color]'),dT=$('#dial .t'),mn=$('#mn'),co=$('#co'),chn=$('#chn');
 const show=i=>{if(i===cur)return;const p=cur,s=S[i],o=S[p];cur=i;const g=s.closest('.g'),og=o&&o.closest('.g');
-  if(o){o.classList.remove('on');EN[o.id]&&EN[o.id](false);if(og&&og!==g){const q=G[og.dataset.name];q&&q.leave(i-p)}$$('video',og&&og!==g?og:o).forEach(v=>{if(!v.closest('#exppin'))v.pause()});if(o.id==='inside')lt.forEach(clearTimeout)}
+  if(o){o.classList.remove('on');EN[o.id]&&EN[o.id](false);if(og&&og!==g){const q=G[og.dataset.name];q&&q.leave(i-p)}$$('video',og&&og!==g?og:o).forEach(v=>{v.pause()});if(o.id==='inside')lt.forEach(clearTimeout)}
   s.classList.add('on');
   if(g){const st=$$('.stop',g),k=st.indexOf(s);g.dataset.step=k;g.classList.add('on');$$('.st',g).forEach(e=>{const j=+e.dataset.s;e.classList.toggle('on',j===k);e.classList.toggle('was',j<k);e.inert=j!==k});const q=G[g.dataset.name];q&&q.step&&q.step(k)}
   if(og&&og!==g)og.classList.remove('on');
@@ -268,8 +290,8 @@ const show=i=>{if(i===cur)return;const p=cur,s=S[i],o=S[p];cur=i;const g=s.close
 new Set(S.map(s=>s.closest('.g')).filter(Boolean)).forEach(g=>$$('.st',g).forEach(e=>{if(+e.dataset.s)e.inert=true}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(S.indexOf(e.target))}),{root:deck,threshold:.55});
 const h0=location.hash.slice(1),at0=h0&&S.findIndex(s=>s.id===h0);if(at0>0)S[at0].scrollIntoView({behavior:'instant'});
-S.forEach(s=>io.observe(s));addEventListener('hashchange',()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,1)});
-addEventListener('resize',()=>{const i=cur;S.forEach((s,j)=>pan(j,j===cur));clearTimeout(show._r);show._r=setTimeout(()=>go(i,1),120)});S.forEach((s,i)=>i&&pan(i));
+S.forEach((s,i)=>inX(i)||io.observe(s));addEventListener('hashchange',()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,1)});
+addEventListener('resize',()=>{const i=cur;if(!show._p)show._p={v:Xp.frac()};S.forEach((s,j)=>pan(j,j===cur));clearTimeout(show._r);show._r=setTimeout(()=>{const p=show._p;show._p=null;inX(i)?Xp.place(p.v):go(i,1)},120)});S.forEach((s,i)=>i&&pan(i));
 /* a screen whose words don't fit is allowed to scroll inside itself */
 const fitS=()=>S.forEach(s=>{if(s.closest('.g')||s.matches('.moon,.photo,#wall,#plaza,#chart,#inside'))return;s.classList.remove('long');const cs=getComputedStyle(s),hi=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=[...s.children].filter(c=>c.offsetHeight&&getComputedStyle(c).position!=='absolute');if(!k.length)return;const r=k.map(c=>[c.offsetTop,c.offsetTop+c.offsetHeight]);if(Math.max(...r.map(x=>x[1]))-Math.min(...r.map(x=>x[0]))>hi+3)s.classList.add('long')});
 fitS();addEventListener('load',fitS);addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);
