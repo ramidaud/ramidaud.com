@@ -28,7 +28,15 @@
   const top = Math.max(...Y.days), hi = Math.max(...Y.hours);
   const monthly = MON.map((m, k) => `${m} ${n(Y.days.reduce((a, v, i) => a + (new Date(2026, 0, 1 + i).getMonth() === k ? v : 0), 0))}`).join(", ");
   const rest = `${day(Y.days.indexOf(top))}: ${n(top)} frames, the most in one day. A charity night and a time-lapse of its fireworks.`;
-  const shell = (k, kick, head, cls, sub, body) => `<section class="yr" data-k="${k}" aria-label="${kick}"><div class="yp"><p class="yk">${kick}</p>${head(cls)}${sub}${body}</div></section>`;
+  /* phone arrows, the same as under the photos. The names here are also the order of the posters */
+  const ORDER = { frames: "Frames", glass: "Focal length", stops: "F-stop", iso: "ISO", auto: "Rami auto", cams: "Cameras", words: "Keywords", hours: "Busiest hour", light: "Exposure time", picks: "The picks", liked: "Most liked" };
+  const keys = Object.keys(ORDER), arrow = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M12.5 8h-9M7.5 4l-4 4 4 4" : "M3.5 8h9M8.5 4l4 4-4 4"}"/></svg>`;
+  const nav = (k) => {
+    const i = keys.indexOf(k), name = (j) => j < 0 ? ["Back to", "Photographs"] : j >= keys.length ? ["Last", "How it was made"] : [`${j + 1} of ${keys.length}`, ORDER[keys[j]]];
+    const cell = (j, d) => { const [a, b] = name(j); return `<button type="button" class="${d < 0 ? "back" : "on"}" data-y="${j}" aria-label="${d < 0 ? "Previous" : "Next"}: ${b}">${d < 0 ? arrow(d) : ""}<span><small>${a}</small><b>${b}</b></span>${d > 0 ? arrow(d) : ""}</button>`; };
+    return `<nav class="step" aria-label="Move through the year in numbers">${cell(i - 1, -1)}${cell(i + 1, 1)}</nav>`;
+  };
+  const shell = (k, kick, head, cls, sub, body) => `<section class="yr" data-k="${k}" aria-label="${kick}"><div class="yp"><p class="yk">${kick}</p>${head(cls)}${sub}${body}${nav(k)}</div></section>`;
   const H = (fin, live) => (cls) => `<h2 class="yh${cls}"><span class="vh">${fin}</span><span aria-hidden="true"${live ? ` data-count="${live}"` : ""}>${fin}</span></h2>`;
 
   const rad = (h, r) => { const a = (h + .5) / 24 * Math.PI * 2; return [(150 + Math.sin(a) * r).toFixed(1), (150 - Math.cos(a) * r).toFixed(1)]; };
@@ -116,6 +124,19 @@
     if (c.k === "auto") { const v = Y.auto[Math.min(Y.auto.length - 1, Math.floor(clamp(p / .92) * Y.auto.length))].padStart(5, " "); if (v !== isoWas) { isoWas = v; [...isoEl.querySelectorAll("g")].forEach((g, i) => g.querySelectorAll("polygon").forEach((x) => x.classList.toggle("lit", LIT[v[i]].includes(x.dataset.s)))); } }
     if (c.head) { const v = n(+c.head.dataset.count * out(p / .85)); c.head.textContent = c.k === "liked" ? `${v} likes` : v; }
   }
+  /* the arrows: the next poster slides over this one, then finishes drawing itself */
+  host.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-y]"), G = window.BO26; if (!b || !G) return;
+    const j = +b.dataset.y, i = b.classList.contains("on") ? j - 1 : j + 1, vh = innerHeight, y = (k) => host.offsetTop + P[k].el.offsetTop, rest = vh * .26;
+    if (j < 0) return G.lastPhoto();
+    const end = document.querySelector(".end"), last = j >= P.length, goal = last ? end.offsetTop - document.getElementById("bar").offsetHeight : y(j) + rest;
+    if (!G.moving()) scrollTo({ top: goal, behavior: "instant" });
+    else if (last) G.glide([[goal, 1400, G.inOut]]);
+    else if (j > i) G.glide([[y(j) - vh, 60], [y(j), 1500, G.inOut], [goal, 900, G.softOut]]);
+    else G.glide([[y(i), 150], [y(i) - vh, 1400, G.inOut], [goal, 60]]);
+    if (!last) P[j].el.querySelector(j > i ? ".step .on" : ".step .back").focus({ preventScroll: true });
+  });
+
   let queued = false;
   function frame() {
     queued = false;

@@ -703,15 +703,15 @@
     gliding = requestAnimationFrame(step);
   }
   ["touchmove", "wheel", "keydown"].forEach((n) => addEventListener(n, () => gliding && stopGlide(), { passive: true })); // a finger always wins
-  const TRADE = 1500;
+  const TRADE = 1500, softOut = (t) => t * (2 - t);
   function glideTo(from, to) {
-    const a = S[from], b = S[to], year = $("#year"), type = (c) => c.s.stage.type;
+    const a = S[from], b = S[to], year = $("#year"), type = (c) => c && c.s.stage.type, half = innerHeight * .26; // the first poster finishes drawing a little after it covers the screen
     const show = (c) => ({ "animated-subject": 1400, "timelapse-sky": 500 }[type(c)] || 60); // the hand gets time to turn. On other photos nothing moves here
     if (to > from) {
       const out = [[spot(a, goneAt(a)), type(a) === "timelapse-sky" ? 1300 : 750], [spot(a, 1), show(a)]];
-      return glide(b ? [...out, [spot(b, 0), TRADE, inOut], [spot(b, restAt(b)), ...(type(b) === "timelapse-sky" ? [2800, (t) => t * (2 - t)] : [600, quintOut])]] : [...out, [year.offsetTop, TRADE, inOut]]);
+      return glide(b ? [...out, [spot(b, 0), TRADE, inOut], [spot(b, restAt(b)), ...(type(b) === "timelapse-sky" ? [2800, softOut] : [600, quintOut])]] : [...out, [year.offsetTop, TRADE, inOut], [year.offsetTop + half, 900, softOut]]);
     }
-    const out = [[spot(a, 0), type(a) === "timelapse-sky" ? 900 : 200]];
+    const out = [[a ? spot(a, 0) : year.offsetTop, type(a) === "timelapse-sky" ? 900 : 200]];
     return glide(b ? [...out, [spot(b, 1), TRADE, inOut], [spot(b, goneAt(b)), show(b)], [spot(b, restAt(b)), 900]] : [...out, [0, 1100, inOut]]);
   }
 
@@ -747,6 +747,8 @@
     });
     kick();
   }
+
+  window.BO26 = { glide, inOut, softOut, moving: () => on, lastPhoto: () => stepTo(S.length - 1, "back") }; // for the year in numbers
 
   [...rail.children].forEach((a, i) => {
     a.addEventListener("click", (e) => {
