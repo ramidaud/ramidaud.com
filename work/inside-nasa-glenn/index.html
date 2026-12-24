@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#0b0c0e">
+<title>Inside NASA Glenn · Rami Daud</title>
+<meta name="description" content="Fly to a giant NASA vacuum chamber, take it apart, and stand inside ten 360 photographs. A scroll-driven story by Rami Daud.">
+<link rel="canonical" href="https://ramidaud.com/work/inside-nasa-glenn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rami Daud">
+<meta property="og:title" content="Inside NASA Glenn">
+<meta property="og:description" content="Fly to a giant NASA vacuum chamber, take it apart, and stand inside ten 360 photographs. A scroll-driven story by Rami Daud.">
+<meta property="og:image" content="https://ramidaud.com/assets/img/og/inside-nasa-glenn.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of a white domed building alone in dark woods and brown farm fields.">
+<meta property="og:url" content="https://ramidaud.com/work/inside-nasa-glenn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramidaud.com/assets/img/og/inside-nasa-glenn.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="stylesheet" href="../eclipse-2017/f/type.css">
+<link rel="stylesheet" href="story.css?v=1">
+</head>
+<body>
+<div id="ph" aria-hidden="true"></div>
+<div id="map" aria-hidden="true"><div id="mapsvg"></div><svg id="route"><line id="rl"/><g id="plane"><path d="M0-15 3-5 16 3v4L3 3 2 11l5 4v2l-7-2-7 2v-2l5-4-1-8-13 4V3L-3-5z"/></g></svg></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="scrim" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<a class="skip" href="#after">Skip to the end of the story</a>
+<header class="bar" id="bar">
+  <a class="bar-brand" href="https://ramidaud.com/"><img src="rami-avatar.jpg" alt="" width="28" height="28">Rami Daud</a>
+  <button type="button" class="bar-tog" id="bar-tog" aria-expanded="false" aria-controls="bar-menu">Menu <i aria-hidden="true"></i></button>
+  <div class="bar-menu" id="bar-menu">
+    <nav class="bar-page" id="chapters" aria-label="Chapters"></nav>
+    <nav class="bar-site" aria-label="Main"><ul><li><a href="https://ramidaud.com/#practice">AI in practice</a></li><li><a href="https://ramidaud.com/#work">Work</a></li><li class="sub"><a href="https://ramidaud.com/#work-projects">Projects</a></li><li class="sub"><a href="https://ramidaud.com/#work-photography">Photography</a></li><li class="sub"><a href="https://ramidaud.com/#work-motion">Motion &amp; XR</a></li><li class="sub"><a href="https://ramidaud.com/#work-writing">Writing</a></li><li><a href="https://ramidaud.com/#about">About</a></li><li><a href="https://ramidaud.com/#contact">Contact</a></li></ul></nav>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+<p id="hint" aria-hidden="true">Drag to look around</p>
+
+<main id="story">
+<!-- THE FLIGHT -->
+<section data-ch="Flight" data-k="photo" data-top="1" data-img="p/woods.jpg" data-f="51,70" data-z="1,1.32" data-len="1.7">
+  <div class="tx top" data-r="-1,.72"><h1>There is a vacuum chamber in those woods.</h1><p>Look for the white dome. NASA calls what's under it the world's largest space simulation vacuum chamber. I photographed it from the air, then from the inside.</p><p class="cue">Scroll to fly there</p></div>
+</section>
+<section data-k="photo" data-img="p/taxi.jpg" data-f="66,55" data-z="1.1,1" data-len="1.2">
+  <div class="tx"><p class="k">Cleveland, October 2018</p><h2>Start at the hangar.</h2><p>NASA Glenn's Lewis Field sits beside Cleveland Hopkins airport. The ride is a T-34C trainer. I had the back seat and a camera.</p></div>
+</section>
+<section data-k="photo" data-img="p/cockpit.jpg" data-f="60,60" data-z="1,1.1" data-len="1.1">
+  <div class="tx"><h2>Then head west.</h2><p>Farmland on one side, Lake Erie on the other.</p></div>
+</section>
+<section data-k="map" data-dir="w" data-len="1.6">
+  <div class="tx"><h2>About 50 miles, Cleveland to Sandusky.</h2><p>Armstrong Test Facility was called Plum Brook Station when I made these pictures. The line is a straight one, not the flight path.</p></div>
+</section>
+<section data-k="photo" data-img="p/mirror.jpg" data-f="51,58" data-z="1.18,1" data-len="1.1">
+  <div class="tx"><p>That's me, in the glass of the attitude indicator.</p></div>
+</section>
+<section data-k="photo" data-img="p/coast.jpg" data-f="45,60" data-z="1,1.12" data-len="1">
+  <div class="tx"><h2>Lake Erie, from the back seat.</h2></div>
+</section>
+
+<!-- VACUUM CHAMBER -->
+<section data-ch="Vacuum chamber" data-k="photo" data-top="1" data-img="p/dome.jpg" data-f="51,88" data-z="1,1.75" data-len="1.7">
+  <div class="tx top"><p class="k">Space Power Facility, Sandusky</p><h2>The dome is only the outer shell.</h2><p>Under that concrete is a second dome made of aluminum. The bays on either side are where hardware gets ready and gets shaken.<span class="sn">It was built in 1969 for nuclear and non-nuclear tests of large space systems. One bay was designed for safely taking nuclear parts apart.</span></p></div>
+</section>
+<section data-k="sec" data-len="6">
+  <div class="tx side" data-r=".03,.22"><h2>One building inside another.</h2><p>Modeled from NASA's own section drawing. The figure on the floor is six feet tall.</p></div>
+  <div class="tx side" data-r=".27,.70"><h2>Pull it apart.</h2><p>The concrete holds back the atmosphere so the aluminum doesn't have to. During a test, the space between them is pumped down to about 20 torr.</p><p class="src">After NASA/TM-2013-217816, Figure 4. The front is cut away and the wall thickness of the chamber is exaggerated so you can see it.</p></div>
+  <div class="tx side" data-r=".75,.93"><h2>Close it up, and step in.</h2></div>
+</section>
+<section data-k="pano" data-src="08693" data-yaw="-60" data-sweep="90" data-len="1.9">
+  <div class="tx"><h2>Inside the chamber</h2><p>100 feet across and 122 feet to the top of the dome.<span class="sn">This is where Brian Cox dropped a bowling ball and feathers for the BBC. I wrote about it in <a href="https://ramidaud.com/framing-the-cosmos/ftc-007-a-universe-in-a-snowflake/">A Universe in a Snowflake</a>.</span></p></div>
+</section>
+<section data-k="pano" data-src="08697" data-yaw="-15" data-sweep="90" data-len="1.6">
+  <div class="tx"><h2>The loudest room</h2><p>The Reverberant Acoustic Test Facility reaches 163 decibels with nothing in it. The walls around it are six feet of concrete.<span class="sn">The noise is made with nitrogen gas pushed through horns, from 25 to 10,000 hertz.</span></p></div>
+</section>
+<section data-k="pano" data-src="08696" data-yaw="-50" data-sweep="80" data-len="1.6">
+  <div class="tx"><h2>The shaker</h2><p>The Mechanical Vibration Facility pushes against a 4.65 million pound block set into shale bedrock.</p></div>
+</section>
+<section data-k="photo" data-img="p/orion.jpg" data-f="42,50" data-z="1.08,1" data-len="1.1">
+  <div class="tx"><p class="k">August 17, 2018</p><h2>What it's all for.</h2><p>A full-size Orion crew module test article arrives for acoustic testing, ahead of the Ascent Abort-2 flight.</p></div>
+</section>
+<section data-k="photo" data-img="p/flag.jpg" data-f="50,55" data-z="1,1.1" data-len=".9"><div class="tx"></div></section>
+
+<!-- ENGINE LAB -->
+<section data-ch="Engine lab" data-k="map" data-dir="e" data-len="1">
+  <div class="tx"><h2>Back to Cleveland.</h2><p>The other three are all at Lewis Field.</p></div>
+</section>
+<section data-k="photo" data-img="p/moonset.jpg" data-f="40,60" data-z="1.1,1" data-len="1">
+  <div class="tx"><p class="k">April 30, 2018, 5:40 a.m.</p><p>The full Pink Moon setting over Hopkins airport and the Glenn hangar.</p></div>
+</section>
+<section data-k="photo" data-img="p/psl.jpg" data-pan="1" data-f="50,50" data-len="1.7">
+  <div class="tx"><p class="k">Propulsion Systems Laboratory</p><h2>Weather for jet engines.</h2><p>An engine goes in the middle, the shell closes, and the air around it becomes the air at altitude.</p></div>
+</section>
+<section data-k="pano" data-src="08724" data-yaw="-45" data-sweep="90" data-len="1.6">
+  <div class="tx"><h2>Test cell PSL-3</h2><p>Runs up to Mach 3. NASA describes the lab as its only facility for testing engines in true flight conditions.</p></div>
+</section>
+<section data-k="pano" data-src="08727" data-yaw="-80" data-sweep="80" data-len="1.6">
+  <div class="tx"><h2>Making a cloud indoors</h2><p>These bars spray the droplets that an engine would swallow flying through ice.</p></div>
+</section>
+<section data-k="pano" data-src="08723" data-yaw="-60" data-sweep="120" data-len="1.6">
+  <div class="tx"><h2>The control room</h2><p>Where the people are while all of that is happening.</p></div>
+</section>
+
+<!-- ICING TUNNEL -->
+<section data-ch="Icing tunnel" data-k="irt" data-len="9">
+  <div class="tx side" data-r=".02,.12"><p class="k">Icing Research Tunnel, since 1944</p><h2>A wind tunnel that makes ice.</h2><p>The air never leaves. It goes around and around a loop 210 feet from end to end.</p></div>
+  <div class="tx side" data-r=".135,.21"><h2>Lift the roof.</h2><p>Every speck is air. It moves faster where the tunnel is narrow.</p></div>
+  <div class="tx side" data-r=".23,.33"><h2>Ten spray bars</h2><p>They add water, in droplets cold enough to freeze on contact.</p></div>
+  <div class="tx side" data-r=".345,.45"><h2>The test section</h2><p>Six feet high, nine wide, twenty long. The walls squeeze in, the air speeds up, and a wing on the turntable collects ice.</p></div>
+  <div class="tx side" data-r=".47,.55"><h2>Two corners</h2><p>Rows of vanes turn the wind without tumbling it.</p></div>
+  <div class="tx side" data-r=".57,.68"><h2>The fan</h2><p>5,000 horsepower, and it heats the air as it pushes.</p></div>
+  <div class="tx side" data-r=".70,.80"><h2>The heat exchanger</h2><p>Takes that heat back out, so the next lap is cold again.</p></div>
+  <div class="tx side" data-r=".83,.95"><h2>Now stand in front of the fan.</h2><p class="src">Plan traced from NASA/TM-2001-210686, Figure 4, using its scale bar. Heights outside the test section are illustrative.</p></div>
+</section>
+<section data-k="pano" data-src="08688" data-yaw="0" data-sweep="-105" data-len="1.9">
+  <div class="tx"><h2>Front of the fan</h2><p>NASA describes this as the longest running icing facility in the world. Behind you, the vanes that turned the wind this way.</p></div>
+</section>
+<section data-k="pano" data-src="08691" data-yaw="-75" data-sweep="130" data-len="1.7">
+  <div class="tx"><h2>Where the ice forms</h2><p>The control room is behind that glass.</p></div>
+</section>
+<section data-k="photo" data-img="p/irt.jpg" data-f="50,50" data-z="1.08,1" data-len="1">
+  <div class="tx"><p>The same room with two people in it, for scale.</p></div>
+</section>
+
+<!-- ELECTRIC PROPULSION -->
+<section data-ch="Electric propulsion" data-k="photo" data-img="p/vf5.jpg" data-f="50,52" data-z="1.14,1" data-len="1.3">
+  <div class="tx"><p class="k">Electric Propulsion and Power Laboratory</p><h2>Space, kept in a tank.</h2><p>Vacuum Facility 5 is 15 feet across and 60 feet long. You can walk in when the door is open.</p></div>
+</section>
+<section data-k="pano" data-src="08685" data-yaw="-60" data-sweep="100" data-len="1.7">
+  <div class="tx"><h2>Inside Tank 5</h2><p>The panels on the walls are cold enough to freeze stray gas out of the vacuum.</p></div>
+</section>
+<section data-k="pano" data-src="08684" data-yaw="-110" data-sweep="120" data-len="1.6">
+  <div class="tx"><h2>The lab floor</h2><p>50,000 square feet of lab and build-up space around the tanks.</p></div>
+</section>
+<section data-k="photo" data-img="p/thruster.jpg" data-f="50,48" data-z="1,1.12" data-len="1.2">
+  <div class="tx"><p class="k">July 23, 2018</p><h2>All of that, for something this size.</h2><p>A small electric thruster, built for deep space missions on small spacecraft, going into its test chamber.</p></div>
+</section>
+
+<!-- CLOSE -->
+<section data-ch="Checked" data-k="dark" data-len="1.7">
+  <div class="tx wide"><h2>What got checked</h2>
+  <div class="cols"><p><b>The tunnel.</b> Claude's first version drew it as a row of boxes from a written description. The scaled plan was further into the same report. This one is traced from it.</p>
+  <p><b>The tank.</b> One NASA page gives three different pumping speeds for Vacuum Facility 5, so this story gives its size instead.</p>
+  <p><b>The outside.</b> The plan was to borrow map imagery. The aerials were already in my archive.</p></div></div>
+</section>
+<section id="after" data-k="photo" data-img="p/tail.jpg" data-f="55,45" data-z="1,1.06" data-len="1.4">
+  <div class="tx" data-r=".1,2"><h2>Most of these pictures waited eight years.</h2><p>360 tours created alongside Jordan Salkin and Eric Mindek. Photographs: NASA/Rami Daud.</p>
+  <p class="acts"><a class="btn" href="https://ramidaud.com/#work-motion-360">See the full 360 tours</a><button class="btn q" id="again" type="button">Fly it again</button></p></div>
+</section>
+</main>
+<noscript><p class="nojs">The moving version of this story needs JavaScript. The words are all here, and the 360 tours are on <a href="https://ramidaud.com/#work-motion">ramidaud.com</a>.</p></noscript>
+<script type="module" src="app.js?v=1"></script>
+<script src="/assets/js/stats.js"></script>
+<script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
