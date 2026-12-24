@@ -830,6 +830,7 @@
   /* ---------- controls ---------- */
   function setMotion(v) {
     const keep = now >= 0 ? S[now].el : null; on = v;
+    if (!v) stopGlide();
     root.classList.toggle("calm", !v); $("#motion").setAttribute("aria-pressed", !v); $("#motion").textContent = v ? "Pause motion" : "Play motion";
     if (!v) S.forEach((c) => {
       wait(c, false);
