@@ -11,6 +11,7 @@
     iso: [["64", 6192], ["100", 4999], ["200", 5154], ["400", 5949], ["800", 8156], ["1600", 11668], ["3200", 10477], ["6400", 6136], ["12.8K", 1841], ["25.6K", 1752]],
     auto: ["64", "100", "200", "400", "640", "800", "1000", "1250", "1600", "2000", "3200", "6400", "12800", "25600", "64000"],
     cams: [["Nikon Z 9", 39054], ["Nikon Z 7II", 18919], ["Nikon Z6III", 2881], ["Nikon Z 8", 788], ["Nikon Z 6II", 447], ["Nikon D3", 100], ["iPhone 17 Pro Max", 97], ["Fujifilm X-Pro3", 38]],
+    words: [["Commencement", 4928], ["Fundraisers", 4247], ["Fashion", 3526], ["Rockets", 3478], ["Weddings", 3154], ["Medicine", 2942], ["Architecture", 2886], ["Flight", 2860], ["3D capture", 2294], ["May 4", 2003]],
     hours: [1319, 17, 0, 0, 0, 0, 6, 422, 458, 2862, 6286, 7021, 4744, 4344, 3926, 2198, 5487, 3520, 3685, 3610, 4518, 3631, 2561, 1709],
     light: [["66 min 16 s", "One star trail time-lapse at the observatory, 497 frames", 1, 3976], ["28 min 24 s", "One fireworks time-lapse, 1,411 frames", .62, 1704], ["19 min 15 s", "The other 60,416 frames", .34, 1155]],
     picks: [[62324, "frames made"], [4771, "rated three stars or higher"], [357, "rated four or five"], [107, "rated five"], [24, "on this page"]],
@@ -61,6 +62,9 @@
     shell("cams", "Cameras used", H("8 cameras"), " two",
       `<p class="ys">The Nikon Z 9 made 63 percent of the year. The oldest, a Nikon D3 from 2007, still got ${n(100)} frames, three more than the phone.</p>`,
       `<ol class="yv rack">${Y.cams.map(([c, v]) => `<li style="--v:${(v / 39054).toFixed(5)}"><b>${c}</b><i></i><span>${n(v)}<span class="vh"> frames</span></span></li>`).join("")}</ol><p class="yn" style="margin-top:10px">Two Z 9 bodies are counted together.</p>`) +
+    shell("words", "Most common keyword", H("Commencement"), " two",
+      `<p class="ys">${n(4928)} frames carry it. Keywords are on ${n(49455)} of the year's ${n(Y.total)} frames.</p>`,
+      `<ol class="yv words" aria-label="The next most common subjects, by frames">${Y.words.slice(1).map(([w, v]) => `<li style="--v:${(v / 4247).toFixed(4)}"><b>${w}</b><span>${n(v)}<span class="vh"> frames</span></span></li>`).join("")}</ol><p class="yn" style="margin-top:10px">Related keywords are counted together, and a frame can carry several.</p>`) +
     shell("hours", "Busiest hour", H("11 a.m."), " two",
       `<p class="ys">${n(hi)} frames were made between 11 and noon, more than in any other hour. Saturday was the busiest day of the week.</p>`,
       `<div class="yv"><svg viewBox="36 70 176 216" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Frames by hour of the day. The most, ${n(hi)}, came between 11 a.m. and noon. Almost none came between 1 and 7 a.m.">${Y.hours.map((v, h) => { const a = rad(h, 44), b = rad(h, 44 + v / hi * 88); return v ? `<line class="clk${v === hi ? " on" : ""}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" pathLength="1" stroke-dasharray="1 1"/>` : ""; }).join("")}
@@ -90,7 +94,7 @@
   const root = document.documentElement, clamp = (v) => Math.min(1, Math.max(0, v)), out = (t) => 1 - Math.pow(1 - clamp(t), 3);
   const P = [...host.querySelectorAll(".yr")].map((el) => ({
     el, k: el.dataset.k, p: -1, head: el.querySelector("[data-count]"), pane: el.querySelector(".yp"),
-    bars: [...el.querySelectorAll(".days rect, .cols i, .irises i, .rack i, .clk, .lightbar i, .picks circle, .liked a > i")]
+    bars: [...el.querySelectorAll(".days rect, .cols i, .irises i, .rack i, .words li, .clk, .lightbar i, .picks circle, .liked a > i")]
   }));
   const isoEl = host.querySelector("#auto-iso"); let isoWas = "";
   /* film grain for the ISO bars: one small tile, made once */
@@ -105,6 +109,7 @@
       else if (c.k === "glass" || c.k === "iso") b.style.transform = `scaleY(${q})`;
       else if (c.k === "stops") b.style.transform = q === 1 ? "" : `scale(${q}) rotate(${((1 - q) * 80).toFixed(1)}deg)`;
       else if (c.k === "hours") b.style.strokeDashoffset = 1 - q;
+      else if (c.k === "words") { b.style.opacity = q; b.style.transform = q === 1 ? "" : `translateX(${(q - 1) * 60}px)`; }
       else if (c.k === "picks") b.style.visibility = p >= i / N * .9 ? "" : "hidden";
       else b.style.transform = `scaleX(${q})`;
     });

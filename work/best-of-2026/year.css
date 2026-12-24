@@ -1,4 +1,4 @@
-/* The year in numbers: ten posters after the last photo. Each one holds while the next slides over it.
+/* The year in numbers: eleven posters after the last photo. Each one holds while the next slides over it.
    Colors come from the photographs: the firefighter's shirt, the night sky, the culture under the microscope,
    the yellow of the blimp, the pink of the dancing bear. The ISO screen is a gray card; Rami auto is a camera's top display. */
 .year {
@@ -44,6 +44,7 @@
 .yr[data-k="iso"] { --paper: #55575a; --ink: #fff; --quiet: #e3e4e6; }
 .yr[data-k="auto"] { --paper: #b4c09a; --ink: #12170c; --quiet: #333d25; }
 .yr[data-k="cams"] { --paper: #c2186a; --ink: #fff; --quiet: #ffe0ee; }
+.yr[data-k="words"] { --paper: #ea6a1f; --ink: #0b0c0e; --quiet: #2e1503; }
 .yr[data-k="hours"] { --paper: #1b3a72; --ink: #fff; --quiet: #cfdcf5; }
 .yr[data-k="light"] { --paper: #000; --ink: #fff; --quiet: #b6b9be; }
 .yr[data-k="picks"] { --paper: #0c5a36; --ink: #fff; --quiet: #cdeadb; }
@@ -216,6 +217,13 @@
 .rack i { grid-area: 1 / 2; justify-self: start; height: 100%; width: max(3px, calc(var(--v) * (100% - 72px))); background: #fff; border-radius: 0 3px 3px 0; transform-origin: 0 50%; }
 .rack li > span { grid-area: 1 / 2; margin-left: calc(var(--v) * (100% - 72px) + 12px); font: 600 clamp(13px, 1.1vw, 17px)/1 var(--sans); }
 
+/* keywords: each word is set as large as its share of the year */
+.yr[data-k="words"] .yh { font-size: clamp(44px, min(12vw, 20svh), 220px); }
+.words { container-type: size; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 0; padding: 0; list-style: none; }
+.words li { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; font-size: max(15px, calc(var(--v) * min(13cqh, 9cqw))); line-height: 1.08; }
+.words b { font-weight: 900; font-family: "Inter Tight", var(--sans); letter-spacing: -0.03em; }
+.words li > span { font: 500 clamp(12px, 1vw, 15px)/1.2 var(--sans); }
+
 /* 3. hours */
 .yr[data-k="hours"] .yv {
   position: absolute;
@@ -380,6 +388,8 @@ html.in-year .rail { opacity: 0; visibility: hidden; }
   .irises .on b, .irises .on > span { display: inline-block; margin-right: 8px; }
   .cols.grain { gap: 3px; }
   .cols.grain b, .cols.grain span { font-size: 11px; letter-spacing: -0.05em; white-space: nowrap; }
+  .yr[data-k="words"] .yh { font-size: 11.8vw; }
+  .words li { font-size: max(16px, calc(var(--v) * min(12.5cqh, 11cqw))); }
   .yr[data-k="cams"] .yh { font-size: clamp(50px, 17.6vw, 150px); }
   .yr[data-k="auto"] .yh { font-size: clamp(52px, 19vw, 160px); }
   .rack li { grid-template-columns: 1fr; grid-template-rows: auto minmax(8px, 1fr); }
@@ -412,6 +422,7 @@ html.in-year .rail { opacity: 0; visibility: hidden; }
   .yr[data-k="picks"] .yv, .yr[data-k="liked"] .yv { height: auto; }
   .picks svg { height: 200px; }
   .yv.cols.grain { height: 250px; }
+  .yv.words { height: 300px; }
   .yv.rack { height: auto; min-height: 250px; }
   .rack { grid-auto-rows: 28px; }
   .yh { font-size: 110px; }
