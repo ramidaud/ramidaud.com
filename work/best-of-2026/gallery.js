@@ -677,17 +677,51 @@
       c.el.scrollIntoView({ behavior: "instant" });
       return;
     }
-    const run = Math.max(0, c.el.offsetHeight - innerHeight);
-    const st = c.s.stage;
-    const targetP = st.type === "animated-subject" ? 0.06 : st.type === "timelapse-sky" ? 0.56 : st.nb === "exposure" ? 0.24 : 0.42;
-    scrollTo({ top: c.el.offsetTop + run * targetP, behavior: "smooth" });
+    scrollTo({ top: spot(c, restAt(c)), behavior: "smooth" });
+  }
+
+  /* where a photo rests with its title up, and where that title is gone */
+  function restAt(c) { const st = c.s.stage; return st.type === "animated-subject" ? 0.06 : st.type === "timelapse-sky" ? 0.56 : st.nb === "exposure" ? 0.24 : 0.42; }
+  function goneAt(c) { return { "animated-subject": .24, "timelapse-sky": .99 }[c.s.stage.type] || .62; }
+  function spot(c, p) { return c.el.offsetTop + Math.max(0, c.el.offsetHeight - innerHeight) * p; }
+
+  /* ---------- the phone arrows play the scroll at a set pace: the title leaves, the photos trade places, the next title settles ---------- */
+  let gliding = 0;
+  const inOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+  const stopGlide = () => { cancelAnimationFrame(gliding); gliding = 0; };
+  function glide(stops) {
+    stopGlide();
+    const from = scrollY, dir = Math.sign(stops[stops.length - 1][0] - from);
+    const legs = stops.filter(([y]) => (y - from) * dir > 1); // skip what is already behind us
+    let y0 = from, t0 = performance.now();
+    const step = (t) => {
+      while (legs.length && t - t0 >= legs[0][1]) { y0 = legs[0][0]; t0 += legs[0][1]; legs.shift(); }
+      const [y1, ms, curve] = legs[0] || [y0, 1];
+      scrollTo({ top: legs.length ? y0 + (y1 - y0) * (curve || ease)(clamp((t - t0) / ms)) : y0, behavior: "instant" });
+      gliding = legs.length ? requestAnimationFrame(step) : 0;
+    };
+    gliding = requestAnimationFrame(step);
+  }
+  ["touchmove", "wheel", "keydown"].forEach((n) => addEventListener(n, () => gliding && stopGlide(), { passive: true })); // a finger always wins
+  const TRADE = 1500, softOut = (t) => t * (2 - t);
+  function glideTo(from, to) {
+    const a = S[from], b = S[to], year = $("#year"), type = (c) => c && c.s.stage.type, half = innerHeight * .26; // the first poster finishes drawing a little after it covers the screen
+    const show = (c) => ({ "animated-subject": 1400, "timelapse-sky": 500 }[type(c)] || 60); // the hand gets time to turn. On other photos nothing moves here
+    if (to > from) {
+      const out = [[spot(a, goneAt(a)), type(a) === "timelapse-sky" ? 1300 : 750], [spot(a, 1), show(a)]];
+      return glide(b ? [...out, [spot(b, 0), TRADE, inOut], [spot(b, restAt(b)), ...(type(b) === "timelapse-sky" ? [2800, softOut] : [600, quintOut])]] : [...out, [year.offsetTop, TRADE, inOut], [year.offsetTop + half, 900, softOut]]);
+    }
+    const out = [[a ? spot(a, 0) : year.offsetTop, type(a) === "timelapse-sky" ? 900 : 200]];
+    return glide(b ? [...out, [spot(b, 1), TRADE, inOut], [spot(b, goneAt(b)), show(b)], [spot(b, restAt(b)), 900]] : [...out, [0, 1100, inOut]]);
   }
 
   function stepTo(idx, side) {
-    const behavior = on ? "smooth" : "instant", year = $("#year");
-    if (idx < 0) return scrollTo({ top: 0, behavior });
-    if (idx >= S.length) return year && scrollTo({ top: year.offsetTop, behavior });
-    jumpTo(idx);
+    const year = $("#year");
+    if (on) glideTo(side === "on" ? idx - 1 : idx + 1, idx);
+    else if (idx < 0) scrollTo({ top: 0, behavior: "instant" });
+    else if (idx >= S.length) year.scrollIntoView({ behavior: "instant" });
+    else jumpTo(idx);
+    if (!S[idx]) return;
     const same = $(`.step .${side}`, S[idx].el); // keep keyboard and screen reader users on the same arrow
     if (same) same.focus({ preventScroll: true });
   }
@@ -713,6 +747,8 @@
     });
     kick();
   }
+
+  window.BO26 = { glide, inOut, softOut, moving: () => on, lastPhoto: () => stepTo(S.length - 1, "back") }; // for the year in numbers
 
   [...rail.children].forEach((a, i) => {
     a.addEventListener("click", (e) => {
@@ -778,6 +814,7 @@
     if (i === now) return; now = i;
     S.forEach((c, k) => k === i ? c.link.setAttribute("aria-current", "true") : c.link.removeAttribute("aria-current"));
     if (i >= 0 && !open && on) blink(infos[i]);
+    if (sheet.matches) [i - 1, i + 1].forEach((k) => S[k] && S[k].stage.querySelectorAll("img").forEach((im) => { im.loading = "eager"; })); // so the next photo is ready before it slides in
   }
   S.forEach((c) => {
     c.stage.addEventListener("pointermove", (e) => {
@@ -793,6 +830,7 @@
   /* ---------- controls ---------- */
   function setMotion(v) {
     const keep = now >= 0 ? S[now].el : null; on = v;
+    if (!v) stopGlide();
     root.classList.toggle("calm", !v); $("#motion").setAttribute("aria-pressed", !v); $("#motion").textContent = v ? "Pause motion" : "Play motion";
     if (!v) S.forEach((c) => {
       wait(c, false);
