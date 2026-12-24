@@ -50,6 +50,22 @@
     return `<p class="big act-${st.act}${perLetter ? " per-letter" : ""}${L.ink === "#fff" ? " lit" : ""}" style="--z:0px;--gap:${L.gap || 0}cqw;left:${L.x || 0}%;top:${L.y || 0}%;font-size:${L.size}cqw;color:${L.ink}" aria-hidden="true">${lines}</p>`;
   }
 
+  /* ---------- phone sheet: a strip of the shoot, and the photos before and after ---------- */
+  const arrow = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M12.5 8h-9M7.5 4l-4 4 4 4" : "M3.5 8h9M8.5 4l4 4-4 4"}"/></svg>`;
+  function strip(s) {
+    if (!s.more.length) return "";
+    const thumbs = s.more.map((m, n) => {
+      const src = typeof m === "string" ? m : m.src;
+      return `<button type="button" data-shoot="${s.id}" data-at="${n}" aria-label="Open photograph ${n + 1} of ${s.more.length}: ${esc(m.alt || s.title)}"><img src="${esc(shootSrc(s, src.replace(/^more\//, "more/t/")))}" alt="" width="480" height="320" loading="lazy" decoding="async"></button>`;
+    }).join("");
+    return `<div class="strip"><button type="button" class="strip-all" data-shoot="${s.id}"><span>More from this shoot</span><span class="strip-n">See all ${s.more.length}</span></button><div class="strip-row">${thumbs}</div></div>`;
+  }
+  function stepper(i) {
+    const cell = (to, dir, num, name) => `<button type="button" class="${dir < 0 ? "back" : "on"}" data-go="${to}" aria-label="${dir < 0 ? "Previous" : "Next"}: ${esc(name)}">${dir < 0 ? arrow(-1) : ""}<span><small>${num}</small><b>${esc(name)}</b></span>${dir > 0 ? arrow(1) : ""}</button>`;
+    const at = (n) => String(n + 1).padStart(2, "0"), last = i === stories.length - 1;
+    return `<nav class="step" aria-label="Move between photographs">${i ? cell(i - 1, -1, at(i - 1), stories[i - 1].title) : cell(-1, -1, "Start", "Cover")}${last ? cell(i + 1, 1, "Up next", "Year in numbers") : cell(i + 1, 1, at(i + 1), stories[i + 1].title)}</nav>`;
+  }
+
   /* ---------- build ---------- */
   const tagNames = { subject: "Subject", front: "Foreground" };
   main.innerHTML = stories.map((s, i) => {
@@ -95,14 +111,18 @@
         <div class="info${s.card ? ` at-${s.card}` : ""}" data-open="true">
           <button type="button" class="dot" aria-expanded="false" aria-controls="card-${s.id}" aria-label="About this photo: ${esc(s.title)}"><span></span></button>
           <article class="card" id="card-${s.id}">
-            <p class="when">${esc(s.date)} · ${esc(s.place)}</p>
+            <div class="card-text">
+            <p class="when">${esc(s.date)}<span class="when-place"> · ${esc(s.place)}</span></p>
             <h2>${esc(s.title)}</h2>
             <p class="say">${esc(s.caption.text)}</p>
             <p class="tech">${esc(s.credit)}<span class="cam-line">${esc(s.camera)}</span></p>
             ${s.generated.map((g) => `<p class="made">${esc(g)}</p>`).join("")}
+            </div>
+            ${strip(s)}
             ${s.more.length ? `<button type="button" class="card-more" data-shoot="${s.id}"><span>Explore more from this shoot</span><span class="card-more-right"><span>${s.more.length}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>` : ""}
             <button type="button" class="shut" aria-label="Close this box"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
           </article>
+          ${stepper(i)}
         </div>
       </div></div></section>`;
   }).join("");
@@ -125,6 +145,7 @@
     open = v;
     infos.forEach((el) => { el.dataset.open = v; $(".dot", el).setAttribute("aria-expanded", v && !el.hasAttribute("data-wait")); });
     if (from) try { localStorage.setItem("bo26-info", v ? "open" : "closed"); } catch (e) {}
+    if (v) fitSheets();
     if (from) { $(v ? ".shut" : ".dot", from).focus({ preventScroll: true }); if (!v) blink(from); }
   }
   function wait(c, v) {
@@ -194,7 +215,7 @@
     }
   }
 
-  function openShoot(story, trigger) {
+  function openShoot(story, trigger, at = 0) {
     if (!shootEl || !shootTrack || !story || !story.more.length) return;
     shootTrigger = trigger || null;
     shootOpen = true;
@@ -208,13 +229,14 @@
       const ar = sz ? ` style="--ar:${(item.size[0] / item.size[1]).toFixed(4)}"` : "";
       const cap = item.caption ? `<p class="shoot-say">${esc(item.caption)}</p>` : "";
       const cam = item.camera ? `<p class="shoot-cam">${esc(item.camera)}</p>` : "";
-      return `<figure class="shoot-item"><div class="shoot-media"${ar}><img src="${esc(shootSrc(story, item))}" alt="${esc(item.alt || `${story.title}, photograph ${i + 1}`)}"${sz} loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></div><figcaption class="shoot-cap"><span class="shoot-idx">${num}</span>${cap}${cam}</figcaption></figure>`;
+      return `<figure class="shoot-item"><div class="shoot-media"${ar}><img src="${esc(shootSrc(story, item))}" alt="${esc(item.alt || `${story.title}, photograph ${i + 1}`)}"${sz} loading="${Math.abs(i - at) < 2 ? "eager" : "lazy"}" decoding="async"></div><figcaption class="shoot-cap"><span class="shoot-idx">${num}</span>${cap}${cam}</figcaption></figure>`;
     }).join("");
     shootItems = [...shootTrack.querySelectorAll(".shoot-item")];
-    shootTrack.scrollLeft = 0;
     root.classList.add("shoot-open"); shelve(true);
     shootEl.classList.add("open");
     shootEl.setAttribute("aria-hidden", "false");
+    const first = shootItems[at];
+    shootTrack.scrollTo({ left: at && first ? first.offsetLeft - (shootTrack.clientWidth - first.offsetWidth) * 0.5 : 0, behavior: "instant" });
     syncShoot();
     requestAnimationFrame(() => { syncShoot(); if (shootBack) shootBack.focus({ preventScroll: true }); });
   }
@@ -265,10 +287,12 @@
     shootTrack.addEventListener("pointercancel", endDrag);
   }
   main.addEventListener("click", (e) => {
+    const go = e.target.closest("[data-go]");
+    if (go) return stepTo(+go.dataset.go, go.className);
     const btn = e.target.closest("[data-shoot]");
     if (!btn) return;
     const story = stories.find((s) => s.id === btn.dataset.shoot);
-    if (story) openShoot(story, btn);
+    if (story) openShoot(story, btn, +btn.dataset.at || 0);
   });
 
   /* ---------- stages ---------- */
@@ -659,6 +683,37 @@
     scrollTo({ top: c.el.offsetTop + run * targetP, behavior: "smooth" });
   }
 
+  function stepTo(idx, side) {
+    const behavior = on ? "smooth" : "instant", year = $("#year");
+    if (idx < 0) return scrollTo({ top: 0, behavior });
+    if (idx >= S.length) return year && scrollTo({ top: year.offsetTop, behavior });
+    jumpTo(idx);
+    const same = $(`.step .${side}`, S[idx].el); // keep keyboard and screen reader users on the same arrow
+    if (same) same.focus({ preventScroll: true });
+  }
+
+  /* on a phone the photo keeps its full width when the words, the strip and the arrows fit under it. Short on room, the strip gets smaller first, then the words, and the photo last */
+  const sheet = matchMedia("(max-width: 760px) and (min-height: 600px)");
+  let fitting = 0;
+  function fitSheets() {
+    if (!sheet.matches) return;
+    const room = innerHeight - $("#bar").offsetHeight, w = root.clientWidth;
+    S.forEach((c) => c.info.classList.remove("roomy", "tight", "snug"));
+    const size = (c) => ({ text: $(".card-text", c.el).offsetHeight, step: $(".step", c.el).offsetHeight });
+    const all = S.map((c) => ({ c, ...size(c), left: room - $(".story-head", c.el).offsetHeight - w / (c.s.size[0] / c.s.size[1]), more: c.s.more.length })).filter((o) => o.text); // no height: the box is closed
+    all.forEach((o) => {
+      const spare = o.left - o.text - o.step;
+      o.fit = spare >= (o.more ? 210 : 60) ? "roomy" : spare >= (o.more ? 136 : 12) ? "" : spare >= (o.more ? 70 : 12) ? "tight" : "snug";
+      if (o.fit) o.c.info.classList.add(o.fit);
+      if (o.fit === "snug") o.c.info.classList.add("tight");
+    });
+    all.map((o) => ({ ...o, ...size(o.c) })).forEach((o) => {
+      const strip = !o.more ? 12 : { roomy: 158, tight: 70, snug: 58 }[o.fit] || 136;
+      o.c.el.style.setProperty("--need", `${room - o.left - w / (o.c.s.size[0] / o.c.s.size[1]) + o.text + o.step + strip}px`);
+    });
+    kick();
+  }
+
   [...rail.children].forEach((a, i) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
@@ -750,8 +805,8 @@
   $("#layers").onclick = (e) => { const v = root.classList.toggle("apart"); e.currentTarget.setAttribute("aria-pressed", v); };
   reduce.addEventListener("change", (e) => setMotion(!e.matches));
   addEventListener("scroll", () => { updateProgress(); if (on) kick(); else { const m = innerHeight / 2; mark(S.findIndex((c) => { const r = c.el.getBoundingClientRect(); return r.top < m && r.bottom > m; })); } }, { passive: true });
-  addEventListener("resize", () => { S.forEach((c) => { if (c.s.stage.orbit) setArc(c); }); updateProgress(); kick(); });
-  const arcs = () => { S.forEach((c) => { if (c.s.stage.orbit && c.L.length) setArc(c); }); kick(); };
+  addEventListener("resize", () => { S.forEach((c) => { if (c.s.stage.orbit) setArc(c); }); updateProgress(); kick(); clearTimeout(fitting); fitting = setTimeout(fitSheets, 120); });
+  const arcs = () => { S.forEach((c) => { if (c.s.stage.orbit && c.L.length) setArc(c); }); fitSheets(); kick(); };
   arcs(); if (document.fonts) document.fonts.ready.then(arcs);
   updateProgress(); setInfo(open); setMotion(on);
 })();
