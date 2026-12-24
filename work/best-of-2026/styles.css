@@ -1449,3 +1449,186 @@ html.shoot-open .rail {
   .card .tech { font-size: 11px; padding-top: 8px; }
   .cam-line { display: none; }
 }
+
+/* ---------- Phone: the info box is a full-width sheet that runs to the bottom of the screen ---------- */
+
+.strip,
+.step { display: none; }
+
+@media (max-width: 760px) and (min-height: 600px) {
+  .pin,
+  .calm .pin {
+    display: block;
+    padding: var(--bar) 0 0;
+  }
+
+  .pin { height: 100dvh; }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: calc(100dvh - var(--bar));
+  }
+
+  .calm .frame {
+    height: auto;
+    min-height: calc(100dvh - var(--bar));
+  }
+
+  .story-head {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 10px 16px 9px;
+  }
+
+  .stage {
+    flex: none;
+    width: min(100%, calc((100dvh - var(--bar) - var(--need, 340px)) * var(--ar)));
+  }
+
+  .info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    background: var(--surface);
+  }
+
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .card-text { padding: 14px 16px 0; }
+  .when-place,
+  .card .card-more { display: none; }
+  .card h2 { margin-top: 2px; font-size: 30px; line-height: 34px; }
+  .card .say { margin: 7px 0 8px; font-size: 14.5px; line-height: 21px; }
+  .card .tech { padding: 0; border: 0; font-size: 11px; line-height: 17px; }
+  .card .made { margin-top: 4px; font-size: 11px; line-height: 16px; }
+  .shut { top: 8px; right: 4px; }
+
+  .strip {
+    flex: 1 1 158px;
+    min-height: 0;
+    max-height: 204px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .strip-all {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .strip-n { color: var(--muted); font: 400 12px/1 var(--mono); }
+
+  .strip-row {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 0 16px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .strip-row::-webkit-scrollbar { display: none; }
+
+  .strip-row button {
+    flex: none;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .strip-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .strip-row button:focus-visible { outline-offset: -2px; }
+
+  /* not much height: the thumbnails carry the strip by themselves */
+  .tight .strip { flex: 1 1 62px; max-height: 96px; padding-top: 8px; }
+  .tight .strip-all { display: none; }
+  .tight .strip-row { margin-bottom: 10px; }
+
+  .snug .card-text { padding-top: 9px; }
+  .snug .card h2 { margin-top: 0; font-size: 26px; line-height: 29px; }
+  .snug .card .say { margin: 4px 0 5px; font-size: 14px; line-height: 19px; }
+  .snug .card .tech { line-height: 15px; }
+  .snug .shut { top: 0; }
+  .snug .strip { flex-basis: 54px; padding-top: 6px; }
+  .snug .strip-row { margin-bottom: 6px; }
+  .snug .step button { height: 48px; }
+  .snug .step small { display: none; }
+
+  /* plenty of height: larger words */
+  .roomy .card-text { padding-top: 18px; }
+  .roomy .card .say { margin: 10px 0 12px; font-size: 16.5px; line-height: 25px; }
+  .roomy .card .tech { font-size: 12px; line-height: 19px; }
+
+  .calm .strip { flex: none; height: 142px; }
+  .calm .tight .strip { height: 70px; }
+
+  .step {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #2c3036;
+  }
+
+  .step button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    height: 62px;
+    padding: 0 16px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .step button:focus-visible { outline-offset: -3px; }
+  .step button:active { background: rgba(242, 241, 236, 0.07); }
+  .step .on { justify-content: flex-end; border-left: 1px solid #2c3036; text-align: right; }
+  .step svg { flex: none; }
+  .step span { min-width: 0; }
+  .step small { display: block; color: var(--muted); font: 400 11px/16px var(--mono); }
+  .step b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 500; line-height: 20px; }
+
+  /* closed: the photo moves to the middle, and the arrows stay */
+  .info[data-open="false"] { flex: none; background: none; }
+  .info[data-open="false"] .card { display: none; }
+  .info[data-open="false"] .dot { position: static; flex: none; margin: 0 0 12px 16px; }
+  .frame:has(> .info[data-open="false"]) .story-head { margin-top: auto; }
+  .frame:has(> .info[data-open="false"]) .stage { margin-bottom: auto; }
+}
