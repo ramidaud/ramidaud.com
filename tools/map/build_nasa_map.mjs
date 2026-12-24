@@ -7,7 +7,7 @@
 // Armstrong Test Facility 41.3498 N, 82.6505 W). City positions are the usual city-centre coordinates.
 //
 // Run from a folder where `npm i topojson-client topojson-server d3-geo` has been done:
-//   node build_nasa_map.mjs /path/to/ramidaud.com/assets/nasa360 /path/to/geojson-counties-fips.json
+//   node build_nasa_map.mjs /path/to/ramidaud.com/work/inside-nasa-glenn /path/to/geojson-counties-fips.json
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";

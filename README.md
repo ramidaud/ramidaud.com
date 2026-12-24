@@ -41,6 +41,15 @@ Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 - Share card: `python3 tools/og/make_og_best_of_2026.py`.
 - On the home page it is the first Photography tab: eight photos (`next/ph/best-2026-*.jpg`) and a closing card that opens the page. Both come from the `best-2026` entry in `var GAL` and its row in `LAY`.
 
+## Inside NASA Glenn
+
+- `work/inside-nasa-glenn/` is a page of its own: a scroll story of photos, two 3D models and ten 360 panoramas. Plain HTML, CSS and JS, no build step.
+- `index.html` holds every word and the order of the scenes. Each `<section>` is a scene; `data-len` is its length in screens. `app.js` moves it. `models.js` builds the vacuum chamber and the icing tunnel, in feet, from the NASA drawings named at the top of the file.
+- Big screens load the panoramas from `assets/motion/360/`; phones load the 2048 px copies in `pano/`. Three.js comes from `assets/splat/vendor/three/`, fonts from `work/eclipse-2017/f/`.
+- The map comes from `tools/map/build_nasa_map.mjs`. Share card: `python3 tools/og/make_og_inside_nasa_glenn.py`.
+- Bump the `?v=` numbers in its `index.html` after changing a script or stylesheet.
+- It is linked from the 360 tab, Latest writing, the NASA Glenn gallery's closing card and A Universe in a Snowflake.
+
 ## Older inner pages
 
 `writing/`, `guides/`, `cv/`, `contact/` and `work/` still use the earlier design: `assets/css/e1.css`, `assets/css/e1-pages.css` and `assets/js/e1.js`.
