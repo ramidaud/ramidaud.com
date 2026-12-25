@@ -166,7 +166,7 @@ for x in dv.find_all("item"):
     items.append({"series": "midlife-survivors", "seriesName": "Midlife Survivors devlog", "code": codes.get(link, "Memo"), "title": x.title.get_text(strip=True),
                   "date": email.utils.parsedate_to_datetime(x.pubDate.get_text(strip=True)), "link": link,
                   "body": (x.find("content:encoded") or x.description).get_text()})
-items.sort(key=lambda i: (i["date"], i["title"]), reverse=True)
+items.sort(key=lambda i: (i["date"], i["code"], i["title"]), reverse=True)  # memos published the same day stay in number order
 
 # ---------- feeds ----------
 def rss(path, title, desc, series):
@@ -257,16 +257,18 @@ W = f'''<!doctype html>
 :root{{--bg:#fbfaf7;--ink:#16181b;--mute:#6b6f76;--line:#e2dfd8;--gold:#c99a2e;--red:#c2412b}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}}
 .w0{{max-width:960px;margin:0 auto;padding:28px 24px 96px}}
-.top{{display:flex;justify-content:space-between;gap:16px;font:13px/1.4 "IBM Plex Mono",monospace;letter-spacing:.04em}}
-.top a{{color:var(--ink);text-decoration:none}}.top a:hover,.top a:focus-visible{{text-decoration:underline}}
-h1{{font:400 clamp(48px,9vw,96px)/1 "Instrument Serif",serif;margin:56px 0 12px;letter-spacing:-.01em}}
+.top{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;font:13px/1.4 "IBM Plex Mono",monospace;letter-spacing:.04em}}
+.top ul{{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;padding:0}}
+.top a,.back a{{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}}.top a:hover,.top a:focus-visible,.back a:hover,.back a:focus-visible{{text-decoration:underline}}
+.back{{margin:12px 0 0;font:13px/1.4 "IBM Plex Mono",monospace}}.back a{{color:var(--mute)}}
+h1{{font:400 clamp(48px,9vw,96px)/1 "Instrument Serif",serif;margin:28px 0 12px;letter-spacing:-.01em}}
 .lede{{max-width:36em;color:#3b3e44;margin:0 0 20px}}
 .feeds{{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 48px;padding:0;list-style:none}}
 .feeds a{{display:inline-block;padding:8px 14px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font:13px/1.2 "IBM Plex Mono",monospace}}
 .feeds a:hover,.feeds a:focus-visible{{background:var(--ink);color:var(--bg)}}
 h2{{font:400 34px/1.1 "Instrument Serif",serif;margin:48px 0 4px;padding-top:20px;border-top:1px solid var(--ink)}}
 h2 sup{{font:12px "IBM Plex Mono",monospace;margin-left:8px;color:var(--mute)}}
-.d{{color:var(--mute);margin:0 0 12px}}.rss{{font:12px "IBM Plex Mono",monospace;color:var(--red);margin-left:6px}}
+.d{{color:var(--mute);margin:0 0 12px}}.rss{{font:12px "IBM Plex Mono",monospace;color:var(--ink);margin-left:6px}}
 ol{{list-style:none;margin:0;padding:0}}
 ol li{{display:grid;grid-template-columns:110px 1fr auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}}
 .c,time,.w{{font:12px/1.4 "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.03em}}
@@ -279,7 +281,8 @@ a:focus-visible{{outline:2px solid var(--gold);outline-offset:3px}}
 </head>
 <body>
 <div class="w0">
-<nav class="top" aria-label="Site"><a href="../">Rami Daud</a><a href="../#work-writing">Writing on the home page</a></nav>
+<nav class="top" aria-label="Main"><a href="../">Rami Daud</a><ul><li><a href="../#practice">AI in practice</a></li><li><a href="../#work">Work</a></li><li><a href="../#about">About</a></li><li><a href="../#contact">Contact</a></li></ul></nav>
+<p class="back"><a href="../#work-writing">&larr; Writing</a></p>
 <main>
 <h1>All writing</h1>
 <p class="lede">Every essay, paper and devlog memo in one list, newest first in each series. Follow along in any feed reader.</p>

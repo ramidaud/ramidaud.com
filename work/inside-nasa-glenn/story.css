@@ -170,6 +170,8 @@ h1{font-size:clamp(40px,min(6.2vw,11vh),92px)}h2{font-size:clamp(31px,min(4.2vw,
 .bar-page button::after{content:"";position:absolute;left:11px;right:11px;bottom:9px;height:2px;background:var(--lite);transform:scaleX(var(--p,0));transform-origin:left}
 .bar-page button[aria-current=true]{color:var(--lite)}
 @media (max-width:1180px){.bar.open .bar-page{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.bar-page button{justify-content:flex-start;padding:0;min-height:50px;font-size:17px;color:var(--lite)}.bar .bar-page button::before{inset:auto 0 6px}.bar-page button::after{left:0;right:0;bottom:6px}}
+/* small laptops: the chapters take the space that is left instead of the exact middle, so they never sit on the site menu */
+@media (min-width:1181px) and (max-width:1420px){.bar{grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px}.bar-page{justify-self:center;gap:4px}.bar-page button{padding:0 8px}.bar .bar-page button::before,.bar-page button::after{left:8px;right:8px}.bar-site ul{gap:18px}}
 #hint{position:fixed;z-index:6;right:var(--gut);bottom:max(9vh,72px);font:500 14px/1 var(--sans);padding:13px 18px;border-radius:99px;background:rgba(11,12,14,.6);opacity:0;transition:opacity .5s;pointer-events:none}
 #hint.on{opacity:1}
 
