@@ -18,20 +18,21 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var HEROES = {
-    officeWorker: { cls: "office", name: "The 9-to-5er" },
-    photographer: { cls: "soccer", name: "The Soccer Dad" },
-    gradStudent: { cls: "grad", name: "The Grad Student at 45" },
-    coldWarCowboy: { cls: "cowboy", name: "The Cold War Cowboy" }
+    officeWorker: { cls: "office", face: "artie", name: "The 9-to-5er" },
+    photographer: { cls: "soccer", face: "coach", name: "The Soccer Dad" },
+    gradStudent: { cls: "grad", face: "grad-student", name: "The Grad Student at 45" },
+    coldWarCowboy: { cls: "cowboy", face: "ben", name: "The Cold War Cowboy" }
   };
-  var FOES = { "bill": "bill", "spam likely": "spam", "spam call": "spam", "calendar invite": "invite", "group chat": "chat", "reply-all": "replyall", "reply-all chain": "replyall", "reply all": "replyall",
-    "snack attack": "donut", "late-night donut": "donut", "leaf pile": "leafpile", "gutter clog": "gutter", "the neighbor's lawn mower": "mower", "lawn mower": "mower",
-    "property tax notice": "tax", "tax notice": "tax", "math homework": "homework", "back twinge": "back", "3 am thought": "3am", "bargain hunter": "haggler" };
-  var PX = (document.querySelector('link[href$="ms.css"]') || { href: "" }).href.replace(/css\/ms\.css.*$/, "ms/px/");
+  /* Names as the daily report writes them, matched to the game's 3D enemies. */
+  var FOES = { "bill": "bill", "medical bill": "bill", "late fee": "latefee", "spam likely": "spam", "spam call": "spam", "calendar invite": "invite", "group chat": "chat", "reply-all": "gossip", "reply-all chain": "gossip", "reply all": "gossip", "office gossip": "gossip",
+    "snack attack": "donut", "late-night donut": "donut", "leaf pile": "leaf", "gutter clog": "gutter", "the neighbor's lawn mower": "lawn", "lawn mower": "lawn",
+    "property tax notice": "tax", "tax notice": "tax", "math homework": "homework", "back twinge": "back", "3 am thought": "thought", "bargain hunter": "haggler" };
+  var ART = (document.querySelector('link[href$="ms.css"]') || { href: "" }).href.replace(/css\/ms\.css.*$/, "ms/3d/");
   var BOSSES = [
     { age: 45, code: "HR", name: "The Performance Review" },
     { age: 48, code: "MGR", name: "Your New Boss (Age 26)" },
-    { age: 52, code: "APR", name: "The 30-Year Mortgage" },
-    { age: 56, code: "PARTY", name: "The Holiday Party or The Reorg (one per run)" },
+    { age: 52, code: "PARTY", name: "The Holiday Party" },
+    { age: 56, code: "ORG", name: "The Reorg" },
     { age: 60, code: "Q3", name: "The Quarterly All-Hands" },
     { age: 63.5, code: "TIME", name: "The Gold Watch" },
     { age: 65, code: "RETIRE", name: "Your Retirement Party" }
@@ -80,12 +81,25 @@
     var r = { raw: md };
     var m;
     if ((m = /^#\s*(.+)$/m.exec(md))) r.title = m[1].trim();
-    if ((m = /^\*\*(.+?)\*\*\s*(.*)$/m.exec(md))) r.headline = (m[1] + " " + m[2]).trim();
+    if ((m = /^\*\*(.+?)\*\*[ \t]*(.*)$/m.exec(md))) r.headline = (m[1] + " " + m[2]).trim();
     if ((m = /All-time:\s*([\d,]+)\s*runs from\s*([\d,]+)\s*players,\s*([\d,]+)\s*retirements/i.exec(md))) { r.runs = +m[1].replace(/,/g, ""); r.players = +m[2].replace(/,/g, ""); r.retired = +m[3].replace(/,/g, ""); }
-    if ((m = /all-time best\s*([\d,]+),\s*highest age\s*([\d.]+)/i.exec(md))) { r.best = +m[1].replace(/,/g, ""); r.bestAge = +m[2]; }
+    if ((m = /(?:all-time best|best score)\s*([\d,]+),\s*highest age\s*([\d.]+)/i.exec(md))) { r.best = +m[1].replace(/,/g, ""); r.bestAge = +m[2]; }
     if ((m = /^-\s*([\d,]+)\s*runs? from\s*([\d,]+)\s*players?/mi.exec(md))) { r.dayRuns = +m[1].replace(/,/g, ""); r.dayPlayers = +m[2].replace(/,/g, ""); }
     if ((m = /Median run\s*([\d.]+)\s*min/i.exec(md))) r.median = +m[1];
     if ((m = /median age\s*([\d.]+)/i.exec(md))) r.medianAge = +m[1];
+    /* Since December each block opens with a "- Last 24 hours:" line. Read the day from those lines only,
+       so the weekly and all-time numbers beside them never show up as today's. */
+    var day = (md.match(/^-\s*Last 24 hours:.*$/gim) || []).map(function (l) { return l.replace(/^-\s*Last 24 hours:\s*/i, ""); });
+    if (day.length) {
+      var all = /^-\s*All-time:.*best score.*$/im.exec(md); if (all && (m = /best score\s*([\d,]+),\s*highest age\s*([\d.]+)/i.exec(all[0]))) { r.best = +m[1].replace(/,/g, ""); r.bestAge = +m[2]; }
+      if ((m = /^([\d,]+)\s*runs? from\s*([\d,]+)/i.exec(day[0]))) { r.dayRuns = +m[1].replace(/,/g, ""); r.dayPlayers = +m[2].replace(/,/g, ""); }
+      else if (/^no runs/i.test(day[0])) { r.dayRuns = 0; r.dayPlayers = 0; }
+      delete r.median; delete r.medianAge;
+      if (day[1] && (m = /median run\s*([\d.]+)\s*min/i.exec(day[1]))) r.median = +m[1];
+      r.killers = []; String(day[2] || "").replace(/([A-Z][^(,]*?)\s*\((\d+),\s*at\s*([\d.]+)\)/g, function (_, nm, c, ag) { r.killers.push({ name: nm.trim(), n: +c, age: ag }); });
+      r.lag = []; r.lagNote = day[4] && !/^no runs/i.test(day[4]) ? day[4].charAt(0).toUpperCase() + day[4].slice(1).replace(/\.?$/, ".") : "";
+      return r;
+    }
     function block(name) {
       var i = md.indexOf("**" + name + "**"); if (i < 0) return [];
       var rest = md.slice(i).split("\n").slice(1), out = [];
@@ -140,9 +154,9 @@
     if (line) {
       var anyLive = st.src.repo === "live" || st.src.board === "live" || st.src.report === "live";
       line.classList.toggle("is-live", anyLive);
-      $("#live-status").textContent = anyLive ? "Live data · checked " + ago(st.checked || Date.now()) : "Showing the Nov 20 snapshot · live sources unreachable";
+      $("#live-status").textContent = anyLive ? "Live data · checked " + ago(st.checked || Date.now()) : "Showing the " + md(new Date(st.t.repo)) + " snapshot · live sources unreachable";
     }
-    $$("[data-src]").forEach(function (el) { var k = el.getAttribute("data-src"); el.textContent = st.src[k] === "live" ? "live" : "Nov 20 snapshot"; });
+    $$("[data-src]").forEach(function (el) { var k = el.getAttribute("data-src"); el.textContent = st.src[k] === "live" ? "live" : md(new Date(k === "board" ? st.t.board : k === "report" ? st.t.report : st.t.repo)) + " snapshot"; });
   }
 
   /* ---------- tooltip ---------- */
@@ -271,7 +285,7 @@
   function picks() {
     var c = st.lb.characters, tot = 0, k;
     for (k in c) tot += c[k];
-    $$(".cast article").forEach(function (art) {
+    $$(".cast article[data-char]").forEach(function (art) {
       var id = art.getAttribute("data-char"), v = c[id] || 0, pct = tot ? v / tot * 100 : 0;
       $(".pick .row b", art).textContent = Math.round(pct) + "%";
       $(".pick .row span", art).textContent = v + " of " + tot + " board entries";
@@ -289,7 +303,7 @@
     list.innerHTML = rows.map(function (r, i) {
       var h = HEROES[r.character] || HEROES.officeWorker, id = st.tab + ":" + r.name.toLowerCase() + ":" + r.score;
       var isNew = !firstPaint && !seen[st.tab][id];
-      return '<li' + (isNew ? ' class="new"' : "") + '><span class="r">' + (i + 1) + '</span><span class="spr ' + h.cls + '" role="img" aria-label="' + esc(h.name) + '"></span><span class="nm">' + esc(r.name) + '</span><span class="ag">age ' + (+r.age).toFixed(1) + '</span><span class="sc">' + n(r.score) + "</span></li>";
+      return '<li' + (isNew ? ' class="new"' : "") + '><span class="r">' + (i + 1) + '</span><img class="f3d" src="' + ART + "face-" + h.face + '.webp" width="44" height="44" alt="' + esc(h.name) + '"><span class="nm">' + esc(r.name) + '</span><span class="ag">age ' + (+r.age).toFixed(1) + '</span><span class="sc">' + n(r.score) + "</span></li>";
     }).join("") || '<li><span></span><span></span><span class="nm">No scores yet.</span></li>';
     seen[st.tab] = {}; rows.forEach(function (r) { seen[st.tab][st.tab + ":" + r.name.toLowerCase() + ":" + r.score] = 1; });
     $("#board-when").textContent = (st.src.board === "live" ? "Live · refreshed " : "Snapshot · ") + ago(st.t.board);
@@ -312,7 +326,7 @@
   function killerList(list) {
     return (list || []).map(function (k) {
       var f = FOES[String(k.name).toLowerCase()];
-      return "<li>" + (f ? '<span class="foe" style="background-image:url(' + PX + "enemy-" + f + '.png)" role="img" aria-label="' + esc(k.name) + '"></span>' : '<span class="ph" aria-hidden="true">?</span>') + "<span>" + esc(k.name) + (k.age ? ' <small style="color:#b8ae96">age ' + esc(k.age) + "</small>" : "") + "</span><b>" + k.n + "</b></li>";
+      return "<li>" + (f ? '<img class="f3d" src="' + ART + "foe-" + f + '.webp" width="44" height="44" alt="">' : '<span class="ph" aria-hidden="true">?</span>') + "<span>" + esc(k.name) + (k.age ? ' <small style="color:#b8ae96">age ' + esc(k.age) + "</small>" : "") + "</span><b>" + k.n + "</b></li>";
     }).join("");
   }
   function fpsList(list) {
@@ -346,8 +360,8 @@
     $("#f-players").textContent = r.dayPlayers != null ? r.dayPlayers : "-";
     $("#f-median").textContent = r.median != null ? r.median + "m" : "-";
     $("#f-killers").innerHTML = killerList(r.killers) || "<li><span></span><span>No deaths logged.</span></li>";
-    $("#f-fps").innerHTML = fpsList(r.lag) || "<li><span>No frame-rate data.</span></li>";
-    $("#floor-src").textContent = st.src.report === "live" ? "Live from the bot's report in the game repo, read " + ago(st.t.report) + "." : "From the Nov 20 report. The live copy could not be reached.";
+    $("#f-fps").innerHTML = fpsList(r.lag) || "<li class=\"say\"><span>" + (r.lagNote ? esc(r.lagNote) : "No runs to measure.") + "</span></li>";
+    $("#floor-src").textContent = st.src.report === "live" ? "Live from the bot's report in the game repo, read " + ago(st.t.report) + "." : "From the " + md(new Date(st.t.report)) + " report. The live copy could not be reached.";
   }
   $$("#floor .ftabs button").forEach(function (b) {
     b.addEventListener("click", function () { st.span = b.getAttribute("data-span"); floor(); });

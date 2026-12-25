@@ -17,7 +17,7 @@ md = taken.strftime("%b %-d")
 n = lambda x: f"{round(x):,}"
 num = lambda pat: [int(v.replace(",", "")) if re.fullmatch(r"[\d,]+", v) else float(v) for v in re.search(pat, rep, re.I).groups()]
 runs, players, retired = num(r"All-time:\s*([\d,]+)\s*runs from\s*([\d,]+)\s*players,\s*([\d,]+)\s*retirements")
-best, best_age = num(r"all-time best\s*([\d,]+),\s*highest age\s*([\d.]+)")
+best, best_age = num(r"(?:all-time best|best score)\s*([\d,]+),\s*highest age\s*([\d.]+)")
 days = (taken.date() - datetime(2026, 10, 30, tzinfo=timezone.utc).date()).days + 1
 repo, report = f"Snapshot, {md}", f"Snapshot report, {md}"
 tiles = {  # id: (value, status line, description or None to leave it)
