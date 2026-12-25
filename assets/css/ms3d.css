@@ -1,0 +1,140 @@
+/* Midlife Survivors goes 3D (Dec 24, 2026). Loads after ms.css and ms-frame.css.
+   Everything pictured comes from the game's own 3D build: hero loop, clips, map, cast and enemies. */
+@font-face { font-family: "Silkscreen"; src: url("../ms/3d/silkscreen.woff2") format("woff2"); font-display: swap; }
+.msp .ms { --hud: "Silkscreen", ui-monospace, monospace; --navy: #11162b; --cream: #f5e6c4; }
+.msp .ms .lab { margin: 0; font: 400 11.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+
+/* HUD numbers: Silkscreen runs wider than VT323 */
+.msp .ms .tile .v { font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -.04em; margin-top: 14px; }
+.msp .ms .tile.long .v { font-size: clamp(22px, 2.1vw, 30px); margin-top: 22px; }
+.msp .ms .livechip { font-size: 13px; padding: 7px 10px; border-color: rgba(242, 241, 236, .35); }
+.msp .ms .pick .row b { font-size: 17px; }
+
+/* ---------- Hero: the office loop ---------- */
+.msp .ms-hero.hero3d { background: var(--navy); }
+.msp .hero3d .bg img, .msp .hero3d .bg video { image-rendering: auto; width: 100%; height: 100%; object-fit: cover; object-position: 72% 22%; border-radius: 0; }
+.msp .hero3d .bg video { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
+.msp .hero3d .bg video.on { opacity: 1; }
+.msp .ms-hero.hero3d::before { background: linear-gradient(180deg, rgba(17,22,43,.35) 0%, rgba(17,22,43,0) 22%, rgba(17,22,43,0) 68%, var(--navy) 100%), linear-gradient(90deg, var(--navy) 6%, rgba(17,22,43,.82) 30%, rgba(17,22,43,.3) 50%, rgba(17,22,43,0) 62%); }
+.msp .ms-hero.hero3d .in { min-height: min(780px, calc(100svh - 126px)); align-content: center; padding-top: 48px; padding-bottom: 56px; justify-items: start; }
+.msp .hero3d .in > * { max-width: min(560px, 47vw); }
+.msp .ms-hero.hero3d h1 { font-size: clamp(56px, 7vw, 104px); line-height: .94; }
+.msp .hero3d h1 em { display: block; }
+.msp .hero3d .btns { margin-top: 6px; }
+.loopbtn { position: absolute; z-index: 3; right: 14px; bottom: 14px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(242,241,236,.4); border-radius: 10px; background: rgba(11,12,14,.72); color: #f2f1ec; font: 500 14px/1 "Manrope", system-ui, sans-serif; cursor: pointer; }
+.loopbtn:hover { border-color: #f2f1ec; }
+.msp .hero3d .loopbtn { right: max(var(--pad), calc((100vw - var(--cw)) / 2)); bottom: 24px; }
+.msp .spec { background: var(--navy); }
+
+.msp .ms .intro figure { position: relative; border: 0; background: none; }
+.msp .ms .intro figure video { display: block; width: 100%; height: auto; }
+.msp .ms .intro figure .loopbtn { bottom: 50px; right: 12px; }
+.msp .ms figcaption { background: none; border: 0; padding: 10px 0 0; letter-spacing: 0; font: 400 14px/1.5 "Manrope", system-ui, sans-serif; }
+
+/* ---------- Classic next to 3D ---------- */
+.vs { --at: 38%; position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--navy); touch-action: pan-y; }
+.msp .ms .vs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.vs .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.vs .before img { image-rendering: pixelated; }
+.vs .grip { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.vs .grip::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #1d1d1f; font: 600 22px/1 "Manrope", system-ui, sans-serif; }
+.vs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.vs input:focus-visible ~ .grip::after { outline: 3px solid #1d1d1f; outline-offset: 2px; }
+.vs .vtag { position: absolute; bottom: 14px; padding: 7px 12px; border-radius: 8px; background: rgba(11,12,14,.78); color: #fff; font: 600 14px/1.2 "Manrope", system-ui, sans-serif; }
+.vs .vtag.l { left: 14px; } .vs .vtag.r { right: 14px; }
+.msp .ms .vsnote { font: 400 14px/1.5 "Manrope", system-ui, sans-serif; margin: 10px 0 0; }
+.going { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 72px); margin-top: clamp(32px, 4vw, 56px); }
+.msp .ms .going .big { font: 600 clamp(25px, 2.5vw, 35px)/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.03em; margin: 0; max-width: 22ch; text-wrap: balance; }
+.msp .ms .going div p:first-child { margin-top: 0; }
+
+/* ---------- Dark bands ---------- */
+.msp .ms #cast, .msp .ms #building {
+  --paper: var(--navy); --card: #1a2140; --ink: #f2f1ec; --ink-2: #b4bacb; --rule: #333c60; --red: #ff9d5c; --gold: #e0b85a; --line: #c3c9da;
+  background: var(--navy); color: var(--ink); margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  padding: clamp(64px, 7vw, 104px) max(var(--pad), calc((100vw - var(--cw)) / 2)); }
+.msp .ms #cast + #building { margin-top: 0; padding-top: 0; }
+
+/* ---------- The cast ---------- */
+.msp .ms .cast.cast3d { display: block; border: 0; background: none; }
+.msp .ms .stage3d { position: relative; }
+.msp .ms .cast3d .who3d { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto; gap: clamp(20px, 5vw, 72px); align-items: center; padding: 0; border: 0; }
+.msp .ms .cast3d .who3d + .who3d { margin-top: 40px; }
+.msp .ms .cast3d.ready .who3d + .who3d { margin-top: 0; }
+.msp .ms .cast3d .who3d[hidden] { display: none; }
+.who3d .pic { position: relative; height: clamp(420px, 44vw, 580px); border-radius: 22px; background: radial-gradient(ellipse 46% 9% at 50% 90%, rgba(4,7,20,.75), transparent 100%), radial-gradient(circle at 50% 42%, #33507a 0%, #212c55 46%, #171d3a 100%); overflow: hidden; }
+.msp .ms .who3d .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.who3d .pic canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; cursor: grab; touch-action: pan-y; }
+.who3d .pic canvas:active { cursor: grabbing; }
+.who3d .pic.live img { visibility: hidden; }
+.msp .ms .who3d h3 { font: 600 clamp(30px, 3.4vw, 46px)/1.05 "Manrope", system-ui, sans-serif; letter-spacing: -.035em; margin: 8px 0 6px; }
+.msp .ms .cast3d .real { font: 400 16px/1.5 "Manrope", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.who3d dl { margin: 22px 0 0; display: grid; gap: 14px; }
+.who3d dt { font: 400 14px/1.4 "Manrope", system-ui, sans-serif; color: var(--ink-2); }
+.who3d dd { margin: 2px 0 0; font-size: 18px; line-height: 1.45; max-width: 34ch; }
+.msp .ms .cast3d blockquote { margin: 22px 0 0; font-size: 21px; line-height: 1.35; max-width: 32ch; }
+.msp .ms .cast3d .pick { margin-top: 26px; max-width: 340px; }
+.cast3d .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; align-content: flex-start; min-height: 104px; margin-top: 18px; width: calc((100% - clamp(20px, 5vw, 72px)) * .5238); }
+.msp .ms .cast3d .btn[hidden], .loopbtn[hidden], .cast3d .ctl[hidden], .cast3d .moves[hidden], .cast3d .chips[hidden] { display: none; }
+.cast3d .moves { display: flex; flex-wrap: wrap; gap: 8px; }
+.cast3d .moves button { min-height: 44px; padding: 0 16px; border: 1px solid #4a5684; border-radius: 10px; background: none; color: var(--ink); font: 500 15px/1 "Manrope", system-ui, sans-serif; cursor: pointer; }
+.cast3d .moves button:hover, .cast3d .moves button[aria-pressed="true"] { border-color: #f2f1ec; }
+.cast3d .moves button[aria-pressed="true"] { background: #f2f1ec; color: #11162b; }
+.msp .ms .cast3d .hint { margin: 0; font-size: 14px; color: var(--ink-2); }
+.cast3d .chips { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-top: 28px; }
+.cast3d .chips .grp > div { display: flex; gap: 8px; margin-top: 8px; }
+.cast3d .chips button { display: grid; justify-items: center; gap: 6px; width: 86px; padding: 8px 4px 10px; border: 1px solid transparent; border-radius: 12px; background: #1a2140; color: var(--ink-2); font: 500 13px/1.2 "Manrope", system-ui, sans-serif; cursor: pointer; }
+.msp .ms .cast3d .chips img { width: 56px; height: 56px; border-radius: 0; }
+.cast3d .chips button:hover { color: var(--ink); }
+.msp .ms .cast3d .chips button[aria-selected="true"] { border-color: #f2f1ec; color: var(--ink); background: #28325c; }
+.msp .ms .foesh { margin: clamp(48px, 5vw, 72px) 0 14px; font: 600 22px/1.3 "Manrope", system-ui, sans-serif; letter-spacing: -.02em; }
+.foes3d { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.foes3d li { text-align: center; font: 500 13px/1.3 "Manrope", system-ui, sans-serif; color: var(--ink-2); }
+.msp .ms .foes3d img { width: 100%; height: auto; border-radius: 0; transition: transform .35s cubic-bezier(.19, 1, .22, 1); }
+.foes3d li:hover img { transform: translateY(-6px) rotate(-3deg); }
+
+/* ---------- The building ---------- */
+.msp .ms .map3d { border: 0; background: none; margin: 0; }
+.map3d .plan { position: relative; }
+.msp .ms .map3d img { width: 100%; height: auto; border-radius: 0; display: block; }
+.pins { list-style: none; margin: 0; padding: 0; }
+.pins li { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 6px; border-radius: 8px; background: rgba(11,14,30,.86); color: #f2f1ec; font: 500 14px/1.2 "Manrope", system-ui, sans-serif; white-space: nowrap; }
+.pins b { min-width: 30px; padding: 4px 5px; border-radius: 5px; background: var(--cream); color: #11162b; font: 400 13px/1 var(--hud); text-align: center; }
+.rail { margin-top: clamp(48px, 5vw, 72px); }
+.rail-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.msp .ms .rail-h h3 { margin: 0; font: 600 22px/1.3 "Manrope", system-ui, sans-serif; letter-spacing: -.02em; }
+.rail .rb { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); } .rail .rb[hidden] { display: none; }
+.rail .rb button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4a5684; background: none; color: var(--ink); font-size: 18px; cursor: pointer; }
+.rail .rb button:hover { border-color: #f2f1ec; }
+.rail ul { --edge: max(var(--pad), calc((100vw - var(--cw)) / 2)); list-style: none; margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge); display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge); scrollbar-width: none; }
+.rail ul::-webkit-scrollbar { display: none; }
+.rail li { flex: none; width: min(74vw, 920px); scroll-snap-align: start; }
+.rail figure { margin: 0; } .msp .ms .rail img { width: 100%; height: auto; display: block; }
+
+/* small 3D portraits in the live widgets */
+.msp .ms .f3d { width: 44px; height: 44px; border-radius: 0; flex: none; }
+.msp .ms .story b { text-wrap: balance; }
+
+@media (max-width: 1100px) { .foes3d { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 8px; } }
+@media (max-width: 760px) {
+  .msp .hero3d .bg { position: relative; inset: auto; z-index: 0; aspect-ratio: 3 / 4; max-height: 62svh; width: 100%; }
+  .msp .hero3d .bg::after { background: linear-gradient(180deg, rgba(17,22,43,.3) 0%, rgba(17,22,43,0) 20%, rgba(17,22,43,0) 64%, #11162b 100%) !important; z-index: 1; }
+  .msp .hero3d .bg img, .msp .hero3d .bg video { object-position: 50% 30%; }
+  .msp .ms-hero.hero3d::before { display: none; }
+  .msp .ms-hero.hero3d .in { position: relative; z-index: 2; min-height: 0; margin-top: -72px; padding-top: 0; padding-bottom: 36px; }
+  .msp .hero3d .in > * { max-width: none; }
+  .msp .hero3d .btns { width: 100%; } .msp .hero3d .btns .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+  .msp .hero3d .loopbtn { top: 14px; bottom: auto; right: 14px; }
+  .vs { aspect-ratio: 4 / 5; }
+  .going { grid-template-columns: 1fr; }
+  .msp .ms .cast3d .who3d { grid-template-columns: 1fr; }
+  .who3d .pic { height: 112vw; max-height: 540px; }
+  .cast3d.ready .stage3d { display: flex; flex-direction: column; }
+  .cast3d .ctl { width: 100%; }
+  .cast3d .chips { gap: 18px; } .cast3d .chips .grp { width: 100%; min-width: 0; }
+  .cast3d .chips .grp > div { overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); } .cast3d .chips button { flex: none; }
+  .msp .ms .map3d .plan { margin-inline: calc(-1 * var(--pad)); }
+  .pins li { padding: 3px; } .pins li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pins b { min-width: 24px; font-size: 11px; }
+  .rail li { width: 86vw; }
+}
+@media (prefers-reduced-motion: reduce) { .foes3d li:hover img { transform: none; } .msp .ms .foes3d img, .msp .hero3d .bg video { transition: none; } }
