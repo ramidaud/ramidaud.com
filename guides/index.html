@@ -3,86 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <title>Guides · Rami Daud</title>
 <meta name="description" content="Practical guides and workshop kits for communications teams using AI responsibly.">
-<meta name="theme-color" content="#efebe2">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://ramidaud.com/guides/">
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("rd-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rami Daud">
+<meta property="og:title" content="Guides">
+<meta property="og:description" content="Practical guides and workshop kits for communications teams using AI responsibly.">
+<meta property="og:image" content="https://ramidaud.com/assets/img/og/practice.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A researcher wearing a VR headset in Kent State’s Immersive Touch Lab.">
+<meta property="og:url" content="https://ramidaud.com/guides/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramidaud.com/assets/img/og/practice.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../assets/css/v7-shell.css">
-<link rel="stylesheet" href="../assets/css/v7-pages.css">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/css/site-frame.css?v=2">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<style>
+  .gd-hero { padding-top: clamp(28px, 5vw, 64px); max-width: 980px; }
+  .gd-hero .label { display: block; margin-bottom: 18px; }
+  .gd h1 { margin: 0; font: 600 clamp(44px, 8vw, 104px)/.95 var(--sans); letter-spacing: -.045em; }
+  .gd h1 em { font: italic 400 1.08em/1 var(--serif); letter-spacing: -.01em; }
+  .gd-dek { max-width: 640px; margin: 24px 0 0; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: #c9ccd1; }
+  .gd-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(16px, 2vw, 24px); margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+  .gd-cards a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; background: var(--card); text-decoration: none; transition: border-color .2s; }
+  .gd-cards a:hover { border-color: var(--text); }
+  .gd-cards img { display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--film); }
+  .gd-cards .tx { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: clamp(22px, 2.6vw, 34px); }
+  .gd-cards b { margin: 12px 0 0; font: 600 clamp(26px, 2.7vw, 38px)/1.05 var(--sans); letter-spacing: -.035em; }
+  .gd-cards .d { margin: 14px 0 24px; color: #c9ccd1; font-size: 16.5px; line-height: 1.55; }
+  .gd-cards .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: auto; padding: 0 20px; border-radius: 10px; background: var(--text); color: var(--bg); font: 500 15px/1 var(--sans); }
+  .gd .made { margin-top: var(--s7); max-width: 720px; font-size: 15.5px; color: #c9ccd1; }
+  .gd .made p { margin: 10px 0 0; }
+  .gd .made::after { font-size: 11px; }
+</style>
 </head>
-<body>
-<a class="skip" href="#panel">Skip to content</a>
-<div class="app">
-  <div class="border" aria-hidden="true"></div>
-  <div class="zones top" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
-  <div class="zones bot" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
-  <div class="zones left" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
-  <div class="zones right" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
-  <div class="ui">
-    <header class="topbar">
-      <a class="wordmark" href="../#camera"><span class="wm">R<span class="wm-ai">a</span>m<span class="wm-ai">i</span> Daud</span></a>
-      <nav class="nav" aria-label="Main"><a href="../#practice" aria-current="true">AI in Practice</a><a href="../#projects">Projects</a><a href="../#writing">Writing</a><a href="../#photography">Photography</a><a href="../#about">About</a><a href="../#record">Record</a><button class="tbtn" type="button" aria-label="Switch to dark mode">Dark</button></nav>
-    </header>
-    <div class="main">
-      <aside class="setcol" aria-label="Sheets">
-        <div class="camslot">
-          <div class="dv-head"><span>Detail A · Sheet 02</span><b>AI in Practice</b></div>
-          <a class="dv-view" href="../#practice">
-            <img class="lt" src="../assets/ftc/shell/detail-a-practice-light.jpg" width="896" height="836" alt="">
-            <img class="dk" src="../assets/ftc/shell/detail-a-practice-dark.jpg" width="896" height="836" alt="">
-            <span class="back">Back to the camera</span>
-            <span class="sr">Back to AI in Practice</span>
-          </a>
-          <ul class="dv-legend"><li><i>P01</i><span>Film magazine</span></li><li><i>P02</i><span>Finder hood</span></li><li><i>P07</i><span>Frame counter</span></li></ul>
-        </div>
-        <ul class="sheets"><li><a href="../#practice" aria-current="true"><span>02</span><b>AI in Practice</b><i><span>01</span><span>02</span><span>07</span></i></a></li><li><a href="../#projects"><span>03</span><b>Projects</b><i><span>03</span><span>06</span></i></a></li><li><a href="../#writing"><span>04</span><b>Writing</b><i><span>05</span></i></a></li><li><a href="../#photography"><span>05</span><b>Photography</b><i><span>04</span></i></a></li><li><a href="../#about"><span>06</span><b>About</b><i><span>08</span></i></a></li><li><a href="../#record"><span>07</span><b>Record</b><i><span>08</span></i></a></li><li><a href="../#threads"><span>08</span><b>Bill of materials</b></a></li></ul>
-      </aside>
+<body class="sf">
+<a class="sf-skip" href="#panel">Skip to content</a>
+<nav class="sf-nav" aria-label="Main">
+  <span class="sf-brand"><a class="sf-ask" href="../#ask" aria-label="Ask about Rami’s work"><img src="../assets/img/rami-avatar.jpg" alt="" width="28" height="28"><span class="askw" aria-hidden="true">Ask</span></a><a class="sf-name" href="../">Rami Daud</a></span>
+  <button class="sf-tog" type="button" aria-expanded="false" aria-controls="sfList">Menu <i aria-hidden="true"></i></button>
+  <ul id="sfList"><li><a href="../#practice" aria-current="true">AI in practice</a></li><li><a href="../#work">Work</a></li><li><a href="../#about">About</a></li><li><a href="../#contact">Contact</a></li></ul>
+</nav>
+<div class="sf-bar"><a class="sf-back" href="../#practice">&larr; AI in practice</a></div>
+<div class="sf-page">
+<main class="panel gd" id="panel" tabindex="-1">
 
-      <main class="panel" id="panel" tabindex="-1">
-        <div class="page-meta"><span>Field manuals · free to use</span><span>2 guides · updated Nov 2026</span></div>
-        <div class="legacy" id="main">
+  <header class="gd-hero">
+    <span class="label">Guides · Free to use</span>
+    <h1>Tools for teams <em>adopting AI</em></h1>
+    <p class="gd-dek">How to direct these tools, how to check what they produce, and how to train people to do both. Use them, adapt them, run them with your own team.</p>
+  </header>
 
-    <div class="wrap page-hero">
-      <p class="label kicker">Guides</p>
-      <h1>Tools for teams <i>adopting AI</i></h1>
-      <p class="lede">How to direct these tools, how to check what they produce, and how to train people to do both. Use them, adapt them, run them with your own team.</p>
-    </div>
-    <div class="wrap guide-cards">
-      <a class="index-card" href="prompt-to-publish/" style="min-height:260px">
-        <span class="label">Field guide · about 25 minutes</span>
-        <span class="t" style="font-size:44px">Prompt to Publish</span>
-        <span class="d" style="font-size:16px">What these tools are, how to direct them, how to verify them, and how to know when to put them down. Includes the Prompt Architecture Blueprint, a three-step verification protocol and eight principles.</span>
-        <span class="label" style="margin-top:auto;color:var(--ink)">Read the guide →</span>
-      </a>
-      <a class="index-card" href="checking-ai-quotes/" style="min-height:260px">
-        <span class="label">Workshop kit · 90 minutes</span>
-        <span class="t" style="font-size:44px">Checking AI-generated quotes</span>
-        <span class="d" style="font-size:16px">A facilitator-ready session where pairs test an AI-generated interview against a four-point editorial standard and leave with a verification plan for every claim.</span>
-        <span class="label" style="margin-top:auto;color:var(--ink)">Open the kit →</span>
-      </a>
-    </div>
-  
-        </div>
-        <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul><li><a href="../work/proof/"><b>See the method applied</b><span>Case file 02: Proof, with a human gate on every suggestion.</span></a></li><li><a href="../contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li></ul></nav>
-        <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p>Both guides began as Kent State graduate coursework. <span class="ai">Portions were drafted with AI,</span> <span class="hu">then verified, restructured and rewritten by Rami.</span> <span class="ai">Page designed and built with Claude.</span></p></aside>
-        <nav class="next" aria-label="Sheets">
-          <a class="btn" href="../#practice">Back to: AI in Practice</a>
-        </nav>
-      </main>
-    </div>
-  </div>
+  <ul class="gd-cards">
+    <li><a href="prompt-to-publish/"><img src="../next/img/p2p.jpg" width="1400" height="875" alt="Cover of Prompt to Publish, a field guide to AI for university communicators."><span class="tx"><span class="label">Field guide · About 25 minutes</span><b>Prompt to Publish</b><span class="d">What these tools are, how to direct them, how to verify them, and how to know when to put them down. Includes the Prompt Architecture Blueprint, a three-step verification protocol and eight principles.</span><span class="go">Read the guide</span></span></a></li>
+    <li><a href="checking-ai-quotes/"><img src="../next/img/kenne.jpg" width="1400" height="875" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties."><span class="tx"><span class="label">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">A facilitator-ready session where pairs test an AI-generated interview against a four-point editorial standard and leave with a verification plan for every claim.</span><span class="go">Open the kit</span></span></a></li>
+  </ul>
+
+  <nav class="keep" aria-label="Where to next"><span class="label">Where to next</span><ul>
+    <li><a href="../work/proof/"><b>See the method applied</b><span>Case file: Proof, with a human gate on every suggestion.</span></a></li>
+    <li><a href="../contact/"><b>Bring this to your team</b><span>Workshops, talks and AI adoption for communications teams.</span></a></li>
+  </ul></nav>
+
+  <aside class="made" aria-label="How this page was made"><span class="label">How this page was made</span><p>Both guides began as Kent State graduate coursework. <span class="ai">Portions were drafted with AI,</span> <span class="hu">then verified, restructured and rewritten by Rami.</span> <span class="ai">Page designed and built with Claude.</span></p></aside>
+
+</main>
 </div>
-<script src="../assets/js/v7-pages.js"></script>
-
-<script src="../assets/js/reveal.js" defer></script>
+<footer class="sf-foot"><span>Rami Daud · Kent, Ohio</span><span>Built with Claude · checked by a person</span></footer>
+<script>(function(){var b=document.querySelector(".sf-tog"),n=document.querySelector(".sf-nav");if(!b)return;b.addEventListener("click",function(){var o=!n.classList.contains("open");n.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();</script>
 <script src="/assets/js/stats.js"></script>
 <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

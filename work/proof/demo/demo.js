@@ -273,6 +273,7 @@
     var t = st.text[f.id]; t.cap = $("cap").value; t.alt = $("alt").value;
     st.written[f.id] = snap(f); st.edited[f.id] = true;
     renderPanel(); renderFilters();
+    $("written").scrollIntoView({ block: "nearest" });  // the confirmation sits last in the panel, so bring it into view
     var d = deliverables(), ok = d.filter(isReady).length;
     if (!isReady(f) && r(f) < 3) say("w-unrated", "Written. It won't count toward readiness until it has 3 stars or more.", true);
     else if (!isReady(f)) say("w-notes", "Written, but the style notes keep it out of the ready count. The person decides; Proof just won't pretend it passed.", true);

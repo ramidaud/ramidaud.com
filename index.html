@@ -1875,6 +1875,7 @@ video:focus-visible,iframe:focus-visible{outline:2px solid currentColor;outline-
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-frame::after{display:none}
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-stops{padding:32px var(--edge) 0;background:var(--paper,#f4f4f6)}
 #story[data-e="cedarblock"] .cb-run:not(.live) .cb-stop{padding:22px 0;border-top:1px solid var(--rule)}
+#story[data-e="cedarblock"] .cb-run:not(.live) .cb-stop .cb-count{color:#5d5d63}
 #story[data-e="cedarblock"] .cb-run:not(.live) :is(.cb-rail,.cb-cue){display:none}
 @media (max-width:880px),(max-aspect-ratio:118/100){
 #story[data-e="cedarblock"] .cb-title{left:6%;right:6%;width:auto;top:64px;transform:translateY(calc(var(--out,0) * -36px));text-align:center}
@@ -2583,8 +2584,9 @@ body.reading .chat { left: max(12px, calc((100vw - var(--col)) / 2 - 8px)); }
 .sect.light .sechead .subs [aria-current="true"], .sect.light .sechead .subs [aria-selected="true"] { color: var(--ink); }
 #work.dark .sechead .subs button { color: #9aa0a8; } #work.dark .sechead .subs [aria-selected="true"] { color: #f2f1ec; }
 .st[tabindex="-1"]:focus { outline: none; }
-.mark .askw { display: none; }
-@media (max-width: 600px) { .mark { width: auto; padding-right: 4px; gap: 7px; grid-auto-flow: column; } .mark .badge { display: none; } .mark .askw { display: inline; font: 600 13px/1 var(--body); color: #c9ccd1; } .nav.onlight .mark .askw { color: #5d5d63; } }
+/* the portrait says "Ask" at every width (Dec 25 review: on a laptop it read as a logo) */
+.mark { width: auto; padding: 0 8px 0 6px; gap: 7px; grid-auto-flow: column; border-radius: 20px; } .mark .badge { display: none; } .mark .askw { font: 600 13px/1 var(--body); color: #c9ccd1; } .nav.onlight .mark .askw { color: #5d5d63; }
+@media (max-width: 600px) { .mark { padding: 0 4px 0 0; } }
 @media (max-width: 760px) { .rows.strip { scroll-snap-type: x mandatory; } }
 .mph { flex: none; width: min(84vw, calc(min(62vh, 580px) * 16 / 9)); aspect-ratio: 16 / 9; scroll-snap-align: start; border: 1px dashed #3a3f46; border-radius: 14px; background: #131518; display: grid; place-content: center; justify-items: center; gap: 14px; color: #9aa0a8; }
 .mph svg { width: 44px; height: 44px; fill: #3a3f46; } .mph .mono { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
@@ -5248,12 +5250,12 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
         </svg></span></h2>
       <p class="line" data-r style="--i:2">A Mac app that drafts captions, alt text and keywords.<span class="sn">Named for the proof sheet, the page of small prints a photographer marks up before choosing a frame. And for the other kind of proof: metadata that’s right, so the photo can back up the story it tells.</span> It writes nothing until a person accepts.</p>
       <div class="row" data-r style="--i:3"><a class="btn accent" href="#story-proof">Read the case study</a><a class="btn ghost" href="https://ramidaud.com/work/proof/demo/">Try the demo</a></div>
-      <p class="trial" data-r style="--i:3"><span class="mono">Trial</span>Tested on seven shoots and more than 2,000 images. Now being tested by three colleagues.</p>
+      <p class="trial" data-r style="--i:3"><span class="mono">Trial</span>Tested on seven shoots and more than 2,000 images. A colleague on the video side fixed the parts that only worked for me, then extended it to video.</p>
     </div>
     </div>
     </div>
   </section>
-  <section class="more" id="more" aria-labelledby="moreH">
+  <section class="more" id="more" aria-labelledby="moreH" data-label="More AI work">
     <div class="wrap head"><h3 id="moreH">More AI in practice</h3><div class="arrows" data-for="rail"><span class="mono count" aria-hidden="true"></span><button type="button" class="pv" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="nx" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     <div class="rail" id="rail" tabindex="0" aria-label="More work, scrolls sideways">
       <a class="card" href="#story-quote-kit"><div class="im"><img src="next/img/kenne.jpg" alt="Deric Kenne, in glasses and a dark blazer, reaches toward a glowing map of Ohio counties." style="object-position:38% 30%" loading="lazy"></div><div class="tx"><span class="mono k">Workshop kit · 90 minutes</span><b>Checking AI-generated quotes</b><span class="d">Pairs test an AI-generated interview against a four-point editorial standard.</span><span class="go">Open the kit</span></div></a>
@@ -5416,7 +5418,7 @@ html.ecl-dark #story[data-e="eclipse"] .scr-tot .fb-card .t, html.ecl-dark #stor
     <p class="ab-sub" data-r style="--i:1">About how people learn, how discoveries happen, and how images shape the way we understand the world.</p>
     <div class="about">
       <div class="bio" id="bio" data-r style="--i:1">
-        <figure class="ab-fly"><img src="next/ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="eager"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor,<span class="sn">The T-34C was built to train Navy pilots. On Glenn’s photo missions, the back seat belonged to the photographer.</span> where I flew several photo missions for Glenn, Oct. 3, 2018</figcaption></figure>
+        <figure class="ab-fly"><img src="next/ph/nasa-14.jpg" alt="Rami Daud in the rear seat of a NASA T-34C, seen past the flight instruments." width="1600" height="1067" loading="eager"><figcaption>Me in the rear seat of NASA’s T-34C Turbo Mentor,<span class="sn">The T-34C was built to train Navy pilots. On Glenn’s photo missions, the back seat belonged to the photographer.</span> where I flew several photo missions for Glenn, <span style="white-space:nowrap">Oct. 3, 2018</span></figcaption></figure>
         <p class="first">I help communications teams adopt AI in ways that make their work stronger and keep people in charge of it.</p>
         <p>At Kent State’s University Communications and Marketing, I’m the senior photographer and the person colleagues trust to test AI first. Leadership gave me room to try tools on our real work, so that’s where every recommendation starts. When something holds up, I write down how to use it, where a person has to check it, and when to leave it alone. Then I share it one colleague at a time, beginning with the tools that save the most effort. The meeting transcription tool I tested first<span class="sn">It’s Granola.</span> is now part of a colleague’s routine too.</p>
         <p>That work includes an <a href="#story-proof">archive workflow</a> that uses Claude to strengthen metadata across more than 2,000 UCM images, a <a href="#story-prompt-to-publish">field guide</a> and a <a href="#story-quote-kit">workshop kit</a> on checking AI-generated quotes. In June 2026 I spoke on a panel at the University Photographers’ Association of America (UPAA) symposium about how AI is changing the role of photographers and communications teams.</p>
@@ -6650,7 +6652,7 @@ Twelve days later, four Kent State students would be dead, shot by Ohio National
               <div><p>The original open-source bridge plus the five rules above is enough to start in Lightroom Classic, as long as a person approves every write and someone reads it back.</p></div>
               <div><p>Proof’s style rules live in a plain JSON file, so a team can swap in its own house style without a rebuild. The clickable demo runs that same file.</p></div>
             </div>
-            <p class="status"><b>Where it stands.</b> Proof is a v0.1 build, and three colleagues on the UCM photo team are testing it now. Next, I’m turning our shared ratings and vocabulary into Smart Galleries in PhotoShelter, so our best work reaches campus partners without anyone curating by hand. Time saved will be measured once the team test wraps; until then this page claims none.</p>
+            <p class="status"><b>Where it stands.</b> Proof is now at Beta 1.6.1, and three colleagues on the UCM photo team are testing it. Next, I’m turning our shared ratings and vocabulary into Smart Galleries in PhotoShelter, so our best work reaches campus partners without anyone curating by hand. Time saved will be measured once the team test wraps; until then this page claims none.</p>
           </section>
 
         </article>
@@ -10409,6 +10411,15 @@ function eclReveal(root) { if (!("IntersectionObserver" in window)) return; root
       if (sx._off !== off) { sx._off = off; sx.classList.toggle("off", off); } if (sx._cov !== cov) { sx._cov = cov; sx.classList.toggle("cov", cov); } sx._dim.style.opacity = cov ? (Math.min(1, (rest - t) / rest) * .5).toFixed(3) : "0"; }); }
     size(); chk(); addEventListener("scroll", chk, { passive: true }); addEventListener("resize", function () { size(); chk(); }); addEventListener("load", function () { size(); chk(); });
     if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { size(); chk(); }); secs.forEach(function (sx) { ro.observe(sx); }); } })();
+  /* Keyboard focus in the held sections: the browser scrolls to where a control sits while its section is still sliding, which can leave it off screen or under the next card.
+     Measure it in normal flow, as settleTo does, and go to where its section has settled (Dec 25 review) */
+  (function () { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; var tab = false, de = document.documentElement;
+    addEventListener("keydown", function (e) { tab = e.key === "Tab"; }, true); addEventListener("pointerdown", function () { tab = false; }, true);
+    function seen(el) { var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 40); if (y < 0 || y >= innerHeight || x < 0 || x >= innerWidth) return false; var h = document.elementFromPoint(x, y); return !!h && (el.contains(h) || h.contains(el)); }
+    mainEl.addEventListener("focusin", function (e) { var el = e.target, sec = el.closest && el.closest("#practice.hold, #work.hold, #about.hold"); if (!tab || !sec) return;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (document.activeElement !== el || seen(el)) return; var vh = innerHeight; de.classList.add("nohold");
+        var top = el.getBoundingClientRect().top + scrollY, end = sec.getBoundingClientRect().bottom + scrollY; de.classList.remove("nohold");
+        window.scrollTo({ top: Math.max(0, Math.min(top - vh * .4, end - vh)), behavior: "instant" }); }); }); }); })();
   /* Proof block follows the scroll (Rami, Dec 8): see the --pp rules */
   (function () { var pg = document.querySelector("#proof.split .pgrid"), de = document.documentElement; if (!pg || !de.classList.contains("rv") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; var live = true; pg.classList.add("tied");
     function f() { if (!live || !pg.offsetParent) return; var vh = innerHeight || 1, q = Math.max(0, Math.min(1, (vh - pg.getBoundingClientRect().top) / (vh * .62))); q = 1 - Math.pow(1 - q, 3); pg.style.setProperty("--pp", q.toFixed(3)); if (q >= 1) { live = false; pg.classList.add("inview"); pg.classList.remove("tied"); removeEventListener("scroll", f); } }
@@ -10898,7 +10909,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   /* scroll mode: the card pins and the scroll picks the story (see the #latest.run rules) */
   /* keep AI in practice's height current: its images load as you scroll, and the peek uses its height (Rami, Dec 9: the page froze on an iPhone) */
   var pr = document.getElementById("practice"); if (pr && window.ResizeObserver) new ResizeObserver(function () { pr.style.setProperty("--ph", pr.offsetHeight + "px"); }).observe(pr);
-  var room = 0, sm = false, navEl = document.getElementById("nav"), lw = box.querySelector(".lw"), lrun = box.querySelector(".lrun"), S = 0, natH = 0, wantI = 0;
+  var LAST = .45, /* the last story only needs to settle before AI in practice takes over (Dec 25 review: it held for an extra scroll) */ room = 0, sm = false, navEl = document.getElementById("nav"), lw = box.querySelector(".lw"), lrun = box.querySelector(".lrun"), S = 0, natH = 0, wantI = 0;
   function navH() { return navEl ? navEl.offsetHeight : 64; }
   var deck = null, dcs = [], cnt = box.querySelector(".lcnt"), idleT = 0;
   function buildDeck() { if (deck) return; deck = document.createElement("div"); deck.className = "ldeck"; lc.parentNode.insertBefore(deck, lc);
@@ -10925,12 +10936,12 @@ document.addEventListener("click", function (e) { var a = e.target.closest("a[da
   function fit() { if (still || !lrun) return; var vh = innerHeight, cs = getComputedStyle(box), pt = parseFloat(cs.paddingTop) || 0, pb2 = parseFloat(cs.paddingBottom) || 0, n = navH();
     if (!sm) natH = lw.offsetHeight; var avail = vh - n - pt - pb2, ok = natH <= avail && innerWidth > 0;
     if (ok !== sm) { sm = ok; box.classList.toggle("run", ok); if (ok) buildDeck(); if (!ok) { dropDeck(); if (pr) pr.classList.remove("peek"); btns.forEach(function (x) { x.firstChild.style.transform = ""; }); marks(); t0 = performance.now(); held = 0; } }
-    if (!sm) return; S = Math.round(Math.max(340, vh * .85)); /* each story gets most of a screen so it can settle before the next one comes (Rami, Dec 9: too fast) */ room = Math.max(0, vh - (n + pt + natH) - 20); box.style.setProperty("--lwtop", (n + pt) + "px"); box.style.setProperty("--lwh", avail + "px"); box.style.setProperty("--lrun", Math.max(0, S * items.length - room) + "px"); if (pr) pr.style.setProperty("--ph", pr.offsetHeight + "px"); sync(); }
+    if (!sm) return; S = Math.round(Math.max(340, vh * .85)); /* each story gets most of a screen so it can settle before the next one comes (Rami, Dec 9: too fast) */ room = Math.max(0, vh - (n + pt + natH) - 20); box.style.setProperty("--lwtop", (n + pt) + "px"); box.style.setProperty("--lwh", avail + "px"); box.style.setProperty("--lrun", Math.max(0, S * (items.length - 1 + LAST) - room) + "px"); if (pr) pr.style.setProperty("--ph", pr.offsetHeight + "px"); sync(); }
   function base() { return box.getBoundingClientRect().top + scrollY - navH(); }
-  function sync() { if (!sm || !box.getClientRects().length) return; /* hidden while a story is open: measuring then parks the deck on its last card */ var y = scrollY - base(), f = Math.max(0, y / S), i = Math.min(items.length - 1, Math.floor(f)), part = i === items.length - 1 ? Math.min(1, f - i) : f - i;
+  function sync() { if (!sm || !box.getClientRects().length) return; /* hidden while a story is open: measuring then parks the deck on its last card */ var y = scrollY - base(), f = Math.max(0, y / S), n1 = items.length - 1; if (f > n1) f = n1 + (f - n1) / LAST; var i = Math.min(n1, Math.floor(f));
     wantI = i; place(Math.min(items.length - .0001, f));
     /* AI in practice rises once as the card pins, then holds at one height through every story (Rami, Dec 9: creeping felt disjointed) */
-    if (pr) { var ar = S * .35, on = y > -ar && y < S * items.length + innerHeight, /* only while the stories run: left on further down, a stale height would pin AI in practice and freeze the page */ q = on ? Math.min(1, (y + ar) / ar) : 0; q = 1 - Math.pow(1 - q, 3); pr.classList.toggle("peek", on); pr.style.setProperty("--peek", (q * room).toFixed(1) + "px"); }
+    if (pr) { var ar = S * .35, on = y > -ar && y < S * (n1 + LAST) + innerHeight, /* only while the stories run: left on further down, a stale height would pin AI in practice and freeze the page */ q = on ? Math.min(1, (y + ar) / ar) : 0; q = 1 - Math.pow(1 - q, 3); pr.classList.toggle("peek", on); pr.style.setProperty("--peek", (q * room).toFixed(1) + "px"); }
   }
   function goTo(i) { var y = base() + i * S + Math.min(40, S * .1); window.scrollTo({ top: y, behavior: still ? "instant" : "smooth" }); }
   /* the deck also swipes (Rami, Dec 9 mobile notes): sideways on a card moves to the next or previous story, the same as scrolling to it */
