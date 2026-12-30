@@ -290,6 +290,8 @@ a:focus-visible{{outline:2px solid var(--gold);outline-offset:3px}}
 {"".join(secs)}
 </main>
 </div>
+<script src="/assets/js/stats.js"></script>
+<script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
