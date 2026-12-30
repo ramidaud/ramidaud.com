@@ -2,6 +2,19 @@
 
 Personal site for Rami Daud. Plain HTML, CSS and JS, hosted on GitHub Pages.
 
+## Every new page counts visits
+
+- Each page ends with these two lines just before `</body>`, so GoatCounter counts it (no cookies, no personal data):
+
+  ```html
+  <script src="/assets/js/stats.js"></script>
+  <script data-goatcounter="https://ramidaud.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  ```
+
+- `python3 tools/check-counter.py` lists any page without them. It runs on every pull request and push to main, and fails until the page is fixed.
+- Pages that only forward somewhere else (share pages, old addresses) don't need them. A page left out on purpose goes in `SKIP` in that script, with the reason.
+- Scripts that write pages (`tools/build-feeds.py` for All writing) carry the two lines in their templates.
+
 ## Home page: Version 7, the drawing set
 
 - `index.html` is the whole drawing set: the camera, its eight parts and every sheet (AI in Practice, Projects, Writing, Photography, About, Record, Bill of materials). Sheets open by hash, for example `#cosmos` for Framing the Cosmos (Sheet 03A).
